@@ -6,7 +6,7 @@ Last checked: 2026-12-28
 
 The dataset separates the core story path from optional questlines, smaller side activities, hidden events, and walkthrough sub-sections. Do not treat every line in a video walkthrough as a separate mandatory story mission.
 
-Current canonical story baseline: **91 story missions across five chapters**, following PC Gamer's chapter-by-chapter guide (updated 2026-12-01). The current site stores 91 main-path nodes. The five chapter counts in that guide are 22 / 11 / 26 / 25 / 7.
+Current canonical story baseline: **91 story missions across five chapters**, following PC Gamer's chapter-by-chapter guide (updated 2026-12-01). The current site stores 91 main-path nodes. The five chapter counts in that guide are 22 / 11 / 26 / 25 / 7. The working index currently contains 132 additional optional / side-activity / secret-event entries, for 223 total selectable nodes. The 132 count is a catalog count, not a claim that all 132 are standalone missions.
 
 There is a real source-count disagreement:
 - PC Gamer reports 91 story missions and lists five chapters: https://www.pcgamer.com/games/grand-theft-auto/gta-6-mission-list/
@@ -14,7 +14,7 @@ There is a real source-count disagreement:
 - iGrandTheftAuto search indexing reports 96 story missions plus 22 required tasks (118 progression entries): https://www.igrandtheftauto.com/gta6/guides/story
 - PowerPyx provides a broader index of main missions, optional tasks, Strangers & Freaks, hidden missions and secrets: https://www.powerpyx.com/gta-6-full-walkthrough-all-missions/
 
-The 91 / 96 / 97 counts are not reconciled yet. The site therefore uses the PC Gamer 91-node list as its core story baseline, while keeping additional named steps and sub-missions visible as optional / grouped research entries where their classification differs. This is a working taxonomy, not an official Rockstar mission count.
+The 91 / 96 / 97 counts are not reconciled yet. The first chapter's order also differs between guides (for example, Lab Fees and Just a Scratch appear in opposite order), so graph edges are explicitly labelled walkthrough-order rather than hard unlock requirements. The site therefore uses the PC Gamer 91-node list as its core story baseline, while keeping additional named steps and sub-missions visible as optional / grouped research entries where their classification differs. This is a working taxonomy, not an official Rockstar mission count.
 
 ## Confirmed guide-level behavior and warnings
 
