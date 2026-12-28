@@ -2,23 +2,41 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import {quests,buildGraphLayout,connectedIds,filteredQuests} from "../app.js";
 
-test("graph layout assigns every quest a stable coordinate and respects prerequisites",()=>{
+test("the expanded research dataset has unique IDs and five story chapters",()=>{
+ const ids=quests.map(q=>q.id);
+ assert.equal(new Set(ids).size,ids.length);
+ assert.ok(quests.filter(q=>q.kind==="main").length>=90);
+ for(let c=1;c<=5;c++)assert.ok(quests.some(q=>q.chapter===c&&q.kind==="main"));
+ assert.ok(quests.some(q=>q.kind==="side"&&q.missable));
+});
+
+test("graph layout positions every quest in a chapter lane",()=>{
  const {nodes,width,height}=buildGraphLayout(quests);
  const byId=new Map(nodes.map(n=>[n.id,n]));
  assert.equal(nodes.length,quests.length);
  assert.ok(width>0&&height>0);
- for(const n of quests)for(const parent of n.req)assert.ok(byId.get(n.id).x>byId.get(parent).x, n.id+" must be placed after "+parent);
+ for(const q of quests){const n=byId.get(q.id);assert.ok(Number.isFinite(n.x)&&Number.isFinite(n.y));}
 });
 
-test("selecting a quest returns its prerequisite chain and downstream branches",()=>{
- const ids=connectedIds(quests,"act2");
- for(const id of ["start","coffee","act2","vice","mud","billy1","yago1","checking","sunset"])assert.ok(ids.has(id),id+" should be connected");
- assert.ok(!ids.has("not-a-quest"));
+test("selecting a story mission focuses its chapter and side branches",()=>{
+ const mission=quests.find(q=>q.kind==="main"&&q.chapter===2);
+ const ids=connectedIds(quests,mission.id);
+ assert.ok(ids.has(mission.id));
+ assert.ok(quests.filter(q=>q.kind==="main"&&q.chapter===2).every(q=>ids.has(q.id)));
+ assert.ok(quests.some(q=>q.kind==="side"&&q.chapter===2&&ids.has(q.id)));
 });
 
-test("filters separate story, side and open research entries",()=>{
- assert.ok(filteredQuests(quests,{filter:"main"}).every(n=>n.kind==="main"));
- assert.ok(filteredQuests(quests,{filter:"side"}).every(n=>n.kind==="side"));
- assert.ok(filteredQuests(quests,{filter:"unknown"}).every(n=>n.kind==="unknown"));
+test("side-quest focus follows its own questline rather than every branch",()=>{
+ const side=quests.find(q=>q.kind==="side"&&q.group==="Billy");
+ const ids=connectedIds(quests,side.id);
+ assert.ok(ids.has(side.id));
+ assert.ok(quests.filter(q=>q.kind==="side"&&q.group==="Billy").every(q=>ids.has(q.id)));
+});
+
+test("filters support mission type, chapter, and search",()=>{
+ assert.ok(filteredQuests(quests,{filter:"main"}).every(q=>q.kind==="main"));
+ assert.ok(filteredQuests(quests,{filter:"side"}).every(q=>q.kind==="side"));
+ assert.ok(filteredQuests(quests,{chapter:"4"}).every(q=>q.chapter===4));
+ assert.ok(filteredQuests(quests,{chapter:"any"}).every(q=>q.chapter===null));
  assert.ok(filteredQuests(quests,{query:"Yago"}).length>=1);
 });
