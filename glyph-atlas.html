@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#11130f">
+<meta name="description" content="GTA VI Glyphenatlas: Marcus Fieldings In-Game-Schlüssel, die vier Götterzeichen und die offenen Inschriften auf Dalton Island.">
+<title>GLYPH ATLAS // LEONIDA FIELD INTELLIGENCE</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800;900&family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#090d0d;--panel:#111a19;--panel2:#172322;--line:#30413c;--paper:#f1eee4;--muted:#9ba9a1;--lime:#d8f36a;--pink:#ff6b85;--cyan:#76e3d3;--gold:#eab96b;--mono:'DM Mono',monospace;--display:'Barlow Condensed',Impact,sans-serif;--body:'Manrope',sans-serif}
+*{box-sizing:border-box}body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 75% 0%,#ed6b5926,transparent 34%),radial-gradient(ellipse at 5% 40%,#42a99b18,transparent 38%),var(--ink);color:var(--paper);font:14px/1.55 var(--body)}
+header{padding:24px clamp(16px,4vw,60px);border-bottom:1px solid #6c83752b;background:#0b1111df;backdrop-filter:blur(16px)}
+.top{display:flex;align-items:center;justify-content:space-between;gap:18px}.brand{font:800 12px var(--mono);letter-spacing:.18em;color:var(--lime);text-decoration:none}.brand span{display:block;color:var(--muted);font:10px var(--mono);margin-top:7px;letter-spacing:.1em}
+.actions{display:flex;gap:8px;align-items:center}.actions a,.actions button{padding:10px 13px;border:1px solid #496057;border-radius:2px;background:#15201e;color:var(--paper);font:10px var(--mono);text-decoration:none;cursor:pointer}
+main{max-width:1450px;margin:auto;padding:36px clamp(14px,3vw,48px) 55px}.eyebrow{font:10px var(--mono);letter-spacing:.2em;color:var(--lime);text-transform:uppercase}
+h1{font:900 clamp(42px,6vw,78px)/.9 var(--display);letter-spacing:.035em;text-transform:uppercase;margin:12px 0}
+.lead{max-width:820px;color:#aab8ae;font-size:13px;line-height:1.8}
+.note{margin:20px 0;padding:13px 16px;border:1px solid #c59c5b4a;border-left:3px solid var(--gold);background:#2a2115a8;color:#dfc89f;font-size:12px}
+.grid{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(280px,.85fr);gap:18px;margin-top:24px}
+.panel{padding:20px;border:1px solid #4960557a;background:linear-gradient(145deg,#111b19f2,#0d1514f5);box-shadow:0 24px 70px #0005}
+h2{font:800 27px/.95 var(--display);text-transform:uppercase;margin:0 0 14px;letter-spacing:.04em}
+.key-image{display:block;width:100%;height:auto;border:1px solid #65776d;border-radius:2px;background:#ddd;cursor:zoom-in}
+.caption{margin:10px 0 0;color:var(--muted);font:10px/1.6 var(--mono)}
+a{color:var(--cyan)}.key-list{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;margin-top:18px}
+.glyph{padding:12px 8px;border:1px solid #52675b61;background:#0d1715c9;text-align:center;min-height:74px}
+.glyph strong{display:block;color:var(--lime);font:700 19px var(--display)}.glyph span{display:block;color:var(--muted);font:9px var(--mono);margin-top:5px}
+.deities{grid-template-columns:repeat(4,minmax(0,1fr))}
+.deities .glyph strong{font-size:14px;color:var(--gold)}
+.inscriptions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:18px}
+.inscription{padding:18px;border:1px solid #52675b61;background:#101917}
+.inscription h3{margin:0 0 9px;font:700 17px var(--display);text-transform:uppercase}
+.code{font:700 clamp(19px,3vw,28px) var(--mono);letter-spacing:.08em;color:var(--gold);overflow-wrap:anywhere;margin:10px 0}
+.inscription p{font-size:11px;color:var(--muted);line-height:1.75;margin:0}
+.source{margin-top:18px;padding-top:14px;border-top:1px solid #52665a4a;font:10px/1.8 var(--mono);color:var(--muted)}
+.source a{overflow-wrap:anywhere}
+.viewer{position:fixed;inset:0;z-index:10;display:none;place-items:center;padding:18px;background:#000e}
+.viewer.open{display:grid}.viewer img{max-width:96vw;max-height:88vh;object-fit:contain;background:#fff}.viewer button{position:absolute;top:18px;right:18px;padding:12px;background:#18231f;color:#fff;border:1px solid #71877a}
+footer{margin-top:35px;padding-top:16px;border-top:1px solid #52665a4a;color:#85968a;font:9px var(--mono);letter-spacing:.1em}
+@media(max-width:850px){.grid{grid-template-columns:1fr}}
+@media(max-width:560px){header{padding:16px}.top{align-items:flex-start}.actions{flex-direction:column;align-items:stretch}.key-list{grid-template-columns:repeat(2,minmax(0,1fr))}.deities{grid-template-columns:repeat(2,minmax(0,1fr))}.inscriptions{grid-template-columns:1fr}main{padding-top:24px}}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
+</style>
+</head>
+<body>
+<header><div class="top"><a class="brand" href="./index.html">LEONIDA FIELD INTELLIGENCE<span>CASE FILE 04 / THE FOUR HORSEMEN</span></a><div class="actions"><a href="./index.html">← QUEST TREE</a><button id="lang" type="button">EN</button></div></div></header>
+<main>
+<div class="eyebrow" data-i18n="eyebrow">DALTON ISLAND · MARCUS FIELDING · GLYPH REFERENCE</div>
+<h1 data-i18n="title">Der Glyphenatlas</h1>
+<p class="lead" data-i18n="lead">Dieser Atlas trennt die tatsächliche In-Game-Schlüsselgrafik von späteren Entzifferungen. Die Originalzeichen werden nicht nachgezeichnet oder stilisiert: Die vollständige Referenzgrafik bleibt als Quelle erhalten und lässt sich vergrößern.</p>
+<div class="note" data-i18n="warning">Wichtig: Die 10 Buchstaben-/Zahlzeichen und die vier Götterzeichen stammen aus Marcus Fieldings E-Mail. Die Inschriften auf Dalton Island sind davon getrennte Fundstücke; ihre Lesung ist teilweise eine Community-Rekonstruktion.</div>
+<div class="grid">
+<section class="panel">
+<h2 data-i18n="keyTitle">01 / Marcus Fieldings Schlüssel</h2>
+<a href="https://leonidapedia.wiki/media/thumbs/5e067310e0dc8fd2.jpg" target="_blank" rel="noopener"><img class="key-image" id="key-image" src="https://leonidapedia.wiki/media/thumbs/5e067310e0dc8fd2.jpg" alt="Originale Schlüsselgrafik aus Marcus Fieldings In-Game-E-Mail"></a>
+<p class="caption" data-i18n="keyCaption">Originalgrafik aus der In-Game-Mail „guys I think I made a major breakthrough!!“. Antippen zum Vergrößern / Original öffnen.</p>
+<div class="key-list" aria-label="Letter and number glyph index">
+<div class="glyph"><strong>A / 0</strong><span>GLYPH 01</span></div><div class="glyph"><strong>B / 1</strong><span>GLYPH 02</span></div><div class="glyph"><strong>C / 2</strong><span>GLYPH 03</span></div><div class="glyph"><strong>D / 3</strong><span>GLYPH 04</span></div><div class="glyph"><strong>E / 4</strong><span>GLYPH 05</span></div><div class="glyph"><strong>F / 5</strong><span>GLYPH 06</span></div><div class="glyph"><strong>G / 6</strong><span>GLYPH 07</span></div><div class="glyph"><strong>H / 7</strong><span>GLYPH 08</span></div><div class="glyph"><strong>I / 8</strong><span>GLYPH 09</span></div><div class="glyph"><strong>J / 9</strong><span>GLYPH 10</span></div>
+</div>
+<div class="source" data-i18n="keySource">Quelle: <a href="https://leonidapedia.wiki/easter-eggs/monument-of-leonidan-supremacy-unsolved" target="_blank" rel="noopener">LeonidaPedia · Monument of Leonidan Supremacy / extracted in-game email</a></div>
+</section>
+<section class="panel">
+<h2 data-i18n="deityTitle">02 / Die vier Götterzeichen</h2>
+<p class="lead" data-i18n="deityIntro">Diese vier benannten Zeichen sind eigenständige Glyphen – nicht einfach weitere Ziffern des A/0–J/9-Schlüssels.</p>
+<div class="key-list deities">
+<div class="glyph"><strong>DEIMOS</strong><span>DREAD · SCHWARZ</span></div><div class="glyph"><strong>EROS</strong><span>DESIRE · GOLD</span></div><div class="glyph"><strong>HARMONIA</strong><span>HARMONY · BRONZE</span></div><div class="glyph"><strong>PHOBOS</strong><span>FEAR · GRÜN</span></div>
+</div>
+<div class="inscriptions">
+<div class="inscription"><h3 data-i18n="wallTitle">03 / Big Entrance · Wandinschrift</h3><div class="code">O??MP?SMONS</div><p data-i18n="wallText">Veröffentlichte Lesung: „OLYMPUS MONS“. Acht von elf Zeichen seien erkannt, drei ergänzt. Das ist eine starke Entzifferung, aber keine explizite Spielübersetzung.</p></div>
+<div class="inscription"><h3 data-i18n="tunnelTitle">04 / Tunnelzeichen</h3><div class="code">ARES ↔ SERA</div><p data-i18n="tunnelText">Community-Lesung einer Viererfolge, die aus zwei Blickrichtungen unterschiedlich interpretiert wird. Keine bestätigte Questfolge oder Türbedingung.</p></div>
+<div class="inscription"><h3 data-i18n="evergreenTitle">05 / Evergreen Cabin</h3><div class="code">7304</div><p data-i18n="evergreenText">Die Kombination gehört zur oberen Tür der Evergreen Cabin. Sie ist nicht als Code für die Bronzetür auf Dalton Island belegt.</p></div>
+<div class="inscription"><h3 data-i18n="doorTitle">06 / Die Bronzetür</h3><div class="code">UNSOLVED</div><p data-i18n="doorText">Kein bestätigtes Tastenfeld und kein reproduzierbar belegter Öffnungstrigger. Unbekannte Voraussetzungen bleiben offen.</p></div>
+</div>
+<div class="source" data-i18n="deitySource">Gegenprüfung: <a href="https://gta6ops.com/collectibles/monument-of-leonidan-supremacy/" target="_blank" rel="noopener">GTA6Ops · Monument of Leonidan Supremacy</a> · <a href="https://gta6gang.com/guides/gta6-bronze-door-dalton-island.html" target="_blank" rel="noopener">GTA6Gang · Dalton Island Bronze Door</a></div>
+</section>
+</div>
+<footer data-i18n="footer">FAN-RESEARCH · Keine offizielle Rockstar-Dokumentation. Originalgrafik bleibt von Community-Entzifferungen getrennt.</footer>
+</main>
+<div class="viewer" id="viewer" role="dialog" aria-modal="true" aria-label="Glyph key image enlarged"><button id="close" type="button">CLOSE ✕</button><img src="https://leonidapedia.wiki/media/thumbs/5e067310e0dc8fd2.jpg" alt="Enlarged original glyph key"></div>
+<script>
+const copy={
+de:{eyebrow:"DALTON ISLAND · MARCUS FIELDING · GLYPHENREFERENZ",title:"Der Glyphenatlas",lead:"Dieser Atlas trennt die tatsächliche In-Game-Schlüsselgrafik von späteren Entzifferungen. Die Originalzeichen werden nicht nachgezeichnet oder stilisiert: Die vollständige Referenzgrafik bleibt als Quelle erhalten und lässt sich vergrößern.",warning:"Wichtig: Die 10 Buchstaben-/Zahlzeichen und die vier Götterzeichen stammen aus Marcus Fieldings E-Mail. Die Inschriften auf Dalton Island sind davon getrennte Fundstücke; ihre Lesung ist teilweise eine Community-Rekonstruktion.",keyTitle:"01 / Marcus Fieldings Schlüssel",keyCaption:"Originalgrafik aus der In-Game-Mail „guys I think I made a major breakthrough!!“. Antippen zum Vergrößern / Original öffnen.",keySource:'Quelle: <a href="https://leonidapedia.wiki/easter-eggs/monument-of-leonidan-supremacy-unsolved" target="_blank" rel="noopener">LeonidaPedia · Monument of Leonidan Supremacy / extrahierte In-Game-Mail</a>',deityTitle:"02 / Die vier Götterzeichen",deityIntro:"Diese vier benannten Zeichen sind eigenständige Glyphen – nicht einfach weitere Ziffern des A/0–J/9-Schlüssels.",wallTitle:"03 / Big Entrance · Wandinschrift",wallText:"Veröffentlichte Lesung: „OLYMPUS MONS“. Acht von elf Zeichen seien erkannt, drei ergänzt. Das ist eine starke Entzifferung, aber keine explizite Spielübersetzung.",tunnelTitle:"04 / Tunnelzeichen",tunnelText:"Community-Lesung einer Viererfolge, die aus zwei Blickrichtungen unterschiedlich interpretiert wird. Keine bestätigte Questfolge oder Türbedingung.",evergreenTitle:"05 / Evergreen Cabin",evergreenText:"Die Kombination gehört zur oberen Tür der Evergreen Cabin. Sie ist nicht als Code für die Bronzetür auf Dalton Island belegt.",doorTitle:"06 / Die Bronzetür",doorText:"Kein bestätigtes Tastenfeld und kein reproduzierbar belegter Öffnungstrigger. Unbekannte Voraussetzungen bleiben offen.",deitySource:'Gegenprüfung: <a href="https://gta6ops.com/collectibles/monument-of-leonidan-supremacy/" target="_blank" rel="noopener">GTA6Ops · Monument of Leonidan Supremacy</a> · <a href="https://gta6gang.com/guides/gta6-bronze-door-dalton-island.html" target="_blank" rel="noopener">GTA6Gang · Dalton Island Bronze Door</a>',footer:"FAN-RESEARCH · Keine offizielle Rockstar-Dokumentation. Originalgrafik bleibt von Community-Entzifferungen getrennt."},
+en:{eyebrow:"DALTON ISLAND · MARCUS FIELDING · GLYPH REFERENCE",title:"The Glyph Atlas",lead:"This atlas separates the actual in-game key graphic from later decipherments. The original symbols are not redrawn or stylized: the complete reference graphic is preserved as the source and can be enlarged.",warning:"Important: the 10 letter/number glyphs and four deity glyphs come from Marcus Fielding’s email. Dalton Island inscriptions are separate finds; some readings are community reconstructions.",keyTitle:"01 / Marcus Fielding’s key",keyCaption:'Original graphic from the in-game email “guys I think I made a major breakthrough!!”. Tap to enlarge / open original.',keySource:'Source: <a href="https://leonidapedia.wiki/easter-eggs/monument-of-leonidan-supremacy-unsolved" target="_blank" rel="noopener">LeonidaPedia · Monument of Leonidan Supremacy / extracted in-game email</a>',deityTitle:"02 / The four deity glyphs",deityIntro:"These four named symbols are distinct glyphs — not simply more digits in the A/0–J/9 key.",wallTitle:"03 / Big Entrance · wall inscription",wallText:'Published reading: “OLYMPUS MONS”. Eight of eleven characters were reportedly identified, with three supplied. This is a strong decipherment, not an explicit in-game translation.',tunnelTitle:"04 / Tunnel glyphs",tunnelText:"A community reading of a four-character sequence interpreted differently from two viewing directions. No confirmed quest chain or door condition.",evergreenTitle:"05 / Evergreen Cabin",evergreenText:"This combination belongs to the upstairs door at Evergreen Cabin. It is not evidenced as the code for the Dalton Island bronze door.",doorTitle:"06 / The bronze door",doorText:"No confirmed keypad and no reproducible, evidenced opening trigger. Unknown requirements remain open.",deitySource:'Cross-check: <a href="https://gta6ops.com/collectibles/monument-of-leonidan-supremacy/" target="_blank" rel="noopener">GTA6Ops · Monument of Leonidan Supremacy</a> · <a href="https://gta6gang.com/guides/gta6-bronze-door-dalton-island.html" target="_blank" rel="noopener">GTA6Gang · Dalton Island Bronze Door</a>',footer:"FAN RESEARCH · Not official Rockstar documentation. Original key art is kept separate from community decipherments."}
+};
+let lang="de";document.getElementById("lang").onclick=()=>{lang=lang==="de"?"en":"de";document.documentElement.lang=lang;document.getElementById("lang").textContent=lang==="de"?"EN":"DE";for(const el of document.querySelectorAll("[data-i18n]")){const key=el.dataset.i18n;el.innerHTML=copy[lang][key]??el.innerHTML}};
+const viewer=document.getElementById("viewer");document.getElementById("key-image").onclick=()=>viewer.classList.add("open");document.getElementById("close").onclick=()=>viewer.classList.remove("open");viewer.onclick=e=>{if(e.target===viewer)viewer.classList.remove("open")};document.addEventListener("keydown",e=>{if(e.key==="Escape")viewer.classList.remove("open")});
+</script>
+</body></html>
