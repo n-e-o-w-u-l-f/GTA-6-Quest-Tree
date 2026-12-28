@@ -4,15 +4,15 @@ const chapters = [
 {id:"ch2",chapter:2,label:"Paradise Lost",missions:[
 "What's in the Bag?","Ambulance Chaser","Just Moved In","Girls' Trip","Moses","Daily Driver","Slam Dunk","Breakfast Run","Coffee Break","Afternoon Delight","Checking Out"]},
 {id:"ch3",chapter:3,label:"Tits Ass Drug Money",missions:[
-"Welcome to Vice City","Dealer's Choice","Meet the Heders","Dubious Provenance","Mami Knows Best","South Leonida Real Estate","Tyrone","Here, Kitty Kitty","Kitty Litter Labs","Car Services","Top Billing","Boobie Time","First Impressions","Caught Slipping","Crosstown Traffic","Credit Check","Steal the Zorrusso for Randy","Sinfrontera National Bank","Security Expert","Ride or Die","Company Property","The Missing Link","Safe Word","Cooties","Bricked Up","Hidden Charges","The Cartel Heist","Yasmani's Jewelry Jobs","Dubious Provenance (Part 2)"]},
+"Welcome to Vice City","Dealer's Choice","Meet the Heders","Dubious Provenance","Mami Knows Best","South Leonida Real Estate","Tyrone","Here, Kitty Kitty","Car Services","Top Billing","Boobie Time","First Impressions","Caught Slipping","Crosstown Traffic","Credit Check","Steal the Zorrusso for Randy","Sinfrontera National Bank","Security Expert","Ride or Die","Company Property","The Missing Link","Safe Word","Cooties","Bricked Up","Hidden Charges","The Cartel Heist",]},
 {id:"ch4",chapter:4,label:"Vice City, Baby",missions:[
-"Ocean Beach","Another Life","Company Cars","Lawyer Up","Heavy Lifting","Party Hard","Photo/Shoot","Making Gainz","Too Much Baggage","Adventures in Babysitting","Blood Sweat and Gear","Cash Injections","Amateur Hour","Watch It","Fresh Evidence","Dirty Work","Child's Play","Power Play","Close Surveillance","Delivery Method","Team Building","Fully Catered","Headliners","VCIA Takedown","Sunset","Starting From Zero"]},
+"Ocean Beach","Another Life","Company Cars","Lawyer Up","Heavy Lifting","Party Hard","Photo/Shoot","Making Gainz","Too Much Baggage","Adventures in Babysitting","Cash Injections","Amateur Hour","Watch It","Fresh Evidence","Dirty Work","Child's Play","Power Play","Close Surveillance","Delivery Method","Team Building","Fully Catered","Headliners","VCIA Takedown","Sunset","Starting From Zero"]},
 {id:"ch5",chapter:5,label:"Top of the World, Ma",missions:[
 "Bird in the Hand","Taking Liberties","VC Baby","Doggie Bag","Operation Savage Glory","Honest Abe","Protective Custody","The End of the Road","Endings"]}
 ];
 const sideGroups = [
 {chapter:1,group:"Shirley",missable:true,items:["Get Shirley's Rum","Steal the Scooter"]},
-{chapter:1,group:"Home / Lucia errands",items:["Pick up Groceries","Drop Off Groceries","Buy Flowers","Buy Lucia a Necklace","Get The Chop","Get Lucia's Clothes","Deposit Cash Into BuckMe","Save for the Future","Find the Lost Drugs","Clock Out","Building a Life","Donnie's Lost Drugs"]},
+{chapter:1,group:"Home / Lucia errands",items:["Coming Home (Optional Missions)","Pick up Groceries","Drop Off Groceries","Buy Flowers","Buy Lucia a Necklace","Get The Chop","Get Lucia's Clothes","Deposit Cash Into BuckMe","Save for the Future","Find the Lost Drugs","Clock Out","Building a Life","Donnie's Lost Drugs"]},
 {chapter:1,group:"Kenton",items:["Search the Dive Sites","Check in with Kenton","Maritime Dispute"]},
 {chapter:1,group:"Cal",items:["Catch a Bigger Fish"]},
 {chapter:1,group:"Kirk / Skunk Ape",night:true,items:["Search for the Skunk Ape (Skunk Apeology 101)","Search for Tree Effigies","Help Kirk Find Mr. Mangrove (Advanced Skunk Apeonomics)"]},
@@ -30,13 +30,13 @@ const sideGroups = [
 {chapter:3,group:"Tyrone",items:["Take Out Kitty Litter","Spin On This","Tyrone's Gift"]},
 {chapter:3,group:"Dunk",items:["Dunk's Robbery Tips"]},
 {chapter:3,group:"Papa Audacity",items:["The Unknown Stuntman","Trial by Tire","Quit Your Job, Sell Your House","AudaCity Stunts","Catching a Whale","The Audacity"]},
-{chapter:3,group:"Heist prep / other jobs",items:["Get Your Wheels","Send Money to Lorena","Encrypted Hard Drive","Meet the Heders","Yasmani's Jewelry Jobs","Raul's Next Job","Send More Money to Lorena"]},
+{chapter:3,group:"Heist prep / other jobs",items:["Get Your Wheels","Send Money to Lorena","Encrypted Hard Drive","Meet the Heders","Yasmani's Jewelry Jobs","Dubious Provenance (Part 2)","Kitty Litter Labs","Raul's Next Job","Send More Money to Lorena"]},
 {chapter:4,group:"Eddie Acosta",exclusive:true,items:["Attend Eddie Acosta's Party"]},
 {chapter:4,group:"Pilot Pete",character:"Jason",items:["The Last Mile: Passing the Torch","The Last Mile: Backseat Pilot","Pete's Deliveries: Southpoint Airfield","Pete's Deliveries: Avery Allen & Co.","Deliver Packages"]},
 {chapter:4,group:"Shayna",character:"Lucia",missable:true,items:["This is a Free Call From…"]},
-{chapter:4,group:"Nate / VCIA",character:"Lucia",items:["Call Nate","Nate Will Be in Touch","Heist Plans in Place","Tie Up Loose Ends","Call Valentina Back"]},
+{chapter:4,group:"Nate / VCIA preparation",character:"Lucia",items:["Blood Sweat and Gear","Call Nate","Nate Will Be in Touch","Heist Plans in Place","Tie Up Loose Ends","Call Valentina Back"]},
 {chapter:4,group:"Dates / encounters",items:["It's A Date!","Bad Driver!","Dre'Quan's Gift","Pay Abe's Fee","Rafa's Kidnapping","That’s Where The Money Is…"]},
-{chapter:5,group:"Abe / endgame",items:["Unfinished Business","Pay Abe's Fee","Endings"]},
+{chapter:5,group:"Abe / endgame",items:["Honest Abe (negotiation)","Unfinished Business","Pay Abe's Fee","Endings"]},
 {chapter:0,group:"Any chapter",items:["The Final Flush","Retest Freddie's Defenses","By Invitation Only","Bring Out the Chimp","Sisters of the Sea","Twin Flames","Dodo Rise","Scarlet Sun"]},
 {chapter:0,group:"Secret / unmarked events",missable:false,items:["No Paws Clause","President Russo (Brainwashing)","One for the Road","Mind Maze Mushroom","Hyde Island Kidnapping","Drug Deal Sniper","Circles of Hell","Ghost Ship","Pelican Valley Outpost","Lake Tallaloko Locked Cabin"]}
 ];
