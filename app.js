@@ -4,8 +4,8 @@ export function buildGraphLayout(items,cardW=230,cardH=92,gapY=18){
  const chapters=[1,2,3,4,5,0],blockW=820,baseX=60,topY=60,stepY=cardH+gapY,positioned=[];
  for(let ci=0;ci<chapters.length;ci++){
   const ch=chapters[ci],base=baseX+ci*blockW;
-  const mains=items.filter(n=>n.kind==="main"&&n.chapter===ch);
-  const sides=items.filter(n=>n.kind==="side"&&n.chapter===ch);
+  const mains=items.filter(n=>n.kind==="main"&&(ch===0?n.chapter===null:n.chapter===ch));
+  const sides=items.filter(n=>n.kind==="side"&&(ch===0?n.chapter===null:n.chapter===ch));
   const any=ch===0;
   const maxRows=Math.max(mains.length,Math.min(22,sides.length));
   positioned.push(...mains.map((n,i)=>({...n,x:base,y:topY+i*stepY,slot:"main"})));
