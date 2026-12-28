@@ -1,0 +1,66 @@
+const chapters = [
+{id:"ch1",chapter:1,label:"Just Like Paradise",missions:[
+"Prologue","Gone Fishing","Gear Up","Lab Fees","Just a Scratch","Unwanted Attention","Pipework","Hey Arnold!","Island Dreams","Feng Shui","Coming Home","Clean Up After Donnie","Buck Me","Down to Earth","Clear Skies","Day Release","Swamped","Don Gone","Recalibration","Tourist Trap","Home Sweet Home","Discharge Time"]},
+{id:"ch2",chapter:2,label:"Paradise Lost",missions:[
+"What's in the Bag?","Ambulance Chaser","Just Moved In","Girls' Trip","Moses","Daily Driver","Slam Dunk","Breakfast Run","Coffee Break","Afternoon Delight","Checking Out"]},
+{id:"ch3",chapter:3,label:"Tits Ass Drug Money",missions:[
+"Welcome to Vice City","Dealer's Choice","Meet the Heders","Dubious Provenance","Mami Knows Best","South Leonida Real Estate","Tyrone","Here, Kitty Kitty","Kitty Litter Labs","Car Services","Top Billing","Boobie Time","First Impressions","Caught Slipping","Crosstown Traffic","Credit Check","Steal the Zorrusso for Randy","Sinfrontera National Bank","Security Expert","Ride or Die","Company Property","The Missing Link","Safe Word","Cooties","Bricked Up","Hidden Charges","The Cartel Heist","Yasmani's Jewelry Jobs","Dubious Provenance (Part 2)"]},
+{id:"ch4",chapter:4,label:"Vice City, Baby",missions:[
+"Ocean Beach","Another Life","Company Cars","Lawyer Up","Heavy Lifting","Party Hard","Photo/Shoot","Making Gainz","Too Much Baggage","Adventures in Babysitting","Blood Sweat and Gear","Cash Injections","Amateur Hour","Watch It","Fresh Evidence","Dirty Work","Child's Play","Power Play","Close Surveillance","Delivery Method","Team Building","Fully Catered","Headliners","VCIA Takedown","Sunset","Starting From Zero"]},
+{id:"ch5",chapter:5,label:"Top of the World, Ma",missions:[
+"Bird in the Hand","Taking Liberties","VC Baby","Doggie Bag","Operation Savage Glory","Honest Abe","Protective Custody","The End of the Road","Endings"]}
+];
+const sideGroups = [
+{chapter:1,group:"Shirley",missable:true,items:["Get Shirley's Rum","Steal the Scooter"]},
+{chapter:1,group:"Home / Lucia errands",items:["Pick up Groceries","Drop Off Groceries","Buy Flowers","Buy Lucia a Necklace","Get The Chop","Get Lucia's Clothes","Deposit Cash Into BuckMe","Save for the Future","Find the Lost Drugs","Clock Out","Building a Life","Donnie's Lost Drugs"]},
+{chapter:1,group:"Kenton",items:["Search the Dive Sites","Check in with Kenton","Maritime Dispute"]},
+{chapter:1,group:"Cal",items:["Catch a Bigger Fish"]},
+{chapter:1,group:"Kirk / Skunk Ape",night:true,items:["Search for the Skunk Ape (Skunk Apeology 101)","Search for Tree Effigies","Help Kirk Find Mr. Mangrove (Advanced Skunk Apeonomics)"]},
+{chapter:2,group:"Kyle",items:["Check Out McKittrick Farm","Collect Chemicals for Kyle","Buddy?"]},
+{chapter:2,group:"Alvan",items:["Gellhorn's Missing Tourists","Missing Person (Return to the Trophy Room)"]},
+{chapter:2,group:"Moses",items:["Steal Vehicles for Moses","Collect Moses' Gift"]},
+{chapter:2,group:"Billy",items:["Thrillbillies","Twist Wrist, Smash, Grab","Mall Rats","The Impaler","Hometown Heroes"]},
+{chapter:2,group:"Bret Vogel",character:"Jason",items:["Veteran Hunted","Bret's Target Decks"]},
+{chapter:2,group:"Wyman",exclusive:true,items:["Find Cars for Wyman"]},
+{chapter:2,group:"Activities / jobs",items:["Pick Up A Gun","New Look","How Do I Look?","Painkiller Supplier","Behind on Payments","Take Care of Jason","Overnight Charges","Hit Avery Pawn","Hit Kingpin Bowling","Impounded Vehicle","Prepare for Vice City"]},
+{chapter:3,group:"Yago",character:"Jason",missable:true,items:["Join a Street Race","Bumper to Bumper","Race Against Yago","Brother to Brother"]},
+{chapter:3,group:"Andy / Cellerica",character:"Lucia",items:["Climbing the Cellerichain (Part 1)","Climbing the Cellerichain (Part 2)","Climbing the Cellerichain (Part 3)","Pay the Cellerica Fee","Peach!","Read the Label","Puff Puff Pass"]},
+{chapter:3,group:"Yasmani",items:["Yasmani's ATM Jobs","Yasmani's Payday Loan Jobs","Steal the Gold Blammer","Yasmani's Bank Jobs","That's Where the Money Is…","Tail the Security Van"]},
+{chapter:3,group:"Randy",items:["Randy's Wish List","Steal the Coquette D10","Dale Mamba","Mansion Thrax","Delivery Day","Collect the Tempesta"]},
+{chapter:3,group:"Tyrone",items:["Take Out Kitty Litter","Spin On This","Tyrone's Gift"]},
+{chapter:3,group:"Dunk",items:["Dunk's Robbery Tips"]},
+{chapter:3,group:"Papa Audacity",items:["The Unknown Stuntman","Trial by Tire","Quit Your Job, Sell Your House","AudaCity Stunts","Catching a Whale","The Audacity"]},
+{chapter:3,group:"Heist prep / other jobs",items:["Get Your Wheels","Send Money to Lorena","Encrypted Hard Drive","Meet the Heders","Yasmani's Jewelry Jobs","Raul's Next Job","Send More Money to Lorena"]},
+{chapter:4,group:"Eddie Acosta",exclusive:true,items:["Attend Eddie Acosta's Party"]},
+{chapter:4,group:"Pilot Pete",character:"Jason",items:["The Last Mile: Passing the Torch","The Last Mile: Backseat Pilot","Pete's Deliveries: Southpoint Airfield","Pete's Deliveries: Avery Allen & Co.","Deliver Packages"]},
+{chapter:4,group:"Shayna",character:"Lucia",missable:true,items:["This is a Free Call From…"]},
+{chapter:4,group:"Nate / VCIA",character:"Lucia",items:["Call Nate","Nate Will Be in Touch","Heist Plans in Place","Tie Up Loose Ends","Call Valentina Back"]},
+{chapter:4,group:"Dates / encounters",items:["It's A Date!","Bad Driver!","Dre'Quan's Gift","Pay Abe's Fee","Rafa's Kidnapping","That’s Where The Money Is…"]},
+{chapter:5,group:"Abe / endgame",items:["Unfinished Business","Pay Abe's Fee","Endings"]},
+{chapter:0,group:"Any chapter",items:["The Final Flush","Retest Freddie's Defenses","By Invitation Only","Bring Out the Chimp","Sisters of the Sea","Twin Flames","Dodo Rise","Scarlet Sun"]},
+{chapter:0,group:"Secret / unmarked events",missable:false,items:["No Paws Clause","President Russo (Brainwashing)","One for the Road","Mind Maze Mushroom","Hyde Island Kidnapping","Drug Deal Sniper","Circles of Hell","Ghost Ship","Pelican Valley Outpost","Lake Tallaloko Locked Cabin"]}
+];
+const slug=s=>s.toLowerCase().normalize("NFKD").replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"");
+const quests=[];
+for(const ch of chapters){
+ let prev=null;
+ ch.missions.forEach((name,i)=>{
+  const id=slug(name)+"-"+ch.chapter+"-"+(i+1);
+  const links=prev?[{id:prev,relation:"walkthrough-order"}]:[];
+  quests.push({id,name,kind:"main",chapter:ch.chapter,chapterName:ch.label,sequence:i+1,character:({ "Dealer's Choice":"Jason","Mami Knows Best":"Lucia","Here, Kitty Kitty":"Jason","Boobie Time":"Jason","Car Service":"Lucia","Crosstown Traffic":"Lucia / Jason","Ride or Die":"Jason","The Missing Link":"Lucia","South Leonida Real Estate":"Lucia","Making Gainz":"Lucia","Blood Sweat and Gear":"Lucia","Too Much Baggage":"Jason","Watch It":"Jason","Amateur Hour":"Lucia","Call Nate":"Lucia","Cash Injections":"Lucia","Adventures in Babysitting":"Jason","Rafa's Kidnapping":"Jason","Fresh Evidence":"Jason","Power Play":"Lucia","Close Surveillance":"Jason","Delivery Method":"Jason","Team Building":"Lucia"})[name]||"Jason / Lucia",missable:false,confidence:"guide-order",links,source:"GTA Series Videos walkthrough / PowerPyx chapter guide",desc:"Story-Mission. Die Reihenfolge folgt einem Walkthrough-Index; sie ist nicht automatisch ein nachgewiesenes hartes Freischalt-Gate."});
+  prev=id;
+ });
+}
+for(const g of sideGroups){
+ let prev=null;
+ g.items.forEach((name,i)=>{
+  const id=slug(name)+"-side-"+g.chapter+"-"+slug(g.group)+"-"+(i+1);
+  const chapter= g.chapter||null;
+  const anchor=chapter?quests.find(q=>q.chapter===chapter&&q.kind==="main"):null;
+  const links=prev?[{id:prev,relation:"questline"}]:(anchor?[{id:anchor.id,relation:"chapter-context"}]:[]);
+  quests.push({id,name,kind:"side",chapter,chapterName:chapters.find(c=>c.chapter===chapter)?.label||"Any chapter",group:g.group,character:g.character||"Variable",missable:!!g.missable,exclusive:!!g.exclusive,nightOnly:!!g.night,confidence:g.group==="Secret / unmarked events"?"discovery-list":"sidequest-list",links,source:"PowerPyx Strangers & Freaks / Optional Missions index",desc:"Optionale Quest, Aktivität oder Ereignis. Der genaue Trigger und die Verfügbarkeit können vom Kapitel, Charakter, Ingame-Zeitpunkt oder vorherigen Ereignissen abhängen; Kanten zeigen zunächst den Questgruppen-Kontext."});
+  prev=id;
+ });
+}
+export const questsData = quests;
+export const chaptersData = chapters.map(({chapter,label})=>({chapter,label}));
