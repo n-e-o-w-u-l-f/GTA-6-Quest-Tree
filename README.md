@@ -1,19 +1,19 @@
 # GTA-6-Quest-Tree
 
-An interactive, bilingual (German/English) quest-dependency graph for GTA VI.
+Interactive, bilingual (DE/EN) research interface for mapping GTA VI missions, optional branches, prerequisites and unresolved story conditions.
+
+## Current interface
+- Cinematic Leonida / Vice City-inspired art direction with a custom skyline illustration, atmospheric lighting, grid, grain and responsive layout.
+- Dynamic SVG quest graph generated from the quest dataset (not a static screenshot).
+- Selecting a quest reveals its prerequisites and downstream branches; connected nodes are highlighted automatically.
+- Search, story/side/open-research filters, path-focus toggle, reset and German/English UI.
+- Keyboard-accessible quest nodes and reduced-motion support.
+
+## Run locally
+Requires Node.js 22 or newer for regression tests. The site itself is static: open `index.html` through a local static server. Run tests with `npm test` or `node --test`.
+
+## Data integrity
+The current nodes are a provisional research seed, not a complete or officially verified mission list. Unverified relationships must remain visibly provisional until supported by reliable sources or in-game evidence. Do not convert an inferred edge into a mandatory prerequisite without evidence.
 
 ## GitHub Pages
-
-The site is deployed automatically from `main` by `.github/workflows/pages.yml`.
-
-Expected URL: https://n-e-o-w-u-l-f.github.io/GTA-6-Quest-Tree/
-
-## Current scope
-
-The first published milestone is a working visual scaffold: searchable quest nodes, main/optional/unknown filters, selectable nodes, prerequisite and follow-up panels, and German/English UI switching.
-
-**Research integrity:** Seed nodes and relationships are provisional. They are not represented as a complete or fully verified walkthrough. Unknown prerequisites are explicitly marked. Expand the graph only with evidence for the quest, condition, and direction of each dependency.
-
-## Next data model
-
-Each quest should eventually carry a stable ID, localized title, act, characters, location, time window, prerequisites (AND/OR), outcomes, optional/missable flags, evidence URLs and confidence.
+The repository includes a Pages Actions workflow. If the workflow cannot enable Pages automatically, configure **Settings → Pages → Build and deployment → Source: GitHub Actions**. The `gh-pages` branch is also maintained as a static branch-source fallback.
