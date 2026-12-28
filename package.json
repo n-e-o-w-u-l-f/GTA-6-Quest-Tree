@@ -1,0 +1,8 @@
+{
+  "name": "gta-6-quest-tree",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node --test"
+  }
+}
