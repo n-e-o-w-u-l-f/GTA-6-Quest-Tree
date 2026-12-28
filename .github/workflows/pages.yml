@@ -11,6 +11,7 @@ concurrency:
   group: pages
   cancel-in-progress: false
 jobs:
+  # Keep the existing UI untouched; validate the data-driven graph before deployment.
   test:
     runs-on: ubuntu-latest
     steps:
