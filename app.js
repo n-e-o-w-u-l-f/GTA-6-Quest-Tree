@@ -38,6 +38,7 @@ function init(){
  const layout=buildGraphLayout(quests),svg=$("graph");
  svg.setAttribute("viewBox",`0 0 ${layout.width} ${layout.height}`);
  $("quest-count").textContent=quests.length;
+ $("main-count").textContent=quests.filter(q=>q.kind==="main").length;
  $("edge-count").textContent=quests.reduce((s,n)=>s+(n.links||[]).length,0);
  const byId=new Map(layout.nodes.map(n=>[n.id,n]));
  const el=(tag,attrs={},parent=svg)=>{const e=document.createElementNS(svgNS,tag);Object.entries(attrs).forEach(([k,v])=>e.setAttribute(k,v));parent.appendChild(e);return e};
@@ -61,8 +62,8 @@ function init(){
   const fill=(arr,target,empty)=>{if(!arr.length){const li=document.createElement("li");li.className="empty";li.textContent=empty;target.append(li)}else for(const item of arr){const li=document.createElement("li"),b=document.createElement("button");b.textContent=item.name+(item.relation?" · "+item.relation:"");b.onclick=()=>select(item.id);li.append(b);target.append(li)}};
   fill(parents,$("detail-req"),lang==="de"?"Keine vorherige Verknüpfung":"No previous link");fill(linked,$("detail-next"),lang==="de"?"Keine Folge-Verknüpfung":"No next link");
   $("detail-id").textContent=n.id.toUpperCase();
-  const meta=[n.chapterName||"Any chapter",n.character||"Variable",n.missable?"MISSABLE":"",n.exclusive?"EDITION EXCLUSIVE":"",n.nightOnly?"NIGHT ONLY":"",n.source||"",n.confidence||""].filter(Boolean).join(" · ");
-  $("detail-meta").textContent=meta;
+  const meta=[n.chapterName||"Any chapter",n.character||"Variable",n.missable?"MISSABLE":"",n.exclusive?"EDITION EXCLUSIVE":n.soloOnly?"SOLO ONLY":"",n.nightOnly?"NIGHT ONLY":"",n.source||"",n.confidence||""].filter(Boolean).join(" · ");
+  $("detail-meta").textContent=meta;const source=$("source-link");source.href=n.sourceUrls?.[0]||"#";source.textContent=n.sourceUrls?.length?"OPEN SOURCE / SOURCE BELEG ↗":"SOURCE NOT LINKED";source.style.pointerEvents=n.sourceUrls?.length?"auto":"none";source.style.opacity=n.sourceUrls?.length?"1":".45";
  }
  $("search").addEventListener("input",e=>{query=e.target.value;render()});
  $("filter").addEventListener("change",e=>{filter=e.target.value;render()});
