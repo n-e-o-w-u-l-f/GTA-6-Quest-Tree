@@ -5,7 +5,8 @@ import {quests,buildGraphLayout,connectedIds,filteredQuests} from "../app.js";
 test("the expanded research dataset has unique IDs and five story chapters",()=>{
  const ids=quests.map(q=>q.id);
  assert.equal(new Set(ids).size,ids.length);
- assert.ok(quests.filter(q=>q.kind==="main").length>=90);
+ assert.equal(quests.filter(q=>q.kind==="main").length,91);
+ assert.equal(quests.length,223);
  for(let c=1;c<=5;c++)assert.ok(quests.some(q=>q.chapter===c&&q.kind==="main"));
  assert.ok(quests.some(q=>q.kind==="side"&&q.missable));
 });
