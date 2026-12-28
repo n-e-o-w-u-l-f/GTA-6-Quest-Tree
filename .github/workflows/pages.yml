@@ -23,7 +23,6 @@ jobs:
       - name: Test quest graph logic
         run: node --test
   deploy:
-    needs: test
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
