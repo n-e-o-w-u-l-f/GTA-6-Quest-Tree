@@ -1,0 +1,55 @@
+# GTA VI quest research ledger
+
+Last checked: 2026-12-28
+
+## Scope and counting methodology
+
+The dataset separates the core story path from optional questlines, smaller side activities, hidden events, and walkthrough sub-sections. Do not treat every line in a video walkthrough as a separate mandatory story mission.
+
+Current canonical story baseline: **91 story missions across five chapters**, following PC Gamer's chapter-by-chapter guide (updated 2026-12-01). The current site stores 91 main-path nodes. The five chapter counts in that guide are 22 / 11 / 26 / 25 / 7. The working index currently contains 132 additional optional / side-activity / secret-event entries, for 223 total selectable nodes. The 132 count is a catalog count, not a claim that all 132 are standalone missions.
+
+There is a real source-count disagreement:
+- PC Gamer reports 91 story missions and lists five chapters: https://www.pcgamer.com/games/grand-theft-auto/gta-6-mission-list/
+- GTA Series Videos' 2026-12-27 walkthrough labels its video as 97 story missions and timestamps additional walkthrough segments, including split mission/preparation sections: https://www.youtube.com/watch?v=OlNeESSLbvs
+- iGrandTheftAuto search indexing reports 96 story missions plus 22 required tasks (118 progression entries): https://www.igrandtheftauto.com/gta6/guides/story
+- PowerPyx provides a broader index of main missions, optional tasks, Strangers & Freaks, hidden missions and secrets: https://www.powerpyx.com/gta-6-full-walkthrough-all-missions/
+
+The 91 / 96 / 97 counts are not reconciled yet. The first chapter's order also differs between guides (for example, Lab Fees and Just a Scratch appear in opposite order), so graph edges are explicitly labelled walkthrough-order rather than hard unlock requirements. The site therefore uses the PC Gamer 91-node list as its core story baseline, while keeping additional named steps and sub-missions visible as optional / grouped research entries where their classification differs. This is a working taxonomy, not an official Rockstar mission count.
+
+## Confirmed guide-level behavior and warnings
+
+- Mission availability can appear in a different order; PowerPyx notes phone messages from quest givers and suggests progressing other tasks or sleeping if a quest does not appear.
+- Optional questlines can pause for in-game time or chapters; a gap between stages does not prove a questline is broken.
+- PowerPyx says marked Strangers & Freaks questlines can generally be finished after the story unless specifically marked missable.
+- Time-sensitive / chapter-exclusive items listed by PowerPyx include Get Shirley's Rum, Steal the Scooter, Race Against Yago, Pool Day, This is a Free Call From… (Lucia-only), and No Paws Clause.
+- Kirk's Skunk Ape search includes night-only steps.
+- PowerPyx states there is no mission replay; retain manual chapter saves if preserving alternate routes matters.
+- PC Gamer warns that cash carried outside the BuckMe family savings is lost at the end of Chapter 1; spend remaining cash before Tourist Trap.
+- PC Gamer notes that after Chapter 5 the save returns to the point before entering Abe's office, allowing alternate endings. The exact final branch conditions still require separate verification.
+
+## Questline index currently represented
+
+- Chapter 1: Shirley, Kenton, Cal, Kirk / Skunk Ape, home and Lucia errands, Donnie-related tasks.
+- Chapter 2: Kyle, Alvan, Moses, Billy, Bret Vogel, Wyman (Ultimate Edition), plus smaller motel / activity tasks.
+- Chapter 3: Yago, Andy / Cellerica, Yasmani, Randy, Tyrone, Dunk, Papa Audacity, heist preparation and other jobs.
+- Chapter 4: Eddie Acosta, Pilot Pete, Shayna, Nate / VCIA preparation, Pool Day, dates and encounters.
+- Chapter 5: Abe / endgame tasks and ending-related entries.
+- Any chapter / secret: The Final Flush, Freddie's defense retest, By Invitation Only, Dodos Rising tasks, Scarlet Sun, and unmarked Easter-egg questlines.
+
+## Open research leads
+
+The following should remain unverified until tied to an in-game trigger, screenshot, quest log entry, or multiple reliable guide sources:
+- Exact AND/OR unlock requirements between main story missions and heist preparation.
+- Whether some walkthrough sub-sections are separate missions, required tasks, or merely objectives within a larger mission.
+- Exact time windows and chapter cutoffs for each missable event.
+- Character-specific availability and phone/SMS triggers.
+- Reward, cash, item, cutscene and ending consequences for every optional branch.
+- Player-observed leads from the ongoing investigation: Macizo cigars, Lucia's errands / house repairs, house literature, and balcony meditation. Keep these as investigation leads, not confirmed quest prerequisites.
+
+## Data semantics
+
+- A solid main-path edge is currently a walkthrough-order link, not proof of a hard unlock requirement.
+- A side-quest edge is a questline or group-list link. chapter-context only means the activity is associated with that chapter.
+- missable marks guide-reported missable / time-sensitive content; it is not a guarantee of the exact cutoff.
+- pointOfNoReturn marks a major chapter or story transition that deserves a manual save / optional-content check. It is a caution flag, not a fully verified irreversible lockout for every possible activity.
+- Every unresolved condition must remain visibly provisional. Never convert an inferred edge into a mandatory prerequisite without evidence.
