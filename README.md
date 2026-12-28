@@ -1,19 +1,25 @@
 # GTA-6-Quest-Tree
 
-An interactive, bilingual (German/English) quest-dependency graph for GTA VI.
+Interactive, bilingual (DE/EN) research interface for GTA VI's story missions, optional questlines, side activities, hidden events and chapter transitions.
+
+## Existing design — preserved
+The current Leonida / Vice City visual identity remains the design baseline: custom skyline artwork, atmospheric background, typography, grid, grain, panels and responsive layout. Work on the quest index must not replace this visual system. Only compatible improvements to the existing interface are allowed.
+
+## Quest index
+- 91 core story-mission nodes across five chapters (PC Gamer chapter-guide baseline).
+- Additional optional questlines, side activities, hidden / unmarked events and chapter-specific tasks.
+- Chapter filter, search, main / side filters, path focus and selected-quest detail panel.
+- Missable and major-transition warnings, character restrictions, source links and confidence labels.
+- Dynamic SVG layout generated from structured quest data in `data/quests.js`.
+
+## Important research distinction
+Published guides disagree on the story count: PC Gamer lists 91; GTA Series Videos labels its walkthrough 97 story missions; iGrandTheftAuto search indexing reports 96 story missions plus 22 required tasks. The site keeps the 91-node PC Gamer list as its current core baseline and separately retains additional walkthrough sections and task entries. This is not an official Rockstar count.
+
+## Local development
+Static site; serve the repository root with a local HTTP server so the ES modules load. Node.js 22+ is used for graph regression tests: `npm test` or `node --test`.
+
+## Sources and evidence
+See [RESEARCH.md](RESEARCH.md) for the current source reconciliation, missable warnings, research leads and data semantics. Each quest node includes its guide source where available.
 
 ## GitHub Pages
-
-The site is deployed automatically from `main` by `.github/workflows/pages.yml`.
-
-Expected URL: https://n-e-o-w-u-l-f.github.io/GTA-6-Quest-Tree/
-
-## Current scope
-
-The first published milestone is a working visual scaffold: searchable quest nodes, main/optional/unknown filters, selectable nodes, prerequisite and follow-up panels, and German/English UI switching.
-
-**Research integrity:** Seed nodes and relationships are provisional. They are not represented as a complete or fully verified walkthrough. Unknown prerequisites are explicitly marked. Expand the graph only with evidence for the quest, condition, and direction of each dependency.
-
-## Next data model
-
-Each quest should eventually carry a stable ID, localized title, act, characters, location, time window, prerequisites (AND/OR), outcomes, optional/missable flags, evidence URLs and confidence.
+The repository includes a Pages Actions workflow. Configure **Settings → Pages → Build and deployment → Source: GitHub Actions** if automatic Pages enablement is unavailable. The `gh-pages` branch is also maintained as a static branch-source fallback.
