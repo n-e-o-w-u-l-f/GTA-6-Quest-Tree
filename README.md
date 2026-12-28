@@ -6,6 +6,8 @@ Interactive, bilingual (DE/EN) research interface for GTA VI's story missions, o
 The current Leonida / Vice City visual identity remains the design baseline: custom skyline artwork, atmospheric background, typography, grid, grain, panels and responsive layout. Work on the quest index must not replace this visual system. Only compatible improvements to the existing interface are allowed.
 
 ## Quest index
+
+- **Glyph atlas:** [Dalton Island / Marcus Fielding key](./glyph-atlas.html) — bilingual DE/EN reference, original in-game key image, 10 letter/number pairs, four deity glyphs, and separately labeled community readings for the Dalton inscriptions.
 - 91 core story-mission nodes across five chapters (PC Gamer chapter-guide baseline).
 - Additional optional questlines, side activities, hidden / unmarked events and chapter-specific tasks.
 - Chapter filter, search, main / side filters, path focus and selected-quest detail panel.
