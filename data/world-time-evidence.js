@@ -1,6 +1,6 @@
 // Research ledger for Leonida's in-world clock, calendar and seasonal progression.
-// Status vocabulary: IN_GAME_UI, REPORTED_OBSERVATION, INFERENCE, UNKNOWN.
-// Do not turn a hypothesis into a gameplay prerequisite without reproducible testing.
+// Status values identify evidence type, not certainty. Never promote a hypothesis
+// to a gameplay prerequisite without reproducible testing.
 export const WORLD_TIME_EVIDENCE = Object.freeze([
   {
     id: "phone-clock",
@@ -45,7 +45,7 @@ export const WORLD_TIME_EVIDENCE = Object.freeze([
     finding: "No general-purpose world calendar or weekday display has been reliably documented on the phone or pause map. Separately, the script-native index confirms that the engine exposes GET_CLOCK_DAY_OF_WEEK; its use is recorded below.",
     scope: "Player-facing UI versus engine clock API",
     source: "https://www.gamestar.de/artikel/gta-6-wie-viele-monate-vergehen-im-spiel,3465546.html",
-    note: "A missing UI calendar does not mean the engine lacks a weekday. GET_CLOCK_DAY_OF_WEEK is called by five programs; identify those callers and confirm the returned weekday numbering before treating Rita's Tuesday line as a verified weekly schedule."
+    note: "A missing UI calendar does not mean the engine lacks a weekday. The five callers are Game Modes, Vehicle Tip, Vehicle Racing and two shared script libraries; none is a named Rita/Grayson script. Confirm weekday numbering before treating Rita's Tuesday line as a verified weekly schedule."
   },
   {
     id: "rita-tuesday-cemetery",
@@ -80,7 +80,7 @@ export const WORLD_TIME_EVIDENCE = Object.freeze([
     status: "EXTRACTED_CODE_REPORT",
     finding: "LeonidaPedia reports three explicit year/month/day condition checks in the Hunter Contact script, based on GTA VI Xbox v1.0.2.1 file/decompilation analysis.",
     scope: "One mission script; not proof of a visible global calendar or a full weekday cycle",
-    source: "https://www.leonidapedia.wiki/systems/conditions?kind=time",
+    source: "https://www.leonidapedia.wiki/systems/conditions?kind=date",
     note: "The game scripts can read calendar fields. Identify the exact condition and branch in the source function before assigning a date-gated quest or using it to infer the global current date."
   },
   {
@@ -163,9 +163,7 @@ export const WORLD_TIME_EVIDENCE = Object.freeze([
     scope: "Chapter progression",
     source: "https://www.gamestar.de/artikel/gta-6-wie-viele-monate-vergehen-im-spiel,3465546.html",
     note: "Published interpretations conflict: one estimates roughly February–September, another November–April. Sunset alone cannot resolve the year/month because similar sunset times recur. Cross-check temperature, weather, daylight-saving shift and story chronology."
-  }
-
-  ,
+  },
   {
     id: "script-clock-implementation",
     topic: "clock",
