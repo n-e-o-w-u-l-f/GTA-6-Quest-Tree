@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import {quests,buildGraphLayout,connectedIds,filteredQuests} from "../app.js";
+import {quests,buildGraphLayout,connectedIds,filteredQuests,mapUrlForQuest,requestedQuestId} from "../app.js";
 
 test("the expanded research dataset has unique IDs and five story chapters",()=>{
  const ids=quests.map(q=>q.id);
@@ -40,4 +40,12 @@ test("filters support mission type, chapter, and search",()=>{
  assert.ok(filteredQuests(quests,{chapter:"4"}).every(q=>q.chapter===4));
  assert.ok(filteredQuests(quests,{chapter:"any"}).every(q=>q.chapter===null));
  assert.ok(filteredQuests(quests,{query:"Yago"}).length>=1);
+});
+
+test("quest map links preserve the stable quest ID and reject unknown IDs",()=>{
+ const id=quests[0].id;
+ const url=new URL(mapUrlForQuest(id));
+ assert.equal(url.searchParams.get("quest"),id);
+ assert.equal(requestedQuestId(url.search,quests),id);
+ assert.equal(requestedQuestId("?quest=not-a-real-quest",quests),null);
 });
