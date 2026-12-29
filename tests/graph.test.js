@@ -1,6 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import {quests,buildGraphLayout,connectedIds,filteredQuests} from "../app.js";
+import {dialogueEvidence,sourceCatalog,conditionTypes} from "../data/dialogue-index.js";
 
 test("the expanded research dataset has unique IDs and five story chapters",()=>{
  const ids=quests.map(q=>q.id);
@@ -42,4 +43,23 @@ test("filters support mission type, chapter, and search",()=>{
  assert.ok(filteredQuests(quests,{chapter:"4"}).every(q=>q.chapter===4));
  assert.ok(filteredQuests(quests,{chapter:"any"}).every(q=>q.chapter===null));
  assert.ok(filteredQuests(quests,{query:"Yago"}).length>=1);
+});
+
+test("dialogue evidence records mission identity, trigger timing, and uncertainty separately",()=>{
+ assert.ok(dialogueEvidence.length>=4);
+ const finale=dialogueEvidence.find(x=>x.id==="bil-final-southwind-dialogue");
+ assert.equal(finale.missionCode,"BIL_FINAL");
+ assert.equal(finale.availability.trigger,"mission-area");
+ assert.equal(finale.availability.waitingTime.status,"unknown");
+ assert.equal(finale.branchImpact,"none-confirmed");
+ const home=dialogueEvidence.find(x=>x.id==="bil-house-andy-objectives");
+ assert.equal(home.missionCode,"BIL_HOUSE");
+ assert.equal(home.availability.status,"mission-sequence");
+ assert.equal(home.evidenceStatus,"FILE_EVIDENCE");
+ const theory=dialogueEvidence.find(x=>x.id==="laser-room-celestial-theory");
+ assert.equal(theory.evidenceStatus,"COMMUNITY_THEORY");
+ assert.ok(theory.conditions.some(c=>c.type==="celestial"));
+ assert.ok(conditionTypes.includes("inventory"));
+ assert.ok(conditionTypes.includes("celestial"));
+ assert.ok(sourceCatalog.some(x=>x.id==="leonidapedia-full-dialogue"));
 });
