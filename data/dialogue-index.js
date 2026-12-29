@@ -8,8 +8,8 @@ export const conditionTypes = [
 ];
 
 export const sourceCatalog = [
- {id:"leonidapedia-story-data",title:"Story: missions, chapters, characters and objectives",format:"JSONL + CSV ZIP",reportedSize:"2.5 MB",url:"https://leonidapedia.wiki/media/downloads/data/story-3939d3ea81.zip",landingPage:"https://leonidapedia.wiki/missions/",content:"Mission/chapter/character/objective metadata; use as an external source, not a verbatim copy.",build:"Xbox 1.0.2.1"},
- {id:"leonidapedia-full-dialogue",title:"Whole dialogue script in 13 languages, with speakers",format:"JSONL + CSV ZIP",reportedSize:"111 MB",url:"https://www.leonidapedia.wiki/media/downloads/data/dialogue-script-edd15b538e.zip",landingPage:"https://leonidapedia.wiki/missions/",content:"Full game dialogue corpus. The Quest Tree stores a searchable metadata/index layer and source links, not a public mirror of the copyrighted dialogue text.",build:"Xbox 1.0.2.1",languages:13},
+ {id:"leonidapedia-story-data",title:"Story: missions, chapters, characters and objectives",format:"JSONL + CSV ZIP",reportedSize:"2.5 MB",url:"https://leonidapedia.wiki/media/downloads/data/story-3939d3ea81.zip",landingPage:"https://leonidapedia.wiki/missions/",content:"Mission/chapter/character/objective metadata; use as an external source, not a verbatim copy.",build:"Xbox 1.0.2.1",reportedMainStoryMissions:92,chapterMissionCounts:[18,15,24,25,10]},
+ {id:"leonidapedia-full-dialogue",title:"Whole dialogue script in 13 languages, with speakers",format:"JSONL + CSV ZIP",reportedSize:"111 MB",url:"https://www.leonidapedia.wiki/media/downloads/data/dialogue-script-edd15b538e.zip",landingPage:"https://leonidapedia.wiki/missions/",content:"Full game dialogue corpus. The Quest Tree stores a searchable metadata/index layer and source links, not a public mirror of the copyrighted dialogue text.",build:"Xbox 1.0.2.1",languages:13,reportedDialogueLines:134711,reportedPlayableLines:119500},
  {id:"openvi-strings",title:"OpenVI-CE GTA6 StringsDatabase",format:"TXT + HASHES",url:"https://github.com/OpenVI-CE-Team/GTA6-StringsDatabase",content:"Third-party archive-name database. Respect its all-rights-reserved notice; do not mirror its files. Store references and independently verified identifiers only."},
  {id:"runtime-hashes",title:"GTA VI runtime hashes",format:"TSV",url:"https://github.com/shyncf-source/gta6-runtime-hashes",content:"Hash-indexed text labels, NPC scenarios, places, POIs, items, vehicles and related catalogs.",build:"Xbox 1.0.2.1"},
  {id:"gta6-decompile",title:"GTA VI matching decompilation",format:"C source",url:"https://github.com/q8j-dev/gta-6-decompile",content:"Decompiled Xbox executable functions; useful for control-flow and trigger research, subject to repository terms."}
@@ -23,7 +23,7 @@ export const dialogueEvidence = [
   relatedQuestNames:["Home Sweet Home","Discharge Time"],
   sourceUrl:"https://www.leonidapedia.wiki/missions/home-sweet-home",
   sourceArchive:"story000.rpf",sourceBuild:"Xbox 1.0.2.1",
-  lineCount:272,recordingCount:265,cutsceneCount:2,
+  lineCount:272,recordingCount:265,subtitleSlots:308,technicalRecordedTakes:333,subtitleTableOffset:"0x3579A2010",cutsceneCount:2,
   speakers:["Lucia Caminos","Burim","Andy","Mandy","Bert","Cal Hampton"],
   evidenceStatus:"FILE_EVIDENCE",
   availability:{status:"mission-sequence",afterMission:"Tourist Trap",startLocation:"Shoeless Keys, Mariana County",trigger:"enter-mission-trigger-area",waitingTime:{status:"not-specified"},timeOfDay:{status:"not-specified"}},
@@ -44,7 +44,7 @@ export const dialogueEvidence = [
   relatedQuestNames:["The End of the Road","Protective Custody"],
   sourceUrl:"https://www.leonidapedia.wiki/missions/the-end-of-the-road-bil-final",
   sourceArchive:"story000.rpf",sourceBuild:"Xbox 1.0.2.1",
-  lineCount:49,recordingCount:51,subtitleSlots:50,technicalRecordedTakes:56,
+  lineCount:49,recordingCount:51,subtitleSlots:50,technicalRecordedTakes:56,subtitleTableOffset:"0x357998010",
   speakers:["Jason Duval","Lucia Caminos"],
   evidenceStatus:"FILE_EVIDENCE",
   availability:{status:"mission-sequence",afterMission:"Protective Custody",startLocation:"Tequesta Retreat, Vice-Dale County",trigger:"enter-mission-trigger-area",waitingTime:{status:"not-specified"},timeOfDay:{status:"not-specified"}},
