@@ -21,7 +21,7 @@ export function connectedIds(items,selectedId){
   for(const n of items)if(n.chapter===selected.chapter&&(n.kind==="main"||n.kind==="side"))ids.add(n.id);
  }else{
   for(const n of items)if(n.kind==="side"&&n.group===selected.group&&n.chapter===selected.chapter)ids.add(n.id);
-  for(const n of items)if(n.kind==="main"&&n.chapter===selected.chapter&&n.sequence===1)ids.add(n.id);
+  for(const link of selected.links||[])ids.add(link.id);
  }
  return ids;
 }
