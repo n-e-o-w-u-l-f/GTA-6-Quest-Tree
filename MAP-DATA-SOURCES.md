@@ -68,3 +68,28 @@ No current in-world weekday or date is exposed as confirmed until a direct displ
 The constellation ledger is in `data/celestial-evidence.js`. It tracks the Dalton Island Virgo-like ceiling pattern, floor activation, changing light sequence, the Virgo Snapmatic horoscope/door interpretation, Mars/Aries/Demeter associations, and proposed projection of star points onto Leonida.
 
 These are separately classified as community observations or hypotheses. The map must not turn a visual resemblance into a confirmed astronomical trigger. Tests should log the exact in-game clock, weather, character, location, story state, light sequence and repeatability.
+
+
+## Calendar fields, seasons, timed events and NPC schedules
+
+The current external extraction reports add several concrete findings:
+
+- The LeonidaPedia Xbox v1.0.2.1 file-analysis page reports three date checks (year, month, day) in one script, identified as Hunter Contact. This proves at least one script can query calendar fields; it does not prove a global date display or establish the current weekday.
+- The weather data is organized into four configured seasons: Winter, Spring, Summer and Autumn. A published index lists 109 / 104 / 111 / 106 schedule entries respectively. These are configuration counts, not season lengths or month mappings.
+- The St Lucia Lighthouse ghost-ship script is reported to run from 20:00 to 05:00 and to choose its thunderstorm type based on the season.
+- The post-Russo José Bermúdez bar scene is reported to end at 23:00 or when rain passes a threshold.
+- Vicki's public performance at Delights Cabaret is reported to be available 15:00–18:00 on the same in-game day as completion of Girls' Trip.
+- An hourglass/clock icon on a map activity is reported to mean an expiring opportunity, not merely an event that opens at a particular time. This must be tracked separately from time-of-day gates.
+
+NPC schedule research:
+
+- The public schedule index reports 4,861 schedule names across 37 districts, 226 groups and 219 packs.
+- Its index contains folder paths, district/group names and internal tile-code prefixes, but not exact times, ped models or coordinates. Those details are in separate schedule files that have not yet been extracted from this index.
+- Next technical task: retrieve and parse the schedule packs; map each schedule's internal tile code to the Leonida map grid; recover time windows and waypoint/scenario transitions; then validate against in-game captures.
+
+Sources:
+- https://www.leonidapedia.wiki/systems/conditions?kind=time
+- https://www.thatsgta.com/database/weather/seasons/
+- https://six.mics.dev/locals?role=Stripclub
+- https://zero1gaming.io/guides/gta-6-skip-time-sleep-and-pass-the-hours
+- https://games.gg/grand-theft-auto-vi/guides/nude-scenes-gta-6/
