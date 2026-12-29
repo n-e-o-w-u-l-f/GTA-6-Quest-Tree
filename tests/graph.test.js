@@ -1,5 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
+import {readFileSync} from "node:fs";
 import {quests,buildGraphLayout,connectedIds,filteredQuests,mapUrlForQuest,requestedQuestId} from "../app.js";
 
 test("the expanded research dataset has unique IDs and five story chapters",()=>{
@@ -50,6 +51,29 @@ test("English YouTube walkthroughs reference valid IDs and known quests",()=>{
   assert.equal(q.video.provider,"youtube");
   assert.equal(q.video.language,"en");
   assert.ok(Number.isInteger(q.video.startSeconds)&&q.video.startSeconds>=0);
+ }
+});
+
+test("verified quest positions preserve game coordinates and source provenance",()=>{
+ const mapped=quests.filter(q=>q.mapPositions?.length);
+ assert.ok(mapped.length>=8);
+ for(const q of mapped)for(const p of q.mapPositions){
+  assert.ok(Number.isInteger(p.gameX)&&Number.isInteger(p.gameY));
+  assert.ok(Number.isFinite(p.lng)&&Number.isFinite(p.lat));
+  assert.equal(p.confidence,"verified");
+  assert.match(p.sourceUrl,/^https:\/\/leonidapedia\.wiki\/missions\//);
+ }
+});
+
+test("Mapbox media index stays aligned with canonical quest IDs and map positions",()=>{
+ const media=JSON.parse(readFileSync(new URL("../data/quest-media.json",import.meta.url),"utf8"));
+ const byId=new Map(quests.map(q=>[q.id,q]));
+ assert.ok(media.length>=10);
+ for(const item of media){
+  const q=byId.get(item.id);
+  assert.ok(q,"unknown quest ID in Mapbox media index: "+item.id);
+  assert.equal(item.video?.id,q.video?.id);
+  assert.deepEqual(item.mapPositions||[],q.mapPositions||[]);
  }
 });
 
