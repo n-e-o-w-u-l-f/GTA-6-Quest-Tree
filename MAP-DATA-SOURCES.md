@@ -79,6 +79,8 @@ The current external extraction reports add several concrete findings:
 - The St Lucia Lighthouse ghost-ship script is reported to run from 20:00 to 05:00 and to choose its thunderstorm type based on the season.
 - The post-Russo José Bermúdez bar scene is reported to end at 23:00 or when rain passes a threshold.
 - Vicki's public performance at Delights Cabaret is reported to be available 15:00–18:00 on the same in-game day as completion of Girls' Trip.
+- Andy's dialogue has reported 21:00–04:00 and 04:00–09:00 variants; rain is checked first and can override the clock-based greeting.
+- Phone messages and calls have several delivery windows, including 03:00–06:00, 06:00–20:00, 07:00–23:00, 23:00–03:00 and 23:00–07:00. Exact message IDs and prerequisite flags still need to be matched.
 - An hourglass/clock icon on a map activity is reported to mean an expiring opportunity, not merely an event that opens at a particular time. This must be tracked separately from time-of-day gates.
 
 NPC schedule research:
