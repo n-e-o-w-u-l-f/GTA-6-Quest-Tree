@@ -1,4 +1,5 @@
 import {questsData,chaptersData} from "./data/quests.js";
+import {dialogueEvidence} from "./data/dialogue-index.js";
 export const quests=questsData;
 export function buildGraphLayout(items,cardW=230,cardH=92,gapY=18){
  const chapters=[1,2,3,4,5,0],blockW=820,baseX=60,topY=60,stepY=cardH+gapY,positioned=[];
@@ -61,6 +62,11 @@ function init(){
   $("detail-req").innerHTML="";$("detail-next").innerHTML="";
   const fill=(arr,target,empty)=>{if(!arr.length){const li=document.createElement("li");li.className="empty";li.textContent=empty;target.append(li)}else for(const item of arr){const li=document.createElement("li"),b=document.createElement("button");b.textContent=item.name+(item.relation?" · "+item.relation:"");b.onclick=()=>select(item.id);li.append(b);target.append(li)}};
   fill(parents,$("detail-req"),lang==="de"?"Keine vorherige Verknüpfung":"No previous link");fill(linked,$("detail-next"),lang==="de"?"Keine Folge-Verknüpfung":"No next link");
+  const dialogueList=$("detail-dialogue");dialogueList.replaceChildren();
+  const relatedDialogue=dialogueEvidence.filter(d=>d.missionName===n.name||(d.relatedQuestNames||[]).includes(n.name)||(n.group||"").includes(d.missionName));
+  if(!relatedDialogue.length){const li=document.createElement("li");li.className="empty";li.textContent=lang==="de"?"Noch keine zugeordneten Dialog- oder Triggerdaten.":"No linked dialogue or trigger data yet.";dialogueList.append(li)}
+  else for(const d of relatedDialogue){const li=document.createElement("li"),strong=document.createElement("strong"),status=document.createElement("small"),p=document.createElement("p"),timing=document.createElement("small"),conditions=document.createElement("small");strong.textContent=d.title;status.textContent=" · "+d.evidenceStatus.replaceAll("_"," ");p.textContent=d.summary;const av=d.availability||{};const wait=av.waitingTime?.status==="not-specified"?(lang==="de"?"Wartezeit: nicht angegeben":"Waiting time: not specified"):av.waitingTime?.status==="unknown"?(lang==="de"?"Wartezeit: unbekannt":"Waiting time: unknown"):"";const trigger=av.trigger||"unknown";timing.textContent=[av.afterMission?(lang==="de"?"Nach: ":"After: ")+av.afterMission:"",av.startLocation||"",trigger,wait].filter(Boolean).join(" · ");conditions.textContent=(d.conditions||[]).map(c=>c.type+": "+c.status+" — "+c.value).join(" | ");li.append(strong,status,p,timing,conditions);dialogueList.append(li)}
+
   $("detail-id").textContent=n.id.toUpperCase();
   const meta=[n.chapterName||"Any chapter",n.character||"Variable",n.missable?"MISSABLE":n.pointOfNoReturn?"POINT OF NO RETURN":"",n.exclusive?"EDITION EXCLUSIVE":n.soloOnly?"SOLO ONLY":"",n.nightOnly?"NIGHT ONLY":"",n.source||"",n.confidence||""].filter(Boolean).join(" · ");
   $("detail-meta").textContent=meta;const source=$("source-link");source.href=n.sourceUrls?.[0]||"#";source.textContent=n.sourceUrls?.length?"OPEN SOURCE / SOURCE BELEG ↗":"SOURCE NOT LINKED";source.style.pointerEvents=n.sourceUrls?.length?"auto":"none";source.style.opacity=n.sourceUrls?.length?"1":".45";
