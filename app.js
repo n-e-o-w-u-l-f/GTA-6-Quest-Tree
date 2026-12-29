@@ -33,7 +33,10 @@ export function filteredQuests(items,{filter="all",query="",chapter="all"}={}){
 const $=id=>document.getElementById(id),svgNS="http://www.w3.org/2000/svg";
 if(typeof document!=="undefined")init();
 function init(){
- let selected=quests[0]?.id||"",lang="de",filter="all",chapter="all",query="",focus=true;
+ const requestedEvidenceId=new URLSearchParams(window.location.search).get("evidence");
+ const requestedEvidence=dialogueEvidence.find(d=>d.id===requestedEvidenceId);
+ const initialQuest=quests.find(q=>q.name===requestedEvidence?.missionName||(requestedEvidence?.relatedQuestNames||[]).includes(q.name));
+ let selected=initialQuest?.id||quests[0]?.id||"",lang="de",filter="all",chapter="all",query="",focus=true;
  const state=()=>({filter,chapter,query});
  const name=n=>n.name;
  const layout=buildGraphLayout(quests),svg=$("graph");
