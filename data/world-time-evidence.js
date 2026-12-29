@@ -42,10 +42,10 @@ export const WORLD_TIME_EVIDENCE = Object.freeze([
     id: "no-general-calendar",
     topic: "weekday",
     status: "UNKNOWN",
-    finding: "No general-purpose world calendar or weekday display has been reliably documented on the phone or pause map.",
-    scope: "Main open world",
+    finding: "No general-purpose world calendar or weekday display has been reliably documented on the phone or pause map. Separately, the script-native index confirms that the engine exposes GET_CLOCK_DAY_OF_WEEK; its use is recorded below.",
+    scope: "Player-facing UI versus engine clock API",
     source: "https://www.gamestar.de/artikel/gta-6-wie-viele-monate-vergehen-im-spiel,3465546.html",
-    note: "Do not infer a weekday merely from the time-of-day clock."
+    note: "A missing UI calendar does not mean the engine lacks a weekday. GET_CLOCK_DAY_OF_WEEK is called by five programs; identify those callers and confirm the returned weekday numbering before treating Rita's Tuesday line as a verified weekly schedule."
   },
   {
     id: "rita-tuesday-cemetery",
@@ -202,4 +202,15 @@ export const WORLD_TIME_EVIDENCE = Object.freeze([
     source: "https://letilav0.github.io/VISE/",
     note: "This establishes a season/cycle interface, not the calendar mapping or a daylight-duration curve. No sunrise/sunset algorithm is established by this finding."
   }
-]);\n
+
+  ,
+  {
+    id: "script-weekday-native",
+    topic: "weekday",
+    status: "EXTRACTED_NATIVE_AUDIT",
+    finding: "The GTA VI 1.0.2.1 script-native index lists GET_CLOCK_DAY_OF_WEEK with 14 call sites across five programs.",
+    scope: "Engine weekday API; caller identities and return-value numbering still to be resolved",
+    source: "https://www.leonidapedia.wiki/code/natives",
+    note: "This confirms that scripts can query the weekday. It does not yet identify the five programs, prove that a particular NPC uses it, or establish whether the return range starts at Sunday or Monday."
+  }
+]);
