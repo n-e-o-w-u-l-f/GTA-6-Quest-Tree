@@ -33,3 +33,18 @@ This is real-world Florida imagery and is deliberately kept in a separate map pa
 - The source also contains native levels 6 and 7.5; level 7.5 is beyond native source resolution and is clearly labeled as upscale.
 - The existing quest graph has no verified map coordinates for its 232 nodes. The map therefore does not invent mission or POI markers. The quest network remains available from the navigation.
 - The repository's existing bathymetry pipeline remains blocked until the required local game archives are available. See [BATHYMETRY.md](./BATHYMETRY.md).
+
+
+## Dialogue unlock conditions and spatial evidence
+
+`data/map-evidence.js` derives one map-research record for every condition in the normalized `data/dialogue-index.js` evidence records. The Quest Tree's dialogue panel links to `map.html?evidence=<evidence-id>`, which opens the matching map inspector and displays:
+
+- Individual condition types and their evidence status.
+- AND / OR condition groups.
+- Trigger / start-location references, when present in the source record.
+- Source URL and evidence summary.
+- A map jump only when a verified coordinate is registered.
+
+`MAP_EVIDENCE_LOCATIONS` is the explicit coordinate registry. It is intentionally empty until a location is verified against game-map geometry. A textual place name or mission start location is not silently treated as an NPC spawn coordinate.
+
+NPC patrol paths and activity areas use `data/map-features.js`: ordered points for routes and polygons for zones, each with a source and evidence status. Future route records can add timestamps, action labels, mission state and prerequisite conditions. This is the intended analytical link between quest/dialogue conditions and NPC movement.
