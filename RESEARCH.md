@@ -6,7 +6,7 @@ Last checked: 2026-12-29
 
 The dataset separates the core story path from optional questlines, smaller side activities, hidden events, and walkthrough sub-sections. Do not treat every line in a video walkthrough as a separate mandatory story mission.
 
-The current site baseline remains **91 story missions across five chapters**, following PC Gamer's chapter-by-chapter guide (updated 2026-12-01), with chapter counts 22 / 11 / 26 / 25 / 7. A newer game-file-derived index on LeonidaPedia identifies **92 main-story missions in the game's own order**, with chapter counts 18 / 15 / 24 / 25 / 10. This conflict is now a first-class reconciliation task; do not silently force one list onto the other. The 91-node site baseline is provisional until the 2.5 MB structured story export is independently parsed and mapped. The working index currently contains 132 additional optional / side-activity / secret-event entries, for 229 total selectable nodes (including six separately classified mission-evidence nodes, which are not optional quests). The 132 count is a catalog count, not a claim that all 132 are standalone missions.
+The current site baseline remains **91 story missions across five chapters**, following PC Gamer's chapter-by-chapter guide (updated 2026-12-01), with chapter counts 22 / 11 / 26 / 25 / 7. A newer game-file-derived index on LeonidaPedia identifies **92 main-story missions in the game's own order**, with chapter counts 18 / 15 / 24 / 25 / 10. This conflict is now a first-class reconciliation task; do not silently force one list onto the other. The 91-node site baseline is provisional until the 2.5 MB structured story export is independently parsed and mapped. The working index currently contains 132 additional optional / side-activity / secret-event entries, for 232 total selectable nodes (including nine separately classified mission-evidence / hypothesis nodes, which are not ordinary optional quests). The 132 count is a catalog count, not a claim that all 132 are standalone missions.
 
 There is a real source-count disagreement:
 - PC Gamer reports 91 story missions and lists five chapters: https://www.pcgamer.com/games/grand-theft-auto/gta-6-mission-list/
@@ -82,10 +82,10 @@ The site now maintains `data/dialogue-index.js`, a metadata-only index connectin
 - line-slot / recording counts and speakers;
 - mission predecessor, trigger type and known start location;
 - waiting-time and time-of-day status, including explicit `unknown`;
-- condition categories for story flags, NPC states, inventory/equipment, location, time, calendar date, weather and celestial state; future condition groups will explicitly encode AND/OR logic rather than implying it from a flat list;
+- condition categories for story flags, NPC states, inventory/equipment, location, time, calendar date, weather and celestial state; explicit condition groups use ALL / ANY / UNKNOWN operators;
 - branch impact and evidence class.
 
-Initial records cover `BIL_HOUSE`, `BIL_FINAL`, the ambient scene `SCV_MTLCRP`, the street encounter `IE_QQADV`, and the Laser Room / Cal's glasses hypothesis. The latter remains `COMMUNITY_THEORY`; it is not presented as a verified game mechanic.
+Initial records cover `BIL_HOUSE`, `BIL_FINAL`, the ambient scene `SCV_MTLCRP`, the street encounter `IE_QQADV`, and three long-range hypotheses: Laser Room / Cal's glasses, Donnie's revolver and aviators, and the Lake Tallaloko / Dalton Island monument sequence. The latter remains `COMMUNITY_THEORY`; it is not presented as a verified game mechanic.
 
 The dialogue UI shows these records when a related quest is selected. Unknown waiting periods remain unknown; the site must not invent a delay merely because a conversation may appear later.
 
