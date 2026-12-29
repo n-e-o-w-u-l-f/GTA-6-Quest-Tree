@@ -6,7 +6,7 @@
     "chapter": 2,
     "chapterName": "Paradise Lost",
     "group": "Alvan",
-    "character": "Variable",
+    "character": "Alvan West",
     "description": "Alvan West questline. The guide documents the missing-person posters, three photo locations, return to the trophy room and the mine-side Easter egg.",
     "mapPosition": null,
     "positionStatus": "not-yet-verified",
@@ -19,7 +19,8 @@
       "channel": "PowerPyx",
       "startSeconds": 0,
       "url": "https://www.youtube.com/watch?v=amCW1LNOU68"
-    }
+    },
+    "mapPositions": []
   },
   {
     "id": "search-for-the-skunk-ape-skunk-apeology-101-side-1-kirk-skunk-ape-1",
@@ -28,10 +29,10 @@
     "chapter": 1,
     "chapterName": "Just Like Paradise",
     "group": "Kirk / Skunk Ape",
-    "character": "Variable",
+    "character": "Kirk",
     "description": "First stage of the Skunk Ape questline. The video covers the first sighting and contacting Kirk.",
     "mapPosition": null,
-    "positionStatus": "not-yet-verified",
+    "positionStatus": "verified-game-script-start",
     "evidence": "guide-video",
     "video": {
       "provider": "youtube",
@@ -41,7 +42,23 @@
       "channel": "IGN",
       "startSeconds": 0,
       "url": "https://www.youtube.com/watch?v=eiYe8p13MPo"
-    }
+    },
+    "mapPositions": [
+      {
+        "gameX": -3803,
+        "gameY": -3391,
+        "mapX": 393.156,
+        "mapY": 617.969,
+        "lng": -27.7226257,
+        "lat": 17.5615558,
+        "near": "Watson Bay",
+        "county": "Mariana County",
+        "missionKey": "CSS_MMGMP",
+        "source": "LeonidaPedia game-file activity dataset",
+        "sourceUrl": "https://leonidapedia.wiki/missions/skunk-apeology-101",
+        "confidence": "verified"
+      }
+    ]
   },
   {
     "id": "search-for-tree-effigies-side-1-kirk-skunk-ape-2",
@@ -50,7 +67,7 @@
     "chapter": 1,
     "chapterName": "Just Like Paradise",
     "group": "Kirk / Skunk Ape",
-    "character": "Variable",
+    "character": "Kirk",
     "description": "Effigy-search stage in the Skunk Ape questline. The embedded video starts at the guide's effigy section.",
     "mapPosition": null,
     "positionStatus": "not-yet-verified",
@@ -61,9 +78,10 @@
       "language": "en",
       "title": "GTA 6 - Skunk Ape Mission Walkthrough (All Decisions and Rewards)",
       "channel": "IGN",
-      "startSeconds": 446,
+      "startSeconds": 0,
       "url": "https://www.youtube.com/watch?v=eiYe8p13MPo"
-    }
+    },
+    "mapPositions": []
   },
   {
     "id": "help-kirk-find-mr-mangrove-advanced-skunk-apeonomics-side-1-kirk-skunk-ape-3",
@@ -72,10 +90,10 @@
     "chapter": 1,
     "chapterName": "Just Like Paradise",
     "group": "Kirk / Skunk Ape",
-    "character": "Variable",
+    "character": "Kirk",
     "description": "Final Kirk / Skunk Ape stage. The embedded video starts at the final mission and decision section.",
     "mapPosition": null,
-    "positionStatus": "not-yet-verified",
+    "positionStatus": "verified-game-script-start",
     "evidence": "guide-video",
     "video": {
       "provider": "youtube",
@@ -83,9 +101,25 @@
       "language": "en",
       "title": "GTA 6 - Skunk Ape Mission Walkthrough (All Decisions and Rewards)",
       "channel": "IGN",
-      "startSeconds": 569,
+      "startSeconds": 0,
       "url": "https://www.youtube.com/watch?v=eiYe8p13MPo"
-    }
+    },
+    "mapPositions": [
+      {
+        "gameX": -3283,
+        "gameY": -5045,
+        "mapX": 409.406,
+        "mapY": 669.656,
+        "lng": -27.0085144,
+        "lat": 15.3835154,
+        "near": "Key Lento",
+        "county": "Mariana County",
+        "missionKey": "CSS_MMGHH",
+        "source": "LeonidaPedia game-file activity dataset",
+        "sourceUrl": "https://leonidapedia.wiki/missions/advanced-skunk-apeonomics",
+        "confidence": "verified"
+      }
+    ]
   },
   {
     "id": "the-unknown-stuntman-side-3-papa-audacity-1",
@@ -94,10 +128,10 @@
     "chapter": 3,
     "chapterName": "Tits Ass Drug Money",
     "group": "Papa Audacity",
-    "character": "Variable",
+    "character": "Papa Audacity",
     "description": "The initial stuntman task.",
     "mapPosition": null,
-    "positionStatus": "not-yet-verified",
+    "positionStatus": "verified-game-script-start",
     "evidence": "guide-video",
     "video": {
       "provider": "youtube",
@@ -107,7 +141,37 @@
       "channel": "ZaFrostPet",
       "startSeconds": 0,
       "url": "https://www.youtube.com/watch?v=XQQhMJuXUQc"
-    }
+    },
+    "mapPositions": [
+      {
+        "gameX": 1559,
+        "gameY": -342,
+        "mapX": 560.719,
+        "mapY": 522.688,
+        "lng": -20.3590393,
+        "lat": 21.5067409,
+        "near": "Vice Beach",
+        "county": "Vice-Dale County",
+        "missionKey": "CSC_STU_INTRO",
+        "source": "LeonidaPedia game-file activity dataset",
+        "sourceUrl": "https://leonidapedia.wiki/missions/the-unknown-stuntman",
+        "confidence": "verified"
+      },
+      {
+        "gameX": 1563,
+        "gameY": -345,
+        "mapX": 560.844,
+        "mapY": 522.781,
+        "lng": -20.3535461,
+        "lat": 21.5029078,
+        "near": "Vice Beach",
+        "county": "Vice-Dale County",
+        "missionKey": "CSC_STU_INTRO",
+        "source": "LeonidaPedia game-file activity dataset",
+        "sourceUrl": "https://leonidapedia.wiki/missions/the-unknown-stuntman",
+        "confidence": "verified"
+      }
+    ]
   },
   {
     "id": "trial-by-tire-side-3-papa-audacity-2",
@@ -116,10 +180,10 @@
     "chapter": 3,
     "chapterName": "Tits Ass Drug Money",
     "group": "Papa Audacity",
-    "character": "Variable",
+    "character": "Papa Audacity",
     "description": "The dirt-bike trial and course.",
     "mapPosition": null,
-    "positionStatus": "not-yet-verified",
+    "positionStatus": "verified-game-script-start",
     "evidence": "guide-video",
     "video": {
       "provider": "youtube",
@@ -127,9 +191,39 @@
       "language": "en",
       "title": "GTA 6 Papa Audacity (Unknown Stuntman) Full Questline Walkthrough",
       "channel": "ZaFrostPet",
-      "startSeconds": 305,
+      "startSeconds": 0,
       "url": "https://www.youtube.com/watch?v=XQQhMJuXUQc"
-    }
+    },
+    "mapPositions": [
+      {
+        "gameX": -1111,
+        "gameY": 1513,
+        "mapX": 477.281,
+        "mapY": 464.719,
+        "lng": -24.0257263,
+        "lat": 23.856954,
+        "near": "La Perle",
+        "county": "Vice-Dale County",
+        "missionKey": "CSC_STU_FSTNT",
+        "source": "LeonidaPedia game-file activity dataset",
+        "sourceUrl": "https://leonidapedia.wiki/missions/trial-by-tire",
+        "confidence": "verified"
+      },
+      {
+        "gameX": -1110,
+        "gameY": 1511,
+        "mapX": 477.313,
+        "mapY": 464.781,
+        "lng": -24.024353,
+        "lat": 23.854442,
+        "near": "La Perle",
+        "county": "Vice-Dale County",
+        "missionKey": "CSC_STU_FSTNT",
+        "source": "LeonidaPedia game-file activity dataset",
+        "sourceUrl": "https://leonidapedia.wiki/missions/trial-by-tire",
+        "confidence": "verified"
+      }
+    ]
   },
   {
     "id": "quit-your-job-sell-your-house-side-3-papa-audacity-3",
@@ -138,10 +232,10 @@
     "chapter": 3,
     "chapterName": "Tits Ass Drug Money",
     "group": "Papa Audacity",
-    "character": "Variable",
+    "character": "Papa Audacity",
     "description": "The helicopter / jump sequence.",
     "mapPosition": null,
-    "positionStatus": "not-yet-verified",
+    "positionStatus": "verified-game-script-start",
     "evidence": "guide-video",
     "video": {
       "provider": "youtube",
@@ -149,9 +243,39 @@
       "language": "en",
       "title": "GTA 6 Papa Audacity (Unknown Stuntman) Full Questline Walkthrough",
       "channel": "ZaFrostPet",
-      "startSeconds": 726,
+      "startSeconds": 0,
       "url": "https://www.youtube.com/watch?v=XQQhMJuXUQc"
-    }
+    },
+    "mapPositions": [
+      {
+        "gameX": -1131,
+        "gameY": -2046,
+        "mapX": 476.656,
+        "mapY": 575.938,
+        "lng": -24.0531921,
+        "lat": 19.3137354,
+        "near": "Peacock Bay",
+        "county": "Vice-Dale County",
+        "missionKey": "CSC_STU_STADM",
+        "source": "LeonidaPedia game-file activity dataset",
+        "sourceUrl": "https://leonidapedia.wiki/missions/quit-your-job-sell-your-house",
+        "confidence": "verified"
+      },
+      {
+        "gameX": -1134,
+        "gameY": -2037,
+        "mapX": 476.563,
+        "mapY": 575.656,
+        "lng": -24.057312,
+        "lat": 19.325399,
+        "near": "Peacock Bay",
+        "county": "Vice-Dale County",
+        "missionKey": "CSC_STU_STADM",
+        "source": "LeonidaPedia game-file activity dataset",
+        "sourceUrl": "https://leonidapedia.wiki/missions/quit-your-job-sell-your-house",
+        "confidence": "verified"
+      }
+    ]
   },
   {
     "id": "audacity-stunts-side-3-papa-audacity-4",
@@ -160,10 +284,10 @@
     "chapter": 3,
     "chapterName": "Tits Ass Drug Money",
     "group": "Papa Audacity",
-    "character": "Variable",
+    "character": "Papa Audacity",
     "description": "The city-wide stunt challenges.",
     "mapPosition": null,
-    "positionStatus": "not-yet-verified",
+    "positionStatus": "verified-game-script-start",
     "evidence": "guide-video",
     "video": {
       "provider": "youtube",
@@ -171,9 +295,67 @@
       "language": "en",
       "title": "GTA 6 Papa Audacity (Unknown Stuntman) Full Questline Walkthrough",
       "channel": "ZaFrostPet",
-      "startSeconds": 1577,
+      "startSeconds": 0,
       "url": "https://www.youtube.com/watch?v=XQQhMJuXUQc"
-    }
+    },
+    "mapPositions": [
+      {
+        "gameX": -3770,
+        "gameY": -376,
+        "mapX": 394.188,
+        "mapY": 523.75,
+        "lng": -27.6773071,
+        "lat": 21.4632934,
+        "near": "VCIA",
+        "county": "Mariana County",
+        "missionKey": "CSC_STU_STN08",
+        "source": "LeonidaPedia game-file activity dataset",
+        "sourceUrl": "https://leonidapedia.wiki/missions/audacity-stunts-vcia",
+        "confidence": "verified"
+      },
+      {
+        "gameX": -3768,
+        "gameY": -381,
+        "mapX": 394.25,
+        "mapY": 523.906,
+        "lng": -27.6745605,
+        "lat": 21.456903,
+        "near": "VCIA",
+        "county": "Mariana County",
+        "missionKey": "CSC_STU_STN08",
+        "source": "LeonidaPedia game-file activity dataset",
+        "sourceUrl": "https://leonidapedia.wiki/missions/audacity-stunts-vcia",
+        "confidence": "verified"
+      },
+      {
+        "gameX": -500,
+        "gameY": -461,
+        "mapX": 496.375,
+        "mapY": 526.406,
+        "lng": -23.1866455,
+        "lat": 21.3546182,
+        "near": "Downtown",
+        "county": "Vice-Dale County",
+        "missionKey": "CSC_STU_STN06",
+        "source": "LeonidaPedia game-file activity dataset",
+        "sourceUrl": "https://leonidapedia.wiki/missions/audacity-stunts-downtown",
+        "confidence": "verified"
+      },
+      {
+        "gameX": -501,
+        "gameY": -462,
+        "mapX": 496.344,
+        "mapY": 526.438,
+        "lng": -23.1880188,
+        "lat": 21.3533392,
+        "near": "Downtown",
+        "county": "Vice-Dale County",
+        "missionKey": "CSC_STU_STN06",
+        "source": "LeonidaPedia game-file activity dataset",
+        "sourceUrl": "https://leonidapedia.wiki/missions/audacity-stunts-downtown",
+        "confidence": "verified"
+      }
+    ]
   },
   {
     "id": "catching-a-whale-side-3-papa-audacity-5",
@@ -182,10 +364,10 @@
     "chapter": 3,
     "chapterName": "Tits Ass Drug Money",
     "group": "Papa Audacity",
-    "character": "Variable",
+    "character": "Papa Audacity",
     "description": "The whale-flight challenge.",
     "mapPosition": null,
-    "positionStatus": "not-yet-verified",
+    "positionStatus": "verified-game-script-start",
     "evidence": "guide-video",
     "video": {
       "provider": "youtube",
@@ -193,9 +375,25 @@
       "language": "en",
       "title": "GTA 6 Papa Audacity (Unknown Stuntman) Full Questline Walkthrough",
       "channel": "ZaFrostPet",
-      "startSeconds": 2079,
+      "startSeconds": 0,
       "url": "https://www.youtube.com/watch?v=XQQhMJuXUQc"
-    }
+    },
+    "mapPositions": [
+      {
+        "gameX": -832,
+        "gameY": 4399,
+        "mapX": 486,
+        "mapY": 374.531,
+        "lng": -23.6425781,
+        "lat": 27.4290708,
+        "near": "Waning Sands",
+        "county": "Leonard County",
+        "missionKey": "CSC_STU_PLANE",
+        "source": "LeonidaPedia game-file activity dataset",
+        "sourceUrl": "https://leonidapedia.wiki/missions/catching-a-whale",
+        "confidence": "verified"
+      }
+    ]
   },
   {
     "id": "the-audacity-side-3-papa-audacity-6",
@@ -204,10 +402,10 @@
     "chapter": 3,
     "chapterName": "Tits Ass Drug Money",
     "group": "Papa Audacity",
-    "character": "Variable",
+    "character": "Papa Audacity",
     "description": "The final party and escape sequence.",
     "mapPosition": null,
-    "positionStatus": "not-yet-verified",
+    "positionStatus": "verified-game-script-start",
     "evidence": "guide-video",
     "video": {
       "provider": "youtube",
@@ -215,8 +413,38 @@
       "language": "en",
       "title": "GTA 6 Papa Audacity (Unknown Stuntman) Full Questline Walkthrough",
       "channel": "ZaFrostPet",
-      "startSeconds": 2912,
+      "startSeconds": 0,
       "url": "https://www.youtube.com/watch?v=XQQhMJuXUQc"
-    }
+    },
+    "mapPositions": [
+      {
+        "gameX": -859,
+        "gameY": -803,
+        "mapX": 485.156,
+        "mapY": 537.094,
+        "lng": -23.679657,
+        "lat": 20.9165486,
+        "near": "Tequesta",
+        "county": "Vice-Dale County",
+        "missionKey": "CSC_STU_PARTY",
+        "source": "LeonidaPedia game-file activity dataset",
+        "sourceUrl": "https://leonidapedia.wiki/missions/the-audacity",
+        "confidence": "verified"
+      },
+      {
+        "gameX": -879,
+        "gameY": -819,
+        "mapX": 484.531,
+        "mapY": 537.594,
+        "lng": -23.7071228,
+        "lat": 20.8960225,
+        "near": "Tequesta",
+        "county": "Vice-Dale County",
+        "missionKey": "CSC_STU_PARTY",
+        "source": "LeonidaPedia game-file activity dataset",
+        "sourceUrl": "https://leonidapedia.wiki/missions/the-audacity",
+        "confidence": "verified"
+      }
+    ]
   }
 ]
