@@ -129,6 +129,26 @@ The time-native table reports 31 time natives and 35,820 calls. Particularly rel
 
 This confirms that scripts actively read, pause, set and calculate against the clock. It also means the displayed world clock may stop or jump during scripted set pieces; tests of seasonal daylight must record whether the clock is running freely or being controlled by a mission.
 
+### Code-grounded schedule and environment gates
+
+The condition corpus and the inspected program pages expose these distinct mechanisms. They must not be collapsed into one universal NPC schedule:
+
+| Program / scene | Verified gate | Script effect |
+|---|---|---|
+| Game Modes | Current weekday versus a stored target weekday | Calculates the next matching weekday and advances the game date; a related helper advances one day when the target differs. |
+| Hey Arnold! (script 2) | 07:30–17:30 | Loads/unloads an IPL, toggles a beer prop and changes the character's alternate position outside the window. |
+| Ride or Die | 23:00–10:00 | Sends a scene event and activates population control in a 100-unit sphere near script coordinates (-675.3, 1234.2, 2.8). |
+| Regions | 12:00–19:00; another branch uses hour <18 or >3 | Changes region states based on the real clock plus story flags. |
+| St Lucia Lighthouse ghost ship | 20:00–05:00 | If no storm is active, starts a season-selected thunderstorm over 90 seconds. |
+| Andy greeting | 21:00–04:00 and 04:00–09:00; rain checked first | Selects one of three greeting branches. |
+| Race commentary | 06:00–11:59, 12:00–17:59, 18:00–05:59 | Selects morning/afternoon/evening dialogue; heavy rain has a separate branch. |
+| José Bermúdez bar scene | Ends at 23:00 or when rain exceeds its threshold | Terminates the post-Russo scene. |
+| Vicki public show | 15:00–18:00 on the same in-game day as Girls' Trip completion | Provides a same-day post-mission opportunity. |
+| Doggie Bag (script 2) | Weather-state checks | Forces/holds a dry weather state during the scene and assigns recorded walking routes for Jason and Lucia. |
+| Hunter Contact | Three explicit date checks: year, month and day | Calendar-date gate; the public condition index does not expose the compared constants. |
+
+The program catalog has **24 programs tagged with time-related natives**, but that tag includes timers, cooldowns and clock bookkeeping—not only time-of-day gates. The 25 program pages selected by the time/weather tags were sampled for condition summaries; this is not yet a line-by-line audit of every function in all 746 programs.
+
 ### What is not established yet
 
 No inspected source in this audit establishes:
