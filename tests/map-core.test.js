@@ -80,3 +80,21 @@ test("unknown dialogue locations stay unpinned instead of receiving invented coo
   assert.ok(mapEvidence.length > 0);
   assert.deepEqual(Object.keys(MAP_EVIDENCE_LOCATIONS), []);
 });
+
+test("world-time ledger distinguishes clock UI, weekday reports and calendar inference", async () => {
+  const { WORLD_TIME_EVIDENCE } = await import("../data/world-time-evidence.js");
+  const phone = WORLD_TIME_EVIDENCE.find(item => item.id === "phone-clock");
+  const weekday = WORLD_TIME_EVIDENCE.find(item => item.id === "rita-tuesday-cemetery");
+  const calendar = WORLD_TIME_EVIDENCE.find(item => item.id === "no-general-calendar");
+  assert.equal(phone.status, "IN_GAME_UI");
+  assert.equal(weekday.status, "REPORTED_OBSERVATION");
+  assert.equal(calendar.status, "UNKNOWN");
+});
+
+test("celestial ledger records Virgo observations without promoting them to confirmed triggers", async () => {
+  const { CELESTIAL_EVIDENCE } = await import("../data/celestial-evidence.js");
+  const virgo = CELESTIAL_EVIDENCE.find(item => item.id === "dalton-virgo-room");
+  assert.ok(virgo);
+  assert.equal(virgo.status, "COMMUNITY_OBSERVATION");
+  assert.ok(virgo.openQuestions.length >= 3);
+});
