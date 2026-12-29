@@ -2,7 +2,7 @@
   "source": "https://leonidapedia.wiki/code/flags",
   "build": "GTA VI Xbox/PS5 1.0.2.1",
   "namedFlags": 53,
-  "note": "Per-flag meaning and program-level test/set/clear call-site summaries from individual public flag pages. Function IDs and program names are captured when exposed. This is not a chronological mission graph; flags can be checked in many contexts.",
+  "note": "The public flag detail pages expose semantic summaries and program-level test/set/clear call sites. programListComplete is true only when the listed program entries cover the index's reported program count; flags with large call-site sets may still be truncated in the public view. This is a prerequisite map, not a chronological mission graph.",
   "flags": [
     {
       "name": "flowchapter3",
@@ -14,6 +14,7 @@
         "set": 0,
         "cleared": 0
       },
+      "expectedPrograms": 46,
       "programs": {
         "tested": [
           {
@@ -59,184 +60,6 @@
               {
                 "name": "func_363617",
                 "url": "https://leonidapedia.wiki/code/app?p=shared&f=363617&o=363885"
-              },
-              {
-                "name": "func_36393D",
-                "url": "https://leonidapedia.wiki/code/app?p=shared&f=36393D&o=363991"
-              },
-              {
-                "name": "func_36393D",
-                "url": "https://leonidapedia.wiki/code/app?p=shared&f=36393D&o=3639F9"
-              },
-              {
-                "name": "func_7C81F5",
-                "url": "https://leonidapedia.wiki/code/app?p=shared&f=7C81F5&o=7C8680"
-              }
-            ]
-          },
-          {
-            "program": "Shared mission script (Cash Injections, Amateur Hour, Fully Catered + 85 more)",
-            "url": "https://leonidapedia.wiki/code/app?p=hash_d2601e252151e04b",
-            "functions": [
-              {
-                "name": "func_2847C",
-                "url": "https://leonidapedia.wiki/code/app?p=hash_d2601e252151e04b&f=2847C&o=28682"
-              },
-              {
-                "name": "func_7ED3E",
-                "url": "https://leonidapedia.wiki/code/app?p=hash_d2601e252151e04b&f=7ED3E&o=7EDB8"
-              },
-              {
-                "name": "func_7FC65",
-                "url": "https://leonidapedia.wiki/code/app?p=hash_d2601e252151e04b&f=7FC65&o=7FCB1"
-              },
-              {
-                "name": "func_7FC65",
-                "url": "https://leonidapedia.wiki/code/app?p=hash_d2601e252151e04b&f=7FC65&o=7FD43"
-              },
-              {
-                "name": "func_8D12A",
-                "url": "https://leonidapedia.wiki/code/app?p=hash_d2601e252151e04b&f=8D12A&o=8D176"
-              },
-              {
-                "name": "func_C6C75",
-                "url": "https://leonidapedia.wiki/code/app?p=hash_d2601e252151e04b&f=C6C75&o=C6CEF"
-              },
-              {
-                "name": "func_C9670",
-                "url": "https://leonidapedia.wiki/code/app?p=hash_d2601e252151e04b&f=C9670&o=C973B"
-              },
-              {
-                "name": "func_C9C5E",
-                "url": "https://leonidapedia.wiki/code/app?p=hash_d2601e252151e04b&f=C9C5E&o=C9CBF"
-              },
-              {
-                "name": "func_C9DA4",
-                "url": "https://leonidapedia.wiki/code/app?p=hash_d2601e252151e04b&f=C9DA4&o=C9E05"
-              },
-              {
-                "name": "func_C9FAA",
-                "url": "https://leonidapedia.wiki/code/app?p=hash_d2601e252151e04b&f=C9FAA&o=CA07B"
-              },
-              {
-                "name": "func_CA2AD",
-                "url": "https://leonidapedia.wiki/code/app?p=hash_d2601e252151e04b&f=CA2AD&o=CA37E"
-              },
-              {
-                "name": "func_CA5B0",
-                "url": "https://leonidapedia.wiki/code/app?p=hash_d2601e252151e04b&f=CA5B0&o=CA5F2"
-              },
-              {
-                "name": "func_CA6A8",
-                "url": "https://leonidapedia.wiki/code/app?p=hash_d2601e252151e04b&f=CA6A8&o=CA6E6"
-              },
-              {
-                "name": "func_1567EB",
-                "url": "https://leonidapedia.wiki/code/app?p=hash_d2601e252151e04b&f=1567EB&o=156853"
-              },
-              {
-                "name": "func_15A310",
-                "url": "https://leonidapedia.wiki/code/app?p=hash_d2601e252151e04b&f=15A310&o=15A367"
-              },
-              {
-                "name": "func_170D4D",
-                "url": "https://leonidapedia.wiki/code/app?p=hash_d2601e252151e04b&f=170D4D&o=170DF8"
-              },
-              {
-                "name": "func_19242F",
-                "url": "https://leonidapedia.wiki/code/app?p=hash_d2601e252151e04b&f=19242F&o=1924C1"
-              },
-              {
-                "name": "func_1BFBEA",
-                "url": "https://leonidapedia.wiki/code/app?p=hash_d2601e252151e04b&f=1BFBEA&o=1BFE14"
-              },
-              {
-                "name": "func_1BFBEA",
-                "url": "https://leonidapedia.wiki/code/app?p=hash_d2601e252151e04b&f=1BFBEA&o=1BFF98"
-              },
-              {
-                "name": "func_1E153A",
-                "url": "https://leonidapedia.wiki/code/app?p=hash_d2601e252151e04b&f=1E153A&o=1E16ED"
-              },
-              {
-                "name": "func_1E32DE",
-                "url": "https://leonidapedia.wiki/code/app?p=hash_d2601e252151e04b&f=1E32DE&o=1E3967"
-              },
-              {
-                "name": "func_214ADB",
-                "url": "https://leonidapedia.wiki/code/app?p=hash_d2601e252151e04b&f=214ADB&o=214B07"
-              },
-              {
-                "name": "func_219652",
-                "url": "https://leonidapedia.wiki/code/app?p=hash_d2601e252151e04b&f=219652&o=219A85"
-              },
-              {
-                "name": "func_22F649",
-                "url": "https://leonidapedia.wiki/code/app?p=hash_d2601e252151e04b&f=22F649&o=22F73E"
-              },
-              {
-                "name": "func_244BA1",
-                "url": "https://leonidapedia.wiki/code/app?p=hash_d2601e252151e04b&f=244BA1&o=244C22"
-              },
-              {
-                "name": "func_244D0E",
-                "url": "https://leonidapedia.wiki/code/app?p=hash_d2601e252151e04b&f=244D0E&o=244DF7"
-              },
-              {
-                "name": "func_244F58",
-                "url": "https://leonidapedia.wiki/code/app?p=hash_d2601e252151e04b&f=244F58&o=245062"
-              },
-              {
-                "name": "func_244F58",
-                "url": "https://leonidapedia.wiki/code/app?p=hash_d2601e252151e04b&f=244F58&o=2451CF"
-              },
-              {
-                "name": "func_244F58",
-                "url": "https://leonidapedia.wiki/code/app?p=hash_d2601e252151e04b&f=244F58&o=2452AD"
-              },
-              {
-                "name": "func_244F58",
-                "url": "https://leonidapedia.wiki/code/app?p=hash_d2601e252151e04b&f=244F58&o=2454F8"
-              },
-              {
-                "name": "func_245A43",
-                "url": "https://leonidapedia.wiki/code/app?p=hash_d2601e252151e04b&f=245A43&o=245C11"
-              },
-              {
-                "name": "func_245A43",
-                "url": "https://leonidapedia.wiki/code/app?p=hash_d2601e252151e04b&f=245A43&o=245D90"
-              },
-              {
-                "name": "func_24A49F",
-                "url": "https://leonidapedia.wiki/code/app?p=hash_d2601e252151e04b&f=24A49F&o=24A72A"
-              },
-              {
-                "name": "func_278783",
-                "url": "https://leonidapedia.wiki/code/app?p=hash_d2601e252151e04b&f=278783&o=2787CA"
-              },
-              {
-                "name": "func_278783",
-                "url": "https://leonidapedia.wiki/code/app?p=hash_d2601e252151e04b&f=278783&o=27892E"
-              },
-              {
-                "name": "func_278783",
-                "url": "https://leonidapedia.wiki/code/app?p=hash_d2601e252151e04b&f=278783&o=278B01"
-              },
-              {
-                "name": "func_278783",
-                "url": "https://leonidapedia.wiki/code/app?p=hash_d2601e252151e04b&f=278783&o=278C38"
-              },
-              {
-                "name": "func_278783",
-                "url": "https://leonidapedia.wiki/code/app?p=hash_d2601e252151e04b&f=278783&o=278E2D"
-              },
-              {
-                "name": "func_278783",
-                "url": "https://leonidapedia.wiki/code/app?p=hash_d2601e252151e04b&f=278783&o=278FA5"
-              },
-              {
-                "name": "func_278783",
-                "url": "https://leonidapedia.wiki/code/app?p=hash_d2601e252151e04b&f=278783&o=27917B"
               }
             ]
           },
@@ -289,108 +112,6 @@
               {
                 "name": "func_26B43",
                 "url": "https://leonidapedia.wiki/code/app?p=vehicletip&f=26B43&o=26C6C"
-              }
-            ]
-          },
-          {
-            "program": "Unnamed script (119,477 instructions)",
-            "url": "https://leonidapedia.wiki/code/app?p=hash_0c597bfd19cbe05e",
-            "functions": [
-              {
-                "name": "func_FD6F",
-                "url": "https://leonidapedia.wiki/code/app?p=hash_0c597bfd19cbe05e&f=FD6F&o=FEB2"
-              },
-              {
-                "name": "func_26FE6",
-                "url": "https://leonidapedia.wiki/code/app?p=hash_0c597bfd19cbe05e&f=26FE6&o=27129"
-              },
-              {
-                "name": "func_2EA16",
-                "url": "https://leonidapedia.wiki/code/app?p=hash_0c597bfd19cbe05e&f=2EA16&o=2EA54"
-              },
-              {
-                "name": "func_41F1A",
-                "url": "https://leonidapedia.wiki/code/app?p=hash_0c597bfd19cbe05e&f=41F1A&o=41F81"
-              },
-              {
-                "name": "func_645AE",
-                "url": "https://leonidapedia.wiki/code/app?p=hash_0c597bfd19cbe05e&f=645AE&o=645B7"
-              }
-            ]
-          },
-          {
-            "program": "Switch Scenes",
-            "url": "https://leonidapedia.wiki/code/app?p=switchscenes",
-            "functions": [
-              {
-                "name": "func_1F11F",
-                "url": "https://leonidapedia.wiki/code/app?p=switchscenes&f=1F11F&o=1F167"
-              },
-              {
-                "name": "func_1F1CB",
-                "url": "https://leonidapedia.wiki/code/app?p=switchscenes&f=1F1CB&o=1F3E8"
-              }
-            ]
-          },
-          {
-            "program": "World Events",
-            "url": "https://leonidapedia.wiki/code/app?p=worldevents",
-            "functions": [
-              {
-                "name": "func_29A42",
-                "url": "https://leonidapedia.wiki/code/app?p=worldevents&f=29A42&o=29E19"
-              },
-              {
-                "name": "func_4C040",
-                "url": "https://leonidapedia.wiki/code/app?p=worldevents&f=4C040&o=4C175"
-              }
-            ]
-          },
-          {
-            "program": "Shared mission script (Missing Person, Investigate the Old Hangar)",
-            "url": "https://leonidapedia.wiki/code/app?p=hash_5fcaaa967e3dc672",
-            "functions": [
-              {
-                "name": "func_42826",
-                "url": "https://leonidapedia.wiki/code/app?p=hash_5fcaaa967e3dc672&f=42826&o=4298D"
-              },
-              {
-                "name": "func_4A4ED",
-                "url": "https://leonidapedia.wiki/code/app?p=hash_5fcaaa967e3dc672&f=4A4ED&o=4A7E0"
-              }
-            ]
-          },
-          {
-            "program": "Script for an untitled scene group “Hello?”",
-            "url": "https://leonidapedia.wiki/code/app?p=hash_f3a7d3e23a9d193e",
-            "functions": [
-              {
-                "name": "func_1ED3",
-                "url": "https://leonidapedia.wiki/code/app?p=hash_f3a7d3e23a9d193e&f=1ED3&o=1F46"
-              },
-              {
-                "name": "func_A57F",
-                "url": "https://leonidapedia.wiki/code/app?p=hash_f3a7d3e23a9d193e&f=A57F&o=A688"
-              },
-              {
-                "name": "func_A6FC",
-                "url": "https://leonidapedia.wiki/code/app?p=hash_f3a7d3e23a9d193e&f=A6FC&o=A815"
-              },
-              {
-                "name": "func_A889",
-                "url": "https://leonidapedia.wiki/code/app?p=hash_f3a7d3e23a9d193e&f=A889&o=A8CF"
-              },
-              {
-                "name": "func_12FCC",
-                "url": "https://leonidapedia.wiki/code/app?p=hash_f3a7d3e23a9d193e&f=12FCC&o=13014"
-              },
-              {
-                "name": "func_12FCC",
-                "url": "https://leonidapedia.wiki/code/app?p=hash_f3a7d3e23a9d193e&f=12FCC&o=130E9"
-              },
-              {
-                "name": "func_131BE",
-                "url": "https://leonidapedia.wiki/code/app?p=hash_f3a7d3e23a9d193e&f=131BE&o=131F9"
               }
             ]
           },
@@ -451,74 +172,6 @@
               {
                 "name": "func_4D32",
                 "url": "https://leonidapedia.wiki/code/app?p=hash_831e516ee7b5d081&f=4D32&o=502B"
-              },
-              {
-                "name": "func_4D32",
-                "url": "https://leonidapedia.wiki/code/app?p=hash_831e516ee7b5d081&f=4D32&o=538E"
-              },
-              {
-                "name": "func_1D572",
-                "url": "https://leonidapedia.wiki/code/app?p=hash_831e516ee7b5d081&f=1D572&o=1DA3A"
-              },
-              {
-                "name": "func_1E0B8",
-                "url": "https://leonidapedia.wiki/code/app?p=hash_831e516ee7b5d081&f=1E0B8&o=1E755"
-              },
-              {
-                "name": "func_1FBF9",
-                "url": "https://leonidapedia.wiki/code/app?p=hash_831e516ee7b5d081&f=1FBF9&o=201EC"
-              },
-              {
-                "name": "func_23968",
-                "url": "https://leonidapedia.wiki/code/app?p=hash_831e516ee7b5d081&f=23968&o=23F9B"
-              },
-              {
-                "name": "func_23968",
-                "url": "https://leonidapedia.wiki/code/app?p=hash_831e516ee7b5d081&f=23968&o=2414A"
-              },
-              {
-                "name": "func_2425C",
-                "url": "https://leonidapedia.wiki/code/app?p=hash_831e516ee7b5d081&f=2425C&o=2448F"
-              },
-              {
-                "name": "func_2425C",
-                "url": "https://leonidapedia.wiki/code/app?p=hash_831e516ee7b5d081&f=2425C&o=2463E"
-              },
-              {
-                "name": "func_392D7",
-                "url": "https://leonidapedia.wiki/code/app?p=hash_831e516ee7b5d081&f=392D7&o=39F2C"
-              },
-              {
-                "name": "func_3CE9D",
-                "url": "https://leonidapedia.wiki/code/app?p=hash_831e516ee7b5d081&f=3CE9D&o=3D1A9"
-              },
-              {
-                "name": "func_3CE9D",
-                "url": "https://leonidapedia.wiki/code/app?p=hash_831e516ee7b5d081&f=3CE9D&o=3D333"
-              },
-              {
-                "name": "func_3CE9D",
-                "url": "https://leonidapedia.wiki/code/app?p=hash_831e516ee7b5d081&f=3CE9D&o=3D4A4"
-              }
-            ]
-          },
-          {
-            "program": "Swat Raid",
-            "url": "https://leonidapedia.wiki/code/app?p=swatraid",
-            "functions": [
-              {
-                "name": "func_22453",
-                "url": "https://leonidapedia.wiki/code/app?p=swatraid&f=22453&o=22584"
-              }
-            ]
-          },
-          {
-            "program": "Freeway Challenge",
-            "url": "https://leonidapedia.wiki/code/app?p=freewaychallenge",
-            "functions": [
-              {
-                "name": "func_2D242",
-                "url": "https://leonidapedia.wiki/code/app?p=freewaychallenge&f=2D242&o=2D6A0"
               }
             ]
           },
@@ -575,13 +228,71 @@
                 "url": "https://leonidapedia.wiki/code/app?p=hash_91ab4ee807ccceb4&f=1D3A&o=1F4A"
               }
             ]
+          },
+          {
+            "program": "Script for an untitled scene group “Sure, here.”",
+            "url": "https://leonidapedia.wiki/code/app?p=hash_6b1584a5c786a494",
+            "functions": [
+              {
+                "name": "func_5E7F",
+                "url": "https://leonidapedia.wiki/code/app?p=hash_6b1584a5c786a494&f=5E7F&o=62B7"
+              }
+            ]
+          },
+          {
+            "program": "Drive by Player",
+            "url": "https://leonidapedia.wiki/code/app?p=drivebyplayer",
+            "functions": [
+              {
+                "name": "func_254B",
+                "url": "https://leonidapedia.wiki/code/app?p=drivebyplayer&f=254B&o=2671"
+              }
+            ]
+          },
+          {
+            "program": "Script for an untitled scene group “Hey, violence isn't very contempoceptual of you.”",
+            "url": "https://leonidapedia.wiki/code/app?p=hash_694161d7af34ef99",
+            "functions": [
+              {
+                "name": "func_F28F",
+                "url": "https://leonidapedia.wiki/code/app?p=hash_694161d7af34ef99&f=F28F&o=F382"
+              }
+            ]
+          },
+          {
+            "program": "Finalchapter Window Toss",
+            "url": "https://leonidapedia.wiki/code/app?p=finalchapterwindowtoss",
+            "functions": [
+              {
+                "name": "func_9261",
+                "url": "https://leonidapedia.wiki/code/app?p=finalchapterwindowtoss&f=9261&o=9381"
+              }
+            ]
+          },
+          {
+            "program": "Slam Dunk (script 2)",
+            "url": "https://leonidapedia.wiki/code/app?p=hash_38675991245db9ea",
+            "functions": [
+              {
+                "name": "func_6BC6",
+                "url": "https://leonidapedia.wiki/code/app?p=hash_38675991245db9ea&f=6BC6&o=6C14"
+              },
+              {
+                "name": "func_6BC6",
+                "url": "https://leonidapedia.wiki/code/app?p=hash_38675991245db9ea&f=6BC6&o=6C92"
+              },
+              {
+                "name": "func_189DA",
+                "url": "https://leonidapedia.wiki/code/app?p=hash_38675991245db9ea&f=189DA&o=18B56"
+              }
+            ]
           }
         ],
         "set": [],
         "cleared": []
       },
-      "retrieved": true,
-      "title": "flowchapter3"
+      "programListComplete": false,
+      "retrieved": true
     },
     {
       "name": "flowchapter5",
@@ -593,6 +304,7 @@
         "set": 0,
         "cleared": 0
       },
+      "expectedPrograms": 47,
       "programs": {
         "tested": [
           {
@@ -634,188 +346,6 @@
               {
                 "name": "func_363617",
                 "url": "https://leonidapedia.wiki/code/app?p=shared&f=363617&o=36384C"
-              },
-              {
-                "name": "func_363617",
-                "url": "https://leonidapedia.wiki/code/app?p=shared&f=363617&o=3638B9"
-              },
-              {
-                "name": "func_36393D",
-                "url": "https://leonidapedia.wiki/code/app?p=shared&f=36393D&o=3639C3"
-              },
-              {
-                "name": "func_36393D",
-                "url": "https://leonidapedia.wiki/code/app?p=shared&f=36393D&o=363A2B"
-              },
-              {
-                "name": "func_7C81F5",
-                "url": "https://leonidapedia.wiki/code/app?p=shared&f=7C81F5&o=7C86C3"
-              }
-            ]
-          },
-          {
-            "program": "Shared mission script (Cash Injections, Amateur Hour, Fully Catered + 85 more)",
-            "url": "https://leonidapedia.wiki/code/app?p=hash_d2601e252151e04b",
-            "functions": [
-              {
-                "name": "func_2847C",
-                "url": "https://leonidapedia.wiki/code/app?p=hash_d2601e252151e04b&f=2847C&o=286AA"
-              },
-              {
-                "name": "func_7ED3E",
-                "url": "https://leonidapedia.wiki/code/app?p=hash_d2601e252151e04b&f=7ED3E&o=7EDF0"
-              },
-              {
-                "name": "func_8D12A",
-                "url": "https://leonidapedia.wiki/code/app?p=hash_d2601e252151e04b&f=8D12A&o=8D204"
-              },
-              {
-                "name": "func_C6C75",
-                "url": "https://leonidapedia.wiki/code/app?p=hash_d2601e252151e04b&f=C6C75&o=C6C7F"
-              },
-              {
-                "name": "func_C9670",
-                "url": "https://leonidapedia.wiki/code/app?p=hash_d2601e252151e04b&f=C9670&o=C98BD"
-              },
-              {
-                "name": "func_C9C5E",
-                "url": "https://leonidapedia.wiki/code/app?p=hash_d2601e252151e04b&f=C9C5E&o=C9D6E"
-              },
-              {
-                "name": "func_C9DA4",
-                "url": "https://leonidapedia.wiki/code/app?p=hash_d2601e252151e04b&f=C9DA4&o=C9EB7"
-              },
-              {
-                "name": "func_C9FAA",
-                "url": "https://leonidapedia.wiki/code/app?p=hash_d2601e252151e04b&f=C9FAA&o=CA1FB"
-              },
-              {
-                "name": "func_CA2AD",
-                "url": "https://leonidapedia.wiki/code/app?p=hash_d2601e252151e04b&f=CA2AD&o=CA4FE"
-              },
-              {
-                "name": "func_CA5B0",
-                "url": "https://leonidapedia.wiki/code/app?p=hash_d2601e252151e04b&f=CA5B0&o=CA656"
-              },
-              {
-                "name": "func_CA6A8",
-                "url": "https://leonidapedia.wiki/code/app?p=hash_d2601e252151e04b&f=CA6A8&o=CA75C"
-              },
-              {
-                "name": "func_1567EB",
-                "url": "https://leonidapedia.wiki/code/app?p=hash_d2601e252151e04b&f=1567EB&o=1568B5"
-              },
-              {
-                "name": "func_170D4D",
-                "url": "https://leonidapedia.wiki/code/app?p=hash_d2601e252151e04b&f=170D4D&o=170E3A"
-              },
-              {
-                "name": "func_19242F",
-                "url": "https://leonidapedia.wiki/code/app?p=hash_d2601e252151e04b&f=19242F&o=1924E3"
-              },
-              {
-                "name": "func_1BFBEA",
-                "url": "https://leonidapedia.wiki/code/app?p=hash_d2601e252151e04b&f=1BFBEA&o=1BFE74"
-              },
-              {
-                "name": "func_1BFBEA",
-                "url": "https://leonidapedia.wiki/code/app?p=hash_d2601e252151e04b&f=1BFBEA&o=1C0050"
-              },
-              {
-                "name": "func_1E153A",
-                "url": "https://leonidapedia.wiki/code/app?p=hash_d2601e252151e04b&f=1E153A&o=1E1871"
-              },
-              {
-                "name": "func_1E32DE",
-                "url": "https://leonidapedia.wiki/code/app?p=hash_d2601e252151e04b&f=1E32DE&o=1E3AA5"
-              },
-              {
-                "name": "func_214ADB",
-                "url": "https://leonidapedia.wiki/code/app?p=hash_d2601e252151e04b&f=214ADB&o=214B3F"
-              },
-              {
-                "name": "func_222C20",
-                "url": "https://leonidapedia.wiki/code/app?p=hash_d2601e252151e04b&f=222C20&o=222C7C"
-              },
-              {
-                "name": "func_22F649",
-                "url": "https://leonidapedia.wiki/code/app?p=hash_d2601e252151e04b&f=22F649&o=22F78C"
-              },
-              {
-                "name": "func_22F649",
-                "url": "https://leonidapedia.wiki/code/app?p=hash_d2601e252151e04b&f=22F649&o=22F91B"
-              },
-              {
-                "name": "func_244BA1",
-                "url": "https://leonidapedia.wiki/code/app?p=hash_d2601e252151e04b&f=244BA1&o=244CD4"
-              },
-              {
-                "name": "func_244D0E",
-                "url": "https://leonidapedia.wiki/code/app?p=hash_d2601e252151e04b&f=244D0E&o=244D1A"
-              },
-              {
-                "name": "func_244D0E",
-                "url": "https://leonidapedia.wiki/code/app?p=hash_d2601e252151e04b&f=244D0E&o=244EAD"
-              },
-              {
-                "name": "func_244F58",
-                "url": "https://leonidapedia.wiki/code/app?p=hash_d2601e252151e04b&f=244F58&o=24511A"
-              },
-              {
-                "name": "func_244F58",
-                "url": "https://leonidapedia.wiki/code/app?p=hash_d2601e252151e04b&f=244F58&o=245365"
-              },
-              {
-                "name": "func_244F58",
-                "url": "https://leonidapedia.wiki/code/app?p=hash_d2601e252151e04b&f=244F58&o=2455B0"
-              },
-              {
-                "name": "func_245A43",
-                "url": "https://leonidapedia.wiki/code/app?p=hash_d2601e252151e04b&f=245A43&o=245C71"
-              },
-              {
-                "name": "func_245A43",
-                "url": "https://leonidapedia.wiki/code/app?p=hash_d2601e252151e04b&f=245A43&o=245E43"
-              },
-              {
-                "name": "func_278783",
-                "url": "https://leonidapedia.wiki/code/app?p=hash_d2601e252151e04b&f=278783&o=278830"
-              },
-              {
-                "name": "func_278783",
-                "url": "https://leonidapedia.wiki/code/app?p=hash_d2601e252151e04b&f=278783&o=2789E4"
-              },
-              {
-                "name": "func_278783",
-                "url": "https://leonidapedia.wiki/code/app?p=hash_d2601e252151e04b&f=278783&o=278BB7"
-              },
-              {
-                "name": "func_278783",
-                "url": "https://leonidapedia.wiki/code/app?p=hash_d2601e252151e04b&f=278783&o=278C9E"
-              },
-              {
-                "name": "func_278783",
-                "url": "https://leonidapedia.wiki/code/app?p=hash_d2601e252151e04b&f=278783&o=27905D"
-              },
-              {
-                "name": "func_278783",
-                "url": "https://leonidapedia.wiki/code/app?p=hash_d2601e252151e04b&f=278783&o=27922D"
-              },
-              {
-                "name": "func_278783",
-                "url": "https://leonidapedia.wiki/code/app?p=hash_d2601e252151e04b&f=278783&o=279531"
-              },
-              {
-                "name": "func_27A08C",
-                "url": "https://leonidapedia.wiki/code/app?p=hash_d2601e252151e04b&f=27A08C&o=27A34D"
-              },
-              {
-                "name": "func_288D42",
-                "url": "https://leonidapedia.wiki/code/app?p=hash_d2601e252151e04b&f=288D42&o=288DC2"
-              },
-              {
-                "name": "func_2E9C8D",
-                "url": "https://leonidapedia.wiki/code/app?p=hash_d2601e252151e04b&f=2E9C8D&o=2EA3B7"
               }
             ]
           },
@@ -856,132 +386,6 @@
               {
                 "name": "func_10C0E1",
                 "url": "https://leonidapedia.wiki/code/app?p=hash_ed879e82b50285aa&f=10C0E1&o=10C2DF"
-              },
-              {
-                "name": "func_10DEF9",
-                "url": "https://leonidapedia.wiki/code/app?p=hash_ed879e82b50285aa&f=10DEF9&o=10EAFD"
-              }
-            ]
-          },
-          {
-            "program": "Police Chopper Hunt",
-            "url": "https://leonidapedia.wiki/code/app?p=policechopperhunt",
-            "functions": [
-              {
-                "name": "func_16CDE",
-                "url": "https://leonidapedia.wiki/code/app?p=policechopperhunt&f=16CDE&o=16DFF"
-              },
-              {
-                "name": "func_B1C4D",
-                "url": "https://leonidapedia.wiki/code/app?p=policechopperhunt&f=B1C4D&o=B21F4"
-              }
-            ]
-          },
-          {
-            "program": "Vehicle Tip",
-            "url": "https://leonidapedia.wiki/code/app?p=vehicletip",
-            "functions": [
-              {
-                "name": "func_26B43",
-                "url": "https://leonidapedia.wiki/code/app?p=vehicletip&f=26B43&o=26C98"
-              }
-            ]
-          },
-          {
-            "program": "Unnamed script (119,477 instructions)",
-            "url": "https://leonidapedia.wiki/code/app?p=hash_0c597bfd19cbe05e",
-            "functions": [
-              {
-                "name": "func_FD6F",
-                "url": "https://leonidapedia.wiki/code/app?p=hash_0c597bfd19cbe05e&f=FD6F&o=FEEA"
-              },
-              {
-                "name": "func_26FE6",
-                "url": "https://leonidapedia.wiki/code/app?p=hash_0c597bfd19cbe05e&f=26FE6&o=27161"
-              },
-              {
-                "name": "func_2EA16",
-                "url": "https://leonidapedia.wiki/code/app?p=hash_0c597bfd19cbe05e&f=2EA16&o=2EA86"
-              },
-              {
-                "name": "func_41F1A",
-                "url": "https://leonidapedia.wiki/code/app?p=hash_0c597bfd19cbe05e&f=41F1A&o=4203B"
-              },
-              {
-                "name": "func_5BD65",
-                "url": "https://leonidapedia.wiki/code/app?p=hash_0c597bfd19cbe05e&f=5BD65&o=5BE30"
-              }
-            ]
-          },
-          {
-            "program": "Switch Scenes",
-            "url": "https://leonidapedia.wiki/code/app?p=switchscenes",
-            "functions": [
-              {
-                "name": "func_1F11F",
-                "url": "https://leonidapedia.wiki/code/app?p=switchscenes&f=1F11F&o=1F1A9"
-              },
-              {
-                "name": "func_1F1CB",
-                "url": "https://leonidapedia.wiki/code/app?p=switchscenes&f=1F1CB&o=1F42B"
-              }
-            ]
-          },
-          {
-            "program": "World Events",
-            "url": "https://leonidapedia.wiki/code/app?p=worldevents",
-            "functions": [
-              {
-                "name": "func_4C040",
-                "url": "https://leonidapedia.wiki/code/app?p=worldevents&f=4C040&o=4C1CA"
-              }
-            ]
-          },
-          {
-            "program": "Shared mission script (Missing Person, Investigate the Old Hangar)",
-            "url": "https://leonidapedia.wiki/code/app?p=hash_5fcaaa967e3dc672",
-            "functions": [
-              {
-                "name": "func_42826",
-                "url": "https://leonidapedia.wiki/code/app?p=hash_5fcaaa967e3dc672&f=42826&o=429B9"
-              },
-              {
-                "name": "func_4A4ED",
-                "url": "https://leonidapedia.wiki/code/app?p=hash_5fcaaa967e3dc672&f=4A4ED&o=4A80C"
-              }
-            ]
-          },
-          {
-            "program": "Script for an untitled scene group “Hello?”",
-            "url": "https://leonidapedia.wiki/code/app?p=hash_f3a7d3e23a9d193e",
-            "functions": [
-              {
-                "name": "func_1ED3",
-                "url": "https://leonidapedia.wiki/code/app?p=hash_f3a7d3e23a9d193e&f=1ED3&o=1F72"
-              },
-              {
-                "name": "func_A57F",
-                "url": "https://leonidapedia.wiki/code/app?p=hash_f3a7d3e23a9d193e&f=A57F&o=A6B4"
-              },
-              {
-                "name": "func_A6FC",
-                "url": "https://leonidapedia.wiki/code/app?p=hash_f3a7d3e23a9d193e&f=A6FC&o=A841"
-              },
-              {
-                "name": "func_A889",
-                "url": "https://leonidapedia.wiki/code/app?p=hash_f3a7d3e23a9d193e&f=A889&o=A8FB"
-              },
-              {
-                "name": "func_12FCC",
-                "url": "https://leonidapedia.wiki/code/app?p=hash_f3a7d3e23a9d193e&f=12FCC&o=13040"
-              },
-              {
-                "name": "func_12FCC",
-                "url": "https://leonidapedia.wiki/code/app?p=hash_f3a7d3e23a9d193e&f=12FCC&o=13115"
-              },
-              {
-                "name": "func_131BE",
-                "url": "https://leonidapedia.wiki/code/app?p=hash_f3a7d3e23a9d193e&f=131BE&o=13225"
               }
             ]
           },
@@ -1046,64 +450,6 @@
             ]
           },
           {
-            "program": "Skunk Apeology 101",
-            "url": "https://leonidapedia.wiki/code/app?p=hash_831e516ee7b5d081",
-            "functions": [
-              {
-                "name": "func_4D32",
-                "url": "https://leonidapedia.wiki/code/app?p=hash_831e516ee7b5d081&f=4D32&o=5057"
-              },
-              {
-                "name": "func_4D32",
-                "url": "https://leonidapedia.wiki/code/app?p=hash_831e516ee7b5d081&f=4D32&o=53BA"
-              },
-              {
-                "name": "func_1D572",
-                "url": "https://leonidapedia.wiki/code/app?p=hash_831e516ee7b5d081&f=1D572&o=1DA66"
-              },
-              {
-                "name": "func_1E0B8",
-                "url": "https://leonidapedia.wiki/code/app?p=hash_831e516ee7b5d081&f=1E0B8&o=1E781"
-              },
-              {
-                "name": "func_1FBF9",
-                "url": "https://leonidapedia.wiki/code/app?p=hash_831e516ee7b5d081&f=1FBF9&o=20218"
-              },
-              {
-                "name": "func_23968",
-                "url": "https://leonidapedia.wiki/code/app?p=hash_831e516ee7b5d081&f=23968&o=23FC7"
-              },
-              {
-                "name": "func_23968",
-                "url": "https://leonidapedia.wiki/code/app?p=hash_831e516ee7b5d081&f=23968&o=24176"
-              },
-              {
-                "name": "func_2425C",
-                "url": "https://leonidapedia.wiki/code/app?p=hash_831e516ee7b5d081&f=2425C&o=244BB"
-              },
-              {
-                "name": "func_2425C",
-                "url": "https://leonidapedia.wiki/code/app?p=hash_831e516ee7b5d081&f=2425C&o=2466A"
-              },
-              {
-                "name": "func_392D7",
-                "url": "https://leonidapedia.wiki/code/app?p=hash_831e516ee7b5d081&f=392D7&o=39F58"
-              },
-              {
-                "name": "func_3CE9D",
-                "url": "https://leonidapedia.wiki/code/app?p=hash_831e516ee7b5d081&f=3CE9D&o=3D1D5"
-              },
-              {
-                "name": "func_3CE9D",
-                "url": "https://leonidapedia.wiki/code/app?p=hash_831e516ee7b5d081&f=3CE9D&o=3D35F"
-              },
-              {
-                "name": "func_3CE9D",
-                "url": "https://leonidapedia.wiki/code/app?p=hash_831e516ee7b5d081&f=3CE9D&o=3D4D0"
-              }
-            ]
-          },
-          {
             "program": "Freeway Challenge",
             "url": "https://leonidapedia.wiki/code/app?p=freewaychallenge",
             "functions": [
@@ -1142,13 +488,81 @@
                 "url": "https://leonidapedia.wiki/code/app?p=hash_7129a84ef94b8b80&f=AE48&o=AEA9"
               }
             ]
+          },
+          {
+            "program": "Script for an untitled scene group “Y'all need to chill out. We all friends here, we…” (script 2)",
+            "url": "https://leonidapedia.wiki/code/app?p=hash_91ab4ee807ccceb4",
+            "functions": [
+              {
+                "name": "func_1D3A",
+                "url": "https://leonidapedia.wiki/code/app?p=hash_91ab4ee807ccceb4&f=1D3A&o=1F76"
+              }
+            ]
+          },
+          {
+            "program": "Script for an untitled scene group “Warning. This compound is protected with automati…”",
+            "url": "https://leonidapedia.wiki/code/app?p=hash_83dbe61e46c80942",
+            "functions": [
+              {
+                "name": "func_9AB7",
+                "url": "https://leonidapedia.wiki/code/app?p=hash_83dbe61e46c80942&f=9AB7&o=9C77"
+              }
+            ]
+          },
+          {
+            "program": "Drive by Player",
+            "url": "https://leonidapedia.wiki/code/app?p=drivebyplayer",
+            "functions": [
+              {
+                "name": "func_254B",
+                "url": "https://leonidapedia.wiki/code/app?p=drivebyplayer&f=254B&o=269D"
+              }
+            ]
+          },
+          {
+            "program": "Script for an untitled scene group “Hey, violence isn't very contempoceptual of you.”",
+            "url": "https://leonidapedia.wiki/code/app?p=hash_694161d7af34ef99",
+            "functions": [
+              {
+                "name": "func_F28F",
+                "url": "https://leonidapedia.wiki/code/app?p=hash_694161d7af34ef99&f=F28F&o=F3AE"
+              }
+            ]
+          },
+          {
+            "program": "Finalchapter Window Toss",
+            "url": "https://leonidapedia.wiki/code/app?p=finalchapterwindowtoss",
+            "functions": [
+              {
+                "name": "func_9261",
+                "url": "https://leonidapedia.wiki/code/app?p=finalchapterwindowtoss&f=9261&o=93AD"
+              }
+            ]
+          },
+          {
+            "program": "Slam Dunk (script 2)",
+            "url": "https://leonidapedia.wiki/code/app?p=hash_38675991245db9ea",
+            "functions": [
+              {
+                "name": "func_6BC6",
+                "url": "https://leonidapedia.wiki/code/app?p=hash_38675991245db9ea&f=6BC6&o=6C40"
+              },
+              {
+                "name": "func_6BC6",
+                "url": "https://leonidapedia.wiki/code/app?p=hash_38675991245db9ea&f=6BC6&o=6CBE"
+              },
+              {
+                "name": "func_189DA",
+                "url": "https://leonidapedia.wiki/code/app?p=hash_38675991245db9ea&f=189DA&o=18B82"
+              }
+            ]
           }
         ],
         "set": [],
         "cleared": []
       },
-      "retrieved": true,
-      "title": "flowchapter5"
+      "programListComplete": false,
+      "retrieved": true
     },
     {
       "name": "flowchapter4",
@@ -1160,6 +574,7 @@
         "set": 0,
         "cleared": 0
       },
+      "expectedPrograms": 46,
       "programs": {
         "tested": [
           {
@@ -1205,184 +620,6 @@
               {
                 "name": "func_363617",
                 "url": "https://leonidapedia.wiki/code/app?p=shared&f=363617&o=36389F"
-              },
-              {
-                "name": "func_36393D",
-                "url": "https://leonidapedia.wiki/code/app?p=shared&f=36393D&o=3639AA"
-              },
-              {
-                "name": "func_36393D",
-                "url": "https://leonidapedia.wiki/code/app?p=shared&f=36393D&o=363A12"
-              },
-              {
-                "name": "func_7C81F5",
-                "url": "https://leonidapedia.wiki/code/app?p=shared&f=7C81F5&o=7C86B2"
-              }
-            ]
-          },
-          {
-            "program": "Shared mission script (Cash Injections, Amateur Hour, Fully Catered + 85 more)",
-            "url": "https://leonidapedia.wiki/code/app?p=hash_d2601e252151e04b",
-            "functions": [
-              {
-                "name": "func_7ED3E",
-                "url": "https://leonidapedia.wiki/code/app?p=hash_d2601e252151e04b&f=7ED3E&o=7EDD4"
-              },
-              {
-                "name": "func_7FC65",
-                "url": "https://leonidapedia.wiki/code/app?p=hash_d2601e252151e04b&f=7FC65&o=7FCD9"
-              },
-              {
-                "name": "func_7FC65",
-                "url": "https://leonidapedia.wiki/code/app?p=hash_d2601e252151e04b&f=7FC65&o=7FD6D"
-              },
-              {
-                "name": "func_8D12A",
-                "url": "https://leonidapedia.wiki/code/app?p=hash_d2601e252151e04b&f=8D12A&o=8D1BC"
-              },
-              {
-                "name": "func_C6C75",
-                "url": "https://leonidapedia.wiki/code/app?p=hash_d2601e252151e04b&f=C6C75&o=C6CB7"
-              },
-              {
-                "name": "func_C9670",
-                "url": "https://leonidapedia.wiki/code/app?p=hash_d2601e252151e04b&f=C9670&o=C97FC"
-              },
-              {
-                "name": "func_C9C5E",
-                "url": "https://leonidapedia.wiki/code/app?p=hash_d2601e252151e04b&f=C9C5E&o=C9D18"
-              },
-              {
-                "name": "func_C9DA4",
-                "url": "https://leonidapedia.wiki/code/app?p=hash_d2601e252151e04b&f=C9DA4&o=C9E5E"
-              },
-              {
-                "name": "func_C9FAA",
-                "url": "https://leonidapedia.wiki/code/app?p=hash_d2601e252151e04b&f=C9FAA&o=CA13B"
-              },
-              {
-                "name": "func_CA2AD",
-                "url": "https://leonidapedia.wiki/code/app?p=hash_d2601e252151e04b&f=CA2AD&o=CA43E"
-              },
-              {
-                "name": "func_CA5B0",
-                "url": "https://leonidapedia.wiki/code/app?p=hash_d2601e252151e04b&f=CA5B0&o=CA624"
-              },
-              {
-                "name": "func_CA6A8",
-                "url": "https://leonidapedia.wiki/code/app?p=hash_d2601e252151e04b&f=CA6A8&o=CA721"
-              },
-              {
-                "name": "func_CA9A4",
-                "url": "https://leonidapedia.wiki/code/app?p=hash_d2601e252151e04b&f=CA9A4&o=CAA8E"
-              },
-              {
-                "name": "func_1567EB",
-                "url": "https://leonidapedia.wiki/code/app?p=hash_d2601e252151e04b&f=1567EB&o=156883"
-              },
-              {
-                "name": "func_170D4D",
-                "url": "https://leonidapedia.wiki/code/app?p=hash_d2601e252151e04b&f=170D4D&o=170E0E"
-              },
-              {
-                "name": "func_19242F",
-                "url": "https://leonidapedia.wiki/code/app?p=hash_d2601e252151e04b&f=19242F&o=1924D2"
-              },
-              {
-                "name": "func_1BFBEA",
-                "url": "https://leonidapedia.wiki/code/app?p=hash_d2601e252151e04b&f=1BFBEA&o=1BFE44"
-              },
-              {
-                "name": "func_1BFBEA",
-                "url": "https://leonidapedia.wiki/code/app?p=hash_d2601e252151e04b&f=1BFBEA&o=1BFFF7"
-              },
-              {
-                "name": "func_1E153A",
-                "url": "https://leonidapedia.wiki/code/app?p=hash_d2601e252151e04b&f=1E153A&o=1E17AF"
-              },
-              {
-                "name": "func_1E32DE",
-                "url": "https://leonidapedia.wiki/code/app?p=hash_d2601e252151e04b&f=1E32DE&o=1E3A06"
-              },
-              {
-                "name": "func_214ADB",
-                "url": "https://leonidapedia.wiki/code/app?p=hash_d2601e252151e04b&f=214ADB&o=214B23"
-              },
-              {
-                "name": "func_219652",
-                "url": "https://leonidapedia.wiki/code/app?p=hash_d2601e252151e04b&f=219652&o=219DBC"
-              },
-              {
-                "name": "func_22F649",
-                "url": "https://leonidapedia.wiki/code/app?p=hash_d2601e252151e04b&f=22F649&o=22F765"
-              },
-              {
-                "name": "func_22F649",
-                "url": "https://leonidapedia.wiki/code/app?p=hash_d2601e252151e04b&f=22F649&o=22F862"
-              },
-              {
-                "name": "func_244BA1",
-                "url": "https://leonidapedia.wiki/code/app?p=hash_d2601e252151e04b&f=244BA1&o=244C7C"
-              },
-              {
-                "name": "func_244D0E",
-                "url": "https://leonidapedia.wiki/code/app?p=hash_d2601e252151e04b&f=244D0E&o=244E55"
-              },
-              {
-                "name": "func_244F58",
-                "url": "https://leonidapedia.wiki/code/app?p=hash_d2601e252151e04b&f=244F58&o=244F84"
-              },
-              {
-                "name": "func_244F58",
-                "url": "https://leonidapedia.wiki/code/app?p=hash_d2601e252151e04b&f=244F58&o=2450C1"
-              },
-              {
-                "name": "func_244F58",
-                "url": "https://leonidapedia.wiki/code/app?p=hash_d2601e252151e04b&f=244F58&o=24530C"
-              },
-              {
-                "name": "func_244F58",
-                "url": "https://leonidapedia.wiki/code/app?p=hash_d2601e252151e04b&f=244F58&o=245557"
-              },
-              {
-                "name": "func_245A43",
-                "url": "https://leonidapedia.wiki/code/app?p=hash_d2601e252151e04b&f=245A43&o=245C41"
-              },
-              {
-                "name": "func_245A43",
-                "url": "https://leonidapedia.wiki/code/app?p=hash_d2601e252151e04b&f=245A43&o=245DEB"
-              },
-              {
-                "name": "func_24A49F",
-                "url": "https://leonidapedia.wiki/code/app?p=hash_d2601e252151e04b&f=24A49F&o=24A669"
-              },
-              {
-                "name": "func_278783",
-                "url": "https://leonidapedia.wiki/code/app?p=hash_d2601e252151e04b&f=278783&o=2787FD"
-              },
-              {
-                "name": "func_278783",
-                "url": "https://leonidapedia.wiki/code/app?p=hash_d2601e252151e04b&f=278783&o=27898C"
-              },
-              {
-                "name": "func_278783",
-                "url": "https://leonidapedia.wiki/code/app?p=hash_d2601e252151e04b&f=278783&o=278B5F"
-              },
-              {
-                "name": "func_278783",
-                "url": "https://leonidapedia.wiki/code/app?p=hash_d2601e252151e04b&f=278783&o=278C6B"
-              },
-              {
-                "name": "func_278783",
-                "url": "https://leonidapedia.wiki/code/app?p=hash_d2601e252151e04b&f=278783&o=279004"
-              },
-              {
-                "name": "func_278783",
-                "url": "https://leonidapedia.wiki/code/app?p=hash_d2601e252151e04b&f=278783&o=2791DA"
-              },
-              {
-                "name": "func_278783",
-                "url": "https://leonidapedia.wiki/code/app?p=hash_d2601e252151e04b&f=278783&o=279323"
               }
             ]
           },
@@ -1439,100 +676,6 @@
             ]
           },
           {
-            "program": "Unnamed script (119,477 instructions)",
-            "url": "https://leonidapedia.wiki/code/app?p=hash_0c597bfd19cbe05e",
-            "functions": [
-              {
-                "name": "func_FD6F",
-                "url": "https://leonidapedia.wiki/code/app?p=hash_0c597bfd19cbe05e&f=FD6F&o=FECE"
-              },
-              {
-                "name": "func_26FE6",
-                "url": "https://leonidapedia.wiki/code/app?p=hash_0c597bfd19cbe05e&f=26FE6&o=27145"
-              },
-              {
-                "name": "func_2EA16",
-                "url": "https://leonidapedia.wiki/code/app?p=hash_0c597bfd19cbe05e&f=2EA16&o=2EA6D"
-              },
-              {
-                "name": "func_41F1A",
-                "url": "https://leonidapedia.wiki/code/app?p=hash_0c597bfd19cbe05e&f=41F1A&o=41FDE"
-              }
-            ]
-          },
-          {
-            "program": "Switch Scenes",
-            "url": "https://leonidapedia.wiki/code/app?p=switchscenes",
-            "functions": [
-              {
-                "name": "func_1F11F",
-                "url": "https://leonidapedia.wiki/code/app?p=switchscenes&f=1F11F&o=1F198"
-              },
-              {
-                "name": "func_1F1CB",
-                "url": "https://leonidapedia.wiki/code/app?p=switchscenes&f=1F1CB&o=1F41A"
-              }
-            ]
-          },
-          {
-            "program": "World Events",
-            "url": "https://leonidapedia.wiki/code/app?p=worldevents",
-            "functions": [
-              {
-                "name": "func_4C040",
-                "url": "https://leonidapedia.wiki/code/app?p=worldevents&f=4C040&o=4C19F"
-              }
-            ]
-          },
-          {
-            "program": "Shared mission script (Missing Person, Investigate the Old Hangar)",
-            "url": "https://leonidapedia.wiki/code/app?p=hash_5fcaaa967e3dc672",
-            "functions": [
-              {
-                "name": "func_42826",
-                "url": "https://leonidapedia.wiki/code/app?p=hash_5fcaaa967e3dc672&f=42826&o=429A3"
-              },
-              {
-                "name": "func_4A4ED",
-                "url": "https://leonidapedia.wiki/code/app?p=hash_5fcaaa967e3dc672&f=4A4ED&o=4A7F6"
-              }
-            ]
-          },
-          {
-            "program": "Script for an untitled scene group “Hello?”",
-            "url": "https://leonidapedia.wiki/code/app?p=hash_f3a7d3e23a9d193e",
-            "functions": [
-              {
-                "name": "func_1ED3",
-                "url": "https://leonidapedia.wiki/code/app?p=hash_f3a7d3e23a9d193e&f=1ED3&o=1F5C"
-              },
-              {
-                "name": "func_A57F",
-                "url": "https://leonidapedia.wiki/code/app?p=hash_f3a7d3e23a9d193e&f=A57F&o=A69E"
-              },
-              {
-                "name": "func_A6FC",
-                "url": "https://leonidapedia.wiki/code/app?p=hash_f3a7d3e23a9d193e&f=A6FC&o=A82B"
-              },
-              {
-                "name": "func_A889",
-                "url": "https://leonidapedia.wiki/code/app?p=hash_f3a7d3e23a9d193e&f=A889&o=A8E5"
-              },
-              {
-                "name": "func_12FCC",
-                "url": "https://leonidapedia.wiki/code/app?p=hash_f3a7d3e23a9d193e&f=12FCC&o=1302A"
-              },
-              {
-                "name": "func_12FCC",
-                "url": "https://leonidapedia.wiki/code/app?p=hash_f3a7d3e23a9d193e&f=12FCC&o=130FF"
-              },
-              {
-                "name": "func_131BE",
-                "url": "https://leonidapedia.wiki/code/app?p=hash_f3a7d3e23a9d193e&f=131BE&o=1320F"
-              }
-            ]
-          },
-          {
             "program": "Haunted Warehouse",
             "url": "https://leonidapedia.wiki/code/app?p=hauntedwarehouse",
             "functions": [
@@ -1575,100 +718,7 @@
           {
             "program": "Script for an untitled scene group “The fuck, dude? You say you gonna help, now you t…”",
             "url": "https://leonidapedia.wiki/code/app?p=hash_ed267c02023ec7f9",
-            "functions": [
-              {
-                "name": "func_966",
-                "url": "https://leonidapedia.wiki/code/app?p=hash_ed267c02023ec7f9&f=966&o=A9A"
-              }
-            ]
-          },
-          {
-            "program": "Skunk Apeology 101",
-            "url": "https://leonidapedia.wiki/code/app?p=hash_831e516ee7b5d081",
-            "functions": [
-              {
-                "name": "func_4D32",
-                "url": "https://leonidapedia.wiki/code/app?p=hash_831e516ee7b5d081&f=4D32&o=5041"
-              },
-              {
-                "name": "func_4D32",
-                "url": "https://leonidapedia.wiki/code/app?p=hash_831e516ee7b5d081&f=4D32&o=53A4"
-              },
-              {
-                "name": "func_1D572",
-                "url": "https://leonidapedia.wiki/code/app?p=hash_831e516ee7b5d081&f=1D572&o=1DA50"
-              },
-              {
-                "name": "func_1E0B8",
-                "url": "https://leonidapedia.wiki/code/app?p=hash_831e516ee7b5d081&f=1E0B8&o=1E76B"
-              },
-              {
-                "name": "func_1FBF9",
-                "url": "https://leonidapedia.wiki/code/app?p=hash_831e516ee7b5d081&f=1FBF9&o=20202"
-              },
-              {
-                "name": "func_23968",
-                "url": "https://leonidapedia.wiki/code/app?p=hash_831e516ee7b5d081&f=23968&o=23FB1"
-              },
-              {
-                "name": "func_23968",
-                "url": "https://leonidapedia.wiki/code/app?p=hash_831e516ee7b5d081&f=23968&o=24160"
-              },
-              {
-                "name": "func_2425C",
-                "url": "https://leonidapedia.wiki/code/app?p=hash_831e516ee7b5d081&f=2425C&o=244A5"
-              },
-              {
-                "name": "func_2425C",
-                "url": "https://leonidapedia.wiki/code/app?p=hash_831e516ee7b5d081&f=2425C&o=24654"
-              },
-              {
-                "name": "func_392D7",
-                "url": "https://leonidapedia.wiki/code/app?p=hash_831e516ee7b5d081&f=392D7&o=39F42"
-              },
-              {
-                "name": "func_3CE9D",
-                "url": "https://leonidapedia.wiki/code/app?p=hash_831e516ee7b5d081&f=3CE9D&o=3D1BF"
-              },
-              {
-                "name": "func_3CE9D",
-                "url": "https://leonidapedia.wiki/code/app?p=hash_831e516ee7b5d081&f=3CE9D&o=3D349"
-              },
-              {
-                "name": "func_3CE9D",
-                "url": "https://leonidapedia.wiki/code/app?p=hash_831e516ee7b5d081&f=3CE9D&o=3D4BA"
-              }
-            ]
-          },
-          {
-            "program": "Swat Raid",
-            "url": "https://leonidapedia.wiki/code/app?p=swatraid",
-            "functions": [
-              {
-                "name": "func_22453",
-                "url": "https://leonidapedia.wiki/code/app?p=swatraid&f=22453&o=225B2"
-              }
-            ]
-          },
-          {
-            "program": "Freeway Challenge",
-            "url": "https://leonidapedia.wiki/code/app?p=freewaychallenge",
-            "functions": [
-              {
-                "name": "func_2D242",
-                "url": "https://leonidapedia.wiki/code/app?p=freewaychallenge&f=2D242&o=2D6B6"
-              }
-            ]
-          },
-          {
-            "program": "Crypto Nut",
-            "url": "https://leonidapedia.wiki/code/app?p=cryptonut",
-            "functions": [
-              {
-                "name": "func_1AE88",
-                "url": "https://leonidapedia.wiki/code/app?p=cryptonut&f=1AE88&o=1B215"
-              }
-            ]
+            "functions": []
           },
           {
             "program": "Gas Fill up",
@@ -1719,13 +769,75 @@
                 "url": "https://leonidapedia.wiki/code/app?p=hash_83dbe61e46c80942&f=9AB7&o=9C61"
               }
             ]
+          },
+          {
+            "program": "Drive by Player",
+            "url": "https://leonidapedia.wiki/code/app?p=drivebyplayer",
+            "functions": [
+              {
+                "name": "func_254B",
+                "url": "https://leonidapedia.wiki/code/app?p=drivebyplayer&f=254B&o=2687"
+              }
+            ]
+          },
+          {
+            "program": "Script for an untitled scene group “Hey, violence isn't very contempoceptual of you.”",
+            "url": "https://leonidapedia.wiki/code/app?p=hash_694161d7af34ef99",
+            "functions": [
+              {
+                "name": "func_F28F",
+                "url": "https://leonidapedia.wiki/code/app?p=hash_694161d7af34ef99&f=F28F&o=F398"
+              }
+            ]
+          },
+          {
+            "program": "Finalchapter Window Toss",
+            "url": "https://leonidapedia.wiki/code/app?p=finalchapterwindowtoss",
+            "functions": [
+              {
+                "name": "func_9261",
+                "url": "https://leonidapedia.wiki/code/app?p=finalchapterwindowtoss&f=9261&o=9397"
+              }
+            ]
+          },
+          {
+            "program": "Slam Dunk (script 2)",
+            "url": "https://leonidapedia.wiki/code/app?p=hash_38675991245db9ea",
+            "functions": [
+              {
+                "name": "func_6BC6",
+                "url": "https://leonidapedia.wiki/code/app?p=hash_38675991245db9ea&f=6BC6&o=6C2A"
+              },
+              {
+                "name": "func_6BC6",
+                "url": "https://leonidapedia.wiki/code/app?p=hash_38675991245db9ea&f=6BC6&o=6CA8"
+              },
+              {
+                "name": "func_189DA",
+                "url": "https://leonidapedia.wiki/code/app?p=hash_38675991245db9ea&f=189DA&o=18B6C"
+              },
+              {
+                "name": "func_189DA",
+                "url": "https://leonidapedia.wiki/code/app?p=hash_38675991245db9ea&f=189DA&o=18BEE"
+              }
+            ]
+          },
+          {
+            "program": "Stalked Hiker",
+            "url": "https://leonidapedia.wiki/code/app?p=stalkedhiker",
+            "functions": [
+              {
+                "name": "func_164F0",
+                "url": "https://leonidapedia.wiki/code/app?p=stalkedhiker&f=164F0&o=1666C"
+              }
+            ]
           }
         ],
         "set": [],
         "cleared": []
       },
-      "retrieved": true,
-      "title": "flowchapter4"
+      "programListComplete": false,
+      "retrieved": true
     },
     {
       "name": "FlowAirportHeistTrainingMontageComplete",
@@ -1737,6 +849,7 @@
         "set": 0,
         "cleared": 0
       },
+      "expectedPrograms": 8,
       "programs": {
         "tested": [
           {
@@ -1967,8 +1080,8 @@
         "set": [],
         "cleared": []
       },
-      "retrieved": true,
-      "title": "FlowAirportHeistTrainingMontageComplete"
+      "programListComplete": true,
+      "retrieved": true
     },
     {
       "name": "FlowBankHeistFinaleComplete",
@@ -1980,6 +1093,7 @@
         "set": 0,
         "cleared": 0
       },
+      "expectedPrograms": 3,
       "programs": {
         "tested": [
           {
@@ -2152,19 +1266,20 @@
         "set": [],
         "cleared": []
       },
-      "retrieved": true,
-      "title": "FlowBankHeistFinaleComplete"
+      "programListComplete": true,
+      "retrieved": true
     },
     {
-      "name": "FlowIntroAirBoatComplete",
-      "key": "0x5F86DCDF",
-      "url": "https://leonidapedia.wiki/code/app?flag=0x5F86DCDF",
+      "name": "flowchapter3",
+      "key": "0x35C1167E",
+      "url": "https://leonidapedia.wiki/code/app?flag=0x35C1167E",
       "meaning": "Auto summary (not reviewed): world: prop/model set changed at \\[-2695.1, -6052.4, 0.0\\] | checked by: Mission script: Slam Dunk",
       "counts": {
         "tested": 36,
         "set": 0,
         "cleared": 0
       },
+      "expectedPrograms": 46,
       "programs": {
         "tested": [
           {
@@ -2333,19 +1448,20 @@
         "set": [],
         "cleared": []
       },
-      "retrieved": true,
-      "title": "FlowIntroAirBoatComplete"
+      "programListComplete": false,
+      "retrieved": true
     },
     {
-      "name": "flowchapter1complete",
-      "key": "0xB09393B7",
-      "url": "https://leonidapedia.wiki/code/app?flag=0xB09393B7",
+      "name": "flowchapter5",
+      "key": "0x98175B29",
+      "url": "https://leonidapedia.wiki/code/app?flag=0x98175B29",
       "meaning": "Chapter 1 finished. Read by Game Modes and the shared story library; one Vice City placement at (-1321, 679) runs while chapter 1 is active or complete.",
       "counts": {
         "tested": 14,
         "set": 0,
         "cleared": 0
       },
+      "expectedPrograms": 47,
       "programs": {
         "tested": [
           {
@@ -2426,19 +1542,20 @@
         "set": [],
         "cleared": []
       },
-      "retrieved": true,
-      "title": "flowchapter1complete"
+      "programListComplete": false,
+      "retrieved": true
     },
     {
-      "name": "FlowRobberGetVehicleComplete",
-      "key": "0xA8D3757D",
-      "url": "https://leonidapedia.wiki/code/app?flag=0xA8D3757D",
+      "name": "flowchapter4",
+      "key": "0x47B03A5C",
+      "url": "https://leonidapedia.wiki/code/app?flag=0x47B03A5C",
       "meaning": "Auto summary (not reviewed): checked by: aftermathkeysstash",
       "counts": {
         "tested": 13,
         "set": 0,
         "cleared": 0
       },
+      "expectedPrograms": 46,
       "programs": {
         "tested": [
           {
@@ -2509,19 +1626,20 @@
         "set": [],
         "cleared": []
       },
-      "retrieved": true,
-      "title": "FlowRobberGetVehicleComplete"
+      "programListComplete": false,
+      "retrieved": true
     },
     {
-      "name": "FlowBillionairePreGnAntComplete",
-      "key": "0x7638BFCB",
-      "url": "https://leonidapedia.wiki/code/app?flag=0x7638BFCB",
+      "name": "FlowAirportHeistTrainingMontageComplete",
+      "key": "0x92F23978",
+      "url": "https://leonidapedia.wiki/code/app?flag=0x92F23978",
       "meaning": "Auto summary (not reviewed): checked by: coastguardsnifferdog",
       "counts": {
         "tested": 12,
         "set": 0,
         "cleared": 0
       },
+      "expectedPrograms": 8,
       "programs": {
         "tested": [
           {
@@ -2582,19 +1700,20 @@
         "set": [],
         "cleared": []
       },
-      "retrieved": true,
-      "title": "FlowBillionairePreGnAntComplete"
+      "programListComplete": false,
+      "retrieved": true
     },
     {
-      "name": "FlowModShopTutorialCompleted",
-      "key": "0x2E8E0A97",
-      "url": "https://leonidapedia.wiki/code/app?flag=0x2E8E0A97",
+      "name": "FlowBankHeistFinaleComplete",
+      "key": "0xBD58C8D0",
+      "url": "https://leonidapedia.wiki/code/app?flag=0xBD58C8D0",
       "meaning": null,
       "counts": {
         "tested": 10,
         "set": 0,
         "cleared": 0
       },
+      "expectedPrograms": 3,
       "programs": {
         "tested": [
           {
@@ -2659,19 +1778,20 @@
         "set": [],
         "cleared": []
       },
-      "retrieved": true,
-      "title": "FlowModShopTutorialCompleted"
+      "programListComplete": true,
+      "retrieved": true
     },
     {
-      "name": "FlowRobberDeathAmbushComplete",
-      "key": "0xF200B035",
-      "url": "https://leonidapedia.wiki/code/app?flag=0xF200B035",
+      "name": "flowchapter3",
+      "key": "0x35C1167E",
+      "url": "https://leonidapedia.wiki/code/app?flag=0x35C1167E",
       "meaning": "Auto summary (not reviewed): world: map layers off: bighousestorageprotected.pso.meta at \\[-626.6, 722.8, 0.0\\] | checked by: robberkilldriver",
       "counts": {
         "tested": 9,
         "set": 0,
         "cleared": 0
       },
+      "expectedPrograms": 46,
       "programs": {
         "tested": [
           {
@@ -2726,19 +1846,20 @@
         "set": [],
         "cleared": []
       },
-      "retrieved": true,
-      "title": "FlowRobberDeathAmbushComplete"
+      "programListComplete": false,
+      "retrieved": true
     },
     {
-      "name": "FlowClubTowerBlockComplete",
-      "key": "0xF435C853",
-      "url": "https://leonidapedia.wiki/code/app?flag=0xF435C853",
+      "name": "flowchapter5",
+      "key": "0x98175B29",
+      "url": "https://leonidapedia.wiki/code/app?flag=0x98175B29",
       "meaning": "Auto summary (not reviewed): world: map layers on: bighousestorageprotected.pso.meta at \\[-626.6, 722.8, 0.0\\] | checked by: compoundsan4santowerblock, Mission script: Gear Up, Script for an untitled scene group “Hey, get a camera on these bitches!”, copscatter, dealercontact",
       "counts": {
         "tested": 8,
         "set": 0,
         "cleared": 0
       },
+      "expectedPrograms": 47,
       "programs": {
         "tested": [
           {
@@ -2813,19 +1934,20 @@
         "set": [],
         "cleared": []
       },
-      "retrieved": true,
-      "title": "FlowClubTowerBlockComplete"
+      "programListComplete": false,
+      "retrieved": true
     },
     {
-      "name": "ambientconveniencestoregatorseen",
-      "key": "0x4E5F9D9E",
-      "url": "https://leonidapedia.wiki/code/app?flag=0x4E5F9D9E",
+      "name": "flowchapter4",
+      "key": "0x47B03A5C",
+      "url": "https://leonidapedia.wiki/code/app?flag=0x47B03A5C",
       "meaning": "Auto summary (not reviewed): checked by: conveniencestoregator",
       "counts": {
         "tested": 6,
         "set": 0,
         "cleared": 0
       },
+      "expectedPrograms": 46,
       "programs": {
         "tested": [
           {
@@ -2862,19 +1984,20 @@
         "set": [],
         "cleared": []
       },
-      "retrieved": true,
-      "title": "ambientconveniencestoregatorseen"
+      "programListComplete": false,
+      "retrieved": true
     },
     {
-      "name": "FlowBillionairePickUpComplete",
-      "key": "0xF09324E6",
-      "url": "https://leonidapedia.wiki/code/app?flag=0xF09324E6",
+      "name": "FlowAirportHeistTrainingMontageComplete",
+      "key": "0x92F23978",
+      "url": "https://leonidapedia.wiki/code/app?flag=0x92F23978",
       "meaning": null,
       "counts": {
         "tested": 6,
         "set": 0,
         "cleared": 0
       },
+      "expectedPrograms": 8,
       "programs": {
         "tested": [
           {
@@ -2929,19 +2052,20 @@
         "set": [],
         "cleared": []
       },
-      "retrieved": true,
-      "title": "FlowBillionairePickUpComplete"
+      "programListComplete": false,
+      "retrieved": true
     },
     {
-      "name": "FlowAirportHeistArmouredTruckComplete",
-      "key": "0xF2CDCAB5",
-      "url": "https://leonidapedia.wiki/code/app?flag=0xF2CDCAB5",
+      "name": "FlowBankHeistFinaleComplete",
+      "key": "0xBD58C8D0",
+      "url": "https://leonidapedia.wiki/code/app?flag=0xBD58C8D0",
       "meaning": "Auto summary (not reviewed): checked by: switchscenes, Script for an untitled scene group “Come on! Get that shit. Get that shit.”",
       "counts": {
         "tested": 6,
         "set": 0,
         "cleared": 0
       },
+      "expectedPrograms": 3,
       "programs": {
         "tested": [
           {
@@ -2990,19 +2114,20 @@
         "set": [],
         "cleared": []
       },
-      "retrieved": true,
-      "title": "FlowAirportHeistArmouredTruckComplete"
+      "programListComplete": true,
+      "retrieved": true
     },
     {
-      "name": "FlowRobberGetawayDriverComplete",
-      "key": "0x822B884A",
-      "url": "https://leonidapedia.wiki/code/app?flag=0x822B884A",
+      "name": "flowchapter3",
+      "key": "0x35C1167E",
+      "url": "https://leonidapedia.wiki/code/app?flag=0x35C1167E",
       "meaning": "Auto summary (not reviewed): checked by: showroomcontact, psychic",
       "counts": {
         "tested": 4,
         "set": 0,
         "cleared": 0
       },
+      "expectedPrograms": 46,
       "programs": {
         "tested": [
           {
@@ -3049,19 +2174,20 @@
         "set": [],
         "cleared": []
       },
-      "retrieved": true,
-      "title": "FlowRobberGetawayDriverComplete"
+      "programListComplete": false,
+      "retrieved": true
     },
     {
-      "name": "FlowSafehouseKeys",
-      "key": "0xB580BE59",
-      "url": "https://leonidapedia.wiki/code/app?flag=0xB580BE59",
+      "name": "flowchapter5",
+      "key": "0x98175B29",
+      "url": "https://leonidapedia.wiki/code/app?flag=0x98175B29",
       "meaning": "## Where it is cleared 1\n\n- [Discharge Time](https://leonidapedia.wiki/code/app?p=hash_9d35585acc87eb83): [`func_3CA69`](https://leonidapedia.wiki/code/app?p=hash_9d35585acc87eb83&f=3CA69&o=3CD21)",
       "counts": {
         "tested": 3,
         "set": 0,
         "cleared": 1
       },
+      "expectedPrograms": 47,
       "programs": {
         "tested": [
           {
@@ -3097,19 +2223,20 @@
           }
         ]
       },
-      "retrieved": true,
-      "title": "FlowSafehouseKeys"
+      "programListComplete": false,
+      "retrieved": true
     },
     {
-      "name": "FlowSafehousePenthouse",
-      "key": "0x00E20442",
-      "url": "https://leonidapedia.wiki/code/app?flag=0x00E20442",
+      "name": "flowchapter4",
+      "key": "0x47B03A5C",
+      "url": "https://leonidapedia.wiki/code/app?flag=0x47B03A5C",
       "meaning": null,
       "counts": {
         "tested": 3,
         "set": 0,
         "cleared": 0
       },
+      "expectedPrograms": 46,
       "programs": {
         "tested": [
           {
@@ -3134,19 +2261,20 @@
         "set": [],
         "cleared": []
       },
-      "retrieved": true,
-      "title": "FlowSafehousePenthouse"
+      "programListComplete": false,
+      "retrieved": true
     },
     {
-      "name": "FlowSafehouseHotel",
-      "key": "0x0A60B3B1",
-      "url": "https://leonidapedia.wiki/code/app?flag=0x0A60B3B1",
+      "name": "FlowAirportHeistTrainingMontageComplete",
+      "key": "0x92F23978",
+      "url": "https://leonidapedia.wiki/code/app?flag=0x92F23978",
       "meaning": "Auto summary (not reviewed): world: spawns/peds changed at \\[1900.5, 1586.3, 0.0\\]; spawns/peds changed at \\[1900.5, 1586.3, 0.0\\]",
       "counts": {
         "tested": 3,
         "set": 0,
         "cleared": 0
       },
+      "expectedPrograms": 8,
       "programs": {
         "tested": [
           {
@@ -3171,19 +2299,20 @@
         "set": [],
         "cleared": []
       },
-      "retrieved": true,
-      "title": "FlowSafehouseHotel"
+      "programListComplete": false,
+      "retrieved": true
     },
     {
-      "name": "ExconCirclesOfHellHouseUnlocked",
-      "key": "0x1171A8C1",
-      "url": "https://leonidapedia.wiki/code/app?flag=0x1171A8C1",
+      "name": "FlowBankHeistFinaleComplete",
+      "key": "0xBD58C8D0",
+      "url": "https://leonidapedia.wiki/code/app?flag=0xBD58C8D0",
       "meaning": "Auto summary (not reviewed): checked by: compoundkoltstashhouse",
       "counts": {
         "tested": 2,
         "set": 0,
         "cleared": 1
       },
+      "expectedPrograms": 3,
       "programs": {
         "tested": [
           {
@@ -3215,19 +2344,20 @@
           }
         ]
       },
-      "retrieved": true,
-      "title": "ExconCirclesOfHellHouseUnlocked"
+      "programListComplete": false,
+      "retrieved": true
     },
     {
-      "name": "FlowClubDealComplete",
-      "key": "0xAD3E3F7C",
-      "url": "https://leonidapedia.wiki/code/app?flag=0xAD3E3F7C",
+      "name": "flowchapter3",
+      "key": "0x35C1167E",
+      "url": "https://leonidapedia.wiki/code/app?flag=0x35C1167E",
       "meaning": null,
       "counts": {
         "tested": 3,
         "set": 0,
         "cleared": 0
       },
+      "expectedPrograms": 46,
       "programs": {
         "tested": [
           {
@@ -3258,19 +2388,20 @@
         "set": [],
         "cleared": []
       },
-      "retrieved": true,
-      "title": "FlowClubDealComplete"
+      "programListComplete": false,
+      "retrieved": true
     },
     {
-      "name": "FlowSafehouseMotel",
-      "key": "0xF5ED0A5F",
-      "url": "https://leonidapedia.wiki/code/app?flag=0xF5ED0A5F",
+      "name": "flowchapter5",
+      "key": "0x98175B29",
+      "url": "https://leonidapedia.wiki/code/app?flag=0x98175B29",
       "meaning": "Auto summary (not reviewed): world: state change (contents not decoded) at \\[-5259.6, 3557.2, 83.5\\]",
       "counts": {
         "tested": 3,
         "set": 0,
         "cleared": 0
       },
+      "expectedPrograms": 47,
       "programs": {
         "tested": [
           {
@@ -3295,19 +2426,20 @@
         "set": [],
         "cleared": []
       },
-      "retrieved": true,
-      "title": "FlowSafehouseMotel"
+      "programListComplete": false,
+      "retrieved": true
     },
     {
-      "name": "FlowRobberGetawayDriverPrepCompleted",
-      "key": "0x12BA2163",
-      "url": "https://leonidapedia.wiki/code/app?flag=0x12BA2163",
+      "name": "flowchapter4",
+      "key": "0x47B03A5C",
+      "url": "https://leonidapedia.wiki/code/app?flag=0x47B03A5C",
       "meaning": null,
       "counts": {
         "tested": 2,
         "set": 0,
         "cleared": 0
       },
+      "expectedPrograms": 46,
       "programs": {
         "tested": [
           {
@@ -3328,19 +2460,20 @@
         "set": [],
         "cleared": []
       },
-      "retrieved": true,
-      "title": "FlowRobberGetawayDriverPrepCompleted"
+      "programListComplete": false,
+      "retrieved": true
     },
     {
-      "name": "FlowCubanIntroComplete",
-      "key": "0x2009CAF1",
-      "url": "https://leonidapedia.wiki/code/app?flag=0x2009CAF1",
+      "name": "FlowAirportHeistTrainingMontageComplete",
+      "key": "0x92F23978",
+      "url": "https://leonidapedia.wiki/code/app?flag=0x92F23978",
       "meaning": "Auto summary (not reviewed): world: spawns/peds changed at \\[-1215.6, 84.2, 1.2\\] | checked by: compoundpttyabandonedcommunitycenter",
       "counts": {
         "tested": 2,
         "set": 0,
         "cleared": 0
       },
+      "expectedPrograms": 8,
       "programs": {
         "tested": [
           {
@@ -3367,19 +2500,20 @@
         "set": [],
         "cleared": []
       },
-      "retrieved": true,
-      "title": "FlowCubanIntroComplete"
+      "programListComplete": false,
+      "retrieved": true
     },
     {
-      "name": "ambientpolicechopperhuntseen",
-      "key": "0x289F15B1",
-      "url": "https://leonidapedia.wiki/code/app?flag=0x289F15B1",
+      "name": "FlowBankHeistFinaleComplete",
+      "key": "0xBD58C8D0",
+      "url": "https://leonidapedia.wiki/code/app?flag=0xBD58C8D0",
       "meaning": "Auto summary (not reviewed): checked by: policechopperhunt, Shared mission script (Protective Custody, Missing Person, By Invitation Only)",
       "counts": {
         "tested": 2,
         "set": 0,
         "cleared": 0
       },
+      "expectedPrograms": 3,
       "programs": {
         "tested": [
           {
@@ -3406,19 +2540,20 @@
         "set": [],
         "cleared": []
       },
-      "retrieved": true,
-      "title": "ambientpolicechopperhuntseen"
+      "programListComplete": false,
+      "retrieved": true
     },
     {
-      "name": "FlowBillionaireMotelShootoutCompleted",
-      "key": "0x4AB0CC3B",
-      "url": "https://leonidapedia.wiki/code/app?flag=0x4AB0CC3B",
+      "name": "flowchapter3",
+      "key": "0x35C1167E",
+      "url": "https://leonidapedia.wiki/code/app?flag=0x35C1167E",
       "meaning": "Billionaire motel shootout done: the Port Gellhorn motel safehouse switches to its aftermath set-up (layers motel\\_aftermath, motel\\_ch2\\_pedresponse, motelrestrictions, motelsafehouse\\_disruptzone).",
       "counts": {
         "tested": 2,
         "set": 0,
         "cleared": 0
       },
+      "expectedPrograms": 46,
       "programs": {
         "tested": [
           {
@@ -3439,19 +2574,20 @@
         "set": [],
         "cleared": []
       },
-      "retrieved": true,
-      "title": "FlowBillionaireMotelShootoutCompleted"
+      "programListComplete": false,
+      "retrieved": true
     },
     {
-      "name": "FlowUfoSeekerHomeConversation",
-      "key": "0x5B393EDC",
-      "url": "https://leonidapedia.wiki/code/app?flag=0x5B393EDC",
+      "name": "flowchapter5",
+      "key": "0x98175B29",
+      "url": "https://leonidapedia.wiki/code/app?flag=0x98175B29",
       "meaning": "Auto summary (not reviewed): checked by: ufoseekerhome",
       "counts": {
         "tested": 2,
         "set": 0,
         "cleared": 0
       },
+      "expectedPrograms": 47,
       "programs": {
         "tested": [
           {
@@ -3472,19 +2608,20 @@
         "set": [],
         "cleared": []
       },
-      "retrieved": true,
-      "title": "FlowUfoSeekerHomeConversation"
+      "programListComplete": false,
+      "retrieved": true
     },
     {
-      "name": "ExconBillboardsPuzzleCompleted",
-      "key": "0x5D8AE308",
-      "url": "https://leonidapedia.wiki/code/app?flag=0x5D8AE308",
+      "name": "flowchapter4",
+      "key": "0x47B03A5C",
+      "url": "https://leonidapedia.wiki/code/app?flag=0x47B03A5C",
       "meaning": null,
       "counts": {
         "tested": 2,
         "set": 0,
         "cleared": 0
       },
+      "expectedPrograms": 46,
       "programs": {
         "tested": [
           {
@@ -3505,19 +2642,20 @@
         "set": [],
         "cleared": []
       },
-      "retrieved": true,
-      "title": "ExconBillboardsPuzzleCompleted"
+      "programListComplete": false,
+      "retrieved": true
     },
     {
-      "name": "FlowMlmWarehouseComplete",
-      "key": "0x62EA4A5A",
-      "url": "https://leonidapedia.wiki/code/app?flag=0x62EA4A5A",
+      "name": "FlowAirportHeistTrainingMontageComplete",
+      "key": "0x92F23978",
+      "url": "https://leonidapedia.wiki/code/app?flag=0x92F23978",
       "meaning": "Auto summary (not reviewed): checked by: showroomcontact, Shared mission script (Protective Custody, Missing Person, By Invitation Only)",
       "counts": {
         "tested": 2,
         "set": 0,
         "cleared": 0
       },
+      "expectedPrograms": 8,
       "programs": {
         "tested": [
           {
@@ -3544,19 +2682,20 @@
         "set": [],
         "cleared": []
       },
-      "retrieved": true,
-      "title": "FlowMlmWarehouseComplete"
+      "programListComplete": false,
+      "retrieved": true
     },
     {
-      "name": "FlowStuntPromoterLaunchPartyComplete",
-      "key": "0x6ABE9895",
-      "url": "https://leonidapedia.wiki/code/app?flag=0x6ABE9895",
+      "name": "FlowBankHeistFinaleComplete",
+      "key": "0xBD58C8D0",
+      "url": "https://leonidapedia.wiki/code/app?flag=0xBD58C8D0",
       "meaning": "Auto summary (not reviewed): checked by: Shared mission script (Protective Custody, Missing Person, By Invitation Only), psychic",
       "counts": {
         "tested": 2,
         "set": 0,
         "cleared": 0
       },
+      "expectedPrograms": 3,
       "programs": {
         "tested": [
           {
@@ -3583,19 +2722,20 @@
         "set": [],
         "cleared": []
       },
-      "retrieved": true,
-      "title": "FlowStuntPromoterLaunchPartyComplete"
+      "programListComplete": false,
+      "retrieved": true
     },
     {
-      "name": "FlowMotelCheckComplete",
-      "key": "0xA55312B1",
-      "url": "https://leonidapedia.wiki/code/app?flag=0xA55312B1",
+      "name": "flowchapter3",
+      "key": "0x35C1167E",
+      "url": "https://leonidapedia.wiki/code/app?flag=0x35C1167E",
       "meaning": null,
       "counts": {
         "tested": 2,
         "set": 0,
         "cleared": 0
       },
+      "expectedPrograms": 46,
       "programs": {
         "tested": [
           {
@@ -3616,19 +2756,20 @@
         "set": [],
         "cleared": []
       },
-      "retrieved": true,
-      "title": "FlowMotelCheckComplete"
+      "programListComplete": false,
+      "retrieved": true
     },
     {
-      "name": "FlowEcoGroupFinaleComplete",
-      "key": "0xAA95495F",
-      "url": "https://leonidapedia.wiki/code/app?flag=0xAA95495F",
+      "name": "flowchapter5",
+      "key": "0x98175B29",
+      "url": "https://leonidapedia.wiki/code/app?flag=0x98175B29",
       "meaning": "Auto summary (not reviewed): checked by: Shared mission script (Protective Custody, Missing Person, By Invitation Only), psychic",
       "counts": {
         "tested": 2,
         "set": 0,
         "cleared": 0
       },
+      "expectedPrograms": 47,
       "programs": {
         "tested": [
           {
@@ -3655,19 +2796,20 @@
         "set": [],
         "cleared": []
       },
-      "retrieved": true,
-      "title": "FlowEcoGroupFinaleComplete"
+      "programListComplete": false,
+      "retrieved": true
     },
     {
-      "name": "FlowAntiqueSearchComplete",
-      "key": "0xB20FEA48",
-      "url": "https://leonidapedia.wiki/code/app?flag=0xB20FEA48",
+      "name": "flowchapter4",
+      "key": "0x47B03A5C",
+      "url": "https://leonidapedia.wiki/code/app?flag=0x47B03A5C",
       "meaning": "Auto summary (not reviewed): world: spawns/peds changed at \\[-6809.1, 151.3, 18.2\\] | checked by: psychic",
       "counts": {
         "tested": 2,
         "set": 0,
         "cleared": 0
       },
+      "expectedPrograms": 46,
       "programs": {
         "tested": [
           {
@@ -3694,19 +2836,20 @@
         "set": [],
         "cleared": []
       },
-      "retrieved": true,
-      "title": "FlowAntiqueSearchComplete"
+      "programListComplete": false,
+      "retrieved": true
     },
     {
-      "name": "FlowMechanicIntroCompleted",
-      "key": "0xE1C9CA2E",
-      "url": "https://leonidapedia.wiki/code/app?flag=0xE1C9CA2E",
+      "name": "FlowAirportHeistTrainingMontageComplete",
+      "key": "0x92F23978",
+      "url": "https://leonidapedia.wiki/code/app?flag=0x92F23978",
       "meaning": "Auto summary (not reviewed): checked by: Unnamed script (107,570 instructions)",
       "counts": {
         "tested": 2,
         "set": 0,
         "cleared": 0
       },
+      "expectedPrograms": 8,
       "programs": {
         "tested": [
           {
@@ -3727,19 +2870,20 @@
         "set": [],
         "cleared": []
       },
-      "retrieved": true,
-      "title": "FlowMechanicIntroCompleted"
+      "programListComplete": false,
+      "retrieved": true
     },
     {
-      "name": "FlowDealerIntroComplete",
-      "key": "0x0406217F",
-      "url": "https://leonidapedia.wiki/code/app?flag=0x0406217F",
+      "name": "FlowBankHeistFinaleComplete",
+      "key": "0xBD58C8D0",
+      "url": "https://leonidapedia.wiki/code/app?flag=0xBD58C8D0",
       "meaning": null,
       "counts": {
         "tested": 1,
         "set": 0,
         "cleared": 0
       },
+      "expectedPrograms": 3,
       "programs": {
         "tested": [
           {
@@ -3756,19 +2900,20 @@
         "set": [],
         "cleared": []
       },
-      "retrieved": true,
-      "title": "FlowDealerIntroComplete"
+      "programListComplete": false,
+      "retrieved": true
     },
     {
-      "name": "FlowAntiqueIntroComplete",
-      "key": "0x1AE45D93",
-      "url": "https://leonidapedia.wiki/code/app?flag=0x1AE45D93",
+      "name": "flowchapter3",
+      "key": "0x35C1167E",
+      "url": "https://leonidapedia.wiki/code/app?flag=0x35C1167E",
       "meaning": "Auto summary (not reviewed): checked by: psychic",
       "counts": {
         "tested": 1,
         "set": 0,
         "cleared": 0
       },
+      "expectedPrograms": 46,
       "programs": {
         "tested": [
           {
@@ -3785,19 +2930,20 @@
         "set": [],
         "cleared": []
       },
-      "retrieved": true,
-      "title": "FlowAntiqueIntroComplete"
+      "programListComplete": false,
+      "retrieved": true
     },
     {
-      "name": "FlowRobberBoatChaseComplete",
-      "key": "0x2B367DF3",
-      "url": "https://leonidapedia.wiki/code/app?flag=0x2B367DF3",
+      "name": "flowchapter5",
+      "key": "0x98175B29",
+      "url": "https://leonidapedia.wiki/code/app?flag=0x98175B29",
       "meaning": "Auto summary (not reviewed): checked by: switchscenes",
       "counts": {
         "tested": 1,
         "set": 0,
         "cleared": 0
       },
+      "expectedPrograms": 47,
       "programs": {
         "tested": [
           {
@@ -3814,19 +2960,20 @@
         "set": [],
         "cleared": []
       },
-      "retrieved": true,
-      "title": "FlowRobberBoatChaseComplete"
+      "programListComplete": false,
+      "retrieved": true
     },
     {
-      "name": "FlowAntiqueChaseComplete",
-      "key": "0x2CE32795",
-      "url": "https://leonidapedia.wiki/code/app?flag=0x2CE32795",
+      "name": "flowchapter4",
+      "key": "0x47B03A5C",
+      "url": "https://leonidapedia.wiki/code/app?flag=0x47B03A5C",
       "meaning": null,
       "counts": {
         "tested": 1,
         "set": 0,
         "cleared": 0
       },
+      "expectedPrograms": 46,
       "programs": {
         "tested": [
           {
@@ -3843,19 +2990,20 @@
         "set": [],
         "cleared": []
       },
-      "retrieved": true,
-      "title": "FlowAntiqueChaseComplete"
+      "programListComplete": false,
+      "retrieved": true
     },
     {
-      "name": "FlowRobberBankJobStart",
-      "key": "0x2F963833",
-      "url": "https://leonidapedia.wiki/code/app?flag=0x2F963833",
+      "name": "FlowAirportHeistTrainingMontageComplete",
+      "key": "0x92F23978",
+      "url": "https://leonidapedia.wiki/code/app?flag=0x92F23978",
       "meaning": null,
       "counts": {
         "tested": 1,
         "set": 0,
         "cleared": 0
       },
+      "expectedPrograms": 8,
       "programs": {
         "tested": [
           {
@@ -3872,19 +3020,20 @@
         "set": [],
         "cleared": []
       },
-      "retrieved": true,
-      "title": "FlowRobberBankJobStart"
+      "programListComplete": false,
+      "retrieved": true
     },
     {
-      "name": "FlowBankHeistSetupComplete",
-      "key": "0x3D382B4F",
-      "url": "https://leonidapedia.wiki/code/app?flag=0x3D382B4F",
+      "name": "FlowBankHeistFinaleComplete",
+      "key": "0xBD58C8D0",
+      "url": "https://leonidapedia.wiki/code/app?flag=0xBD58C8D0",
       "meaning": null,
       "counts": {
         "tested": 1,
         "set": 0,
         "cleared": 0
       },
+      "expectedPrograms": 3,
       "programs": {
         "tested": [
           {
@@ -3901,19 +3050,20 @@
         "set": [],
         "cleared": []
       },
-      "retrieved": true,
-      "title": "FlowBankHeistSetupComplete"
+      "programListComplete": false,
+      "retrieved": true
     },
     {
-      "name": "FlowMotelMudClubCompleted",
-      "key": "0x412D4A54",
-      "url": "https://leonidapedia.wiki/code/app?flag=0x412D4A54",
+      "name": "flowchapter3",
+      "key": "0x35C1167E",
+      "url": "https://leonidapedia.wiki/code/app?flag=0x35C1167E",
       "meaning": "Auto summary (not reviewed): world: prop/model set changed at \\[-4774.4, 4437.6, 13.7\\]",
       "counts": {
         "tested": 1,
         "set": 0,
         "cleared": 0
       },
+      "expectedPrograms": 46,
       "programs": {
         "tested": [
           {
@@ -3930,19 +3080,20 @@
         "set": [],
         "cleared": []
       },
-      "retrieved": true,
-      "title": "FlowMotelMudClubCompleted"
+      "programListComplete": false,
+      "retrieved": true
     },
     {
-      "name": "FlowMotelAmbulanceComplete",
-      "key": "0x4955D40C",
-      "url": "https://leonidapedia.wiki/code/app?flag=0x4955D40C",
+      "name": "flowchapter5",
+      "key": "0x98175B29",
+      "url": "https://leonidapedia.wiki/code/app?flag=0x98175B29",
       "meaning": "Ambulance Chaser finished: the barn north-west of Port Gellhorn (about -5055, 3656) gets its aftermath dressing (layers motel\\_ambulance\\_barn\\_aftermath and a speed zone).",
       "counts": {
         "tested": 1,
         "set": 0,
         "cleared": 0
       },
+      "expectedPrograms": 47,
       "programs": {
         "tested": [
           {
@@ -3959,19 +3110,20 @@
         "set": [],
         "cleared": []
       },
-      "retrieved": true,
-      "title": "FlowMotelAmbulanceComplete"
+      "programListComplete": false,
+      "retrieved": true
     },
     {
-      "name": "flowgotosleepactive",
-      "key": "0x7F1A6608",
-      "url": "https://leonidapedia.wiki/code/app?flag=0x7F1A6608",
+      "name": "flowchapter4",
+      "key": "0x47B03A5C",
+      "url": "https://leonidapedia.wiki/code/app?flag=0x47B03A5C",
       "meaning": null,
       "counts": {
         "tested": 1,
         "set": 0,
         "cleared": 0
       },
+      "expectedPrograms": 46,
       "programs": {
         "tested": [
           {
@@ -3988,19 +3140,20 @@
         "set": [],
         "cleared": []
       },
-      "retrieved": true,
-      "title": "flowgotosleepactive"
+      "programListComplete": false,
+      "retrieved": true
     },
     {
-      "name": "FlowAirportHeistDroneComplete",
-      "key": "0x80880698",
-      "url": "https://leonidapedia.wiki/code/app?flag=0x80880698",
+      "name": "FlowAirportHeistTrainingMontageComplete",
+      "key": "0x92F23978",
+      "url": "https://leonidapedia.wiki/code/app?flag=0x92F23978",
       "meaning": null,
       "counts": {
         "tested": 1,
         "set": 0,
         "cleared": 0
       },
+      "expectedPrograms": 8,
       "programs": {
         "tested": [
           {
@@ -4017,19 +3170,20 @@
         "set": [],
         "cleared": []
       },
-      "retrieved": true,
-      "title": "FlowAirportHeistDroneComplete"
+      "programListComplete": false,
+      "retrieved": true
     },
     {
-      "name": "FlowBrianCleAnUpComplete",
-      "key": "0x8C5F9FC8",
-      "url": "https://leonidapedia.wiki/code/app?flag=0x8C5F9FC8",
+      "name": "FlowBankHeistFinaleComplete",
+      "key": "0xBD58C8D0",
+      "url": "https://leonidapedia.wiki/code/app?flag=0xBD58C8D0",
       "meaning": "Auto summary (not reviewed): checked by: Mission script: Hidden Charges",
       "counts": {
         "tested": 1,
         "set": 0,
         "cleared": 0
       },
+      "expectedPrograms": 3,
       "programs": {
         "tested": [
           {
@@ -4046,19 +3200,20 @@
         "set": [],
         "cleared": []
       },
-      "retrieved": true,
-      "title": "FlowBrianCleAnUpComplete"
+      "programListComplete": false,
+      "retrieved": true
     },
     {
-      "name": "FlowPartnerJewelryComplete",
-      "key": "0x93F15254",
-      "url": "https://leonidapedia.wiki/code/app?flag=0x93F15254",
+      "name": "flowchapter3",
+      "key": "0x35C1167E",
+      "url": "https://leonidapedia.wiki/code/app?flag=0x35C1167E",
       "meaning": null,
       "counts": {
         "tested": 1,
         "set": 0,
         "cleared": 0
       },
+      "expectedPrograms": 46,
       "programs": {
         "tested": [
           {
@@ -4075,19 +3230,20 @@
         "set": [],
         "cleared": []
       },
-      "retrieved": true,
-      "title": "FlowPartnerJewelryComplete"
+      "programListComplete": false,
+      "retrieved": true
     },
     {
-      "name": "FlowClubLaunchPartyComplete",
-      "key": "0xBB3263C7",
-      "url": "https://leonidapedia.wiki/code/app?flag=0xBB3263C7",
+      "name": "flowchapter5",
+      "key": "0x98175B29",
+      "url": "https://leonidapedia.wiki/code/app?flag=0x98175B29",
       "meaning": null,
       "counts": {
         "tested": 1,
         "set": 0,
         "cleared": 0
       },
+      "expectedPrograms": 47,
       "programs": {
         "tested": [
           {
@@ -4104,19 +3260,20 @@
         "set": [],
         "cleared": []
       },
-      "retrieved": true,
-      "title": "FlowClubLaunchPartyComplete"
+      "programListComplete": false,
+      "retrieved": true
     },
     {
-      "name": "FlowBillionaireMotelComplete",
-      "key": "0xBC300CE4",
-      "url": "https://leonidapedia.wiki/code/app?flag=0xBC300CE4",
+      "name": "flowchapter4",
+      "key": "0x47B03A5C",
+      "url": "https://leonidapedia.wiki/code/app?flag=0x47B03A5C",
       "meaning": "Auto summary (not reviewed): checked by: psychic",
       "counts": {
         "tested": 1,
         "set": 0,
         "cleared": 0
       },
+      "expectedPrograms": 46,
       "programs": {
         "tested": [
           {
@@ -4133,19 +3290,20 @@
         "set": [],
         "cleared": []
       },
-      "retrieved": true,
-      "title": "FlowBillionaireMotelComplete"
+      "programListComplete": false,
+      "retrieved": true
     },
     {
-      "name": "FlowAirportHeistScopeComplete",
-      "key": "0xDC0FD12C",
-      "url": "https://leonidapedia.wiki/code/app?flag=0xDC0FD12C",
+      "name": "FlowAirportHeistTrainingMontageComplete",
+      "key": "0x92F23978",
+      "url": "https://leonidapedia.wiki/code/app?flag=0x92F23978",
       "meaning": null,
       "counts": {
         "tested": 1,
         "set": 0,
         "cleared": 0
       },
+      "expectedPrograms": 8,
       "programs": {
         "tested": [
           {
@@ -4162,19 +3320,20 @@
         "set": [],
         "cleared": []
       },
-      "retrieved": true,
-      "title": "FlowAirportHeistScopeComplete"
+      "programListComplete": false,
+      "retrieved": true
     },
     {
-      "name": "FlowKentonTreasureHunterCompleted",
-      "key": "0xDC170B51",
-      "url": "https://leonidapedia.wiki/code/app?flag=0xDC170B51",
+      "name": "FlowBankHeistFinaleComplete",
+      "key": "0xBD58C8D0",
+      "url": "https://leonidapedia.wiki/code/app?flag=0xBD58C8D0",
       "meaning": "Auto summary (not reviewed): checked by: Shared mission script (Protective Custody, Missing Person, By Invitation Only)",
       "counts": {
         "tested": 1,
         "set": 0,
         "cleared": 0
       },
+      "expectedPrograms": 3,
       "programs": {
         "tested": [
           {
@@ -4191,19 +3350,20 @@
         "set": [],
         "cleared": []
       },
-      "retrieved": true,
-      "title": "FlowKentonTreasureHunterCompleted"
+      "programListComplete": false,
+      "retrieved": true
     },
     {
-      "name": "FlowDealerSyntheticsCookComplete",
-      "key": "0xF43A1FDB",
-      "url": "https://leonidapedia.wiki/code/app?flag=0xF43A1FDB",
+      "name": "flowchapter3",
+      "key": "0x35C1167E",
+      "url": "https://leonidapedia.wiki/code/app?flag=0x35C1167E",
       "meaning": "Auto summary (not reviewed): checked by: Shared mission script (Protective Custody, Missing Person, By Invitation Only)",
       "counts": {
         "tested": 1,
         "set": 0,
         "cleared": 0
       },
+      "expectedPrograms": 46,
       "programs": {
         "tested": [
           {
@@ -4220,19 +3380,20 @@
         "set": [],
         "cleared": []
       },
-      "retrieved": true,
-      "title": "FlowDealerSyntheticsCookComplete"
+      "programListComplete": false,
+      "retrieved": true
     },
     {
-      "name": "FlowAirportHeistDataHackComplete",
-      "key": "0xFD0B12AB",
-      "url": "https://leonidapedia.wiki/code/app?flag=0xFD0B12AB",
+      "name": "flowchapter5",
+      "key": "0x98175B29",
+      "url": "https://leonidapedia.wiki/code/app?flag=0x98175B29",
       "meaning": null,
       "counts": {
         "tested": 1,
         "set": 0,
         "cleared": 0
       },
+      "expectedPrograms": 47,
       "programs": {
         "tested": [
           {
@@ -4249,19 +3410,20 @@
         "set": [],
         "cleared": []
       },
-      "retrieved": true,
-      "title": "FlowAirportHeistDataHackComplete"
+      "programListComplete": false,
+      "retrieved": true
     },
     {
-      "name": "FlowCubanVaultRobberyCompleted",
-      "key": "0xFFA7A802",
-      "url": "https://leonidapedia.wiki/code/app?flag=0xFFA7A802",
+      "name": "flowchapter4",
+      "key": "0x47B03A5C",
+      "url": "https://leonidapedia.wiki/code/app?flag=0x47B03A5C",
       "meaning": null,
       "counts": {
         "tested": 1,
         "set": 0,
         "cleared": 0
       },
+      "expectedPrograms": 46,
       "programs": {
         "tested": [
           {
@@ -4278,8 +3440,8 @@
         "set": [],
         "cleared": []
       },
-      "retrieved": true,
-      "title": "FlowCubanVaultRobberyCompleted"
+      "programListComplete": false,
+      "retrieved": true
     }
   ]
 }
