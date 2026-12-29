@@ -48,3 +48,23 @@ This is real-world Florida imagery and is deliberately kept in a separate map pa
 `MAP_EVIDENCE_LOCATIONS` is the explicit coordinate registry. It is intentionally empty until a location is verified against game-map geometry. A textual place name or mission start location is not silently treated as an NPC spawn coordinate.
 
 NPC patrol paths and activity areas use `data/map-features.js`: ordered points for routes and polygons for zones, each with a source and evidence status. Future route records can add timestamps, action labels, mission state and prerequisite conditions. This is the intended analytical link between quest/dialogue conditions and NPC movement.
+
+
+## World clock, calendar and seasonal evidence
+
+The research panel is backed by `data/world-time-evidence.js`. It distinguishes:
+
+- **In-game UI:** phone home-screen clock and temperature; pause-map clock; Weather app hourly and two-day forecasts and sunset time.
+- **Reported time scale:** about 6 real seconds per in-game minute, 6 real minutes per in-game hour, and 2h24m per in-game day. This remains a community measurement to reproduce with a stopwatch.
+- **Weekday lead:** Rita's reported Tuesday-night cemetery line in Grayson. This is a player-reported reactive dialogue line, not proof of a functioning weekly schedule.
+- **Calendar UI:** Tenebrae Lux shows six October dates (11, 14, 20, 23, 27, 30) in its own puzzle. Do not equate this with the open-world date.
+- **Story date inference:** Lucia's reported 20 November 2000 birthday and her inferred age at story opening suggest a possible 23 November 2026 opening date (Monday). This is an inference from license/age reporting, not a displayed world-calendar value.
+- **Season inference:** sunset times reported across chapters can be compared with real Miami, but the mapping is ambiguous. Published community estimates disagree (roughly February–September versus November–April). Use temperature, sunset, daylight-saving shifts, storm frequency and narrative chronology together.
+
+No current in-world weekday or date is exposed as confirmed until a direct display or reproducible script-level finding is found.
+
+## Celestial evidence
+
+The constellation ledger is in `data/celestial-evidence.js`. It tracks the Dalton Island Virgo-like ceiling pattern, floor activation, changing light sequence, the Virgo Snapmatic horoscope/door interpretation, Mars/Aries/Demeter associations, and proposed projection of star points onto Leonida.
+
+These are separately classified as community observations or hypotheses. The map must not turn a visual resemblance into a confirmed astronomical trigger. Tests should log the exact in-game clock, weather, character, location, story state, light sequence and repeatability.
