@@ -161,13 +161,30 @@ These are condition-check counts, not counts of unique scripts or unique events.
 
 ### Clock usage across scripts
 
-The time-native table reports 31 time natives and 35,820 calls. Particularly relevant counts:
-- `GET_CLOCK_HOURS`: 508 calls in 106 programs; `GET_CLOCK_MINUTES`: 337 in 81 programs; `GET_CLOCK_SECONDS`: 192 in 35 programs.
-- `SET_CLOCK_TIME`: 159 calls in 43 programs; `PAUSE_CLOCK`: 185 calls in 54 programs.
+The time-native table reports **31 time natives and 35,820 calls**. Particularly relevant counts:
+- `GET_CLOCK_HOURS`: 508 calls in 106 programs; the full caller list is stored in [data/time-native-callers.json](./data/time-native-callers.json).
+- `GET_CLOCK_MINUTES`: 337 calls in 81 programs; `GET_CLOCK_SECONDS`: 192 in 35 programs.
+- `GET_CLOCK_DAY_OF_MONTH`, `GET_CLOCK_MONTH` and `GET_CLOCK_YEAR`: 160 calls each in 25 programs.
+- `GET_CLOCK_DAY_OF_WEEK`: 14 calls in five programs.
+- `SET_CLOCK_TIME`: 159 calls in 43 programs; `SET_CLOCK_DATE`: 8 in four programs; `PAUSE_CLOCK`: 185 in 54 programs.
 - `VI_GET_CLOCK_EPOCH_SECONDS`: 469 calls in 37 programs, used as an absolute clock for cooldowns.
-- `_GET_HOUR_AS_DAY_FRACTION`: 37 calls in 9 programs.
+- `GET_MILLISECONDS_PER_GAME_MINUTE`: 9 calls in six programs; `_SET_MILLISECONDS_PER_GAME_MINUTE`: four calls in four programs.
 
-This confirms that scripts actively read, pause, set and calculate against the clock. It also means the displayed world clock may stop or jump during scripted set pieces; tests of seasonal daylight must record whether the clock is running freely or being controlled by a mission.
+### The clock rate is not constant across every script context
+
+The engine-level CClock audit reports a 5,000 ms base duration per in-game minute, which implies 120 real minutes per full in-game day when that base rate is active. The script database reveals explicit overrides:
+- **Buck Me**, `func_9F86:135`: writes **6,000 ms/minute**, equivalent to 144 real minutes per full game day.
+- **Quit Your Job, Sell Your House**, `func_A3E3:34-36`: writes **2,000 ms/minute** when the current hour is before 12:00 and a mission-state guard passes, equivalent to 48 real minutes per game day. A later branch can pause the clock at/after 17:00.
+- **Arcade Game Survivor**, `func_32DB5:2`: writes a dynamic value `arg0->f_38 / 660`.
+- **Shared mission scene library**, `func_FD559:75`: writes a dynamic value `arg0->f_F0` when scene/state checks pass.
+
+This gives a code-grounded explanation for the community's 144-minute stopwatch reports: Buck Me explicitly selects 6,000 ms/minute. It is not safe to treat 5,000 ms as a universal rate. The exact restore/default behavior is not established for all four setter callers.
+
+Weather also has its own call graph: **18 weather natives and 394 calls**. `GET_RAIN_LEVEL` is used 72 times in 43 programs; `SET_WEATHER_TYPE` 89 times in 38; `_SET_WEATHER_TYPE_NOW` 48 times in two; and `_GET_CURRENT_SEASON` 12 times in seven.
+
+The full selected call graph and evidence are recorded in [data/time-weather-script-audit.json](./data/time-weather-script-audit.json). The native caller file marks partial top-100 lists explicitly; it must not be mistaken for the 12 MB native call-site export.
+
+This confirms that scripts actively read, pause, set and calculate against the clock. The displayed world clock may stop, jump or run at a different rate during scripted set pieces. Seasonal daylight tests must record whether the clock is free-running, paused or under a script-specific rate override.
 
 ### Code-grounded schedule and environment gates
 
