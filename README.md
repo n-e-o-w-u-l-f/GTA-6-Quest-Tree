@@ -13,6 +13,9 @@ The current Leonida / Vice City visual identity remains the design baseline: cus
 - Chapter filter, search, main / side filters, path focus and selected-quest detail panel.
 - Missable and major-transition warnings, character restrictions, source links and confidence labels.
 - Dynamic SVG layout generated from structured quest data in `data/quests.js`.
+- Dialogue / event index in `data/dialogue-index.js`: mission dialogue, ambient scenes, street encounters, source archive IDs, trigger timing, condition categories and evidence classes.
+- Detail panel links quests to known dialogue, start triggers, locations, waiting-time status and unresolved conditions without inventing unknown gates.
+- Source catalog links the 2.5 MB mission metadata export and 111 MB multilingual dialogue corpus; the repository stores a normalized metadata index and provenance, not a verbatim mirror of the full copyrighted dialogue.
 
 ## Important research distinction
 Published guides disagree on the story count: PC Gamer lists 91; GTA Series Videos labels its walkthrough 97 story missions; iGrandTheftAuto search indexing reports 96 story missions plus 22 required tasks. The site keeps the 91-node PC Gamer list as its current core baseline and separately retains additional walkthrough sections and task entries. This is not an official Rockstar count.
@@ -21,7 +24,7 @@ Published guides disagree on the story count: PC Gamer lists 91; GTA Series Vide
 Static site; serve the repository root with a local HTTP server so the ES modules load. Node.js 22+ is used for graph regression tests: `npm test` or `node --test`.
 
 ## Sources and evidence
-See [RESEARCH.md](RESEARCH.md) for the current source reconciliation, missable warnings, research leads and data semantics. Each quest node includes its guide source where available.
+See [RESEARCH.md](RESEARCH.md) for source reconciliation, the 91-vs-92 game-order discrepancy, missable warnings, dialogue indexing, trigger conditions and data semantics. Each quest node includes its guide source where available.
 
 ## GitHub Pages
 The repository includes a Pages Actions workflow. Configure **Settings → Pages → Build and deployment → Source: GitHub Actions** if automatic Pages enablement is unavailable. The `gh-pages` branch is also maintained as a static branch-source fallback.
