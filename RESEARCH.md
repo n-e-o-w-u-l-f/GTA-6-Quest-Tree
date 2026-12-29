@@ -63,7 +63,7 @@ The extracted objective sequence is:
 8. Escape Key Lento.
 9. Get Up.
 
-The source explicitly records mission failure if Andy dies or her car is destroyed. It lists Andy's Biker Jacket among the mission award items. It reports 272 lines / 265 recordings and two cutscenes; 205 lines are described separately as reactions, driving chatter and optional conversations. Those optional conversations must not be conflated with optional mission exits.
+The source explicitly records mission failure if Andy dies or her car is destroyed. It lists Andy's Biker Jacket among the mission award items. The overview reports 272 lines / 265 recordings and two cutscenes, while the technical block reports 308 subtitle slots / 333 recorded takes at `story000.rpf@0x3579A2010`. Preserve both counts as source-level discrepancies. A separate 205-line section is described as reactions, driving chatter and optional conversations. Those optional conversations must not be conflated with optional mission exits.
 
 **Correction to earlier research wording:** The currently published objective data does not show an optional objective to return Andy's call, nor does it confirm an Andy-vs-Brian-vs-boat choice. The previously entered Andy rescue branch is now described as the scripted objective sequence. Solo, water/boat and Brian's Marina aircraft exits remain player/guide leads only until the RPF control flow or a reproducible in-game save confirms them.
 
@@ -77,7 +77,7 @@ The mission page's summary gives 49 lines / 51 recordings, while its technical b
 
 ## Dialogue, random-event and condition index
 
-The site now maintains `data/dialogue-index.js`, a metadata-only index connecting source script codes to named missions, ambient conversations and street encounters. Each record can carry:
+The site now maintains `data/dialogue-index.js`, a metadata-only index connecting source script codes to named missions, ambient conversations, street encounters and research hypotheses. The source page reports 134,711 dialogue lines, 119,500 playable lines, 13 languages, 92 story missions and multiple world-scene categories (including 149 street encounters, 48 character interactions, 34 ambient scenes and 9 ambient conversations). Each record can carry:
 - mission/script code and source archive;
 - line-slot / recording counts and speakers;
 - mission predecessor, trigger type and known start location;
@@ -87,7 +87,7 @@ The site now maintains `data/dialogue-index.js`, a metadata-only index connectin
 
 Initial records cover `BIL_HOUSE`, `BIL_FINAL`, the ambient scene `SCV_MTLCRP`, the street encounter `IE_QQADV`, and three long-range hypotheses: Laser Room / Cal's glasses, Donnie's revolver and aviators, and the Lake Tallaloko / Dalton Island monument sequence. The latter remains `COMMUNITY_THEORY`; it is not presented as a verified game mechanic.
 
-The dialogue UI shows these records when a related quest is selected. Unknown waiting periods remain unknown; the site must not invent a delay merely because a conversation may appear later.
+The dialogue UI shows these records when a related quest is selected, exposes the original source record and provides direct links to the 2.5 MB mission metadata and 111 MB dialogue corpus. Unknown waiting periods remain unknown; the site must not invent a delay merely because a conversation may appear later.
 
 ## Source-data preservation policy
 
