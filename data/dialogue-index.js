@@ -1,0 +1,132 @@
+// Research index only: no verbatim dialogue corpus is stored here.
+// Dialogue text remains at its source; this file records IDs, mission mapping,
+// trigger metadata, conditions, and evidence status for the quest UI.
+export const conditionTypes = [
+ "story-flag","mission-complete","character","npc-state","dialogue-flag",
+ "inventory","equipment","location","time-of-day","calendar-date",
+ "weather","celestial","player-action","world-state","unknown"
+];
+
+export const sourceCatalog = [
+ {id:"leonidapedia-story-data",title:"Story: missions, chapters, characters and objectives",format:"JSONL + CSV ZIP",reportedSize:"2.5 MB",url:"https://leonidapedia.wiki/media/downloads/data/story-3939d3ea81.zip",landingPage:"https://leonidapedia.wiki/missions/",content:"Mission/chapter/character/objective metadata; use as an external source, not a verbatim copy.",build:"Xbox 1.0.2.1"},
+ {id:"leonidapedia-full-dialogue",title:"Whole dialogue script in 13 languages, with speakers",format:"JSONL + CSV ZIP",reportedSize:"111 MB",url:"https://leonidapedia.wiki/media/downloads/data/dialogue-13-languages.zip",landingPage:"https://leonidapedia.wiki/missions/",content:"Full game dialogue corpus. The Quest Tree stores a searchable metadata/index layer and source links, not a public mirror of the copyrighted dialogue text.",build:"Xbox 1.0.2.1",languages:13},
+ {id:"openvi-strings",title:"OpenVI-CE GTA6 StringsDatabase",format:"TXT + HASHES",url:"https://github.com/OpenVI-CE-Team/GTA6-StringsDatabase",content:"Third-party archive-name database. Respect its all-rights-reserved notice; do not mirror its files. Store references and independently verified identifiers only."},
+ {id:"runtime-hashes",title:"GTA VI runtime hashes",format:"TSV",url:"https://github.com/shyncf-source/gta6-runtime-hashes",content:"Hash-indexed text labels, NPC scenarios, places, POIs, items, vehicles and related catalogs.",build:"Xbox 1.0.2.1"},
+ {id:"gta6-decompile",title:"GTA VI matching decompilation",format:"C source",url:"https://github.com/q8j-dev/gta-6-decompile",content:"Decompiled Xbox executable functions; useful for control-flow and trigger research, subject to repository terms."}
+];
+
+export const dialogueEvidence = [
+ {
+  id:"bil-house-andy-objectives",kind:"mission-dialogue-and-objectives",
+  title:"Home Sweet Home — Andy rescue and mission sequence",
+  missionName:"Home Sweet Home",missionCode:"BIL_HOUSE",chapter:1,
+  relatedQuestNames:["Home Sweet Home","Discharge Time"],
+  sourceUrl:"https://www.leonidapedia.wiki/missions/home-sweet-home",
+  sourceArchive:"story000.rpf",sourceBuild:"Xbox 1.0.2.1",
+  lineCount:272,recordingCount:265,cutsceneCount:2,
+  speakers:["Lucia Caminos","Burim","Andy","Mandy","Bert","Cal Hampton"],
+  evidenceStatus:"FILE_EVIDENCE",
+  availability:{status:"mission-sequence",afterMission:"Tourist Trap",startLocation:"Shoeless Keys, Mariana County",trigger:"enter-mission-trigger-area",waitingTime:{status:"not-specified"},timeOfDay:{status:"not-specified"}},
+  conditions:[
+   {type:"mission-complete",status:"file-confirmed",value:"Tourist Trap"},
+   {type:"location",status:"file-confirmed",value:"Shoeless Keys mission trigger"},
+   {type:"mission-objective",status:"file-confirmed",value:"The extracted objective sequence includes Return home, Grab Jason's stash, Escape the house, Escape the area, Go to Andy, Get in Andy's car, Lose the cops, Escape Key Lento and Get Up."}
+  ],
+  summary:"The extracted objective sequence explicitly sends Lucia to Andy, requires entering Andy's car, and records mission-failure conditions if Andy dies or her car is destroyed. The mission page lists Andy's Biker Jacket among the award items. This evidence does not establish a selectable Andy-versus-Brian-versus-boat branch. The page separately reports 205 lines of reactions, driving chatter and optional conversations; those are not equivalent to optional escape missions.",
+  branchImpact:"route-not-established",
+  caveat:"Earlier graph wording that called Andy's pickup an optional rescue branch was too strong. The published objective sequence currently supports Andy as the scripted mission route. Alternative escape claims remain unverified pending RPF control-flow inspection."
+ },
+ {
+  id:"bil-final-southwind-dialogue",kind:"mission-dialogue",
+  title:"The End of the Road — Jason proposes the Southwind Dodo",
+  missionName:"The End of the Road",missionCode:"BIL_FINAL",chapter:5,
+  relatedQuestNames:["The End of the Road","Protective Custody"],
+  sourceUrl:"https://www.leonidapedia.wiki/missions/the-end-of-the-road-bil-final",
+  sourceArchive:"story000.rpf",sourceBuild:"Xbox 1.0.2.1",
+  lineCount:49,recordingCount:51,subtitleSlots:50,technicalRecordedTakes:56,
+  speakers:["Jason Duval","Lucia Caminos"],
+  evidenceStatus:"FILE_EVIDENCE",
+  availability:{status:"mission-sequence",afterMission:"Protective Custody",startLocation:"Tequesta Retreat, Vice-Dale County",trigger:"enter-mission-trigger-area",waitingTime:{status:"not-specified"},timeOfDay:{status:"not-specified"}},
+  conditions:[
+   {type:"mission-complete",status:"file-confirmed",value:"Protective Custody"},
+   {type:"location",status:"file-confirmed",value:"Tequesta Retreat mission trigger"},
+   {type:"dialogue-flag",status:"unknown",value:"No separate unlock flag or deliberate waiting period is documented by the mission page."}
+  ],
+  summary:"Jason mentions Brian's Dodo and Southwind as a possible escape. Lucia declines; Jason then states they will go to Cal and use his boat. The mission's objectives continue with driving to Cal's house and going to Fleming Key. This is a dialogue proposal, not evidence of a selectable aircraft route.",
+  branchImpact:"none-confirmed",
+  caveat:"The source page's overview says 49 lines / 51 recordings, while its technical block reports 50 subtitle slots / 56 takes. Keep both source figures rather than silently reconciling them."
+ },
+ {
+  id:"bil-final-cal-boat-dialogue",kind:"mission-dialogue-and-objectives",
+  title:"The End of the Road — Cal's boat is the selected plan",
+  missionName:"The End of the Road",missionCode:"BIL_FINAL",chapter:5,
+  relatedQuestNames:["The End of the Road","Protective Custody"],
+  sourceUrl:"https://www.leonidapedia.wiki/missions/the-end-of-the-road-bil-final",
+  sourceArchive:"story000.rpf",sourceBuild:"Xbox 1.0.2.1",
+  evidenceStatus:"FILE_EVIDENCE",
+  availability:{status:"mission-sequence",afterMission:"Protective Custody",startLocation:"Tequesta Retreat, Vice-Dale County",trigger:"enter-mission-trigger-area",waitingTime:{status:"not-specified"},timeOfDay:{status:"not-specified"}},
+  conditions:[
+   {type:"mission-complete",status:"file-confirmed",value:"Protective Custody"},
+   {type:"mission-objective",status:"file-confirmed",value:"Drive to Cal's house, then go to Fleming Key."}
+  ],
+  summary:"The boat plan is supported by both the dialogue and the mission objective list. It is the documented mission route; no alternate epilogue outcome is established by this source.",
+  branchImpact:"mission-route-confirmed"
+ },
+ {
+  id:"scv-mtlcrp-ambient-dialogue",kind:"ambient-conversation",
+  title:"Ambient conversation — Zach and Vicki",
+  missionName:"Ambient conversation: Zach and Vicki",missionCode:"SCV_MTLCRP",
+  relatedQuestNames:[],
+  sourceUrl:"https://www.leonidapedia.wiki/missions/scenes-scv-mtlcrp",
+  sourceArchive:"story000.rpf",sourceBuild:"Xbox 1.0.2.1",
+  lineCount:98,recordingCount:98,speakers:["Zach","Vicki"],
+  evidenceStatus:"FILE_EVIDENCE",
+  availability:{status:"unknown",trigger:"shared-scene-script",waitingTime:{status:"unknown"},timeOfDay:{status:"unknown"},location:{status:"unknown"}},
+  conditions:[{type:"npc-state",status:"unknown",value:"Exact spawn, proximity, chapter and time gates require script inspection."}],
+  summary:"A shared scene script contains an ambient conversation. It is indexed separately from a named mission; no exact spawn conditions are published on the source page.",
+  branchImpact:"unknown"
+ },
+ {
+  id:"ie-qqadv-street-encounter",kind:"street-encounter",
+  title:"Street encounter — You got two minutes?",
+  missionName:"Street encounter: You got two minutes?",missionCode:"IE_QQADV",
+  relatedQuestNames:[],
+  sourceUrl:"https://www.leonidapedia.wiki/missions/scenes-ie-qqadv",
+  sourceArchive:"story000.rpf",sourceBuild:"Xbox 1.0.2.1",
+  lineCount:132,recordingCount:140,
+  evidenceStatus:"FILE_EVIDENCE",
+  availability:{status:"unknown",trigger:"street-encounter-scene",waitingTime:{status:"unknown"},timeOfDay:{status:"unknown"},location:{status:"unknown"}},
+  conditions:[{type:"world-state",status:"unknown",value:"Exact encounter spawn conditions are not documented on the source page."}],
+  summary:"A separately indexed street encounter with its own script and dialogue. Exact spawn rules still need code-level analysis.",
+  branchImpact:"unknown"
+ },
+ {
+  id:"home-sweet-home-aircraft-route-lead",kind:"reported-route",
+  title:"Home Sweet Home — Brian's Marina aircraft escape (unverified lead)",
+  missionName:"Home Sweet Home",missionCode:"BIL_HOUSE",chapter:1,
+  relatedQuestNames:["Home Sweet Home","Discharge Time"],
+  sourceUrl:"https://www.leonidapedia.wiki/code/programs/home-sweet-home",
+  sourceArchive:"story000.rpf",sourceBuild:"Xbox 1.0.2.1",
+  evidenceStatus:"PLAYER_OBSERVATION",
+  availability:{status:"unknown",trigger:"reported-aircraft-escape",waitingTime:{status:"unknown"},timeOfDay:{status:"unknown"}},
+  conditions:[{type:"location",status:"reported",value:"Brian's Marina"},{type:"npc-state",status:"unknown",value:"Brian / aircraft availability"}],
+  summary:"The route was reported by the player and in a guide, but the currently published Home Sweet Home objective list instead sends Lucia to Andy. Keep this lead visible, clearly marked unverified, until the RPF script or a reproducible save confirms it.",
+  branchImpact:"unknown"
+ },
+ {
+  id:"laser-room-celestial-theory",kind:"hidden-event-hypothesis",
+  title:"Laser Room / Cititen of Sera — celestial alignment hypothesis",
+  missionName:"Unassigned hidden-event investigation",relatedQuestNames:[],
+  sourceUrl:"https://www.leonidapedia.wiki/missions/",
+  evidenceStatus:"COMMUNITY_THEORY",
+  availability:{status:"hypothesis",trigger:"unknown",waitingTime:{status:"unknown"},timeOfDay:{status:"hypothesis"},calendarDate:{status:"hypothesis"}},
+  conditions:[
+   {type:"inventory",status:"hypothesis",value:"Cal's glasses acquired and equipped"},
+   {type:"celestial",status:"hypothesis",value:"The Laser Room constellation / sky alignment is correct"},
+   {type:"calendar-date",status:"unknown",value:"Possible date or multi-day waiting window"},
+   {type:"location",status:"hypothesis",value:"A matching monument / symbol location"}
+  ],
+  summary:"A structured research hypothesis only. No causal link, required waiting period, constellation, inventory gate or secret outcome is confirmed by the cited source. Preserve it as a testable chain rather than a walkthrough instruction.",
+  branchImpact:"unknown"
+ }
+];
