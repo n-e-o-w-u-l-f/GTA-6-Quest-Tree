@@ -7,7 +7,7 @@ Interactive, bilingual (DE/EN) research interface for GTA VI's Leonida world map
 The site opens at [Leonida World Map](./map.html), a full-world interactive map with:
 - Full Leonida overview as the initial view.
 - Five explicit additional zoom stops (levels 1–5), plus native source levels 6 and an optional 7.5 upscale.
-- GTADB Z0–Z6 daytime raster tiles, loaded on demand and clamped to the source's documented tile coverage.
+- GTADB Z0–Z6 daytime game-map raster tiles, loaded on demand and clamped to the source's documented tile coverage. This first map build is not yet a satellite-textured Leonida rendering; the Florida imagery remains a separate visual reference.
 - A separate Florida satellite reference panel for real-world vegetation, wetlands, water and coastal texture. Florida imagery is not overlaid on Leonida and is not represented as a satellite capture of the fictional game world.
 - Retrowave interface styling, responsive map controls and navigation to the quest graph and glyph atlas.
 - Map layers are shown as planned categories, but quest and POI markers are not fabricated: the current quest graph has no verified Leonida map coordinates attached to its nodes.
