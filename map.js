@@ -1,5 +1,6 @@
 import { MAP_TILE_BOUNDS, getZoomStage, formatTileUrl, isTileInBounds } from "./map-core.js";
 import { MAP_FEATURES } from "./data/map-features.js";
+import { mapEvidence, MAP_EVIDENCE_LOCATIONS } from "./data/map-evidence.js";
 
 const $ = (id) => document.getElementById(id);
 const bounds = L.latLngBounds(
@@ -117,6 +118,7 @@ function popupNode(title, detail, source, status) {
 const poiLayer = L.layerGroup().addTo(map);
 const routeLayer = L.layerGroup().addTo(map);
 const zoneLayer = L.layerGroup().addTo(map);
+const evidenceLayer = L.layerGroup().addTo(map);
 
 for (const poi of MAP_FEATURES.pois) {
   L.circleMarker([poi.y, poi.x], {
@@ -163,9 +165,90 @@ const featureCounts = {
   zones: MAP_FEATURES.npcZones.length
 };
 $("feature-counts").textContent = `${featureCounts.pois} POIs · ${featureCounts.routes} NPC-ROUTEN · ${featureCounts.zones} BEREICHE`;
+
+const evidenceLocations = mapEvidence.filter((item) => MAP_EVIDENCE_LOCATIONS[item.id]);
+for (const item of evidenceLocations) {
+  const location = MAP_EVIDENCE_LOCATIONS[item.id];
+  L.circleMarker([location.y, location.x], {
+    radius: 8,
+    color: "#eab96b",
+    fillColor: "#eab96b",
+    fillOpacity: 0.95,
+    weight: 2
+  }).bindPopup(popupNode(item.title, item.condition.value, item.sourceUrl, item.condition.status)).addTo(evidenceLayer);
+}
+$("evidence-counts").textContent = `${mapEvidence.length} BEDINGUNGEN · ${evidenceLocations.length} MIT VERIFIZIERTEN KOORDINATEN`;
+
+function openEvidenceInspector(evidenceId) {
+  const entries = mapEvidence.filter((item) => item.evidenceId === evidenceId);
+  if (!entries.length) return;
+  const evidence = entries[0];
+  const card = $("evidence-card");
+  const body = $("evidence-body");
+  body.replaceChildren();
+  $("evidence-heading").textContent = evidence.title;
+  const status = document.createElement("p");
+  status.className = "evidence-status";
+  status.textContent = `${evidence.evidenceStatus.replaceAll("_", " ")} · ${evidence.kind}`;
+  body.append(status);
+  const availability = evidence.availability || {};
+  const location = availability.startLocation || availability.location || entries.find((item) => item.locationName)?.locationName;
+  const locationLine = document.createElement("p");
+  locationLine.className = "evidence-location";
+  locationLine.textContent = location
+    ? `ORTSREFERENZ: ${location}${entries.some((item) => MAP_EVIDENCE_LOCATIONS[item.id]) ? "" : " · KOORDINATEN NOCH NICHT VERIFIZIERT"}`
+    : "ORT / SPAWN-POSITION: NOCH UNBEKANNT";
+  body.append(locationLine);
+  for (const item of entries) {
+    const row = document.createElement("article");
+    row.className = "evidence-condition";
+    const heading = document.createElement("strong");
+    heading.textContent = `${item.condition.type} · ${item.condition.status}`;
+    const detail = document.createElement("p");
+    detail.textContent = item.condition.value;
+    row.append(heading, detail);
+    const pin = MAP_EVIDENCE_LOCATIONS[item.id];
+    if (pin) {
+      const jump = document.createElement("button");
+      jump.type = "button";
+      jump.className = "evidence-jump";
+      jump.textContent = "POSITION AUF KARTE ZENTRIEREN";
+      jump.addEventListener("click", () => map.setView([pin.y, pin.x], Math.min(6, map.getMaxZoom())));
+      row.append(jump);
+    }
+    body.append(row);
+  }
+  for (const group of evidence.conditionGroups || []) {
+    const logic = document.createElement("p");
+    logic.className = "evidence-logic";
+    logic.textContent = `${group.operator.toUpperCase()}: ${group.conditions.join(" · ")}`;
+    body.append(logic);
+  }
+  const summary = document.createElement("p");
+  summary.className = "evidence-summary";
+  summary.textContent = evidence.summary;
+  body.append(summary);
+  const source = document.createElement("a");
+  source.href = evidence.sourceUrl || "#";
+  source.target = "_blank";
+  source.rel = "noopener";
+  source.textContent = evidence.sourceUrl ? "QUELLENBELEG ÖFFNEN ↗" : "QUELLE NOCH NICHT VERLINKT";
+  body.append(source);
+  $("evidence-quest-link").href = `./quest-tree.html?evidence=${encodeURIComponent(evidenceId)}`;
+  card.hidden = false;
+  const mapped = entries.find((item) => MAP_EVIDENCE_LOCATIONS[item.id]);
+  if (mapped) {
+    const pin = MAP_EVIDENCE_LOCATIONS[mapped.id];
+    map.setView([pin.y, pin.x], Math.min(6, map.getMaxZoom()));
+  }
+}
+$("evidence-close").addEventListener("click", () => { $("evidence-card").hidden = true; });
+const requestedEvidence = new URLSearchParams(window.location.search).get("evidence");
+if (requestedEvidence) openEvidenceInspector(requestedEvidence);
+
 document.querySelectorAll("[data-layer-toggle]").forEach((control) => {
   control.addEventListener("change", () => {
-    const layer = ({ pois: poiLayer, routes: routeLayer, zones: zoneLayer })[control.dataset.layerToggle];
+    const layer = ({ pois: poiLayer, routes: routeLayer, zones: zoneLayer, evidence: evidenceLayer })[control.dataset.layerToggle];
     if (!layer) return;
     if (control.checked) layer.addTo(map);
     else map.removeLayer(layer);
