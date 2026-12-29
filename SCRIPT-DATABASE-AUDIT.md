@@ -43,6 +43,53 @@ The published explorer classifies the 746 programs as follows:
 
 This is a classification of program files, not a count of missions or quest nodes. The explorer notes that 2.7% of pseudo-code lines still contain unstructured `goto` control flow, and some virtual/builtin call argument counts are inferred. Its AI-written program summaries are explanatory annotations; the cited pseudo-code remains the evidence.
 
+## Mission, story-flag and world-event architecture
+
+The script database is not a single linear mission list. The public code analysis reports:
+- **502 programs** launched by the engine from their own mission data (trigger areas and state lists);
+- **166 programs** launched at map locations;
+- **47 programs** referenced by the story-flow program `story000`;
+- **4 programs** started by another script.
+
+These are launch-route counts, not guaranteed mutually exclusive buckets. The source explicitly says mission order is distributed across mission data and `story000`, not stored in one chronological table. Source: https://leonidapedia.wiki/code/how/mission-flow
+
+### Story flags
+
+The public flag index exposes **729 rows**, of which **53 are named**, with **3,711 tests**, **860 sets** and **440 clears**. The complete index-level count catalogue is [data/story-flag-catalog.json](./data/story-flag-catalog.json). One row is an unknown/aggregate bucket and is not treated as a literal flag key.
+
+High-frequency chapter flags:
+| Flag | Tests | Programs |
+|---|---:|---:|
+| `FlowChapter1` | 125 | 44 |
+| `FlowChapter2` | 164 | 46 |
+| `flowchapter3` | 160 | 46 |
+| `flowchapter4` | 158 | 46 |
+| `flowchapter5` | 160 | 47 |
+
+`UNLOCK_IS_UNLOCKED` is called 206 times in 10 programs and is separate from story flags. This means mission prerequisites must be reconstructed from both flag checks and unlock checks, then joined with the mission's world-data launch definition. The index-level counts alone do not prove chronological order or every unlock edge. Source: https://leonidapedia.wiki/code/flags
+
+### Random and interactive events
+
+**174 programs** carry an `IE_` mission key. Most are launched by the engine from mission-definition or location data; the program then runs a state machine using actor names supplied by world data. The engine's offer frequency and event selection are not determined by the script archive.
+
+The same source reports:
+- `VI_GET_SCRIPT_ENTITY_BY_NAME`: 123,713 calls;
+- `VI_GET_SCRIPT_VEHICLE_BY_NAME`: 36,077 calls;
+- `VI_GET_SCRIPT_PERSCHAR_BY_NAME`: 22,685 calls;
+- `VI_GET_SCRIPT_AREA_BY_NAME`: 14,518 calls.
+
+A useful correction: `_GET_RANDOM_INT_IN_RANGE` and `_GET_RANDOM_FLOAT_IN_RANGE` are tuning-table lookups, not random draws. Scripts that need actual random values use `System.Random`. Source: https://leonidapedia.wiki/code/how/random-events
+
+### Spawn sets and map coverage
+
+The code index reports **8,743 named ped/vehicle spawn sets**. It found 6,259 uses of 298 names in 245 programs, but most are not spawn-set lookups because some names collide with persistent-character hashes. One Game Modes helper maps 20 vehicle sets to fixed coordinates; the source interprets these as activity drop-off/display spots, not a population-zone map. The actual spawn-set-to-zone mapping lives in engine population data, not in scripts alone. Source: https://leonidapedia.wiki/code/how/spawn-sets
+
+### Phone data limitation
+
+`IS_PED_RUNNING_MOBILE_PHONE_TASK` is called 526 times in 168 programs. Scripts use it to avoid interrupting characters using a phone or to gate interactions. Apps, contacts and message threads are interface data driven by the engine; the public script summaries do not map every message thread to the script that sends it. Source: https://leonidapedia.wiki/code/how/phone
+
+The combined counts and limitations are also recorded in [data/script-architecture-audit.json](./data/script-architecture-audit.json).
+
 ## Metadata coverage across all 746 catalogued programs
 
 The normalized catalog reconciles exactly to the published totals: **582,740 functions** and **15,102,712 pseudo-code lines**. System tags are non-exclusive; one program can belong to several systems.
