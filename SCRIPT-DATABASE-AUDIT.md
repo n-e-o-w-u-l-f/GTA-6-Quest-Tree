@@ -1,0 +1,108 @@
+# GTA VI script database — coverage and analysis status
+
+## Scope and build identity
+
+This audit tracks public script research for GTA VI build **Xbox / PS5 1.0.2.1**. The datasets are third-party reverse-engineering work, not Rockstar documentation. The repository records source references and analysis results; it does not redistribute the game archives or copyrighted script dumps.
+
+## Complete public script corpora located
+
+| Corpus | Published coverage | What it contains | Current access / analysis status |
+|---|---:|---|---|
+| LeonidaPedia decompiled scripts | 746 programs; 751 ZIP entries; 84 MB | Readable pseudo-code, one text file per program, opcode/native tables and VM write-up | Full archive identified; archive could not be downloaded into this working session, so no claim that all 746 bodies have been read |
+| LeonidaPedia script VM exports | 756 files; 448 MB | Per-program JSON, function bodies, strings, native references, globals/statics and cross-reference indexes | Full export identified; not locally ingested |
+| Native call-site export | 1,310,990 rows; 12 MB | Every native call site, program, address and native | Identified; not locally ingested |
+| Script VM data | 13,128 rows; 1.8 MB | Opcodes, natives, programs, launch graph and cross-references | Identified; not locally ingested |
+| Kerosene story-script listing | 2,116 rows | Program names and named script-layout files; includes more than executable programs | Listing identified; must not be mistaken for 2,116 decompiled programs |
+| Kerosene archive inventory | 3,072 archive entries | 745 script programs, 1,452 named layouts, 857 hash-only layouts, 13 parsed-data resources and one .zdatb | Inventory reconciled as a separate archive-level count |
+
+Primary sources:
+- [LeonidaPedia script downloads](https://www.leonidapedia.wiki/downloads/scripts-and-code)
+- [Kerosene story-script table](https://kerosene.gg/research/database/scripts/)
+- [Kerosene script archive format and inventory](https://kerosene.gg/research/formats/script-archives/)
+- [VISE GTA VI 1.0.2.1 reverse-engineering hub](https://letilav0.github.io/VISE/)
+- [openRAGE GTA VI native database and extraction workflow](https://github.com/openRAGE-org/gta6-natives)
+
+## Count reconciliation — do not conflate these numbers
+
+- **746** is LeonidaPedia's published count of decompiled script programs.
+- **745** is Kerosene's count of entries in `script_story000_master.rpf`.
+- **2,116** is Kerosene's name table of script programs plus named layout entries; 94 hash-only entries are explicitly omitted from that name table.
+- **3,072** is the archive listing line/entry count, not the number of scripts.
+- **756** is the number of files in the structured VM export archive, not the number of executable scripts.
+- The base `script.rpf` and story pack `story000_script.rpf` are distinct archives. The published story archive is approximately 78 MB; the base script archive approximately 4 MB.
+
+These are different layers and extraction products. They are not necessarily contradictions, but the 745/746 difference still needs a program-name/hash-level reconciliation.
+
+## Script database findings relevant to the world model
+
+### Clock and calendar
+
+The VISE 1.0.2.1 audit reports:
+- `CClock` uses **5,000 ms per in-game minute**, implying **120 real minutes per 24-hour in-game day** when that clock scale is active.
+- The supported date range is reported as 1970-01-01 through 2499-12-31.
+- Month values are zero-indexed (0–11); day-of-month values are 1-based.
+- A night predicate is reported as `skyTimeOfDay >= 0.75 || skyTimeOfDay <= 0.25`, corresponding to 18:00–06:00.
+
+This conflicts with the earlier community stopwatch estimate of approximately 144 real minutes per game day. The 120-minute figure is currently the stronger low-level clock implementation report, but it still needs a controlled in-game stopwatch test and should not be silently blended with the earlier estimate.
+
+### Seasons and weather cycle
+
+The VISE audit reports script-visible weather-season functions:
+- set season by a JOAAT32 season hash;
+- set season day by a cycle-entry hash (not a plain integer);
+- set season and cycle entry together;
+- query the current season hash;
+- query the current weather-cycle entry hash;
+- query an integer season-day / cycle-offset counter.
+
+The weather system therefore has a season and an internal day/cycle-entry concept. This does **not** by itself establish that the game's astronomical daylight duration changes with the season, nor does it reveal calendar boundaries or sunrise/sunset times.
+
+### Time/date condition counts
+
+LeonidaPedia's condition index reports **17,594 condition checks across 630 scripts**, including:
+- 358 time-of-day checks;
+- 72 weather checks;
+- 3 calendar-date checks;
+- 9,339 character checks;
+- 3,318 story-progress checks;
+- 2,353 player-action/state checks;
+- 1,064 weapon checks;
+- 772 entity/person/vehicle/object checks;
+- 177 outfit checks;
+- 93 tuning-value checks;
+- 45 vehicle-kind checks.
+
+These are condition-check counts, not counts of unique scripts or unique events. The three date checks are reported in the Hunter Contact script family; their exact branch semantics still require source-level inspection.
+
+### What is not established yet
+
+No inspected source in this audit establishes:
+- a global in-game date/weekday display;
+- a verified rule that 23 December has exactly 12 hours of daylight and 12 hours of darkness;
+- the exact annual daylight curve or a GTA VI sunrise/sunset calculation;
+- the real-world month boundaries for the four weather seasons;
+- that every NPC schedule index entry has a fully extracted route and time table.
+
+## User-requested daylight model
+
+The map now has a separately labelled **user-defined hypothesis**:
+- 23 December: 12.00 h light / 12.00 h dark;
+- from 24 December: daylight increases;
+- 21 June: provisional model peak of 13.50 h light / 10.50 h dark;
+- by 22 December: the model falls to just under 12 hours of daylight before returning to the 23 December equal-day/night anchor.
+
+The 13.50-hour peak and 11.99-hour pre-anchor minimum are adjustable simulation parameters. They are not script-derived facts. The model exists to support planning and trigger analysis until the underlying game data or controlled gameplay captures establish the actual curve.
+
+## Next ingestion and audit steps
+
+1. Obtain the 84 MB decompiled-program archive and the 448 MB structured VM export from LeonidaPedia into an authorized analysis workspace.
+2. Verify archive checksums against LeonidaPedia's download catalog; record source build and extraction date.
+3. Parse every program into a normalized index: program name/hash, functions, string refs, native refs, globals/statics, called programs, flags read/written, time/date/weather/season gates.
+4. Reconcile all 745/746 program names and 2,116 layout/program rows by hash, not by display name alone.
+5. Search all 746 program bodies and VM exports for clock/date/season/weather/daylight/sunrise/sunset and NPC schedule references; retain function names, source offsets and surrounding control flow.
+6. Cross-link each result to Quest Tree nodes, dialogue IDs, NPC schedule packs and map evidence. Never create map coordinates from script names alone.
+7. Run tests and browser validation after ingestion. The GitHub Actions runner assignment failure previously prevented the tests from executing; it was not a passing test result.
+
+## Verification status
+
+This document is a source inventory and a bounded audit of published metadata. It is **not** a claim that every one of the 746 decompiled script files has been inspected. The full code-level pass remains blocked on ingestion of the published archives into the analysis workspace.
