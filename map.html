@@ -43,8 +43,10 @@
       <label class="layer-row"><span class="layer-symbol story"></span><span><b>POIs & Missionen</b><small>Nur belegte Kartenpositionen</small></span><input type="checkbox" data-layer-toggle="pois" checked></label>
       <label class="layer-row"><span class="layer-symbol side"></span><span><b>NPC-Laufwege</b><small>Geordnete Wegpunkte und Patrouillen</small></span><input type="checkbox" data-layer-toggle="routes" checked></label>
       <label class="layer-row"><span class="layer-symbol activity"></span><span><b>NPC-Aufenthaltsbereiche</b><small>Plätze, Zonen und Aufenthaltsräume</small></span><input type="checkbox" data-layer-toggle="zones" checked></label>
+      <label class="layer-row"><span class="layer-symbol secrets"></span><span><b>Dialoge & Freischaltbedingungen</b><small>Quest-Flags, NPC-Zustände, Zeit, Ort und Aktionen</small></span><input type="checkbox" data-layer-toggle="evidence" checked></label>
       <div class="layer-row"><span class="layer-symbol secrets"></span><span><b>Geheimnisse & Wildlife</b><small>Eigene POI-Kategorien folgen</small></span><strong>—</strong></div>
-      <p id="feature-counts" class="feature-counts">0 POIs · 0 NPC-ROUTEN · 0 BEREICHE</p><p class="layer-note">Keine erfundenen Pins oder NPC-Pfade. Jeder Eintrag braucht Koordinaten und eine nachvollziehbare Quelle.</p>
+      <p id="feature-counts" class="feature-counts">0 POIs · 0 NPC-ROUTEN · 0 BEREICHE</p>
+      <p id="evidence-counts" class="feature-counts">DIALOG-/TRIGGERBEDINGUNGEN WERDEN GELADEN</p><p class="layer-note">Keine erfundenen Pins oder NPC-Pfade. Jeder Eintrag braucht Koordinaten und eine nachvollziehbare Quelle.</p>
     </section>
 
     <section class="zoom-panel" aria-label="Zoomsteuerung">
@@ -56,6 +58,12 @@
       </div>
       <div class="zoom-actions"><button id="zoom-out" aria-label="Verkleinern">−</button><button id="zoom-home" aria-label="Gesamte Leonida anzeigen">⌂</button><button id="zoom-in" aria-label="Vergrößern">+</button></div>
     </section>
+
+    <aside id="evidence-card" class="map-card evidence-card" hidden aria-live="polite" aria-label="Dialog- und Freischaltbedingungen">
+      <div class="card-heading"><span id="evidence-heading">QUEST / DIALOG INTELLIGENCE</span><button id="evidence-close" type="button" aria-label="Schließen">×</button></div>
+      <div id="evidence-body" class="evidence-body"></div>
+      <a id="evidence-quest-link" class="text-link" href="./quest-tree.html">Zur Quest Intelligence ↗</a>
+    </aside>
 
     <button id="reference-toggle" class="reference-button" aria-expanded="false" aria-controls="reference-panel">
       <span class="reference-icon">◉</span><span><b>FLORIDA SATELLITE REFERENCE</b><small>Reale Vegetation · Wasser · Küsten</small></span><span class="reference-arrow">↗</span>
