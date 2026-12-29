@@ -6,8 +6,8 @@ test("the expanded research dataset has unique IDs and five story chapters",()=>
  const ids=quests.map(q=>q.id);
  assert.equal(new Set(ids).size,ids.length);
  assert.equal(quests.filter(q=>q.kind==="main").length,91);
- assert.equal(quests.length,225);
- assert.equal(quests.filter(q=>q.evidenceStatus==="FILE_EVIDENCE").length,2);
+ assert.equal(quests.length,229);
+ assert.equal(quests.filter(q=>q.evidenceStatus).length,6);
  assert.ok(quests.filter(q=>q.evidenceStatus==="FILE_EVIDENCE").every(q=>q.links.some(l=>l.relation==="dialogue-evidence")));
  for(let c=1;c<=5;c++)assert.ok(quests.some(q=>q.chapter===c&&q.kind==="main"));
  assert.ok(quests.some(q=>q.kind==="side"&&q.missable));
