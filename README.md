@@ -1,11 +1,26 @@
 # GTA-6-Quest-Tree
 
-Interactive, bilingual (DE/EN) research interface for GTA VI's story missions, optional questlines, side activities, hidden events and chapter transitions.
+Interactive, bilingual (DE/EN) research interface for GTA VI's Leonida world map, story missions, optional questlines, side activities, hidden events and chapter transitions.
 
-## Existing design — preserved
-The current Leonida / Vice City visual identity remains the design baseline: custom skyline artwork, atmospheric background, typography, grid, grain, panels and responsive layout. Work on the quest index must not replace this visual system. Only compatible improvements to the existing interface are allowed.
+## World map — default entry point
 
-## Quest index
+The site opens at [Leonida World Map](./map.html), a full-world interactive map with:
+- Full Leonida overview as the initial view.
+- Five explicit additional zoom stops (levels 1–5), plus native source levels 6 and an optional 7.5 upscale.
+- GTADB Z0–Z6 daytime raster tiles, loaded on demand and clamped to the source's documented tile coverage.
+- A separate Florida satellite reference panel for real-world vegetation, wetlands, water and coastal texture. Florida imagery is not overlaid on Leonida and is not represented as a satellite capture of the fictional game world.
+- Retrowave interface styling, responsive map controls and navigation to the quest graph and glyph atlas.
+- Map layers are shown as planned categories, but quest and POI markers are not fabricated: the current quest graph has no verified Leonida map coordinates attached to its nodes.
+
+### Map data and attribution
+
+See [MAP-DATA-SOURCES.md](./MAP-DATA-SOURCES.md) for source URLs, tile addressing, attribution and the Florida reference scope. GTADB raster tiles are licensed under CC BY 4.0 and are attributed in the map footer. Native source resolution ends at Z6; zoom beyond that is an upscale, not new detail.
+
+The separate game-archive elevation/bathymetry extraction workflow is documented in [BATHYMETRY.md](./BATHYMETRY.md). Its status remains blocked until the required local game archives are available.
+
+## Quest index — preserved
+
+The existing quest research remains available at [Quest Intelligence](./quest-tree.html).
 
 - **Glyph atlas:** [Dalton Island / Marcus Fielding key](./glyph-atlas.html) — bilingual DE/EN reference, original in-game key image, 10 letter/number pairs, four deity glyphs, and separately labeled community readings for the Dalton inscriptions.
 - 91 core story-mission nodes across five chapters (PC Gamer working baseline; game-file index reports 92 and is being reconciled).
@@ -18,13 +33,17 @@ The current Leonida / Vice City visual identity remains the design baseline: cus
 - Source catalog links the 2.5 MB mission metadata export and 111 MB multilingual dialogue corpus; the repository stores a normalized metadata index and provenance, not a verbatim mirror of the full copyrighted dialogue.
 
 ## Important research distinction
+
 Published guides disagree on the story count: PC Gamer lists 91; GTA Series Videos labels its walkthrough 97 story missions; iGrandTheftAuto search indexing reports 96 story missions plus 22 required tasks. The site keeps the 91-node PC Gamer list as its current core baseline and separately retains additional walkthrough sections and task entries. This is not an official Rockstar count.
 
 ## Local development
-Static site; serve the repository root with a local HTTP server so the ES modules load. Node.js 22+ is used for graph regression tests: `npm test` or `node --test`.
+
+Static site; serve the repository root with a local HTTP server so the ES modules load. Node.js 22+ is used for graph and map regression tests: `npm test` or `node --test`.
 
 ## Sources and evidence
-See [RESEARCH.md](RESEARCH.md) for source reconciliation, the 91-vs-92 game-order discrepancy, missable warnings, dialogue indexing, trigger conditions and data semantics. Each quest node includes its guide source where available.
+
+See [RESEARCH.md](./RESEARCH.md) for quest source reconciliation, the 91-vs-92 game-order discrepancy, missable warnings, dialogue indexing, trigger conditions and data semantics. See [MAP-DATA-SOURCES.md](./MAP-DATA-SOURCES.md) for map data provenance.
 
 ## GitHub Pages
+
 The repository includes a Pages Actions workflow. Configure **Settings → Pages → Build and deployment → Source: GitHub Actions** if automatic Pages enablement is unavailable. The `gh-pages` branch is also maintained as a static branch-source fallback.
