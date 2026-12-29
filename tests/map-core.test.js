@@ -124,3 +124,11 @@ test("NPC and phone notification clock windows are linked from Quest Tree to map
     assert.ok(mapEvidence.some(item => item.evidenceId === id));
   }
 });
+
+test("Dalton March 1982 sky alignment remains a hypothesis with explicit validation questions", async () => {
+  const { CELESTIAL_EVIDENCE } = await import("../data/celestial-evidence.js");
+  const lead = CELESTIAL_EVIDENCE.find(item => item.id === "dalton-march-1982-sky-alignment");
+  assert.ok(lead);
+  assert.equal(lead.status, "UNVERIFIED_COMMUNITY_HYPOTHESIS");
+  assert.ok(lead.openQuestions.length >= 4);
+});
