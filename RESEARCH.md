@@ -6,7 +6,7 @@ Last checked: 2026-12-29
 
 The dataset separates the core story path from optional questlines, smaller side activities, hidden events, and walkthrough sub-sections. Do not treat every line in a video walkthrough as a separate mandatory story mission.
 
-Current canonical story baseline: **91 story missions across five chapters**, following PC Gamer's chapter-by-chapter guide (updated 2026-12-01). The current site stores 91 main-path nodes. The five chapter counts in that guide are 22 / 11 / 26 / 25 / 7. The working index currently contains 132 additional optional / side-activity / secret-event entries, for 229 total selectable nodes (including six separately classified mission-evidence nodes, which are not optional quests). The 132 count is a catalog count, not a claim that all 132 are standalone missions.
+The current site baseline remains **91 story missions across five chapters**, following PC Gamer's chapter-by-chapter guide (updated 2026-12-01), with chapter counts 22 / 11 / 26 / 25 / 7. A newer game-file-derived index on LeonidaPedia identifies **92 main-story missions in the game's own order**, with chapter counts 18 / 15 / 24 / 25 / 10. This conflict is now a first-class reconciliation task; do not silently force one list onto the other. The 91-node site baseline is provisional until the 2.5 MB structured story export is independently parsed and mapped. The working index currently contains 132 additional optional / side-activity / secret-event entries, for 229 total selectable nodes (including six separately classified mission-evidence nodes, which are not optional quests). The 132 count is a catalog count, not a claim that all 132 are standalone missions.
 
 There is a real source-count disagreement:
 - PC Gamer reports 91 story missions and lists five chapters: https://www.pcgamer.com/games/grand-theft-auto/gta-6-mission-list/
@@ -82,7 +82,7 @@ The site now maintains `data/dialogue-index.js`, a metadata-only index connectin
 - line-slot / recording counts and speakers;
 - mission predecessor, trigger type and known start location;
 - waiting-time and time-of-day status, including explicit `unknown`;
-- AND/OR-capable condition categories for story flags, NPC states, inventory/equipment, location, time, calendar date, weather and celestial state;
+- condition categories for story flags, NPC states, inventory/equipment, location, time, calendar date, weather and celestial state; future condition groups will explicitly encode AND/OR logic rather than implying it from a flat list;
 - branch impact and evidence class.
 
 Initial records cover `BIL_HOUSE`, `BIL_FINAL`, the ambient scene `SCV_MTLCRP`, the street encounter `IE_QQADV`, and the Laser Room / Cal's glasses hypothesis. The latter remains `COMMUNITY_THEORY`; it is not presented as a verified game mechanic.
