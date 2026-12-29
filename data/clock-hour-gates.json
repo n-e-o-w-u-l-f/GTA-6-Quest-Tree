@@ -1,16 +1,24 @@
 {
   "source": "https://leonidapedia.wiki/code/app?n=0x03CD0E10",
   "build": "GTA VI Xbox/PS5 1.0.2.1",
-  "scope": "Curated, code-referenced gates surfaced by the 106-program GET_CLOCK_HOURS caller audit and earlier targeted program inspections. This is not a complete list of all time-sensitive behavior in all 746 programs.",
+  "scope": "Curated, code-referenced gates surfaced by the 106-program GET_CLOCK_HOURS caller audit, the 9-program day-fraction native audit and earlier targeted program inspections. This is not a complete list of all time-sensitive behavior in all 746 programs.",
   "programsAudited": 106,
   "gates": [
     {
-      "id": "hey-arnold-day-window",
-      "program": "Hey Arnold! (script 2)",
-      "type": "availability",
-      "condition": "07:30–17:30",
-      "effect": "Loads the IPL and makes the beer prop visible/solid; outside the window the IPL is removed, prop hidden and character moved to an alternate spot.",
-      "source": "https://leonidapedia.wiki/code/app?p=hash_9b2ca8c7da7c36f2&f=39E4"
+      "id": "andy-greeting-windows",
+      "program": "Andy greeting",
+      "type": "dialogue-variant",
+      "condition": "21:00–04:00 and 04:00–09:00; rain check first",
+      "effect": "Selects one of three greeting branches.",
+      "source": "https://leonidapedia.wiki/code/app?p=hash_0c597bfd19cbe05e"
+    },
+    {
+      "id": "another-life-clock-pause",
+      "program": "Another Life",
+      "type": "clock-control",
+      "condition": "After 10:33 when cinematic idle camera is not showing",
+      "effect": "Pauses the in-game clock.",
+      "source": "https://leonidapedia.wiki/code/app?p=hash_6ca297878c5bb5ab&f=1691"
     },
     {
       "id": "buck-me-bank-hours",
@@ -21,84 +29,12 @@
       "source": "https://leonidapedia.wiki/code/app?p=hash_326a1a4d4787abc7&f=637E"
     },
     {
-      "id": "top-billing-day-night",
-      "program": "Top Billing (script 2)",
-      "type": "dialogue-variant",
-      "condition": "04:00–21:00 counts as day; otherwise NIGHT",
-      "effect": "Sets dialogue variables from the clock and entrance used.",
-      "source": "https://leonidapedia.wiki/code/app?p=hash_e8737fd1fe985f01&f=4810"
-    },
-    {
-      "id": "mami-knows-best-clock-control",
-      "program": "Mami Knows Best",
-      "type": "clock-control",
-      "condition": "After 18:30; alternate drive branch outside 07:30–18:30",
-      "effect": "Pauses the clock after 18:30 except while cinematic idle camera is showing; delegates an alternate request outside the daytime drive window.",
-      "source": "https://leonidapedia.wiki/code/app?p=hash_c5dd21cb36077938&f=1EEB9"
-    },
-    {
-      "id": "cuban-contact-greetings",
-      "program": "Cuban Contact",
-      "type": "dialogue-variant",
-      "condition": "23:00–04:00, 20:00–23:00, 04:00–10:00; default outside",
-      "effect": "Clock selects among greeting lines in one branch; another branch has a 15% story-flag bonus chance.",
-      "source": "https://leonidapedia.wiki/code/app?p=cubancontact&f=8354"
-    },
-    {
-      "id": "scene-cmon-quit-dragging",
-      "program": "Untitled scene: “C'mon. Quit dragging your heels.”",
-      "type": "scene-availability",
-      "condition": "Before 07:00 or from 18:00 onward",
-      "effect": "Waiting state waits for daylight; at night the scene hides Cal and his prop and sets LOCKED.",
-      "source": "https://leonidapedia.wiki/code/app?p=hash_59f8ddc0b1bfb14e&f=4695"
-    },
-    {
-      "id": "sinfrontera-bank-hours",
-      "program": "Sinfrontera National Bank (script 2)",
-      "type": "business-hours",
-      "condition": "09:00–17:00",
-      "effect": "Sets or clears bank-open bit; mission stage path changes according to open state.",
-      "source": "https://leonidapedia.wiki/code/app?p=hash_42d826f8c4726062&f=295B"
-    },
-    {
-      "id": "lawyer-up-pool-day-clock",
-      "program": "Shared mission script (Lawyer Up, Pool Day)",
-      "type": "clock-control",
-      "condition": "11:45 and 12:29 thresholds",
-      "effect": "One stage pauses the clock after 11:45 unless idle camera is showing; another jumps to stage 5 after 12:29.",
-      "source": "https://leonidapedia.wiki/code/app?p=hash_cc1f3003b3fa7796&f=18FDF"
-    },
-    {
-      "id": "first-impressions-night-keypad",
-      "program": "First Impressions",
-      "type": "interaction-window",
-      "condition": "After 19:00 or before 07:00",
-      "effect": "Night-time keypad use plays a short sequence and advances through timers; daytime use advances directly.",
-      "source": "https://leonidapedia.wiki/code/app?p=hash_fcf09315830c7b90&f=3750"
-    },
-    {
-      "id": "clock-in-nine",
-      "program": "Clock In",
-      "type": "partner-schedule",
-      "condition": "After 09:00; before 09:00 a separate state is passed",
-      "effect": "Checks whether the partner is within 100 units of (-2349.8, -5534.3) and chooses a state branch.",
-      "source": "https://leonidapedia.wiki/code/app?p=hash_2db0d2033b05484f&f=1F1AB"
-    },
-    {
-      "id": "see-you-again-day-window",
-      "program": "See You Again",
-      "type": "activity-start",
-      "condition": "05:01–19:59 versus night hours",
-      "effect": "Start check selects a different path by day/night; exact downstream effect is not established by the summary.",
-      "source": "https://leonidapedia.wiki/code/app?p=hash_7b234c4f3dc6c7ea&f=C20D"
-    },
-    {
-      "id": "clock-out-1557",
-      "program": "Clock Out",
-      "type": "mission-flag",
-      "condition": "15:57 or later",
-      "effect": "Sets a flag when the in-game time reaches the threshold.",
-      "source": "https://leonidapedia.wiki/code/app?p=hash_dad91f42781f7bde&f=5CA2"
+      "id": "car-owner-day-window",
+      "program": "Untitled scene: “What the fuck are you doing to my car?”",
+      "type": "ambient-scene",
+      "condition": "06:00–20:00",
+      "effect": "Clock selects one behavior; outside the window owner visibility / player stillness changes the alarm and lights behavior.",
+      "source": "https://leonidapedia.wiki/code/app?p=hash_ffd6fb84105c3944&f=19F4E"
     },
     {
       "id": "clear-skies-day-window",
@@ -109,20 +45,116 @@
       "source": "https://leonidapedia.wiki/code/app?p=hash_1456948d2b804385&f=3DB5"
     },
     {
-      "id": "tattoo-two-hour-expiry",
-      "program": "Switch Opportunity Tattoo",
-      "type": "elapsed-deadline",
-      "condition": "Two in-game hours after the saved hour/minute",
-      "effect": "Waits on game-clock elapsed time; may end earlier if player has wanted level or is in combat.",
-      "source": "https://leonidapedia.wiki/code/app?p=switchopportunitytattoo&f=21D7"
+      "id": "climbing-cellerichain-late-night",
+      "program": "Climbing the Cellerichain",
+      "type": "clock-control",
+      "condition": "Hour fraction >= 0.8 (about 19:12 onward) or <= 0.25 (up to 06:00)",
+      "effect": "Clears a state flag and sets the clock to 05:00; another state uses 06:30–23:00 to schedule a timed record.",
+      "source": "https://leonidapedia.wiki/code/app?p=hash_3efe23b87c359167&f=FE4"
     },
     {
-      "id": "tourist-trap-evening",
-      "program": "Tourist Trap",
-      "type": "scene-branch",
-      "condition": "17:00–22:00 on second entry, if player is outside an interior",
-      "effect": "Changes an internal setting; exact downstream effect is not exposed in the summary.",
-      "source": "https://leonidapedia.wiki/code/app?p=hash_3ae01c5f7a47e3ad&f=6BC"
+      "id": "clock-in-nine",
+      "program": "Clock In",
+      "type": "partner-schedule",
+      "condition": "After 09:00; before 09:00 a separate state is passed",
+      "effect": "Checks whether the partner is within 100 units of (-2349.8, -5534.3) and chooses a state branch.",
+      "source": "https://leonidapedia.wiki/code/app?p=hash_2db0d2033b05484f&f=1F1AB"
+    },
+    {
+      "id": "clock-out-1557",
+      "program": "Clock Out",
+      "type": "mission-flag",
+      "condition": "15:57 or later",
+      "effect": "Sets a flag when the in-game time reaches the threshold.",
+      "source": "https://leonidapedia.wiki/code/app?p=hash_dad91f42781f7bde&f=5CA2"
+    },
+    {
+      "id": "cuban-contact-greetings",
+      "program": "Cuban Contact",
+      "type": "dialogue-variant",
+      "condition": "23:00–04:00, 20:00–23:00, 04:00–10:00; default outside",
+      "effect": "Clock selects among greeting lines in one branch; another branch has a 15% story-flag bonus chance.",
+      "source": "https://leonidapedia.wiki/code/app?p=cubancontact&f=8354"
+    },
+    {
+      "id": "day-release-message-window",
+      "program": "Day Release",
+      "type": "message-window",
+      "condition": "Before 15:00, or during the 16:00 hour up to a minute threshold dependent on game-clock speed",
+      "effect": "Controls when the script sends its texts.",
+      "source": "https://leonidapedia.wiki/code/app?p=hash_1eec9e6a38e4931e&f=2151"
+    },
+    {
+      "id": "first-impressions-night-keypad",
+      "program": "First Impressions",
+      "type": "interaction-window",
+      "condition": "After 19:00 or before 07:00",
+      "effect": "Night-time keypad use plays a short sequence and advances through timers; daytime use advances directly.",
+      "source": "https://leonidapedia.wiki/code/app?p=hash_fcf09315830c7b90&f=3750"
+    },
+    {
+      "id": "ghost-ship-night-season-gate",
+      "program": "St Lucia Lighthouse ghost ship",
+      "type": "weather-event",
+      "condition": "20:00–05:00",
+      "effect": "If no storm is active, starts a season-selected thunderstorm over 90 seconds.",
+      "source": "https://leonidapedia.wiki/code/app?p=discoverables&f=10785"
+    },
+    {
+      "id": "girls-trip-day-night",
+      "program": "Girls' Trip (script 2)",
+      "type": "scene-variant",
+      "condition": "18:00–07:59 counts as night",
+      "effect": "Knocking at the door selects the night or day version of the scene.",
+      "source": "https://leonidapedia.wiki/code/app?p=hash_aaa45bafe76f86fb&f=CD0"
+    },
+    {
+      "id": "haunted-warehouse-night",
+      "program": "Haunted Warehouse",
+      "type": "night-scene",
+      "condition": "Hour fraction <= 0.25 or >= 0.75 (approximately 18:00–06:00)",
+      "effect": "Runs night-only scene logic; another stage sets clock to 00:00 and pauses it.",
+      "source": "https://leonidapedia.wiki/code/app?p=hauntedwarehouse&f=FA0B"
+    },
+    {
+      "id": "hey-arnold-day-window",
+      "program": "Hey Arnold! (script 2)",
+      "type": "availability",
+      "condition": "07:30–17:30",
+      "effect": "Loads the IPL and makes the beer prop visible/solid; outside the window the IPL is removed, prop hidden and character moved to an alternate spot.",
+      "source": "https://leonidapedia.wiki/code/app?p=hash_9b2ca8c7da7c36f2&f=39E4"
+    },
+    {
+      "id": "hunter-contact-daily-cap",
+      "program": "Hunter Contact",
+      "type": "daily-limit",
+      "condition": "Three sales/carcasses per in-game day",
+      "effect": "After the third carcass on the same in-game date, additional carcasses receive only half value.",
+      "source": "https://leonidapedia.wiki/code/app?p=huntercontact&f=861C"
+    },
+    {
+      "id": "jose-russo-bar-cutoff",
+      "program": "José Bermúdez post-Russo bar scene",
+      "type": "dialogue-exit",
+      "condition": "23:00 or rain threshold exceeded",
+      "effect": "Ends the post-Russo bar scene.",
+      "source": "https://leonidapedia.wiki/code/app?p=hash_57d3895dd521f4bb"
+    },
+    {
+      "id": "jose-scene-night-rain-exit",
+      "program": "Untitled scene: “So... You look good.”",
+      "type": "dialogue-exit",
+      "condition": "From 23:00 or rain level > 0.25",
+      "effect": "José wanders off / scene ends.",
+      "source": "https://leonidapedia.wiki/code/app?p=hash_27d2f6659e2d44c4&f=65B4"
+    },
+    {
+      "id": "lawyer-up-pool-day-clock",
+      "program": "Shared mission script (Lawyer Up, Pool Day)",
+      "type": "clock-control",
+      "condition": "11:45 and 12:29 thresholds",
+      "effect": "One stage pauses the clock after 11:45 unless idle camera is showing; another jumps to stage 5 after 12:29.",
+      "source": "https://leonidapedia.wiki/code/app?p=hash_cc1f3003b3fa7796&f=18FDF"
     },
     {
       "id": "lucias-mom-flashlight",
@@ -131,6 +163,14 @@
       "condition": "Outside 08:00–20:00",
       "effect": "Gives the player a flashlight at night.",
       "source": "https://leonidapedia.wiki/code/app?p=luciasmomm7&f=25BC8"
+    },
+    {
+      "id": "mami-knows-best-clock-control",
+      "program": "Mami Knows Best",
+      "type": "clock-control",
+      "condition": "After 18:30; alternate drive branch outside 07:30–18:30",
+      "effect": "Pauses the clock after 18:30 except while cinematic idle camera is showing; delegates an alternate request outside the daytime drive window.",
+      "source": "https://leonidapedia.wiki/code/app?p=hash_c5dd21cb36077938&f=1EEB9"
     },
     {
       "id": "mechanic-contact-night-activity",
@@ -149,28 +189,20 @@
       "source": "https://leonidapedia.wiki/code/app?p=hash_0b23394617ccec9c&f=ADA1"
     },
     {
-      "id": "hunter-contact-daily-cap",
-      "program": "Hunter Contact",
-      "type": "daily-limit",
-      "condition": "Three sales/carcasses per in-game day",
-      "effect": "After the third carcass on the same in-game date, additional carcasses receive only half value.",
-      "source": "https://leonidapedia.wiki/code/app?p=huntercontact&f=861C"
+      "id": "motel-ambulance-day-window",
+      "program": "Motel Ambulance",
+      "type": "scene-variant",
+      "condition": "05:00–20:00",
+      "effect": "Adds an extra vehicle and six props; outside this window uses an unnamed native path.",
+      "source": "https://leonidapedia.wiki/code/app?p=motelambulance&f=8146"
     },
     {
-      "id": "jose-scene-night-rain-exit",
-      "program": "Untitled scene: “So... You look good.”",
-      "type": "dialogue-exit",
-      "condition": "From 23:00 or rain level > 0.25",
-      "effect": "José wanders off / scene ends.",
-      "source": "https://leonidapedia.wiki/code/app?p=hash_27d2f6659e2d44c4&f=65B4"
-    },
-    {
-      "id": "day-release-message-window",
-      "program": "Day Release",
-      "type": "message-window",
-      "condition": "Before 15:00, or during the 16:00 hour up to a minute threshold dependent on game-clock speed",
-      "effect": "Controls when the script sends its texts.",
-      "source": "https://leonidapedia.wiki/code/app?p=hash_1eec9e6a38e4931e&f=2151"
+      "id": "race-commentary-dayparts",
+      "program": "Race commentary",
+      "type": "dialogue-variant",
+      "condition": "06:00–11:59, 12:00–17:59, 18:00–05:59",
+      "effect": "Selects morning/afternoon/evening commentary; heavy rain has a separate branch.",
+      "source": "https://leonidapedia.wiki/code/app?p=vehicleracing"
     },
     {
       "id": "recalibration-day-branch",
@@ -181,52 +213,36 @@
       "source": "https://leonidapedia.wiki/code/app?p=hash_e059bf940b24091f&f=1C0"
     },
     {
-      "id": "girls-trip-day-night",
-      "program": "Girls' Trip (script 2)",
-      "type": "scene-variant",
-      "condition": "18:00–07:59 counts as night",
-      "effect": "Knocking at the door selects the night or day version of the scene.",
-      "source": "https://leonidapedia.wiki/code/app?p=hash_aaa45bafe76f86fb&f=CD0"
-    },
-    {
-      "id": "motel-ambulance-day-window",
-      "program": "Motel Ambulance",
-      "type": "scene-variant",
-      "condition": "05:00–20:00",
-      "effect": "Adds an extra vehicle and six props; outside this window uses an unnamed native path.",
-      "source": "https://leonidapedia.wiki/code/app?p=motelambulance&f=8146"
-    },
-    {
-      "id": "car-owner-day-window",
-      "program": "Untitled scene: “What the fuck are you doing to my car?”",
-      "type": "ambient-scene",
-      "condition": "06:00–20:00",
-      "effect": "Clock selects one behavior; outside the window owner visibility / player stillness changes the alarm and lights behavior.",
-      "source": "https://leonidapedia.wiki/code/app?p=hash_ffd6fb84105c3944&f=19F4E"
-    },
-    {
-      "id": "street-scene-clock-weather-line",
-      "program": "Untitled scene: “Hey! Hey! Who the fuck is that?”",
-      "type": "weather-dialogue",
-      "condition": "Before 05:00 versus from 05:00; rain branch has priority",
-      "effect": "Chooses the waiting line by clock, with rain overriding it.",
-      "source": "https://leonidapedia.wiki/code/app?p=hash_e392840b0b991053&f=14C4A"
-    },
-    {
-      "id": "another-life-clock-pause",
-      "program": "Another Life",
-      "type": "clock-control",
-      "condition": "After 10:33 when cinematic idle camera is not showing",
-      "effect": "Pauses the in-game clock.",
-      "source": "https://leonidapedia.wiki/code/app?p=hash_6ca297878c5bb5ab&f=1691"
-    },
-    {
       "id": "ride-or-die-night-window",
       "program": "Ride or Die",
       "type": "ambient-event",
       "condition": "23:00–10:00",
       "effect": "Sends a scene signal and sets up an additional area event.",
       "source": "https://leonidapedia.wiki/code/app?p=hash_0cc43003ab7cc877&f=1AAB"
+    },
+    {
+      "id": "scene-cmon-quit-dragging",
+      "program": "Untitled scene: “C'mon. Quit dragging your heels.”",
+      "type": "scene-availability",
+      "condition": "Before 07:00 or from 18:00 onward",
+      "effect": "Waiting state waits for daylight; at night the scene hides Cal and his prop and sets LOCKED.",
+      "source": "https://leonidapedia.wiki/code/app?p=hash_59f8ddc0b1bfb14e&f=4695"
+    },
+    {
+      "id": "see-you-again-day-window",
+      "program": "See You Again",
+      "type": "activity-start",
+      "condition": "05:01–19:59 versus night hours",
+      "effect": "Start check selects a different path by day/night; exact downstream effect is not established by the summary.",
+      "source": "https://leonidapedia.wiki/code/app?p=hash_7b234c4f3dc6c7ea&f=C20D"
+    },
+    {
+      "id": "shared-car-service-hours",
+      "program": "Shared mission script (Cash Injections, Amateur Hour, Fully Catered + 85 more)",
+      "type": "service-availability",
+      "condition": "09:00–15:59 for some Car Service options",
+      "effect": "Availability also depends on story chapter flags, pending messages and Breakfast Run state.",
+      "source": "https://leonidapedia.wiki/code/app?p=hash_d2601e252151e04b&f=19242F"
     },
     {
       "id": "shared-scene-motel-variant",
@@ -237,36 +253,44 @@
       "source": "https://leonidapedia.wiki/code/app?p=hash_ed879e82b50285aa&f=84F3F"
     },
     {
-      "id": "jose-russo-bar-cutoff",
-      "program": "José Bermúdez post-Russo bar scene",
-      "type": "dialogue-exit",
-      "condition": "23:00 or rain threshold exceeded",
-      "effect": "Ends the post-Russo bar scene.",
-      "source": "https://leonidapedia.wiki/code/app?p=hash_57d3895dd521f4bb"
+      "id": "sinfrontera-bank-hours",
+      "program": "Sinfrontera National Bank (script 2)",
+      "type": "business-hours",
+      "condition": "09:00–17:00",
+      "effect": "Sets or clears bank-open bit; mission stage path changes according to open state.",
+      "source": "https://leonidapedia.wiki/code/app?p=hash_42d826f8c4726062&f=295B"
     },
     {
-      "id": "ghost-ship-night-season-gate",
-      "program": "St Lucia Lighthouse ghost ship",
-      "type": "weather-event",
-      "condition": "20:00–05:00",
-      "effect": "If no storm is active, starts a season-selected thunderstorm over 90 seconds.",
-      "source": "https://leonidapedia.wiki/code/app?p=discoverables&f=10785"
+      "id": "street-scene-clock-weather-line",
+      "program": "Untitled scene: “Hey! Hey! Who the fuck is that?”",
+      "type": "weather-dialogue",
+      "condition": "Before 05:00 versus from 05:00; rain branch has priority",
+      "effect": "Chooses the waiting line by clock, with rain overriding it.",
+      "source": "https://leonidapedia.wiki/code/app?p=hash_e392840b0b991053&f=14C4A"
     },
     {
-      "id": "andy-greeting-windows",
-      "program": "Andy greeting",
+      "id": "tattoo-two-hour-expiry",
+      "program": "Switch Opportunity Tattoo",
+      "type": "elapsed-deadline",
+      "condition": "Two in-game hours after the saved hour/minute",
+      "effect": "Waits on game-clock elapsed time; may end earlier if player has wanted level or is in combat.",
+      "source": "https://leonidapedia.wiki/code/app?p=switchopportunitytattoo&f=21D7"
+    },
+    {
+      "id": "top-billing-day-night",
+      "program": "Top Billing (script 2)",
       "type": "dialogue-variant",
-      "condition": "21:00–04:00 and 04:00–09:00; rain check first",
-      "effect": "Selects one of three greeting branches.",
-      "source": "https://leonidapedia.wiki/code/app?p=hash_0c597bfd19cbe05e"
+      "condition": "04:00–21:00 counts as day; otherwise NIGHT",
+      "effect": "Sets dialogue variables from the clock and entrance used.",
+      "source": "https://leonidapedia.wiki/code/app?p=hash_e8737fd1fe985f01&f=4810"
     },
     {
-      "id": "race-commentary-dayparts",
-      "program": "Race commentary",
-      "type": "dialogue-variant",
-      "condition": "06:00–11:59, 12:00–17:59, 18:00–05:59",
-      "effect": "Selects morning/afternoon/evening commentary; heavy rain has a separate branch.",
-      "source": "https://leonidapedia.wiki/code/app?p=vehicleracing"
+      "id": "tourist-trap-evening",
+      "program": "Tourist Trap",
+      "type": "scene-branch",
+      "condition": "17:00–22:00 on second entry, if player is outside an interior",
+      "effect": "Changes an internal setting; exact downstream effect is not exposed in the summary.",
+      "source": "https://leonidapedia.wiki/code/app?p=hash_3ae01c5f7a47e3ad&f=6BC"
     },
     {
       "id": "vicki-public-show",
@@ -280,6 +304,7 @@
   "notes": [
     "A program calling GET_CLOCK_HOURS is not necessarily a time gate; timers and cooldowns are separated from availability/scene windows.",
     "Some entries are exact source-reported code findings; a few prior community/guide observations (Vicki, Andy, race commentary, ghost ship) remain separately cited and should be validated against exact code call sites.",
-    "Clock-rate overrides can change real-world waiting duration; always record active mission context."
+    "Clock-rate overrides can change real-world waiting duration; always record active mission context.",
+    "The _GET_HOUR_AS_DAY_FRACTION native normalizes a clock time to a 0..1 day fraction. It is not a solar-position or variable-daylight function. Some scripts use fixed clock thresholds for their own day/night logic."
   ]
 }
