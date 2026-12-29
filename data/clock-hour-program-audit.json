@@ -3,7 +3,7 @@
   "build": "GTA VI Xbox/PS5 1.0.2.1",
   "scope": "Targeted summary audit of every program listed as a GET_CLOCK_HOURS caller. The full Conditions section is captured when the public page exposes one. This is not a full function-by-function inspection; programs may call the clock only for bookkeeping or cooldowns.",
   "totalPrograms": 106,
-  "retrievedPrograms": 105,
+  "retrievedPrograms": 106,
   "programs": [
     {
       "program": "Game Modes",
@@ -848,10 +848,10 @@
     {
       "program": "Girls' Trip (script 2)",
       "url": "https://leonidapedia.wiki/code/app?p=hash_aaa45bafe76f86fb",
-      "summary": "",
+      "summary": "Girls' Trip (script 2): Knock prompt opens a scene, and func_CD0 chooses a day/night version. The code defines 18:00–07:59 as night. Source: https://leonidapedia.wiki/code/app?p=hash_aaa45bafe76f86fb&f=CD0",
       "error": null,
-      "conditions": "",
-      "summaryAvailable": false
+      "conditions": "- In-game hours from 18:00 to 07:59 count as night [func_CD0:18-22](https://leonidapedia.wiki/code/app?p=hash_aaa45bafe76f86fb&f=CD0&l=18-22).",
+      "summaryAvailable": true
     }
   ]
 }
