@@ -42,6 +42,17 @@ test("filters support mission type, chapter, and search",()=>{
  assert.ok(filteredQuests(quests,{query:"Yago"}).length>=1);
 });
 
+test("English YouTube walkthroughs reference valid IDs and known quests",()=>{
+ const withVideo=quests.filter(q=>q.video);
+ assert.ok(withVideo.length>=10);
+ for(const q of withVideo){
+  assert.match(q.video.id,/^[A-Za-z0-9_-]{11}$/);
+  assert.equal(q.video.provider,"youtube");
+  assert.equal(q.video.language,"en");
+  assert.ok(Number.isInteger(q.video.startSeconds)&&q.video.startSeconds>=0);
+ }
+});
+
 test("quest map links preserve the stable quest ID and reject unknown IDs",()=>{
  const id=quests[0].id;
  const url=new URL(mapUrlForQuest(id));
