@@ -270,6 +270,13 @@
       {
         "url": "https://leonidapedia.wiki/media/downloads/data/script-vm-aaddb1a2c3.zip",
         "result": "target_unreachable"
+      },
+      {
+        "url": "https://leonidapedia.wiki/media/downloads/data/world-tuning-19bf9a284b.zip",
+        "result": "browser_url_requested; no saved artifact or completion confirmation exposed; remains not ingested",
+        "filenameFromManifest": "gta6-data-world-tuning.zip",
+        "bytes": 663936,
+        "sha256": "19bf9a284b67e5e71d6b7f1f54bd2b1e1fc1314270243b884e42971f14d7e813"
       }
     ],
     "note": "The current connected fetch path can read the download index page but cannot ingest the binary ZIP archives. Do not claim complete analysis until the archives are available as files in the working environment."
