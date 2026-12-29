@@ -101,6 +101,28 @@
       "availability": "identified-not-ingested",
       "url": "https://leonidapedia.wiki/media/downloads/data/gta6-sqlite-a1639e22c8.zip",
       "analysis": "The download page and schema documentation are readable; the 485 MB SQLite archive has not been downloaded or queried."
+    },
+    {
+      "id": "world-weather-tuning",
+      "name": "World tuning: weather, cycles and forecasts",
+      "format": "ZIP of JSONL + CSV",
+      "rows": 6156,
+      "sizeMB": 0.664,
+      "contains": "Police dispatch services and rules, blips, loot/drops, explosions, special abilities, weather types, weather cycles, forecasts and interiors.",
+      "availability": "identified-not-ingested",
+      "url": "https://leonidapedia.wiki/media/downloads/data/world-tuning-19bf9a284b.zip",
+      "analysis": "High-priority source for validating whether day/night or seasonal behavior is encoded outside mission scripts; not yet ingested."
+    },
+    {
+      "id": "game-file-index",
+      "name": "Game archive file index and hash dictionary",
+      "format": "ZIP of JSONL + CSV",
+      "rows": 1933471,
+      "sizeMB": 77,
+      "contains": "Archive, path, hash, name where known, sizes, offsets and encryption status for game files.",
+      "availability": "identified-not-ingested",
+      "url": "https://leonidapedia.wiki/media/downloads/data/game-files-index-5e6e081d1c.zip",
+      "analysis": "High-priority for finding unexamined timecycle, weather, lighting, calendar and script-related game files by path/hash."
     }
   ],
   "keyTextTables": [
