@@ -172,4 +172,61 @@ export const dialogueEvidence = [
   branchImpact:"unknown",
   sourceNote:"Player-supplied research hypothesis; requires coordinate, script and in-game validation."
  }
+
+ ,
+ {
+  id:"rita-tuesday-graveyard-lead",kind:"npc-schedule-dialogue",
+  title:"Rita — Tuesday-night cemetery statement",
+  missionName:"Rita fortune teller — Tuesday cemetery lead",
+  relatedQuestNames:["Rita the Psychic","Grayson cemetery / Celerica mystery"],
+  sourceUrl:"https://www.reddit.com/r/GTA/comments/1ykdbom/manifesting_in_the_graveyard/",
+  evidenceStatus:"PLAYER_OBSERVATION",
+  availability:{status:"reported-weekday-window",npc:"Rita",location:"Grayson cemetery",timeOfDay:"night",weekday:"Tuesday",waitingTime:{status:"unknown"}},
+  conditions:[
+   {type:"npc-state",status:"reported",value:"Rita delivers a reactive line about manifesting in the graveyard on Tuesday night."},
+   {type:"calendar-date",status:"reported",value:"Tuesday night — candidate weekly event window; exact in-game weekday cycle is not independently verified."},
+   {type:"location",status:"reported",value:"Grayson cemetery; possible reference to Terrence and the Celerica / manifestick lead."},
+   {type:"time-of-day",status:"reported",value:"Night; exact hour window not established."}
+  ],
+  conditionGroups:[{operator:"all",conditions:["weekday:Tuesday (reported)","time-of-day:night","location:Grayson cemetery"]}],
+  summary:"Community-reported reactive dialogue from Rita points to a Tuesday-night cemetery event. Test Tuesday night against other weekdays in the same save, record exact clock time and character, and separately test the Celerica/manifestick interpretation. This is not a confirmed event trigger.",
+  branchImpact:"unknown"
+ },
+ {
+  id:"dalton-virgo-room-investigation",kind:"celestial-mystery",
+  title:"Dalton Island — Virgo constellation room and locked-door lead",
+  missionName:"Dalton Island constellation room investigation",
+  relatedQuestNames:["Dalton Island / Virgo / Big Entrance mystery"],
+  sourceUrl:"https://www.reddit.com/r/GTAVIMystery/comments/1yd7eps/removed/",
+  evidenceStatus:"COMMUNITY_OBSERVATION",
+  availability:{status:"exploration",location:"Dalton Island underground constellation room",timeOfDay:"unknown",weekday:"unknown",calendarDate:"unknown"},
+  conditions:[
+   {type:"location",status:"reported",value:"Dalton Island underground light room; ceiling star-pattern and orange floor circle."},
+   {type:"celestial",status:"reported",value:"Community identifies the ceiling pattern as Virgo, with disputed extra points."},
+   {type:"world-state",status:"reported",value:"Light sequence reportedly dims to two points and later returns."},
+   {type:"calendar-date",status:"unknown",value:"No verified date, weekday, season or lunar trigger."},
+   {type:"player-action",status:"unknown",value:"Potential player-position, timing, light-sequence or item interaction remains unconfirmed."}
+  ],
+  conditionGroups:[{operator:"unknown",conditions:["location:Dalton Island","celestial:Virgo-like pattern","world-state:light sequence","calendar-date:unknown","player-action:unknown"]}],
+  summary:"The room, its star-like ceiling lights and floor activation are reported observations. A Virgo identification and connection to the Snapmatic horoscope or locked door remain hypotheses. Record exact light order and timing before testing one variable at a time.",
+  branchImpact:"unknown"
+ },
+ {
+  id:"tenebrae-lux-october-calendar",kind:"minigame-calendar-puzzle",
+  title:"Tenebrae Lux — six-date bunker calendar",
+  missionName:"Tenebrae Lux calendar and phone puzzle",
+  relatedQuestNames:["Tenebrae Lux","JoySystem bunker phone puzzle"],
+  sourceUrl:"https://gta.guide/gta-6/guides/tenebrae-lux-phone-puzzle",
+  evidenceStatus:"GUIDE_DOCUMENTED_IN_GAME_PUZZLE",
+  availability:{status:"minigame",location:"Jason's house JoySystem console; bunker room",calendarDates:["October 11","October 14","October 20","October 23","October 27","October 30"]},
+  conditions:[
+   {type:"calendar-date",status:"documented",value:"Six puzzle dates: October 11, 14, 20, 23, 27 and 30."},
+   {type:"player-action",status:"documented",value:"Record the room anomaly for each date and order the six digits by calendar date, not discovery order."},
+   {type:"world-state",status:"documented",value:"One room object differs per date; anomaly selection may vary by save."}
+  ],
+  conditionGroups:[{operator:"all",conditions:["calendar-date:October 11, 14, 20, 23, 27, 30","player-action:record anomaly per date","player-action:sort digits chronologically"]}],
+  summary:"The wall calendar belongs to the Tenebrae Lux minigame's internal puzzle. It is not evidence of the main open world's current date or weekday.",
+  branchImpact:"minigame-only"
+ }
+
 ];
