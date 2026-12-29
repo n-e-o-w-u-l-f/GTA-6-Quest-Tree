@@ -1,4 +1,4 @@
-import { MAP_TILE_BOUNDS, MAP_TILE_BASE, MAP_ZOOM_STOPS, getZoomStage, formatTileUrl, isTileInBounds } from "./map-core.js";
+import { MAP_TILE_BOUNDS, getZoomStage, formatTileUrl, isTileInBounds } from "./map-core.js";
 
 const $ = (id) => document.getElementById(id);
 const bounds = [[MAP_TILE_BOUNDS.south, MAP_TILE_BOUNDS.west], [MAP_TILE_BOUNDS.north, MAP_TILE_BOUNDS.east]];
