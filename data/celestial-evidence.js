@@ -70,4 +70,23 @@ export const CELESTIAL_EVIDENCE = Object.freeze([
       "Require multiple independent point matches; do not cherry-pick a single overlap."
     ]
   }
+
+ ,
+  {
+    id: "dalton-march-1982-sky-alignment",
+    title: "Dalton Island — March 12, 1982 / 03:34 sky alignment theory",
+    status: "UNVERIFIED_COMMUNITY_HYPOTHESIS",
+    location: "Dalton Island constellation room; related ferry-ticket clue",
+    finding: "A community video claims 15 of 16 ceiling lights match Virgo and that a real-sky reconstruction for Miami on March 12, 1982 at 03:34 places Mars and the Moon inside the floor ring. A reported ferry ticket carries a March 12, 03:34 AM validity time but no year.",
+    source: "https://www.youtube.com/watch?v=k32sKPF3DYE",
+    corroboration: "https://gtaplaybook.com/gta6/answers/secret-society/",
+    openQuestions: [
+      "Verify the ferry-ticket image and exact printed wording from unedited in-game footage.",
+      "Check whether the ticket's 03:34 is a real-world clue, a local in-game time or unrelated expiration metadata.",
+      "Reconstruct the 16 light coordinates independently and quantify the match against Virgo and alternative constellations.",
+      "Compare Mars and Moon positions across candidate years and Leonida/Miami viewing coordinates.",
+      "Test whether the 1982 date connects to the Dalton monument's 1982 plaque or is coincidence."
+    ]
+  }
+
 ]);
