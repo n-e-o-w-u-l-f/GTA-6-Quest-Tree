@@ -22,6 +22,8 @@ Primary sources:
 - [VISE GTA VI 1.0.2.1 reverse-engineering hub](https://letilav0.github.io/VISE/)
 - [openRAGE GTA VI native database and extraction workflow](https://github.com/openRAGE-org/gta6-natives)
 
+The repository now contains a normalized [746-entry script program catalog](./data/script-program-catalog.json), including program index, name, category, internal key, function count, pseudo-code line count, system tags and launch information where published. Summing all rows yields **582,740 functions** and **15,102,712 pseudo-code lines**, matching the explorer's published totals exactly.
+
 ## Program categories in the 746-program explorer
 
 The published explorer classifies the 746 programs as follows:
@@ -71,9 +73,22 @@ The script-native index adds a finding that was missing from the first pass:
 - `GET_CLOCK_DAY_OF_MONTH`, `GET_CLOCK_MONTH` and `GET_CLOCK_YEAR`: 160 calls each across 25 programs.
 - `_BUILD_DATE`: 207 calls across 27 programs; `_ADD_TO_DATE`: 176 calls across 16 programs; `GET_POSIX_TIME`: 35 calls across 3 programs.
 
-This means the engine does have a weekday query and date arithmetic in active script use. It does **not** prove that the phone exposes a calendar, identify the five weekday-calling programs yet, or establish the weekday numbering (Sunday-first versus Monday-first). It is now a high-priority follow-up to inspect those five callers and compare them with Rita's reported Tuesday dialogue.
+The five weekday callers are now identified:
+1. **Shared mission script (Cash Injections, Amateur Hour, Fully Catered + 85 more)** — 7 calls.
+2. **Game Modes** — 4 calls.
+3. **Shared mission script (untitled scene groups around the dancer / DJ Tip / Y Hotel)** — 1 call.
+4. **Vehicle Tip** — 1 call.
+5. **Vehicle Racing** — 1 call.
 
-The condition-index count of three explicit date checks is a different measurement from native call counts: date getters and date arithmetic can be used without a direct date-comparison gate.
+The most important result is in **Game Modes**:
+- `func_E60FD` compares the current weekday with a stored target weekday and returns a match flag.
+- `func_E6159` computes the forward day difference to a stored target weekday (wrapping over seven), adds that many days to `VI_GET_CLOCK_EPOCH_SECONDS` using `_ADD_TO_DATE`, and applies the result with `SET_CLOCK_DATE`.
+- `func_15C3D6` has a related branch that advances the date by one day when the current weekday differs from the stored target.
+- The shared mission library also stores weekday values in header data; Vehicle Tip and Vehicle Racing copy the current weekday into their state.
+
+This is direct code evidence that GTA VI supports weekday-based recurring scheduling and can advance the in-game date to the next scheduled weekday. It does **not** prove that the phone exposes a calendar, establish whether weekday zero is Sunday or Monday, or show that Rita/Grayson uses this mechanism. None of the five callers is Hunter Contact or a named Rita script.
+
+The condition-index count of three explicit date checks is a different measurement from native call counts: date getters and date arithmetic can be used without a direct date-comparison gate. The three explicit date checks are in Hunter Contact and test year, month and day; the public condition index does not publish their exact constants.
 
 ### Seasons and weather cycle
 
@@ -136,7 +151,7 @@ The 13.50-hour peak and 11.99-hour pre-anchor minimum are adjustable simulation 
 
 ## Next ingestion and audit steps
 
-1. Obtain the 84 MB decompiled-program archive and the 448 MB structured VM export from LeonidaPedia into an authorized analysis workspace.
+1. Obtain the 84 MB decompiled-program archive and the 447 MB structured VM export from LeonidaPedia into an authorized analysis workspace.
 2. Verify archive checksums against LeonidaPedia's download catalog; record source build and extraction date.
 3. Parse every program into a normalized index: program name/hash, functions, string refs, native refs, globals/statics, called programs, flags read/written, time/date/weather/season gates.
 4. Reconcile all 745/746 program names and 2,116 layout/program rows by hash, not by display name alone.
