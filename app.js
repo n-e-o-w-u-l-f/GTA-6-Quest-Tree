@@ -69,6 +69,27 @@ function init(){
   $("detail-req").innerHTML="";$("detail-next").innerHTML="";
   const fill=(arr,target,empty)=>{if(!arr.length){const li=document.createElement("li");li.className="empty";li.textContent=empty;target.append(li)}else for(const item of arr){const li=document.createElement("li"),b=document.createElement("button");b.textContent=item.name+(item.relation?" · "+item.relation:"");b.onclick=()=>select(item.id);li.append(b);target.append(li)}};
   fill(parents,$("detail-req"),lang==="de"?"Keine vorherige Verknüpfung":"No previous link");fill(linked,$("detail-next"),lang==="de"?"Keine Folge-Verknüpfung":"No next link");
+  const videoHost=$("quest-video");
+  videoHost.replaceChildren();
+  if(n.video?.provider==="youtube" && /^[A-Za-z0-9_-]{11}$/.test(n.video.id)){
+   const frame=document.createElement("iframe");
+   const start=Number.isFinite(n.video.startSeconds)&&n.video.startSeconds>0?("?start="+Math.floor(n.video.startSeconds)):"";
+   frame.src="https://www.youtube-nocookie.com/embed/"+n.video.id+start;
+   frame.title=n.video.title||name(n)+" - English walkthrough";
+   frame.loading="lazy";
+   frame.allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share";
+   frame.referrerPolicy="strict-origin-when-cross-origin";
+   frame.allowFullscreen=true;
+   videoHost.append(frame);
+   const credit=document.createElement("small");
+   credit.textContent=(n.video.channel||"YouTube")+" · ENGLISH · YouTube";
+   videoHost.append(credit);
+  }else{
+   const empty=document.createElement("p");
+   empty.className="video-empty";
+   empty.textContent=lang==="de"?"Noch kein verifiziertes englisches YouTube-Video für diesen Eintrag verknüpft.":"No verified English YouTube walkthrough is linked to this entry yet.";
+   videoHost.append(empty);
+  }
   $("detail-id").textContent=n.id.toUpperCase();
   const meta=[n.chapterName||"Any chapter",n.character||"Variable",n.missable?"MISSABLE":n.pointOfNoReturn?"POINT OF NO RETURN":"",n.exclusive?"EDITION EXCLUSIVE":n.soloOnly?"SOLO ONLY":"",n.nightOnly?"NIGHT ONLY":"",n.source||"",n.confidence||""].filter(Boolean).join(" · ");
   $("detail-meta").textContent=meta;const source=$("source-link");source.href=n.sourceUrls?.[0]||"#";source.textContent=n.sourceUrls?.length?"OPEN SOURCE / SOURCE BELEG ↗":"SOURCE NOT LINKED";source.style.pointerEvents=n.sourceUrls?.length?"auto":"none";source.style.opacity=n.sourceUrls?.length?"1":".45";
