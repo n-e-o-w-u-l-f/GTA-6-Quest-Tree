@@ -33,3 +33,34 @@ test("tile requests outside the published Z0-Z6 coverage are rejected", () => {
   assert.equal(isTileInBounds(6, 168, 206), false);
   assert.equal(isTileInBounds(7, 0, 0), false);
 });
+
+test("the map exposes 26 ordered zoom positions, including five ultra-close levels", () => {
+  assert.equal(MAP_ZOOM_STOPS.length, 26);
+  assert.deepEqual(MAP_ZOOM_STOPS, Array.from({ length: 26 }, (_, index) => index));
+  assert.equal(getZoomStage(20).id, "ultra-1");
+  assert.equal(getZoomStage(25).id, "ultra-6");
+});
+
+test("zoom metadata distinguishes magnification from real source detail", () => {
+  assert.equal(getZoomStage(6).nativeDetail, true);
+  assert.equal(getZoomStage(7).nativeDetail, false);
+  assert.equal(getZoomStage(25).nativeDetail, false);
+});
+
+test("map feature validation accepts POIs and NPC routes with sourced coordinates", async () => {
+  const { validateMapFeatureCollection } = await import("../map-core.js");
+  assert.equal(validateMapFeatureCollection({
+    pois: [{ id: "poi-1", name: "Test", x: 120, y: -300, source: "mission script", status: "confirmed" }],
+    npcRoutes: [{ id: "route-1", npc: "Test NPC", name: "Patrol", points: [{ x: 10, y: -10 }, { x: 20, y: -20 }], source: "gameplay capture", status: "observed" }],
+    npcZones: [{ id: "zone-1", npc: "Test NPC", name: "Patrol area", polygon: [{ x: 1, y: -1 }, { x: 2, y: -1 }, { x: 2, y: -2 }], source: "gameplay capture", status: "observed" }]
+  }), true);
+});
+
+test("map feature validation rejects unsourced or incomplete NPC routes", async () => {
+  const { validateMapFeatureCollection } = await import("../map-core.js");
+  assert.equal(validateMapFeatureCollection({
+    pois: [{ id: "poi-1", name: "Guess", x: 1, y: 2, source: "", status: "confirmed" }],
+    npcRoutes: [{ id: "route-1", npc: "NPC", name: "Route", points: [{ x: 1, y: 2 }], source: "guess", status: "hypothesis" }],
+    npcZones: []
+  }), false);
+});
