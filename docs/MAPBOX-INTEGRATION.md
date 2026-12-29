@@ -24,7 +24,7 @@ A quest without verified spatial coordinates remains a linked research item, not
   - `mapY = (16384 - gameY) / 32`
   - `lng = ((mapX + 3072) / 8192) * 360 - 180`
   - `lat = atan(sinh(pi * (1 - 2 * (mapY + 3072) / 8192))) * 180 / pi`
-- The square raster tile pyramid uses source zooms 0–5. In Mapbox's Web Mercator world it occupies the documented sub-bounds; Mapbox zooms 5–10 map to source zooms 0–5, with tile offset `3 * 2^(zoom - 5)` on both axes.
+- The square raster tile pyramid uses source zooms 0–5. In Mapbox's Web Mercator world it occupies the documented sub-bounds; Mapbox zooms 5–10 map to source zooms 0–5, with world tile offset `12 * 2^(zoom - 5)` on both axes; subtract it from the Mapbox X/Y tile indices to address the 4 × 2^(zoom - 5) source tile matrix.
 
 ## Evidence separation
 
