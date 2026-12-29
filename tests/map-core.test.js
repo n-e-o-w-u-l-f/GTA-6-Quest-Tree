@@ -12,7 +12,8 @@ test("zoom stages describe progressively closer map detail", () => {
   const stages = MAP_ZOOM_STOPS.map(getZoomStage);
   assert.equal(stages[0].id, "world");
   assert.equal(stages[1].id, "regions");
-  assert.equal(stages[5].id, "streets");
+  assert.equal(stages[4].id, "streets");
+  assert.equal(stages[5].id, "close");
   assert.equal(stages[6].id, "buildings");
   assert.equal(stages[7].id, "upscale");
 });
