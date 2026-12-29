@@ -204,16 +204,34 @@ export const WORLD_TIME_EVIDENCE = Object.freeze([
     id: "clock-hour-program-audit",
     topic: "clock",
     status: "EXTRACTED_PROGRAM_SUMMARIES",
-    finding: "All 106 programs listed as GET_CLOCK_HOURS callers were inspected through their public program summaries. 106/106 summaries were retrieved; 93 expose a Conditions section and 41 contain clock/date/weather/season-related wording. A curated 34-entry gate catalog separates business hours, scene variants, dialogue, clock pauses, daily caps, deadlines and weather responses.",
+    finding: "All 106 programs listed as GET_CLOCK_HOURS callers were inspected through their public program summaries. 106/106 summaries were retrieved; 93 expose a Conditions section and 41 contain clock/date/weather/season-related wording. A curated 37-entry gate catalog separates business hours, scene variants, dialogue, clock pauses, daily caps, deadlines and weather responses.",
     scope: "Targeted program-summary audit of every GET_CLOCK_HOURS caller, not a function-by-function audit of all 746 programs",
     source: "https://leonidapedia.wiki/code/app?n=0x03CD0E10",
-    note: "The complete summary dataset is data/clock-hour-program-audit.json and the curated gate catalogue is data/clock-hour-gates.json. A clock-native call alone is not proof of an availability gate; cooldowns and elapsed-time bookkeeping are kept distinct."
+    note: "The complete summary dataset is data/clock-hour-program-audit.json and the curated 37-gate catalogue is data/clock-hour-gates.json. A clock-native call alone is not proof of an availability gate; cooldowns and elapsed-time bookkeeping are kept distinct."
+  },
+  {
+    id: "season-hash-mapping",
+    topic: "seasons",
+    status: "EXTRACTED_CODE",
+    finding: "The four current-season hashes are resolved: Spring 0x6A4FDBC9, Summer 0x91F6D955, Autumn 0x6C51F409, Winter 0x3EAC282A. A story mission's setSeasonalWeather maps them to opaque weather hashes 0x5C46EF51, 0x939FDE02, 0x73E28C8A and 0x065B91AE respectively, applied with a 30-second transition. Discoverables selects a summer storm and an autumn storm; spring/winter use a shared default thunderstorm, with a 90-second transition.",
+    scope: "Season identity and two script-level seasonal weather selectors; normal weather cycle still engine data",
+    source: "https://leonidapedia.wiki/code/app?p=hash_15642da03cfece9e&f=20F9",
+    note: "The three non-Spring season hashes were matched against JOAAT season hashes. The four weather hashes remain opaque and are not given display names. See data/time-weather-script-audit.json."
+  },
+  {
+    id: "day-fraction-native",
+    topic: "daylight",
+    status: "EXTRACTED_NATIVE_AUDIT",
+    finding: "_GET_HOUR_AS_DAY_FRACTION is called 37 times in nine programs and converts a supplied clock time to a 0..1 day fraction. Examples: Haunted Warehouse treats <=0.25 or >=0.75 as night (approximately 18:00–06:00); Climbing the Cellerichain uses 0.8/0.25 thresholds and a separate 06:30–23:00 state window; shared mission code uses 17:30, 21:00, 05:00 and 07:30 boundaries.",
+    scope: "Normalized clock-time arithmetic, not solar elevation or variable sunrise/sunset",
+    source: "https://leonidapedia.wiki/code/app?n=0x03CCF8C0",
+    note: "The native does not provide an annual daylight curve. Script-defined day/night windows vary by mission and must not be interpreted as the sun's actual rise/set times."
   },
   {
     id: "script-daylight-curve-not-found",
     topic: "daylight",
     status: "UNKNOWN",
-    finding: "The inspected time-native reference exposes clock/date/weekday and clock-rate operations, but no named sunrise, sunset, solar-elevation or annual daylight-duration API. The current 23 December equal-day/night curve is not established by these script natives.",
+    finding: "The inspected time-native reference exposes clock/date/weekday and clock-rate operations plus _GET_HOUR_AS_DAY_FRACTION (37 calls in nine programs), which converts a clock time into a 0..1 day fraction. It is not a solar-position or sunrise/sunset API. Scripts use fixed thresholds such as 06:00/18:00 and 05:00/20:00. No named sunrise, sunset, solar-elevation or annual daylight-duration API was found. The current 23 December equal-day/night curve is not established by these script natives.",
     scope: "Annual daylight curve and astronomical model",
     source: "https://leonidapedia.wiki/code/app?natives=1&sys=time",
     note: "Keep the user-requested 23 December 12h/12h anchor as a configurable hypothesis until game-engine data or controlled sunrise/sunset observations establish the real curve."
