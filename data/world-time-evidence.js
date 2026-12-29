@@ -111,6 +111,24 @@ export const WORLD_TIME_EVIDENCE = Object.freeze([
     note: "A combined clock/weather gate can remove a dialogue opportunity. Capture before 23:00 and in dry weather when testing."
   },
   {
+    id: "vicki-same-day-performance-window",
+    topic: "deadline-time-window",
+    status: "GUIDE_DOCUMENTED",
+    finding: "Vicki's public performance at Delights Cabaret is reported to be available from 15:00 to 18:00 on the same in-game day that the player completes Girls' Trip.",
+    scope: "Chapter 2, Delights Cabaret, after Girls' Trip",
+    source: "https://games.gg/grand-theft-auto-vi/guides/nude-scenes-gta-6/",
+    note: "A useful controlled example of a same-day opportunity. Compare the map icon's deadline marker with actual availability after sleeping or advancing the clock."
+  },
+  {
+    id: "npc-schedule-index",
+    topic: "npc-schedule",
+    status: "EXTRACTED_INDEX_REPORT",
+    finding: "A community database indexes 4,861 named NPC/place/animal/vehicle schedules across 37 districts, 226 groups and 219 schedule packs. It says actual schedule times, ped models and positions are stored in separate schedule files not included in that index.",
+    scope: "NPC and world population schedule index",
+    source: "https://six.mics.dev/locals?role=Stripclub",
+    note: "The index provides district, group and internal tile-code names, but not route coordinates or time windows. Extract the referenced schedule packs next; only then can we reconstruct NPC day plans and patrol routes."
+  },
+  {
     id: "hourglass-expiring-opportunity",
     topic: "deadline-icon",
     status: "REPORTED_UI_MEANING",
