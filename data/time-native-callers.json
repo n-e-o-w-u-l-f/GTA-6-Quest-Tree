@@ -3,7 +3,7 @@
   "build": "GTA VI Xbox/PS5 1.0.2.1",
   "nativeCount": 31,
   "totalCalls": 35820,
-  "note": "The time-native index page reports 31 natives and 35,820 total calls. Native detail pages were retrieved individually. Caller lists are complete only where callerListComplete=true; some high-frequency natives expose only a top-100 subset, and one unnamed native has no detail page. Do not treat this file as a full call-site dump; the 12 MB native-call export remains the source needed for complete call-site coverage.",
+  "note": "The time-native index reports 31 natives and 35,820 calls. Native detail pages were retrieved individually where available. Caller lists are complete only where callerListComplete=true; some high-frequency natives expose only a top-100 subset, and N_03CCD790 has a residual call count inferred from the aggregate total because its detail page was unavailable. The 12 MB native-call export remains the source needed for full call-site coverage.",
   "natives": [
     {
       "name": "GET_GAME_TIMER",
@@ -5592,11 +5592,12 @@
     {
       "name": "N_03CCD790",
       "rva": "0x03CCD790",
-      "totalCalls": null,
-      "programCount": null,
+      "totalCalls": 2,
+      "programCount": 1,
       "callers": [],
       "excerpt": "",
-      "callerListComplete": false
+      "callerListComplete": false,
+      "callerListNote": "The native detail page could not be retrieved. The 2-call total is the residual needed to reconcile the other 30 native totals with the published 35,820 total; the single-program count is inferred from the native table structure and must be confirmed from the raw export."
     }
   ]
 }
