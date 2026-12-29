@@ -58,7 +58,7 @@
       "reportedPlayableLines": 119500,
       "contains": "Full dialogue script with speakers and language variants.",
       "availability": "too-large-for-current-fetch",
-      "url": "https://www.leonidapedia.wiki/media/downloads/data/dialogue-script-edd15b538e.zip",
+      "url": "https://leonidapedia.wiki/media/downloads/data/dialogue-script-edd15b538e.zip",
       "analysis": "The public fetch returned content_too_large. The Quest Tree currently contains selected metadata/evidence records, not the complete dialogue corpus."
     },
     {
@@ -86,9 +86,21 @@
       "tables": 52,
       "catalogFiles": 716,
       "availability": "documentation-read-only",
-      "url": "https://leonidapedia.wiki/downloads/use-the-data",
+      "url": "https://leonidapedia.wiki/downloads/game-data",
       "contains": "Large extracted data corpus including dialogue, 7.53m text-table strings, phone messages, readables, police radio, ambient lines, mission metadata, scripts and world data.",
       "analysis": "Schema and table row counts have been inspected from the documentation, but the SQLite database and 716 source files have not been ingested."
+    },
+    {
+      "id": "full-sqlite-database",
+      "name": "Full extracted game database",
+      "format": "ZIP containing SQLite 3",
+      "tables": 52,
+      "rows": 9876688,
+      "sizeMB": 485,
+      "contains": "Joined data for missions, characters, dialogue, text strings, phone, map layers, police radio, scripts, 3D models and entity graph.",
+      "availability": "identified-not-ingested",
+      "url": "https://leonidapedia.wiki/media/downloads/data/gta6-sqlite-a1639e22c8.zip",
+      "analysis": "The download page and schema documentation are readable; the 485 MB SQLite archive has not been downloaded or queried."
     }
   ],
   "keyTextTables": [
@@ -181,5 +193,236 @@
     ],
     "note": "The current connected fetch path can read the download index page but cannot ingest the binary ZIP archives. Do not claim complete analysis until the archives are available as files in the working environment."
   },
-  "legalAndIntegrity": "The repository should store analysis, hashes, indices and short evidence extracts rather than republishing large copyrighted dialogue or game script corpora. Preserve source attribution and the source archive checksums when the files become available."
+  "legalAndIntegrity": "The repository should store analysis, hashes, indices and short evidence extracts rather than republishing large copyrighted dialogue or game script corpora. Preserve source attribution and the source archive checksums when the files become available.",
+  "textArchives": [
+    {
+      "id": "ambient-lines",
+      "rows": 856768,
+      "sizeMB": 41,
+      "file": "gta6-data-ambient-lines.zip",
+      "url": "https://leonidapedia.wiki/media/downloads/data/ambient-lines-5d46be9db3.zip",
+      "status": "not-ingested"
+    },
+    {
+      "id": "dialogue-script",
+      "rows": 1886057,
+      "sizeMB": 111,
+      "file": "gta6-data-dialogue-script.zip",
+      "url": "https://leonidapedia.wiki/media/downloads/data/dialogue-script-edd15b538e.zip",
+      "status": "fetch-returned-content_too_large",
+      "note": "1,886,057 rows in the multilingual archive, including 134,711 English-US dialogue lines."
+    },
+    {
+      "id": "ingame-news-social",
+      "rows": 5598,
+      "sizeMB": 22,
+      "file": "gta6-data-ingame-news-social.zip",
+      "url": "https://leonidapedia.wiki/media/downloads/data/ingame-news-social-3fff784bd3.zip",
+      "status": "not-ingested"
+    },
+    {
+      "id": "ingame-phone",
+      "rows": 8264,
+      "sizeMB": 6.6,
+      "file": "gta6-data-ingame-phone.zip",
+      "url": "https://leonidapedia.wiki/media/downloads/data/ingame-phone-492af6bf35.zip",
+      "status": "not-ingested"
+    },
+    {
+      "id": "ingame-readables",
+      "rows": 3419,
+      "sizeMB": 8.7,
+      "file": "gta6-data-ingame-readables.zip",
+      "url": "https://leonidapedia.wiki/media/downloads/data/ingame-readables-610cdd9ea2.zip",
+      "status": "not-ingested"
+    },
+    {
+      "id": "police-radio",
+      "rows": 1156480,
+      "sizeMB": 120,
+      "file": "gta6-data-police-radio.zip",
+      "url": "https://leonidapedia.wiki/media/downloads/data/police-radio-6c9acba1bb.zip",
+      "status": "not-ingested"
+    },
+    {
+      "id": "radio",
+      "rows": 5034,
+      "sizeMB": 7.4,
+      "file": "gta6-data-radio.zip",
+      "url": "https://leonidapedia.wiki/media/downloads/data/radio-e303155aac.zip",
+      "status": "not-ingested"
+    },
+    {
+      "id": "story",
+      "rows": 1672,
+      "sizeMB": 2.5,
+      "file": "gta6-data-story.zip",
+      "url": "https://leonidapedia.wiki/media/downloads/data/story-3939d3ea81.zip",
+      "status": "not-ingested"
+    },
+    {
+      "id": "tv-and-video",
+      "rows": 1265,
+      "sizeMB": 0.474,
+      "file": "gta6-data-tv-and-video.zip",
+      "url": "https://leonidapedia.wiki/media/downloads/data/tv-and-video-30333851bd.zip",
+      "status": "not-ingested"
+    },
+    {
+      "id": "text-de-de",
+      "rows": 713971,
+      "sizeMB": 44,
+      "strings": 579260,
+      "dialogueLines": 134711,
+      "file": "gta6-data-text-de-de.zip",
+      "url": "https://leonidapedia.wiki/media/downloads/data/text-de-de-91f24bf3db.zip",
+      "status": "not-ingested"
+    },
+    {
+      "id": "text-en-us",
+      "rows": 714206,
+      "sizeMB": 42,
+      "strings": 579495,
+      "dialogueLines": 134711,
+      "file": "gta6-data-text-en-us.zip",
+      "url": "https://leonidapedia.wiki/media/downloads/data/text-en-us-5c7df93fa1.zip",
+      "status": "not-ingested"
+    },
+    {
+      "id": "text-es-es",
+      "rows": 714029,
+      "sizeMB": 44,
+      "strings": 579318,
+      "dialogueLines": 134711,
+      "file": "gta6-data-text-es-es.zip",
+      "url": "https://leonidapedia.wiki/media/downloads/data/text-es-es-5bbfb6e47a.zip",
+      "status": "not-ingested"
+    },
+    {
+      "id": "text-es-mx",
+      "rows": 714090,
+      "sizeMB": 43,
+      "strings": 579379,
+      "dialogueLines": 134711,
+      "file": "gta6-data-text-es-mx.zip",
+      "url": "https://leonidapedia.wiki/media/downloads/data/text-es-mx-14fa063ccf.zip",
+      "status": "not-ingested"
+    },
+    {
+      "id": "text-fr-fr",
+      "rows": 713834,
+      "sizeMB": 43,
+      "strings": 579123,
+      "dialogueLines": 134711,
+      "file": "gta6-data-text-fr-fr.zip",
+      "url": "https://leonidapedia.wiki/media/downloads/data/text-fr-fr-92d8a96937.zip",
+      "status": "not-ingested"
+    },
+    {
+      "id": "text-it-it",
+      "rows": 713485,
+      "sizeMB": 42,
+      "strings": 578774,
+      "dialogueLines": 134711,
+      "file": "gta6-data-text-it-it.zip",
+      "url": "https://leonidapedia.wiki/media/downloads/data/text-it-it-0d88af5f6b.zip",
+      "status": "not-ingested"
+    },
+    {
+      "id": "text-ja-jp",
+      "rows": 714147,
+      "sizeMB": 40,
+      "strings": 579436,
+      "dialogueLines": 134711,
+      "file": "gta6-data-text-ja-jp.zip",
+      "url": "https://leonidapedia.wiki/media/downloads/data/text-ja-jp-e0b995eab6.zip",
+      "status": "not-ingested"
+    },
+    {
+      "id": "text-ko-kr",
+      "rows": 714082,
+      "sizeMB": 45,
+      "strings": 579371,
+      "dialogueLines": 134711,
+      "file": "gta6-data-text-ko-kr.zip",
+      "url": "https://leonidapedia.wiki/media/downloads/data/text-ko-kr-c3d703a879.zip",
+      "status": "not-ingested"
+    },
+    {
+      "id": "text-pl-pl",
+      "rows": 713975,
+      "sizeMB": 44,
+      "strings": 579264,
+      "dialogueLines": 134711,
+      "file": "gta6-data-text-pl-pl.zip",
+      "url": "https://leonidapedia.wiki/media/downloads/data/text-pl-pl-3a8b46ad00.zip",
+      "status": "not-ingested"
+    },
+    {
+      "id": "text-pt-br",
+      "rows": 714142,
+      "sizeMB": 43,
+      "strings": 579435,
+      "dialogueLines": 134707,
+      "file": "gta6-data-text-pt-br.zip",
+      "url": "https://leonidapedia.wiki/media/downloads/data/text-pt-br-c1db4dbac4.zip",
+      "status": "not-ingested"
+    },
+    {
+      "id": "text-ru-ru",
+      "rows": 713517,
+      "sizeMB": 49,
+      "strings": 578806,
+      "dialogueLines": 134711,
+      "file": "gta6-data-text-ru-ru.zip",
+      "url": "https://leonidapedia.wiki/media/downloads/data/text-ru-ru-79a522abc4.zip",
+      "status": "not-ingested"
+    },
+    {
+      "id": "text-zh-hans",
+      "rows": 714207,
+      "sizeMB": 45,
+      "strings": 579496,
+      "dialogueLines": 134711,
+      "file": "gta6-data-text-zh-hans.zip",
+      "url": "https://leonidapedia.wiki/media/downloads/data/text-zh-hans-39d7943af0.zip",
+      "status": "not-ingested"
+    },
+    {
+      "id": "text-zh-hant",
+      "rows": 579224,
+      "sizeMB": 37,
+      "strings": 579224,
+      "dialogueLines": 0,
+      "file": "gta6-data-text-zh-hant.zip",
+      "url": "https://leonidapedia.wiki/media/downloads/data/text-zh-hant-56f0950698.zip",
+      "status": "not-ingested",
+      "note": "The source reports zero dialogue subtitle lines for Traditional Chinese."
+    },
+    {
+      "id": "text-tables-index",
+      "rows": 203556,
+      "sizeMB": 16,
+      "file": "gta6-data-text-tables-index.zip",
+      "url": "https://leonidapedia.wiki/media/downloads/data/text-tables-index-f068704769.zip",
+      "status": "not-ingested"
+    }
+  ],
+  "textCorpusSummary": {
+    "downloadPage": "https://leonidapedia.wiki/downloads/transcripts-and-text",
+    "reportedFiles": 23,
+    "totalSizeMB": 895,
+    "languageCount": 13,
+    "build": "Xbox/PS5 1.0.2.1",
+    "updated": "2026-12-04",
+    "note": "Counts and sizes are publisher-reported on the download index, not independently re-counted from ZIP contents."
+  },
+  "gameDataSummary": {
+    "downloadPage": "https://leonidapedia.wiki/downloads/game-data",
+    "reportedFiles": 17,
+    "totalSizeMB": 681,
+    "sqliteRows": 9876688,
+    "sqliteTables": 52,
+    "sqliteSizeMB": 485
+  }
 }
