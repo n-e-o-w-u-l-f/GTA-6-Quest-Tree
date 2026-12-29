@@ -1,0 +1,111 @@
+{
+  "source": {
+    "missionFlow": "https://leonidapedia.wiki/code/how/mission-flow",
+    "randomEvents": "https://leonidapedia.wiki/code/how/random-events",
+    "spawnSets": "https://leonidapedia.wiki/code/how/spawn-sets",
+    "phone": "https://leonidapedia.wiki/code/how/phone",
+    "storyFlags": "https://leonidapedia.wiki/code/flags",
+    "nativeIndex": "https://leonidapedia.wiki/code/natives"
+  },
+  "build": "GTA VI Xbox/PS5 1.0.2.1",
+  "scriptArchitecture": {
+    "programCatalogRows": 746,
+    "missionLaunchRoutes": {
+      "engineMissionData": 502,
+      "mapLocationData": 166,
+      "storyFlowProgramStory000": 47,
+      "startedByAnotherScript": 4,
+      "note": "These are source-reported launch-route counts. Do not sum them as mutually exclusive categories; the program page states each program may have more than one launch context."
+    },
+    "storyFlow": {
+      "storyFlowProgram": "story000",
+      "programsListed": 47,
+      "note": "Mission availability and order are distributed across world mission data and story000; there is no single chronological story-order table."
+    },
+    "storyFlags": {
+      "rows": 729,
+      "named": 53,
+      "unknownAggregateRows": 1,
+      "tested": 3711,
+      "set": 860,
+      "cleared": 440,
+      "catalog": "./story-flag-catalog.json",
+      "chapterFlags": [
+        {
+          "name": "FlowChapter1",
+          "tested": 125,
+          "programs": 44
+        },
+        {
+          "name": "flowchapter3",
+          "tested": 160,
+          "programs": 46
+        },
+        {
+          "name": "FlowChapter2",
+          "tested": 164,
+          "programs": 46
+        },
+        {
+          "name": "flowchapter4",
+          "tested": 158,
+          "programs": 46
+        },
+        {
+          "name": "flowchapter5",
+          "tested": 160,
+          "programs": 47
+        }
+      ],
+      "unlockNative": {
+        "name": "UNLOCK_IS_UNLOCKED",
+        "calls": 206,
+        "programs": 10
+      },
+      "note": "Most flag keys are hashes and only 53 are named in the public index. Program-level flag details are needed to reconstruct each prerequisite/trigger edge."
+    },
+    "randomAndInteractiveEvents": {
+      "programsWithIEPrefix": 174,
+      "launch": "Mostly engine-triggered from mission-definition or location data; individual programs run state machines over named actors supplied by world data.",
+      "nativeCalls": {
+        "VI_GET_SCRIPT_ENTITY_BY_NAME": 123713,
+        "VI_GET_SCRIPT_VEHICLE_BY_NAME": 36077,
+        "VI_GET_SCRIPT_PERSCHAR_BY_NAME": 22685,
+        "VI_GET_SCRIPT_AREA_BY_NAME": 14518
+      },
+      "random": {
+        "system": "System.Random",
+        "note": "_GET_RANDOM_INT_IN_RANGE and _GET_RANDOM_FLOAT_IN_RANGE are tuning-table lookups, not random-number draws. The engine's offer frequency and event selection are not determined by the script archive."
+      }
+    },
+    "spawnSets": {
+      "namedPedAndVehicleSets": 8743,
+      "nameHashUses": 6259,
+      "distinctNamesUsed": 298,
+      "programs": 245,
+      "fixedVehicleSetPositions": 20,
+      "note": "Only one Game Modes function maps 20 vehicle sets to fixed positions, interpreted as activity drop-off/display spots, not a complete population zone map. Spawn-set-to-zone mapping is in population data read by the engine."
+    },
+    "phone": {
+      "IS_PED_RUNNING_MOBILE_PHONE_TASK": {
+        "calls": 526,
+        "programs": 168
+      },
+      "messageThreads": "Phone apps, contacts and message threads are interface data driven by the engine. Scripts use state machines and data-binding natives.",
+      "senderMapping": "The public script summary does not identify which script sends each text; message threads pass through unnamed native hashes."
+    },
+    "nativeIndex": {
+      "distinctNatives": 6800,
+      "calls": 1310990,
+      "namedNatives": 2079,
+      "unnamedNatives": 4721
+    }
+  },
+  "limits": [
+    "Program catalog metadata is complete for the public 746-row explorer, but the raw decompiled-program archive and structured VM export have not been ingested into this workspace.",
+    "Story flag index counts are complete at the index level; full prerequisite graphs require retrieving each flag detail page and joining its test/set/clear call sites to the 746 programs.",
+    "The engine decides how often random events are offered and which one is selected; this is not reconstructible from the script code alone.",
+    "Ped and vehicle spawn-set to population-zone mappings are in engine population data, not in the script archive alone.",
+    "Phone thread delivery is engine/data-driven; script code alone does not identify every sender-to-message mapping."
+  ]
+}
