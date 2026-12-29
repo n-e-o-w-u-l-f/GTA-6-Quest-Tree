@@ -5,7 +5,7 @@ import { MAP_ZOOM_STOPS, getZoomStage, formatTileUrl, MAP_TILE_BOUNDS, isTileInB
 test("the world map starts at full Leonida overview and exposes five additional zoom levels", () => {
   assert.equal(MAP_ZOOM_STOPS[0], 0);
   assert.deepEqual(MAP_ZOOM_STOPS.slice(1, 6), [1, 2, 3, 4, 5]);
-  assert.equal(MAP_ZOOM_STOPS.length, 8);
+  assert.equal(MAP_ZOOM_STOPS.length, 26);
 });
 
 test("zoom stages describe progressively closer map detail", () => {
@@ -14,8 +14,10 @@ test("zoom stages describe progressively closer map detail", () => {
   assert.equal(stages[1].id, "regions");
   assert.equal(stages[4].id, "streets");
   assert.equal(stages[5].id, "close");
-  assert.equal(stages[6].id, "buildings");
+  assert.equal(stages[6].id, "native-max");
   assert.equal(stages[7].id, "upscale");
+  assert.equal(stages[21].id, "ultra-1");
+  assert.equal(stages[25].id, "ultra-5");
 });
 
 test("tile URLs follow GTADB's z/z,y,x file convention", () => {
@@ -63,4 +65,18 @@ test("map feature validation rejects unsourced or incomplete NPC routes", async 
     npcRoutes: [{ id: "route-1", npc: "NPC", name: "Route", points: [{ x: 1, y: 2 }], source: "guess", status: "hypothesis" }],
     npcZones: []
   }), false);
+});
+
+test("every dialogue unlock condition is exposed as a map research record", async () => {
+  const { mapEvidence } = await import("../data/map-evidence.js");
+  const { dialogueEvidence } = await import("../data/dialogue-index.js");
+  const expected = dialogueEvidence.reduce((sum, item) => sum + (item.conditions || []).length, 0);
+  assert.equal(mapEvidence.length, expected);
+  assert.ok(mapEvidence.every(item => item.id && item.evidenceId && item.condition && item.sourceUrl));
+});
+
+test("unknown dialogue locations stay unpinned instead of receiving invented coordinates", async () => {
+  const { mapEvidence, MAP_EVIDENCE_LOCATIONS } = await import("../data/map-evidence.js");
+  assert.ok(mapEvidence.length > 0);
+  assert.deepEqual(Object.keys(MAP_EVIDENCE_LOCATIONS), []);
 });
