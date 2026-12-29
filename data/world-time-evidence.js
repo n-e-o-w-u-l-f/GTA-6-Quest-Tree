@@ -33,10 +33,10 @@ export const WORLD_TIME_EVIDENCE = Object.freeze([
     id: "time-rate",
     topic: "clock",
     status: "REPORTED_OBSERVATION",
-    finding: "Reported time scale: approximately 1 in-game minute per 6 real seconds; one in-game hour per 6 real minutes; one in-game day per 2 hours 24 minutes.",
-    scope: "Free-roam clock rate",
-    source: "https://gtaguides.org/gta-6/interactive-map/guides/2248997/?site_lang=en",
-    note: "Treat as a measured community value; verify against a stopwatch in a controlled save."
+    finding: "Earlier community stopwatch reports estimate about 144 real minutes per in-game day. A newer low-level VISE audit instead reports CClock at 5,000 ms per in-game minute, implying 120 real minutes per 24-hour game day when that base scale is active.",
+    scope: "Conflicting free-roam clock-rate estimates",
+    source: "https://letilav0.github.io/VISE/",
+    note: "Do not combine the 120- and 144-minute figures. The 120-minute figure comes from a native/clock implementation audit; verify both against a controlled in-game stopwatch capture."
   },
   {
     id: "no-general-calendar",
@@ -164,4 +164,42 @@ export const WORLD_TIME_EVIDENCE = Object.freeze([
     source: "https://www.gamestar.de/artikel/gta-6-wie-viele-monate-vergehen-im-spiel,3465546.html",
     note: "Published interpretations conflict: one estimates roughly February–September, another November–April. Sunset alone cannot resolve the year/month because similar sunset times recur. Cross-check temperature, weather, daylight-saving shift and story chronology."
   }
-]);
+
+  ,
+  {
+    id: "script-clock-implementation",
+    topic: "clock",
+    status: "EXTRACTED_NATIVE_AUDIT",
+    finding: "VISE's GTA VI 1.0.2.1 reverse-engineering audit reports CClock at 5,000 ms per in-game minute, a 120-real-minute full game day at the base rate.",
+    scope: "Clock implementation / build 1.0.2.1",
+    source: "https://letilav0.github.io/VISE/",
+    note: "This conflicts with a community stopwatch estimate of 144 real minutes per day. Treat the native audit as the stronger implementation lead, but confirm with a controlled gameplay measurement."
+  },
+  {
+    id: "script-night-boundary",
+    topic: "clock",
+    status: "EXTRACTED_NATIVE_AUDIT",
+    finding: "The VISE audit reports a night predicate using skyTimeOfDay >= 0.75 or <= 0.25, corresponding to 18:00–06:00.",
+    scope: "Engine-level night classification",
+    source: "https://letilav0.github.io/VISE/",
+    note: "This is an engine time-of-day classification, not a proof that every NPC, mission or lighting event uses the same boundary."
+  },
+  {
+    id: "script-calendar-range",
+    topic: "calendar-date",
+    status: "EXTRACTED_NATIVE_AUDIT",
+    finding: "The VISE audit reports a supported game date range from 1970-01-01 through 2499-12-31, with month values zero-indexed (0–11) and day-of-month values one-indexed.",
+    scope: "Clock/date implementation",
+    source: "https://letilav0.github.io/VISE/",
+    note: "A broad engine date range does not prove that the story uses every date or that a player-facing calendar exists."
+  },
+  {
+    id: "script-weather-season-cycle",
+    topic: "season",
+    status: "EXTRACTED_NATIVE_AUDIT",
+    finding: "The VISE audit identifies script-visible season and season-day functions: season is set/read by hash, season day uses a cycle-entry hash, and the engine exposes a season-day/cycle-offset counter.",
+    scope: "Weather season and cycle system",
+    source: "https://letilav0.github.io/VISE/",
+    note: "This establishes a season/cycle interface, not the calendar mapping or a daylight-duration curve. No sunrise/sunset algorithm is established by this finding."
+  }
+]);\n
