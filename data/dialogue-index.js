@@ -2,7 +2,7 @@
 // Dialogue text remains at its source; this file records IDs, mission mapping,
 // trigger metadata, conditions, and evidence status for the quest UI.
 export const conditionTypes = [
- "story-flag","mission-complete","character","npc-state","dialogue-flag",
+ "story-flag","mission-complete","mission-objective","character","npc-state","dialogue-flag",
  "inventory","equipment","location","time-of-day","calendar-date",
  "weather","celestial","player-action","world-state","unknown"
 ];
@@ -32,6 +32,7 @@ export const dialogueEvidence = [
    {type:"location",status:"file-confirmed",value:"Shoeless Keys mission trigger"},
    {type:"mission-objective",status:"file-confirmed",value:"The extracted objective sequence includes Return home, Grab Jason's stash, Escape the house, Escape the area, Go to Andy, Get in Andy's car, Lose the cops, Escape Key Lento and Get Up."}
   ],
+  conditionGroups:[{operator:"all",conditions:["mission-complete:Tourist Trap","location:Shoeless Keys mission trigger"]}],
   summary:"The extracted objective sequence explicitly sends Lucia to Andy, requires entering Andy's car, and records mission-failure conditions if Andy dies or her car is destroyed. The mission page lists Andy's Biker Jacket among the award items. This evidence does not establish a selectable Andy-versus-Brian-versus-boat branch. The page separately reports 205 lines of reactions, driving chatter and optional conversations; those are not equivalent to optional escape missions.",
   branchImpact:"route-not-established",
   caveat:"Earlier graph wording that called Andy's pickup an optional rescue branch was too strong. The published objective sequence currently supports Andy as the scripted mission route. Alternative escape claims remain unverified pending RPF control-flow inspection."
@@ -52,6 +53,7 @@ export const dialogueEvidence = [
    {type:"location",status:"file-confirmed",value:"Tequesta Retreat mission trigger"},
    {type:"dialogue-flag",status:"unknown",value:"No separate unlock flag or deliberate waiting period is documented by the mission page."}
   ],
+  conditionGroups:[{operator:"all",conditions:["mission-complete:Protective Custody","location:Tequesta Retreat mission trigger"]}],
   summary:"Jason mentions Brian's Dodo and Southwind as a possible escape. Lucia declines; Jason then states they will go to Cal and use his boat. The mission's objectives continue with driving to Cal's house and going to Fleming Key. This is a dialogue proposal, not evidence of a selectable aircraft route.",
   branchImpact:"none-confirmed",
   caveat:"The source page's overview says 49 lines / 51 recordings, while its technical block reports 50 subtitle slots / 56 takes. Keep both source figures rather than silently reconciling them."
@@ -69,6 +71,7 @@ export const dialogueEvidence = [
    {type:"mission-complete",status:"file-confirmed",value:"Protective Custody"},
    {type:"mission-objective",status:"file-confirmed",value:"Drive to Cal's house, then go to Fleming Key."}
   ],
+  conditionGroups:[{operator:"all",conditions:["mission-complete:Protective Custody","mission-objective:Drive to Cal's house","mission-objective:Go to Fleming Key"]}],
   summary:"The boat plan is supported by both the dialogue and the mission objective list. It is the documented mission route; no alternate epilogue outcome is established by this source.",
   branchImpact:"mission-route-confirmed"
  },
@@ -83,6 +86,7 @@ export const dialogueEvidence = [
   evidenceStatus:"FILE_EVIDENCE",
   availability:{status:"unknown",trigger:"shared-scene-script",waitingTime:{status:"unknown"},timeOfDay:{status:"unknown"},location:{status:"unknown"}},
   conditions:[{type:"npc-state",status:"unknown",value:"Exact spawn, proximity, chapter and time gates require script inspection."}],
+  conditionGroups:[{operator:"unknown",conditions:["npc-state:unknown","location:unknown","time-of-day:unknown"]}],
   summary:"A shared scene script contains an ambient conversation. It is indexed separately from a named mission; no exact spawn conditions are published on the source page.",
   branchImpact:"unknown"
  },
@@ -97,6 +101,7 @@ export const dialogueEvidence = [
   evidenceStatus:"FILE_EVIDENCE",
   availability:{status:"unknown",trigger:"street-encounter-scene",waitingTime:{status:"unknown"},timeOfDay:{status:"unknown"},location:{status:"unknown"}},
   conditions:[{type:"world-state",status:"unknown",value:"Exact encounter spawn conditions are not documented on the source page."}],
+  conditionGroups:[{operator:"unknown",conditions:["world-state:unknown","location:unknown","time-of-day:unknown"]}],
   summary:"A separately indexed street encounter with its own script and dialogue. Exact spawn rules still need code-level analysis.",
   branchImpact:"unknown"
  },
@@ -110,6 +115,7 @@ export const dialogueEvidence = [
   evidenceStatus:"PLAYER_OBSERVATION",
   availability:{status:"unknown",trigger:"reported-aircraft-escape",waitingTime:{status:"unknown"},timeOfDay:{status:"unknown"}},
   conditions:[{type:"location",status:"reported",value:"Brian's Marina"},{type:"npc-state",status:"unknown",value:"Brian / aircraft availability"}],
+  conditionGroups:[{operator:"unknown",conditions:["location:Brian's Marina","npc-state:aircraft availability"]}],
   summary:"The route was reported by the player and in a guide, but the currently published Home Sweet Home objective list instead sends Lucia to Andy. Keep this lead visible, clearly marked unverified, until the RPF script or a reproducible save confirms it.",
   branchImpact:"unknown"
  },
@@ -126,6 +132,7 @@ export const dialogueEvidence = [
    {type:"calendar-date",status:"unknown",value:"Possible date or multi-day waiting window"},
    {type:"location",status:"hypothesis",value:"A matching monument / symbol location"}
   ],
+  conditionGroups:[{operator:"all",conditions:["inventory:Cal's glasses equipped","celestial:Laser Room alignment","calendar-date:possible date window","location:matching monument"]}],
   summary:"A structured research hypothesis only. No causal link, required waiting period, constellation, inventory gate or secret outcome is confirmed by the cited source. Preserve it as a testable chain rather than a walkthrough instruction.",
   branchImpact:"unknown"
  }
