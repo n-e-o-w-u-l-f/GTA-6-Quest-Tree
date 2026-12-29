@@ -39,7 +39,7 @@ test("tile requests outside the published Z0-Z6 coverage are rejected", () => {
 test("the map exposes 26 ordered zoom positions, including five ultra-close levels", () => {
   assert.equal(MAP_ZOOM_STOPS.length, 26);
   assert.deepEqual(MAP_ZOOM_STOPS, Array.from({ length: 26 }, (_, index) => index));
-  assert.equal(getZoomStage(20).id, "ultra-1");
+  assert.equal(getZoomStage(21).id, "ultra-1");
   assert.equal(getZoomStage(25).id, "ultra-5");
 });
 
