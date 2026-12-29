@@ -1,6 +1,8 @@
 import { MAP_TILE_BOUNDS, getZoomStage, formatTileUrl, isTileInBounds } from "./map-core.js";
 import { MAP_FEATURES } from "./data/map-features.js";
 import { mapEvidence, MAP_EVIDENCE_LOCATIONS } from "./data/map-evidence.js";
+import { WORLD_TIME_EVIDENCE } from "./data/world-time-evidence.js";
+import { CELESTIAL_EVIDENCE } from "./data/celestial-evidence.js";
 
 const $ = (id) => document.getElementById(id);
 const bounds = L.latLngBounds(
@@ -309,4 +311,56 @@ document.querySelectorAll("[data-reference]").forEach((button) => {
       item.setAttribute("aria-pressed", String(item === button));
     });
   });
+});
+
+const timeSkyPanel = $("time-sky-panel");
+const timeSkyToggle = $("time-sky-toggle");
+function renderResearchList(target, records, kind) {
+  const root = $(target);
+  root.replaceChildren();
+  for (const record of records) {
+    const article = document.createElement("article");
+    article.className = "time-evidence-item";
+    const title = document.createElement("strong");
+    title.textContent = record.title || record.id.replaceAll("-", " ");
+    const status = document.createElement("small");
+    status.textContent = record.status.replaceAll("_", " ");
+    const finding = document.createElement("p");
+    finding.textContent = record.finding;
+    article.append(title, status, finding);
+    if (record.note) {
+      const note = document.createElement("p");
+      note.className = "research-note";
+      note.textContent = record.note;
+      article.append(note);
+    }
+    if (record.openQuestions?.length) {
+      const questions = document.createElement("ul");
+      for (const question of record.openQuestions) {
+        const li = document.createElement("li");
+        li.textContent = question;
+        questions.append(li);
+      }
+      article.append(questions);
+    }
+    if (record.source) {
+      const source = document.createElement("a");
+      source.href = record.source;
+      source.target = "_blank";
+      source.rel = "noopener";
+      source.textContent = "SOURCE ↗";
+      article.append(source);
+    }
+    root.append(article);
+  }
+}
+renderResearchList("time-evidence-list", WORLD_TIME_EVIDENCE, "time");
+renderResearchList("celestial-evidence-list", CELESTIAL_EVIDENCE, "celestial");
+timeSkyToggle.addEventListener("click", () => {
+  timeSkyPanel.hidden = !timeSkyPanel.hidden;
+  timeSkyToggle.setAttribute("aria-expanded", String(!timeSkyPanel.hidden));
+});
+$("time-sky-close").addEventListener("click", () => {
+  timeSkyPanel.hidden = true;
+  timeSkyToggle.setAttribute("aria-expanded", "false");
 });
