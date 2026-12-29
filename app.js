@@ -50,6 +50,54 @@ function init(){
  $("edge-count").textContent=quests.reduce((s,n)=>s+(n.links||[]).length,0);
  const byId=new Map(layout.nodes.map(n=>[n.id,n]));
  const el=(tag,attrs={},parent=svg)=>{const e=document.createElementNS(svgNS,tag);Object.entries(attrs).forEach(([k,v])=>e.setAttribute(k,v));parent.appendChild(e);return e};
+ let hoverHideTimer=0,hoverCardBound=false;
+ function hideHover(){
+  if(hoverHideTimer)clearTimeout(hoverHideTimer);
+  hoverHideTimer=window.setTimeout(()=>{$("quest-hover").hidden=true},180);
+ }
+ function showHover(n,event){
+  const card=$("quest-hover"),host=$("graph-scroll");
+  if(!card||!host)return;
+  if(hoverHideTimer)clearTimeout(hoverHideTimer);
+  if(!hoverCardBound){
+   card.addEventListener("mouseenter",()=>{if(hoverHideTimer)clearTimeout(hoverHideTimer)});
+   card.addEventListener("mouseleave",hideHover);
+   hoverCardBound=true;
+  }
+  card.replaceChildren();
+  const heading=document.createElement("h4");heading.textContent=name(n);card.append(heading);
+  const meta=document.createElement("p");meta.className="quest-hover-meta";
+  meta.textContent=[n.chapterName,n.group,n.character].filter(Boolean).join(" · ")||("CHAPTER "+(n.chapter??"ANY"));
+  card.append(meta);
+  const description=document.createElement("p");description.textContent=n.warning?n.desc+" "+n.warning:n.desc;card.append(description);
+  const positions=Array.isArray(n.mapPositions)?n.mapPositions:[];
+  const location=document.createElement("p");location.className="quest-hover-position";
+  location.textContent=positions.length
+   ? (lang==="de"?positions.length+" belegte Script-Startpunkte: ":""+positions.length+" verified script-start points: ")+[...new Set(positions.map(p=>p.near).filter(Boolean))].join(" / ")
+   : (lang==="de"?"Noch keine belegte Kartenposition":"No verified map position yet");
+  card.append(location);
+  if(n.video?.provider==="youtube"&&/^[A-Za-z0-9_-]{11}$/.test(n.video.id)){
+   const frame=document.createElement("iframe");
+   frame.src="https://www.youtube-nocookie.com/embed/"+n.video.id;
+   frame.title=n.video.title||name(n)+" - English walkthrough";
+   frame.loading="lazy";
+   frame.allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share";
+   frame.referrerPolicy="strict-origin-when-cross-origin";
+   frame.allowFullscreen=true;
+   card.append(frame);
+   const credit=document.createElement("small");credit.textContent=(n.video.channel||"YouTube")+" · ENGLISH";card.append(credit);
+  }
+  const link=document.createElement("a");link.href=mapUrlForQuest(n.id);link.target="_blank";link.rel="noopener noreferrer";
+  link.textContent=lang==="de"?"KARTE + QUEST-DETAILS ÖFFNEN ↗":"OPEN MAP + QUEST DETAILS ↗";card.append(link);
+  const hostRect=host.getBoundingClientRect(),nodeRect=event?.currentTarget?.getBoundingClientRect();
+  const width=Math.min(340,Math.max(260,host.clientWidth-16));card.style.width=width+"px";
+  const right=nodeRect?nodeRect.right-hostRect.left+host.scrollLeft+12:host.scrollLeft+8;
+  const leftOf=nodeRect?nodeRect.left-hostRect.left+host.scrollLeft-width-12:host.scrollLeft+8;
+  const maxLeft=host.scrollLeft+host.clientWidth-width-8;
+  const left=Math.max(host.scrollLeft+8,Math.min(right>maxLeft?leftOf:right,maxLeft));
+  const top=nodeRect?nodeRect.top-hostRect.top+host.scrollTop:host.scrollTop+8;
+  card.style.left=left+"px";card.style.top=Math.max(host.scrollTop+8,top)+"px";card.hidden=false;
+ }
  function render(){
   const shown=filteredQuests(quests,state()),visible=new Set(shown.map(n=>n.id)),focusIds=focus?connectedIds(quests,selected):new Set(quests.map(n=>n.id)),displayIds=new Set([...visible].filter(id=>!focus||focusIds.has(id)));
   svg.replaceChildren();
@@ -58,7 +106,7 @@ function init(){
   const bg=el("g",{opacity:".22"});for(let x=0;x<layout.width;x+=48)el("path",{d:`M${x} 0V${layout.height}`,stroke:"#9cb77d","stroke-width":".5"},bg);for(let y=0;y<layout.height;y+=48)el("path",{d:`M0 ${y}H${layout.width}`,stroke:"#9cb77d","stroke-width":".5"},bg);
   for(let ci=0;ci<6;ci++){const x=60+ci*820;const labels=["JUST LIKE PARADISE","PARADISE LOST","T**S A** DRUG MONEY","VICE CITY, BABY","TOP OF THE WORLD, MA","ANY CHAPTER / SECRET"];el("text",{x:x,y:30,fill:"#d8f36a","font-size":"11","font-family":"DM Mono","letter-spacing":"2"},bg).textContent=labels[ci]}
   for(const n of layout.nodes)for(const link of n.links||[]){const p=byId.get(link.id);if(!p||!displayIds.has(n.id)||!displayIds.has(p.id))continue;const active=focusIds.has(n.id)&&focusIds.has(p.id),x1=p.x+layout.cardW/2,y1=p.y+layout.cardH/2,x2=n.x+layout.cardW/2,y2=n.y+layout.cardH/2,mid=(y1+y2)/2;const path=el("path",{d:`M${x1} ${y1} C${x1} ${mid},${x2} ${mid},${x2} ${y2}`,class:"edge "+(n.kind==="side"?"optional":""),opacity:active?"1":".17"});if(n.kind==="side")path.setAttribute("stroke-dasharray","7 8")}
-  for(const n of layout.nodes){if(!displayIds.has(n.id))continue;const active=n.id===selected,related=focusIds.has(n.id),g=el("g",{class:"quest-node "+(n.kind||"main")+(active?" selected":"")+(related?" related":"")+(n.missable?" missable":"")+(n.pointOfNoReturn?" lockout":""),transform:`translate(${n.x} ${n.y})`,tabindex:"0",role:"button","aria-label":name(n)});el("rect",{width:layout.cardW,height:layout.cardH,rx:"13"},g);el("rect",{x:"12",y:"13",width:"4",height:layout.cardH-26,rx:"2",class:"accent"},g);el("text",{x:"29",y:"31",class:"node-type"},g).textContent=n.kind==="side"?(n.missable?"MISSABLE / OPTIONAL":"SIDE QUEST · "+(n.group||"OPTIONAL")):"CHAPTER "+n.chapter+" / STORY";el("text",{x:"29",y:"57",class:"node-title"},g).textContent=name(n);el("text",{x:"29",y:"77",class:"node-meta"},g).textContent=n.character+(n.missable?" · MISSABLE":n.pointOfNoReturn?" · POINT OF NO RETURN":"");g.addEventListener("click",()=>select(n.id));g.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();select(n.id)}})}
+  for(const n of layout.nodes){if(!displayIds.has(n.id))continue;const active=n.id===selected,related=focusIds.has(n.id),g=el("g",{class:"quest-node "+(n.kind||"main")+(active?" selected":"")+(related?" related":"")+(n.missable?" missable":"")+(n.pointOfNoReturn?" lockout":""),transform:`translate(${n.x} ${n.y})`,tabindex:"0",role:"button","aria-label":name(n)});el("rect",{width:layout.cardW,height:layout.cardH,rx:"13"},g);el("rect",{x:"12",y:"13",width:"4",height:layout.cardH-26,rx:"2",class:"accent"},g);el("text",{x:"29",y:"31",class:"node-type"},g).textContent=n.kind==="side"?(n.missable?"MISSABLE / OPTIONAL":"SIDE QUEST · "+(n.group||"OPTIONAL")):"CHAPTER "+n.chapter+" / STORY";el("text",{x:"29",y:"57",class:"node-title"},g).textContent=name(n);el("text",{x:"29",y:"77",class:"node-meta"},g).textContent=n.character+(n.missable?" · MISSABLE":n.pointOfNoReturn?" · POINT OF NO RETURN":"");g.addEventListener("mouseenter",e=>showHover(n,e));g.addEventListener("mouseleave",hideHover);g.addEventListener("focus",e=>showHover(n,e));g.addEventListener("blur",hideHover);g.addEventListener("click",e=>{showHover(n,e);select(n.id)});g.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();showHover(n,e);select(n.id)}})}
   $("visible-count").textContent=displayIds.size;$("focus-toggle").textContent=focus?(lang==="de"?"Pfad-Fokus: AN":"Path focus: ON"):(lang==="de"?"Pfad-Fokus: AUS":"Path focus: OFF");
  }
  function select(id){selected=id;render();details();const n=byId.get(id);if(n)$("graph-scroll").scrollTo({left:Math.max(0,n.x-130),top:Math.max(0,n.y-190),behavior:"smooth"})}
