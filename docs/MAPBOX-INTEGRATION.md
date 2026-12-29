@@ -24,7 +24,7 @@ A quest without verified spatial coordinates remains a linked research item, not
   - `mapY = (16384 - gameY) / 32`
   - `lng = ((mapX + 3072) / 8192) * 360 - 180`
   - `lat = atan(sinh(pi * (1 - 2 * (mapY + 3072) / 8192))) * 180 / pi`
-- The square raster tile pyramid uses source zooms 0–5. In Mapbox's Web Mercator world it occupies the documented sub-bounds; Mapbox zooms 5–10 map to source zooms 0–5, with world tile offset `12 * 2^(zoom - 5)` on both axes; subtract it from the Mapbox X/Y tile indices to address the 4 × 2^(zoom - 5) source tile matrix.
+- The raster pyramid uses 512-pixel tile slots and Mapbox zooms 3–10. Folder level `f = zoom - 5`; levels `-2` and `-1` are served from `tiles-low/`, while levels `0`–`5` are served from `tiles/`. The source map square is clipped to `TILES = { minX: 160, minY: 160, maxX: 832, maxY: 800 }`, producing Web Mercator bounds `[-37.96875, 9.79567758, -8.4375, 35.46066995]`. For each tile, subtract world tile offset `12 * 2^f` from Mapbox X/Y to obtain the source tile X/Y. These constants and the transform are taken from the Open GTA 6 Map `src/coords.ts`.
 
 ## Evidence separation
 
