@@ -186,6 +186,18 @@ The full selected call graph and evidence are recorded in [data/time-weather-scr
 
 This confirms that scripts actively read, pause, set and calculate against the clock. The displayed world clock may stop, jump or run at a different rate during scripted set pieces. Seasonal daylight tests must record whether the clock is free-running, paused or under a script-specific rate override.
 
+### Additional findings from the 106-program clock-hour caller pass
+
+The targeted pass surfaced several additional code-backed behaviors:
+- **Business opening windows:** Buck Me's bank is open 09:00–17:00, with staff arriving from 08:53; Sinfrontera National Bank (script 2) uses the same 09:00–17:00 window.
+- **Dialogue and scene variants:** Cuban Contact has separate greeting windows at 23:00–04:00, 20:00–23:00 and 04:00–10:00; Top Billing (script 2) labels 04:00–21:00 as day; Girls' Trip (script 2) treats 18:00–07:59 as night.
+- **Clock control:** Mami Knows Best pauses after 18:30 except while the cinematic idle camera is showing; Another Life pauses after 10:33 when the idle camera is not showing; Lawyer Up / Pool Day pauses after 11:45 and has a stage threshold at 12:29.
+- **Mission opportunities and deadlines:** Hunter Contact caps full-value sales at three carcasses per in-game day; Switch Opportunity Tattoo measures a two-in-game-hour wait; Smuggler Delivery Mission compares a stored date with the current clock date.
+- **NPC and ambient behavior:** Mechanic Contact may select Moses' night activity from 23:00–04:00; Ride or Die has a 23:00–10:00 branch; the Merman scene responds to rain level above 0.1; another street scene gives rain dialogue priority over the clock-based line.
+- **Day/night scene staging:** First Impressions uses a 19:00–07:00 keypad branch; Clear Skies uses 08:00–16:59; Motel Ambulance adds its extra scene vehicle and props from 05:00–20:00; the car-owner street scene uses a 06:00–20:00 window.
+
+These are separate script-level rules, not one shared definition of day/night. Thresholds differ by mission, scene and character.
+
 ### Code-grounded schedule and environment gates
 
 The condition corpus and the inspected program pages expose these distinct mechanisms. They must not be collapsed into one universal NPC schedule:
@@ -204,7 +216,9 @@ The condition corpus and the inspected program pages expose these distinct mecha
 | Doggie Bag (script 2) | Weather-state checks | Forces/holds a dry weather state during the scene and assigns recorded walking routes for Jason and Lucia. |
 | Hunter Contact | Three explicit date checks: year, month and day | Calendar-date gate; the public condition index does not expose the compared constants. |
 
-The program catalog has **24 programs tagged with time-related natives**, but that tag includes timers, cooldowns and clock bookkeeping—not only time-of-day gates. The 25 program pages selected by the time/weather tags were sampled for condition summaries; this is not yet a line-by-line audit of every function in all 746 programs.
+The 746-row metadata catalog has **24 programs tagged with time-related natives**, but that tag includes timers, cooldowns and clock bookkeeping—not only time-of-day gates. Separately, all **106 programs listed as callers of `GET_CLOCK_HOURS`** were inspected through their public program-summary pages: 106/106 summaries were retrieved, 93 expose a Conditions section, and 41 contain clock/date/weather/season-related wording. Those 41 are not all confirmed gates; some matches are incidental or cooldown-related. The curated [34-entry clock-hour gate catalogue](./data/clock-hour-gates.json) separates business hours, scene variants, dialogue windows, clock pauses, daily caps, deadlines and weather responses. The raw per-program summaries are in [data/clock-hour-program-audit.json](./data/clock-hour-program-audit.json).
+
+This is a full summary-page pass for the 106 `GET_CLOCK_HOURS` callers, **not** a line-by-line inspection of every function in those 106 programs or of all 746 programs. Exact function-level evidence is included where the public summaries expose it; unresolved helper behavior remains marked unknown.
 
 ### What is not established yet
 
