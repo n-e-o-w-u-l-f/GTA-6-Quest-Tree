@@ -8,8 +8,8 @@ This audit tracks public script research for GTA VI build **Xbox / PS5 1.0.2.1**
 
 | Corpus | Published coverage | What it contains | Current access / analysis status |
 |---|---:|---|---|
-| LeonidaPedia decompiled scripts | 746 programs; 751 ZIP entries; 84 MB | Readable pseudo-code, one text file per program, opcode/native tables and VM write-up | Full archive identified; archive could not be downloaded into this working session, so no claim that all 746 bodies have been read |
-| LeonidaPedia script VM exports | 756 files; 448 MB | Per-program JSON, function bodies, strings, native references, globals/statics and cross-reference indexes | Full export identified; not locally ingested |
+| LeonidaPedia decompiled scripts | 746 programs; 751 ZIP entries; 84 MB; 582,740 functions; 32,703,447 instructions; 15,102,712 pseudo-code lines | Readable pseudo-code, one text file per program, opcode/native tables and VM write-up | Full archive identified; archive could not be downloaded into this working session, so no claim that all 746 bodies have been read |
+| LeonidaPedia script VM exports | 756 files; 447 MB | Per-program JSON, function bodies, strings, native references, globals/statics and cross-reference indexes | Full export identified; not locally ingested |
 | Native call-site export | 1,310,990 rows; 12 MB | Every native call site, program, address and native | Identified; not locally ingested |
 | Script VM data | 13,128 rows; 1.8 MB | Opcodes, natives, programs, launch graph and cross-references | Identified; not locally ingested |
 | Kerosene story-script listing | 2,116 rows | Program names and named script-layout files; includes more than executable programs | Listing identified; must not be mistaken for 2,116 decompiled programs |
@@ -21,6 +21,25 @@ Primary sources:
 - [Kerosene script archive format and inventory](https://kerosene.gg/research/formats/script-archives/)
 - [VISE GTA VI 1.0.2.1 reverse-engineering hub](https://letilav0.github.io/VISE/)
 - [openRAGE GTA VI native database and extraction workflow](https://github.com/openRAGE-org/gta6-natives)
+
+## Program categories in the 746-program explorer
+
+The published explorer classifies the 746 programs as follows:
+
+| Category | Programs |
+|---|---:|
+| Story missions (main + side stories) | 153 |
+| Side missions / contacts | 141 |
+| World events | 158 |
+| Activities | 42 |
+| Minigames | 10 |
+| Discoveries / secrets | 12 |
+| Story flow | 12 |
+| Shared libraries | 25 |
+| Other (scene groups, menus, game modes, etc.) | 193 |
+| **Total** | **746** |
+
+This is a classification of program files, not a count of missions or quest nodes. The explorer notes that 2.7% of pseudo-code lines still contain unstructured `goto` control flow, and some virtual/builtin call argument counts are inferred. Its AI-written program summaries are explanatory annotations; the cited pseudo-code remains the evidence.
 
 ## Count reconciliation — do not conflate these numbers
 
@@ -44,6 +63,17 @@ The VISE 1.0.2.1 audit reports:
 - A night predicate is reported as `skyTimeOfDay >= 0.75 || skyTimeOfDay <= 0.25`, corresponding to 18:00–06:00.
 
 This conflicts with the earlier community stopwatch estimate of approximately 144 real minutes per game day. The 120-minute figure is currently the stronger low-level clock implementation report, but it still needs a controlled in-game stopwatch test and should not be silently blended with the earlier estimate.
+
+### Weekday and calendar APIs
+
+The script-native index adds a finding that was missing from the first pass:
+- `GET_CLOCK_DAY_OF_WEEK`: 14 call sites across 5 programs.
+- `GET_CLOCK_DAY_OF_MONTH`, `GET_CLOCK_MONTH` and `GET_CLOCK_YEAR`: 160 calls each across 25 programs.
+- `_BUILD_DATE`: 207 calls across 27 programs; `_ADD_TO_DATE`: 176 calls across 16 programs; `GET_POSIX_TIME`: 35 calls across 3 programs.
+
+This means the engine does have a weekday query and date arithmetic in active script use. It does **not** prove that the phone exposes a calendar, identify the five weekday-calling programs yet, or establish the weekday numbering (Sunday-first versus Monday-first). It is now a high-priority follow-up to inspect those five callers and compare them with Rita's reported Tuesday dialogue.
+
+The condition-index count of three explicit date checks is a different measurement from native call counts: date getters and date arithmetic can be used without a direct date-comparison gate.
 
 ### Seasons and weather cycle
 
@@ -74,14 +104,24 @@ LeonidaPedia's condition index reports **17,594 condition checks across 630 scri
 
 These are condition-check counts, not counts of unique scripts or unique events. The three date checks are reported in the Hunter Contact script family; their exact branch semantics still require source-level inspection.
 
+### Clock usage across scripts
+
+The time-native table reports 31 time natives and 35,820 calls. Particularly relevant counts:
+- `GET_CLOCK_HOURS`: 508 calls in 106 programs; `GET_CLOCK_MINUTES`: 337 in 81 programs; `GET_CLOCK_SECONDS`: 192 in 35 programs.
+- `SET_CLOCK_TIME`: 159 calls in 43 programs; `PAUSE_CLOCK`: 185 calls in 54 programs.
+- `VI_GET_CLOCK_EPOCH_SECONDS`: 469 calls in 37 programs, used as an absolute clock for cooldowns.
+- `_GET_HOUR_AS_DAY_FRACTION`: 37 calls in 9 programs.
+
+This confirms that scripts actively read, pause, set and calculate against the clock. It also means the displayed world clock may stop or jump during scripted set pieces; tests of seasonal daylight must record whether the clock is running freely or being controlled by a mission.
+
 ### What is not established yet
 
 No inspected source in this audit establishes:
 - a global in-game date/weekday display;
-- a verified rule that 23 December has exactly 12 hours of daylight and 12 hours of darkness;
+- a verified rule that 23 December has exactly 12 hours of daylight and 12 hours of darkness;\n- an extracted sunrise/sunset or day-length curve; the current script sources establish clock/date/weekday and weather-season APIs, but not the astronomical daylight calculation;
 - the exact annual daylight curve or a GTA VI sunrise/sunset calculation;
 - the real-world month boundaries for the four weather seasons;
-- that every NPC schedule index entry has a fully extracted route and time table.
+- that every NPC schedule index entry has a fully extracted route and time table; spawn/population placement is also data-driven outside the mission-script corpus.
 
 ## User-requested daylight model
 
