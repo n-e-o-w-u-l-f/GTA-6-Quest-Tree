@@ -196,8 +196,8 @@ function openEvidenceInspector(evidenceId) {
   const locationLine = document.createElement("p");
   locationLine.className = "evidence-location";
   locationLine.textContent = location
-    ? `ORTSREFERENZ: ${location}${entries.some((item) => MAP_EVIDENCE_LOCATIONS[item.id]) ? "" : " · KOORDINATEN NOCH NICHT VERIFIZIERT"}`
-    : "ORT / SPAWN-POSITION: NOCH UNBEKANNT";
+    ? `TRIGGER-/ORTSREFERENZ: ${location}${entries.some((item) => MAP_EVIDENCE_LOCATIONS[item.id]) ? "" : " · KARTENKOORDINATEN NOCH NICHT VERIFIZIERT"}`
+    : "ORT / NPC-SPAWN-POSITION: NOCH UNBEKANNT";
   body.append(locationLine);
   for (const item of entries) {
     const row = document.createElement("article");
