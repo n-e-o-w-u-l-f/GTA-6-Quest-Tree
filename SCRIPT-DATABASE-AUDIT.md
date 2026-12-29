@@ -161,7 +161,7 @@ These are condition-check counts, not counts of unique scripts or unique events.
 
 ### Clock usage across scripts
 
-The time-native table reports **31 time natives and 35,820 calls**. Particularly relevant counts:
+The time-native table reports **31 time natives and 35,820 calls**. The separate `_GET_HOUR_AS_DAY_FRACTION` native has 37 calls in nine programs and normalizes a clock time to a 0..1 day fraction. Particularly relevant counts:
 - `GET_CLOCK_HOURS`: 508 calls in 106 programs; the full caller list is stored in [data/time-native-callers.json](./data/time-native-callers.json).
 - `GET_CLOCK_MINUTES`: 337 calls in 81 programs; `GET_CLOCK_SECONDS`: 192 in 35 programs.
 - `GET_CLOCK_DAY_OF_MONTH`, `GET_CLOCK_MONTH` and `GET_CLOCK_YEAR`: 160 calls each in 25 programs.
@@ -169,6 +169,27 @@ The time-native table reports **31 time natives and 35,820 calls**. Particularly
 - `SET_CLOCK_TIME`: 159 calls in 43 programs; `SET_CLOCK_DATE`: 8 in four programs; `PAUSE_CLOCK`: 185 in 54 programs.
 - `VI_GET_CLOCK_EPOCH_SECONDS`: 469 calls in 37 programs, used as an absolute clock for cooldowns.
 - `GET_MILLISECONDS_PER_GAME_MINUTE`: 9 calls in six programs; `_SET_MILLISECONDS_PER_GAME_MINUTE`: four calls in four programs.
+
+### Season hashes and seasonal weather selection
+
+The `_GET_CURRENT_SEASON` native is called 12 times across seven programs. Four season values can be resolved:
+- Spring: `0x6A4FDBC9` (`joaat("Spring")`)
+- Summer: `0x91F6D955`
+- Autumn: `0x6C51F409`
+- Winter: `0x3EAC282A`
+
+A story mission's `setSeasonalWeather (func_20F9)` maps those seasons to opaque weather hashes `0x5C46EF51`, `0x939FDE02`, `0x73E28C8A` and `0x065B91AE`, respectively, then calls `SET_WEATHER_TYPE` with a 30-second transition. The weather hashes have not yet been resolved to display names.
+
+`Discoverables::pickSeasonalStorm (func_10785)` is more specific: it saves the previous weather, selects one storm for summer and another for autumn, and uses a shared default thunderstorm for spring/winter, with a 90-second transition. This is a script-specific encounter rule, not the general weather-cycle algorithm. The normal weather cycle and season durations remain engine data. <Cite refs={["turn327978view0"]}/>
+
+### The day-fraction native is not a daylight model
+
+`_GET_HOUR_AS_DAY_FRACTION` converts clock time to a normalized fraction from 0 to 1; it is called 37 times in nine programs. Examples include:
+- `Haunted Warehouse::func_FA0B`: night is fraction ≤ 0.25 or ≥ 0.75 (approximately 18:00–06:00); the mission also sets the clock to 00:00 and pauses it.
+- `Climbing the Cellerichain::func_FE4`: at fraction ≥ 0.8 or ≤ 0.25, it sets the clock to 05:00; another state compares 06:30 and 23:00.
+- A shared mission helper uses 17:30, 21:00, 05:00 and 07:30 boundaries to advance the clock.
+
+This native normalizes a clock value; it does not calculate the sun's position, sunrise, sunset or annual daylight duration. Those fixed thresholds are local script definitions, not proof that the sun rises at 06:00 and sets at 18:00 in every season. The user-requested 23 December 12h/12h daylight anchor remains a configurable simulation hypothesis until the actual world-lighting or weather-cycle data is inspected.
 
 ### The clock rate is not constant across every script context
 
