@@ -98,3 +98,11 @@ test("celestial ledger records Virgo observations without promoting them to conf
   assert.equal(virgo.status, "COMMUNITY_OBSERVATION");
   assert.ok(virgo.openQuestions.length >= 3);
 });
+
+test("world-time evidence includes extracted seasons, date fields and expiring opportunities", async () => {
+  const { WORLD_TIME_EVIDENCE } = await import("../data/world-time-evidence.js");
+  assert.equal(WORLD_TIME_EVIDENCE.find(item => item.id === "four-season-weather-config").status, "EXTRACTED_DATA_REPORT");
+  assert.equal(WORLD_TIME_EVIDENCE.find(item => item.id === "script-date-check").status, "EXTRACTED_CODE_REPORT");
+  assert.ok(WORLD_TIME_EVIDENCE.some(item => item.id === "hourglass-expiring-opportunity"));
+  assert.ok(WORLD_TIME_EVIDENCE.some(item => item.id === "npc-schedule-index"));
+});
