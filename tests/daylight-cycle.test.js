@@ -38,6 +38,18 @@ test("daylight and darkness always total 24 hours", () => {
   }
 });
 
+test("the equal-day/night anchor repeats every year and daylight lengthens after it", () => {
+  for (const year of [2026, 2027, 2028, 2030]) {
+    const anchor = getDaylightProfile(`${year}-12-23`);
+    const after = getDaylightProfile(`${year}-12-24`);
+    const nextDay = getDaylightProfile(`${year}-12-25`);
+    assert.equal(anchor.daylightHours, 12);
+    assert.equal(anchor.darknessHours, 12);
+    assert.ok(after.daylightHours > anchor.daylightHours);
+    assert.ok(nextDay.daylightHours > after.daylightHours);
+  }
+});
+
 test("the configured summer maximum is explicit and adjustable", () => {
   const defaultProfile = getDaylightProfile("2027-06-21");
   const customProfile = getDaylightProfile("2027-06-21", { peakDaylightHours: 14 });
