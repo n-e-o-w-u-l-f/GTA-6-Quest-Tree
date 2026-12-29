@@ -3,7 +3,7 @@
   "build": "GTA VI Xbox/PS5 1.0.2.1",
   "nativeCount": 31,
   "totalCalls": 35820,
-  "note": "Native caller inventory retrieved from the native reference pages. Calls are per program, not unique program counts across natives. Time category includes game timers and vehicle stuck timers as well as calendar clock operations. Missing native page details are left null.",
+  "note": "The time-native index page reports 31 natives and 35,820 total calls. Native detail pages were retrieved individually. Caller lists are complete only where callerListComplete=true; some high-frequency natives expose only a top-100 subset, and one unnamed native has no detail page. Do not treat this file as a full call-site dump; the 12 MB native-call export remains the source needed for complete call-site coverage.",
   "natives": [
     {
       "name": "GET_GAME_TIMER",
@@ -553,7 +553,9 @@
         }
       ],
       "source": "https://leonidapedia.wiki/code/app?n=0x03E85810",
-      "excerpt": "Native · time\n\n# `GET_GAME_TIMER`\n\n`int GET_GAME_TIMER()`\n\n13,990 calls in 338 programs · address `0x03E85810` in the executable\n\nName from public NativeDB (scripthook-vi, build 1794606036), confidence high.\n\nbehaviour-checked: returns (int) the low dword of the game timer block xmmword\\_14ABBEF40\n\n## Programs that call it\n\n- [Shared mission script (Cash Injections, Amateur Hour, Fully Catered + 85 more)](https://leonidapedia.wiki/code/app?p=hash_d2601e252151e04b&nat=0x03E85810) 612×\n- [VCIA Takedown](https://leonidapedia.wiki/code/app?p=hash_0dc5cfbfa0c6288d&nat=0x03E85810) 402×\n- [Shared mis"
+      "excerpt": "Native · time\n\n# `GET_GAME_TIMER`\n\n`int GET_GAME_TIMER()`\n\n13,990 calls in 338 programs · address `0x03E85810` in the executable\n\nName from public NativeDB (scripthook-vi, build 1794606036), confidence high.\n\nbehaviour-checked: returns (int) the low dword of the game timer block xmmword\\_14ABBEF40\n\n## Programs that call it\n\n- [Shared mission script (Cash Injections, Amateur Hour, Fully Catered + 85 more)](https://leonidapedia.wiki/code/app?p=hash_d2601e252151e04b&nat=0x03E85810) 612×\n- [VCIA Takedown](https://leonidapedia.wiki/code/app?p=hash_0dc5cfbfa0c6288d&nat=0x03E85810) 402×\n- [Shared mis",
+      "callerListComplete": false,
+      "callerListNote": "Native page lists 108 caller rows but reports 338 programs; the public page truncates the caller list. Totals remain authoritative; caller names are partial."
     },
     {
       "name": "_START_TIMER_CALLBACK",
@@ -1063,7 +1065,9 @@
         }
       ],
       "source": "https://leonidapedia.wiki/code/app?n=0x03E8ED90",
-      "excerpt": "Native · time\n\n# `_START_TIMER_CALLBACK`\n\n`Any _START_TIMER_CALLBACK(BOOL p0, Delegate callback, int milliseconds, int p3)`\n\n7,081 calls in 414 programs · address `0x03E8ED90` in the executable\n\nA name we gave it from how the scripts use it (confidence medium).\n\nArms a timer that calls a script delegate after the given time; returns a timer handle the script stores in a field.\n\n## Why this name\n\n- 7,081 calls; args are (1, new Delegate(this, &func), 1000..30000, 0); the result goes into an object field (arcadegamesurvivor::func\\_5EB93:5, func\\_643E1:32), and \\_CANCEL\\_TIMER is called on that s"
+      "excerpt": "Native · time\n\n# `_START_TIMER_CALLBACK`\n\n`Any _START_TIMER_CALLBACK(BOOL p0, Delegate callback, int milliseconds, int p3)`\n\n7,081 calls in 414 programs · address `0x03E8ED90` in the executable\n\nA name we gave it from how the scripts use it (confidence medium).\n\nArms a timer that calls a script delegate after the given time; returns a timer handle the script stores in a field.\n\n## Why this name\n\n- 7,081 calls; args are (1, new Delegate(this, &func), 1000..30000, 0); the result goes into an object field (arcadegamesurvivor::func\\_5EB93:5, func\\_643E1:32), and \\_CANCEL\\_TIMER is called on that s",
+      "callerListComplete": false,
+      "callerListNote": "Native page lists 100 caller rows but reports 414 programs; the public page truncates the caller list. Totals remain authoritative; caller names are partial."
     },
     {
       "name": "_CANCEL_TIMER",
@@ -1568,7 +1572,9 @@
         }
       ],
       "source": "https://leonidapedia.wiki/code/app?n=0x03E92610",
-      "excerpt": "Native · time\n\n# `_CANCEL_TIMER`\n\n`void _CANCEL_TIMER(Any* timerHandle)`\n\n5,663 calls in 260 programs · address `0x03E92610` in the executable\n\nA name we gave it from how the scripts use it (confidence medium).\n\nCancels a timer started by \\_START\\_TIMER\\_CALLBACK (takes the address of the field that holds the handle).\n\n## Why this name\n\n- called with &obj->field right before that field is re-armed with \\_START\\_TIMER\\_CALLBACK (arcadegamesurvivor::func\\_6D50C:37-39); 5,663 calls\n\n## Programs that call it\n\n- [Shared mission script (Elimination Races, Oval Track Races, Dirt Track Races + 3 more)"
+      "excerpt": "Native · time\n\n# `_CANCEL_TIMER`\n\n`void _CANCEL_TIMER(Any* timerHandle)`\n\n5,663 calls in 260 programs · address `0x03E92610` in the executable\n\nA name we gave it from how the scripts use it (confidence medium).\n\nCancels a timer started by \\_START\\_TIMER\\_CALLBACK (takes the address of the field that holds the handle).\n\n## Why this name\n\n- called with &obj->field right before that field is re-armed with \\_START\\_TIMER\\_CALLBACK (arcadegamesurvivor::func\\_6D50C:37-39); 5,663 calls\n\n## Programs that call it\n\n- [Shared mission script (Elimination Races, Oval Track Races, Dirt Track Races + 3 more)",
+      "callerListComplete": false,
+      "callerListNote": "Native page lists 99 caller rows but reports 260 programs; the public page truncates the caller list. Totals remain authoritative; caller names are partial."
     },
     {
       "name": "_GET_GAME_TIMER_NON_SCALED_CLIPPED",
@@ -2083,7 +2089,9 @@
         }
       ],
       "source": "https://leonidapedia.wiki/code/app?n=0x03E857D0",
-      "excerpt": "Native · time\n\n# `_GET_GAME_TIMER_NON_SCALED_CLIPPED`\n\n`int _GET_GAME_TIMER_NON_SCALED_CLIPPED()`\n\n5,499 calls in 524 programs · address `0x03E857D0` in the executable\n\nName from public NativeDB (scripthook-vi, build 1794606036), confidence medium.\n\nguide name only (community-invented name: no sort key to check against the layout); reference signature fit: cost 0.00\n\n## Programs that call it\n\n- [Shared mission script (Cash Injections, Amateur Hour, Fully Catered + 85 more)](https://leonidapedia.wiki/code/app?p=hash_d2601e252151e04b&nat=0x03E857D0) 1809×\n- [Shared](https://leonidapedia.wiki/cod"
+      "excerpt": "Native · time\n\n# `_GET_GAME_TIMER_NON_SCALED_CLIPPED`\n\n`int _GET_GAME_TIMER_NON_SCALED_CLIPPED()`\n\n5,499 calls in 524 programs · address `0x03E857D0` in the executable\n\nName from public NativeDB (scripthook-vi, build 1794606036), confidence medium.\n\nguide name only (community-invented name: no sort key to check against the layout); reference signature fit: cost 0.00\n\n## Programs that call it\n\n- [Shared mission script (Cash Injections, Amateur Hour, Fully Catered + 85 more)](https://leonidapedia.wiki/code/app?p=hash_d2601e252151e04b&nat=0x03E857D0) 1809×\n- [Shared](https://leonidapedia.wiki/cod",
+      "callerListComplete": false,
+      "callerListNote": "Native page lists 101 caller rows but reports 524 programs; the public page truncates the caller list. Totals remain authoritative; caller names are partial."
     },
     {
       "name": "IS_VEHICLE_STUCK_TIMER_UP",
@@ -2443,7 +2451,8 @@
         }
       ],
       "source": "https://leonidapedia.wiki/code/app?n=0x04A8AA20",
-      "excerpt": "Native · time\n\n# `IS_VEHICLE_STUCK_TIMER_UP`\n\n`BOOL IS_VEHICLE_STUCK_TIMER_UP(Vehicle vehicle, int p1, int ms)`\n\n510 calls in 70 programs · address `0x04A8AA20` in the executable\n\nName from public NativeDB (scripthook-vi, build 1794606036), confidence high.\n\nguide name; position in the code layout matches the sort key CommandIsVehicleStuckTimerUp; reference signature fit: cost 0.00\n\n## Programs that call it\n\n- [Twist Wrist, Smash, Grab](https://leonidapedia.wiki/code/app?p=hash_caf8110c409445ef&nat=0x04A8AA20) 28×\n- [Armored Car Robbery](https://leonidapedia.wiki/code/app?p=armoredcarrobbery&n"
+      "excerpt": "Native · time\n\n# `IS_VEHICLE_STUCK_TIMER_UP`\n\n`BOOL IS_VEHICLE_STUCK_TIMER_UP(Vehicle vehicle, int p1, int ms)`\n\n510 calls in 70 programs · address `0x04A8AA20` in the executable\n\nName from public NativeDB (scripthook-vi, build 1794606036), confidence high.\n\nguide name; position in the code layout matches the sort key CommandIsVehicleStuckTimerUp; reference signature fit: cost 0.00\n\n## Programs that call it\n\n- [Twist Wrist, Smash, Grab](https://leonidapedia.wiki/code/app?p=hash_caf8110c409445ef&nat=0x04A8AA20) 28×\n- [Armored Car Robbery](https://leonidapedia.wiki/code/app?p=armoredcarrobbery&n",
+      "callerListComplete": true
     },
     {
       "name": "GET_CLOCK_HOURS",
@@ -2983,7 +2992,8 @@
         }
       ],
       "source": "https://leonidapedia.wiki/code/app?n=0x03CD0E10",
-      "excerpt": "Native · time\n\n# `GET_CLOCK_HOURS`\n\n`int GET_CLOCK_HOURS()`\n\n508 calls in 106 programs · address `0x03CD0E10` in the executable\n\nName from public NativeDB (scripthook-vi, build 1794606036), confidence high.\n\nbehaviour-checked: returns clock\\[+0x10\\]; seconds-of-day 0x144EBB890 = 3600\\*\\[+0x10\\] + 60\\*\\[+0x14\\] + \\[+0x18\\]\n\n## Programs that call it\n\n- [Game Modes](https://leonidapedia.wiki/code/app?p=gamemodes&nat=0x03CD0E10) 85×\n- [Shared mission script (Cash Injections, Amateur Hour, Fully Catered + 85 more)](https://leonidapedia.wiki/code/app?p=hash_d2601e252151e04b&nat=0x03CD0E10) 59×\n- [Sh"
+      "excerpt": "Native · time\n\n# `GET_CLOCK_HOURS`\n\n`int GET_CLOCK_HOURS()`\n\n508 calls in 106 programs · address `0x03CD0E10` in the executable\n\nName from public NativeDB (scripthook-vi, build 1794606036), confidence high.\n\nbehaviour-checked: returns clock\\[+0x10\\]; seconds-of-day 0x144EBB890 = 3600\\*\\[+0x10\\] + 60\\*\\[+0x14\\] + \\[+0x18\\]\n\n## Programs that call it\n\n- [Game Modes](https://leonidapedia.wiki/code/app?p=gamemodes&nat=0x03CD0E10) 85×\n- [Shared mission script (Cash Injections, Amateur Hour, Fully Catered + 85 more)](https://leonidapedia.wiki/code/app?p=hash_d2601e252151e04b&nat=0x03CD0E10) 59×\n- [Sh",
+      "callerListComplete": true
     },
     {
       "name": "VI_GET_CLOCK_EPOCH_SECONDS",
@@ -3178,7 +3188,8 @@
         }
       ],
       "source": "https://leonidapedia.wiki/code/app?n=0x03CD3220",
-      "excerpt": "Native · time\n\n# `VI_GET_CLOCK_EPOCH_SECONDS`\n\n`int VI_GET_CLOCK_EPOCH_SECONDS()`\n\n469 calls in 37 programs · address `0x03CD3220` in the executable\n\nName from public NativeDB (scripthook-vi, build 1794606036), confidence high.\n\nbehaviour-checked: returns 0x145351DC0(&clock, 1970) = 86400 \\* days since 1970 + seconds of day, of the game clock\n\n## Programs that call it\n\n- [Shared mission script (Cash Injections, Amateur Hour, Fully Catered + 85 more)](https://leonidapedia.wiki/code/app?p=hash_d2601e252151e04b&nat=0x03CD3220) 144×\n- [Regions](https://leonidapedia.wiki/code/app?p=regions&nat=0x03"
+      "excerpt": "Native · time\n\n# `VI_GET_CLOCK_EPOCH_SECONDS`\n\n`int VI_GET_CLOCK_EPOCH_SECONDS()`\n\n469 calls in 37 programs · address `0x03CD3220` in the executable\n\nName from public NativeDB (scripthook-vi, build 1794606036), confidence high.\n\nbehaviour-checked: returns 0x145351DC0(&clock, 1970) = 86400 \\* days since 1970 + seconds of day, of the game clock\n\n## Programs that call it\n\n- [Shared mission script (Cash Injections, Amateur Hour, Fully Catered + 85 more)](https://leonidapedia.wiki/code/app?p=hash_d2601e252151e04b&nat=0x03CD3220) 144×\n- [Regions](https://leonidapedia.wiki/code/app?p=regions&nat=0x03",
+      "callerListComplete": true
     },
     {
       "name": "GET_CLOCK_MINUTES",
@@ -3593,7 +3604,8 @@
         }
       ],
       "source": "https://leonidapedia.wiki/code/app?n=0x03CD0E60",
-      "excerpt": "Native · time\n\n# `GET_CLOCK_MINUTES`\n\n`int GET_CLOCK_MINUTES()`\n\n337 calls in 81 programs · address `0x03CD0E60` in the executable\n\nName from public NativeDB (scripthook-vi, build 1794606036), confidence high.\n\nbehaviour-checked: returns clock\\[+0x14\\] (minutes, same formula)\n\n## Programs that call it\n\n- [Game Modes](https://leonidapedia.wiki/code/app?p=gamemodes&nat=0x03CD0E60) 86×\n- [Shared mission script (Cash Injections, Amateur Hour, Fully Catered + 85 more)](https://leonidapedia.wiki/code/app?p=hash_d2601e252151e04b&nat=0x03CD0E60) 38×\n- [Shared mission script (untitled scene group “I ne"
+      "excerpt": "Native · time\n\n# `GET_CLOCK_MINUTES`\n\n`int GET_CLOCK_MINUTES()`\n\n337 calls in 81 programs · address `0x03CD0E60` in the executable\n\nName from public NativeDB (scripthook-vi, build 1794606036), confidence high.\n\nbehaviour-checked: returns clock\\[+0x14\\] (minutes, same formula)\n\n## Programs that call it\n\n- [Game Modes](https://leonidapedia.wiki/code/app?p=gamemodes&nat=0x03CD0E60) 86×\n- [Shared mission script (Cash Injections, Amateur Hour, Fully Catered + 85 more)](https://leonidapedia.wiki/code/app?p=hash_d2601e252151e04b&nat=0x03CD0E60) 38×\n- [Shared mission script (untitled scene group “I ne",
+      "callerListComplete": true
     },
     {
       "name": "_BUILD_DATE",
@@ -3738,7 +3750,8 @@
         }
       ],
       "source": "https://leonidapedia.wiki/code/app?n=0x03CD70B0",
-      "excerpt": "Native · time\n\n# `_BUILD_DATE`\n\n`Date _BUILD_DATE(int s, int mi, int h, int d, int mo, int y)`\n\n207 calls in 27 programs · address `0x03CD70B0` in the executable\n\nA name we gave it from how the scripts use it (confidence medium).\n\nBuilds a date value.\n\n## Why this name\n\n- hunt-r3-side\n- earlier project name DATE\\_BUILD\\_03CD70B0: H3: builds a date value, same field order (hunt-r3-side)\n\n## Programs that call it\n\n- [Game Modes](https://leonidapedia.wiki/code/app?p=gamemodes&nat=0x03CD70B0) 80×\n- [Shared mission script (Cash Injections, Amateur Hour, Fully Catered + 85 more)](https://leonidapedi"
+      "excerpt": "Native · time\n\n# `_BUILD_DATE`\n\n`Date _BUILD_DATE(int s, int mi, int h, int d, int mo, int y)`\n\n207 calls in 27 programs · address `0x03CD70B0` in the executable\n\nA name we gave it from how the scripts use it (confidence medium).\n\nBuilds a date value.\n\n## Why this name\n\n- hunt-r3-side\n- earlier project name DATE\\_BUILD\\_03CD70B0: H3: builds a date value, same field order (hunt-r3-side)\n\n## Programs that call it\n\n- [Game Modes](https://leonidapedia.wiki/code/app?p=gamemodes&nat=0x03CD70B0) 80×\n- [Shared mission script (Cash Injections, Amateur Hour, Fully Catered + 85 more)](https://leonidapedi",
+      "callerListComplete": true
     },
     {
       "name": "GET_CLOCK_SECONDS",
@@ -3923,7 +3936,8 @@
         }
       ],
       "source": "https://leonidapedia.wiki/code/app?n=0x03CD0F00",
-      "excerpt": "Native · time\n\n# `GET_CLOCK_SECONDS`\n\n`int GET_CLOCK_SECONDS()`\n\n192 calls in 35 programs · address `0x03CD0F00` in the executable\n\nName from public NativeDB (scripthook-vi, build 1794606036), confidence high.\n\nbehaviour-checked: returns clock\\[+0x18\\] (seconds, same formula)\n\n## Programs that call it\n\n- [Game Modes](https://leonidapedia.wiki/code/app?p=gamemodes&nat=0x03CD0F00) 82×\n- [Shared mission script (Cash Injections, Amateur Hour, Fully Catered + 85 more)](https://leonidapedia.wiki/code/app?p=hash_d2601e252151e04b&nat=0x03CD0F00) 26×\n- [Climbing the Cellerichain](https://leonidapedia.w"
+      "excerpt": "Native · time\n\n# `GET_CLOCK_SECONDS`\n\n`int GET_CLOCK_SECONDS()`\n\n192 calls in 35 programs · address `0x03CD0F00` in the executable\n\nName from public NativeDB (scripthook-vi, build 1794606036), confidence high.\n\nbehaviour-checked: returns clock\\[+0x18\\] (seconds, same formula)\n\n## Programs that call it\n\n- [Game Modes](https://leonidapedia.wiki/code/app?p=gamemodes&nat=0x03CD0F00) 82×\n- [Shared mission script (Cash Injections, Amateur Hour, Fully Catered + 85 more)](https://leonidapedia.wiki/code/app?p=hash_d2601e252151e04b&nat=0x03CD0F00) 26×\n- [Climbing the Cellerichain](https://leonidapedia.w",
+      "callerListComplete": true
     },
     {
       "name": "PAUSE_CLOCK",
@@ -4203,7 +4217,8 @@
         }
       ],
       "source": "https://leonidapedia.wiki/code/app?n=0x03CD53C0",
-      "excerpt": "Native · time\n\n# `PAUSE_CLOCK`\n\n`void PAUSE_CLOCK(BOOL toggle, BOOL unused)`\n\n185 calls in 54 programs · address `0x03CD53C0` in the executable\n\nName from public NativeDB (scripthook-vi, build 1794606036), confidence high.\n\nguide name; position in the code layout matches the sort key CommandPauseClock; reference signature fit: cost 0.25\n\n## Programs that call it\n\n- [Shared mission script (untitled scene group “I need a dancer to main stage! A dancer to that t…”, untitled scene group “Ay! What's goin' on? You know who it is... DJ Tip…”, untitled scene group “Mr. Walker, you need a car today?” +"
+      "excerpt": "Native · time\n\n# `PAUSE_CLOCK`\n\n`void PAUSE_CLOCK(BOOL toggle, BOOL unused)`\n\n185 calls in 54 programs · address `0x03CD53C0` in the executable\n\nName from public NativeDB (scripthook-vi, build 1794606036), confidence high.\n\nguide name; position in the code layout matches the sort key CommandPauseClock; reference signature fit: cost 0.25\n\n## Programs that call it\n\n- [Shared mission script (untitled scene group “I need a dancer to main stage! A dancer to that t…”, untitled scene group “Ay! What's goin' on? You know who it is... DJ Tip…”, untitled scene group “Mr. Walker, you need a car today?” +",
+      "callerListComplete": true
     },
     {
       "name": "_ADD_TO_DATE",
@@ -4293,7 +4308,8 @@
         }
       ],
       "source": "https://leonidapedia.wiki/code/app?n=0x03CCD720",
-      "excerpt": "Native · time\n\n# `_ADD_TO_DATE`\n\n`void _ADD_TO_DATE(Date* d, int s, int mi, int h, int d, int mo, int y)`\n\n176 calls in 16 programs · address `0x03CCD720` in the executable\n\nA name we gave it from how the scripts use it (confidence medium).\n\nAdds an interval to a date value.\n\n## Why this name\n\n- argument order seen at every call (hunt-r3-side)\n- earlier project name DATE\\_ADD\\_03CCD720: H3: (&t, s, mi, h, d, mo, y) adds to a date (hunt-r3-side)\n\n## Programs that call it\n\n- [Game Modes](https://leonidapedia.wiki/code/app?p=gamemodes&nat=0x03CCD720) 67×\n- [Shared mission script (Cash Injections,"
+      "excerpt": "Native · time\n\n# `_ADD_TO_DATE`\n\n`void _ADD_TO_DATE(Date* d, int s, int mi, int h, int d, int mo, int y)`\n\n176 calls in 16 programs · address `0x03CCD720` in the executable\n\nA name we gave it from how the scripts use it (confidence medium).\n\nAdds an interval to a date value.\n\n## Why this name\n\n- argument order seen at every call (hunt-r3-side)\n- earlier project name DATE\\_ADD\\_03CCD720: H3: (&t, s, mi, h, d, mo, y) adds to a date (hunt-r3-side)\n\n## Programs that call it\n\n- [Game Modes](https://leonidapedia.wiki/code/app?p=gamemodes&nat=0x03CCD720) 67×\n- [Shared mission script (Cash Injections,",
+      "callerListComplete": true
     },
     {
       "name": "GET_CLOCK_DAY_OF_MONTH",
@@ -4428,7 +4444,8 @@
         }
       ],
       "source": "https://leonidapedia.wiki/code/app?n=0x03CD0D70",
-      "excerpt": "Native · time\n\n# `GET_CLOCK_DAY_OF_MONTH`\n\n`int GET_CLOCK_DAY_OF_MONTH()`\n\n160 calls in 25 programs · address `0x03CD0D70` in the executable\n\nName from public NativeDB (scripthook-vi, build 1794606036), confidence high.\n\nbehaviour-checked: returns clock\\[+0x4\\]; day-of-year 0x145351E40 adds +0x4 to the summed month lengths\n\n## Programs that call it\n\n- [Game Modes](https://leonidapedia.wiki/code/app?p=gamemodes&nat=0x03CD0D70) 81×\n- [Shared mission script (Cash Injections, Amateur Hour, Fully Catered + 85 more)](https://leonidapedia.wiki/code/app?p=hash_d2601e252151e04b&nat=0x03CD0D70) 25×\n- [S"
+      "excerpt": "Native · time\n\n# `GET_CLOCK_DAY_OF_MONTH`\n\n`int GET_CLOCK_DAY_OF_MONTH()`\n\n160 calls in 25 programs · address `0x03CD0D70` in the executable\n\nName from public NativeDB (scripthook-vi, build 1794606036), confidence high.\n\nbehaviour-checked: returns clock\\[+0x4\\]; day-of-year 0x145351E40 adds +0x4 to the summed month lengths\n\n## Programs that call it\n\n- [Game Modes](https://leonidapedia.wiki/code/app?p=gamemodes&nat=0x03CD0D70) 81×\n- [Shared mission script (Cash Injections, Amateur Hour, Fully Catered + 85 more)](https://leonidapedia.wiki/code/app?p=hash_d2601e252151e04b&nat=0x03CD0D70) 25×\n- [S",
+      "callerListComplete": true
     },
     {
       "name": "GET_CLOCK_MONTH",
@@ -4563,7 +4580,8 @@
         }
       ],
       "source": "https://leonidapedia.wiki/code/app?n=0x03CD0EB0",
-      "excerpt": "Native · time\n\n# `GET_CLOCK_MONTH`\n\n`int GET_CLOCK_MONTH()`\n\n160 calls in 25 programs · address `0x03CD0EB0` in the executable\n\nName from public NativeDB (scripthook-vi, build 1794606036), confidence high.\n\nbehaviour-checked: returns clock\\[+0x8\\]; 0x145351E40 sums days-in-month for months 0..\\[+0x8\\]-1, so 0-based\n\n## Programs that call it\n\n- [Game Modes](https://leonidapedia.wiki/code/app?p=gamemodes&nat=0x03CD0EB0) 81×\n- [Shared mission script (Cash Injections, Amateur Hour, Fully Catered + 85 more)](https://leonidapedia.wiki/code/app?p=hash_d2601e252151e04b&nat=0x03CD0EB0) 25×\n- [Smuggler "
+      "excerpt": "Native · time\n\n# `GET_CLOCK_MONTH`\n\n`int GET_CLOCK_MONTH()`\n\n160 calls in 25 programs · address `0x03CD0EB0` in the executable\n\nName from public NativeDB (scripthook-vi, build 1794606036), confidence high.\n\nbehaviour-checked: returns clock\\[+0x8\\]; 0x145351E40 sums days-in-month for months 0..\\[+0x8\\]-1, so 0-based\n\n## Programs that call it\n\n- [Game Modes](https://leonidapedia.wiki/code/app?p=gamemodes&nat=0x03CD0EB0) 81×\n- [Shared mission script (Cash Injections, Amateur Hour, Fully Catered + 85 more)](https://leonidapedia.wiki/code/app?p=hash_d2601e252151e04b&nat=0x03CD0EB0) 25×\n- [Smuggler ",
+      "callerListComplete": true
     },
     {
       "name": "GET_CLOCK_YEAR",
@@ -4698,7 +4716,8 @@
         }
       ],
       "source": "https://leonidapedia.wiki/code/app?n=0x03CD0F50",
-      "excerpt": "Native · time\n\n# `GET_CLOCK_YEAR`\n\n`int GET_CLOCK_YEAR()`\n\n160 calls in 25 programs · address `0x03CD0F50` in the executable\n\nName from public NativeDB (scripthook-vi, build 1794606036), confidence high.\n\nbehaviour-checked: returns clock\\[+0xC\\]; 0x145351DF0 counts 365 + leap(y) for years 1970..\\[+0xC\\]\n\n## Programs that call it\n\n- [Game Modes](https://leonidapedia.wiki/code/app?p=gamemodes&nat=0x03CD0F50) 81×\n- [Shared mission script (Cash Injections, Amateur Hour, Fully Catered + 85 more)](https://leonidapedia.wiki/code/app?p=hash_d2601e252151e04b&nat=0x03CD0F50) 25×\n- [Smuggler Delivery Mis"
+      "excerpt": "Native · time\n\n# `GET_CLOCK_YEAR`\n\n`int GET_CLOCK_YEAR()`\n\n160 calls in 25 programs · address `0x03CD0F50` in the executable\n\nName from public NativeDB (scripthook-vi, build 1794606036), confidence high.\n\nbehaviour-checked: returns clock\\[+0xC\\]; 0x145351DF0 counts 365 + leap(y) for years 1970..\\[+0xC\\]\n\n## Programs that call it\n\n- [Game Modes](https://leonidapedia.wiki/code/app?p=gamemodes&nat=0x03CD0F50) 81×\n- [Shared mission script (Cash Injections, Amateur Hour, Fully Catered + 85 more)](https://leonidapedia.wiki/code/app?p=hash_d2601e252151e04b&nat=0x03CD0F50) 25×\n- [Smuggler Delivery Mis",
+      "callerListComplete": true
     },
     {
       "name": "_DATE_HOUR",
@@ -4828,7 +4847,8 @@
         }
       ],
       "source": "https://leonidapedia.wiki/code/app?n=0x03CD21B0",
-      "excerpt": "Native · time\n\n# `_DATE_HOUR`\n\n`int _DATE_HOUR(int i0)`\n\n159 calls in 24 programs · address `0x03CD21B0` in the executable\n\nName from project hand name (build/r3/natives.tsv, round 4), confidence low.\n\n## Programs that call it\n\n- [Regions](https://leonidapedia.wiki/code/app?p=regions&nat=0x03CD21B0) 62×\n- [Shared mission script (Cash Injections, Amateur Hour, Fully Catered + 85 more)](https://leonidapedia.wiki/code/app?p=hash_d2601e252151e04b&nat=0x03CD21B0) 29×\n- [Shared](https://leonidapedia.wiki/code/app?p=shared&nat=0x03CD21B0) 16×\n- [Script for an untitled scene group “Shirley, I got you "
+      "excerpt": "Native · time\n\n# `_DATE_HOUR`\n\n`int _DATE_HOUR(int i0)`\n\n159 calls in 24 programs · address `0x03CD21B0` in the executable\n\nName from project hand name (build/r3/natives.tsv, round 4), confidence low.\n\n## Programs that call it\n\n- [Regions](https://leonidapedia.wiki/code/app?p=regions&nat=0x03CD21B0) 62×\n- [Shared mission script (Cash Injections, Amateur Hour, Fully Catered + 85 more)](https://leonidapedia.wiki/code/app?p=hash_d2601e252151e04b&nat=0x03CD21B0) 29×\n- [Shared](https://leonidapedia.wiki/code/app?p=shared&nat=0x03CD21B0) 16×\n- [Script for an untitled scene group “Shirley, I got you ",
+      "callerListComplete": true
     },
     {
       "name": "SET_CLOCK_TIME",
@@ -5053,7 +5073,8 @@
         }
       ],
       "source": "https://leonidapedia.wiki/code/app?n=0x03CD69A0",
-      "excerpt": "Native · time\n\n# `SET_CLOCK_TIME`\n\n`void SET_CLOCK_TIME(int hour, int minute, int second, BOOL b3)`\n\n159 calls in 43 programs · address `0x03CD69A0` in the executable\n\nName from public NativeDB (scripthook-vi, build 1794606036), confidence high.\n\nbehaviour-checked: command 0x143CDE5E0(h, m, s, bool): 0x14263A630 rebuilds the game clock ymmword\\_14AB5CDC0 with h:m:s (seconds of day % 86400)\n\n## Programs that call it\n\n- [Quit Your Job, Sell Your House](https://leonidapedia.wiki/code/app?p=hash_90c5b8a2819b5387&nat=0x03CD69A0) 26×\n- [Shared mission script (Missing Person, Investigate the Old Hang"
+      "excerpt": "Native · time\n\n# `SET_CLOCK_TIME`\n\n`void SET_CLOCK_TIME(int hour, int minute, int second, BOOL b3)`\n\n159 calls in 43 programs · address `0x03CD69A0` in the executable\n\nName from public NativeDB (scripthook-vi, build 1794606036), confidence high.\n\nbehaviour-checked: command 0x143CDE5E0(h, m, s, bool): 0x14263A630 rebuilds the game clock ymmword\\_14AB5CDC0 with h:m:s (seconds of day % 86400)\n\n## Programs that call it\n\n- [Quit Your Job, Sell Your House](https://leonidapedia.wiki/code/app?p=hash_90c5b8a2819b5387&nat=0x03CD69A0) 26×\n- [Shared mission script (Missing Person, Investigate the Old Hang",
+      "callerListComplete": true
     },
     {
       "name": "_GET_HOUR_AS_DAY_FRACTION",
@@ -5108,7 +5129,8 @@
         }
       ],
       "source": "https://leonidapedia.wiki/code/app?n=0x03CCF8C0",
-      "excerpt": "Native · time\n\n# `_GET_HOUR_AS_DAY_FRACTION`\n\n`float _GET_HOUR_AS_DAY_FRACTION(int hour)`\n\n37 calls in 9 programs · address `0x03CCF8C0` in the executable\n\nA name we gave it from how the scripts use it (confidence low).\n\nConverts an hour to a 0..1 day fraction.\n\n## Why this name\n\n- result compared with 0.25 / 0.75 for night (new-methods P4)\n- earlier project name HOUR\\_TO\\_DAY\\_FRACTION\\_03CCF8C0: H3: converts hour to a day fraction compared to 0.25/0.75 = night (new-methods P4)\n\n## Programs that call it\n\n- [Climbing the Cellerichain](https://leonidapedia.wiki/code/app?p=hash_3efe23b87c359167&"
+      "excerpt": "Native · time\n\n# `_GET_HOUR_AS_DAY_FRACTION`\n\n`float _GET_HOUR_AS_DAY_FRACTION(int hour)`\n\n37 calls in 9 programs · address `0x03CCF8C0` in the executable\n\nA name we gave it from how the scripts use it (confidence low).\n\nConverts an hour to a 0..1 day fraction.\n\n## Why this name\n\n- result compared with 0.25 / 0.75 for night (new-methods P4)\n- earlier project name HOUR\\_TO\\_DAY\\_FRACTION\\_03CCF8C0: H3: converts hour to a day fraction compared to 0.25/0.75 = night (new-methods P4)\n\n## Programs that call it\n\n- [Climbing the Cellerichain](https://leonidapedia.wiki/code/app?p=hash_3efe23b87c359167&",
+      "callerListComplete": true
     },
     {
       "name": "GET_POSIX_TIME",
@@ -5133,7 +5155,8 @@
         }
       ],
       "source": "https://leonidapedia.wiki/code/app?n=0x03CD2D90",
-      "excerpt": "Native · time\n\n# `GET_POSIX_TIME`\n\n`void GET_POSIX_TIME(int* month, int* day, int* hour, int* minute, Entity entity4)`\n\n35 calls in 3 programs · address `0x03CD2D90` in the executable\n\nName from public NativeDB (scripthook-vi, build 1794606036), confidence high.\n\nguide name; position in the code layout matches the sort key CommandGetPosixTime; reference signature fit: cost 1.60\n\n## Programs that call it\n\n- [Shared](https://leonidapedia.wiki/code/app?p=shared&nat=0x03CD2D90) 20×\n- [Shared mission script (Cash Injections, Amateur Hour, Fully Catered + 85 more)](https://leonidapedia.wiki/code/app"
+      "excerpt": "Native · time\n\n# `GET_POSIX_TIME`\n\n`void GET_POSIX_TIME(int* month, int* day, int* hour, int* minute, Entity entity4)`\n\n35 calls in 3 programs · address `0x03CD2D90` in the executable\n\nName from public NativeDB (scripthook-vi, build 1794606036), confidence high.\n\nguide name; position in the code layout matches the sort key CommandGetPosixTime; reference signature fit: cost 1.60\n\n## Programs that call it\n\n- [Shared](https://leonidapedia.wiki/code/app?p=shared&nat=0x03CD2D90) 20×\n- [Shared mission script (Cash Injections, Amateur Hour, Fully Catered + 85 more)](https://leonidapedia.wiki/code/app",
+      "callerListComplete": true
     },
     {
       "name": "ADVANCE_CLOCK_TIME_TO",
@@ -5198,7 +5221,8 @@
         }
       ],
       "source": "https://leonidapedia.wiki/code/app?n=0x03CCD7E0",
-      "excerpt": "Native · time\n\n# `ADVANCE_CLOCK_TIME_TO`\n\n`void ADVANCE_CLOCK_TIME_TO(int hour, int minute, int second)`\n\n20 calls in 11 programs · address `0x03CCD7E0` in the executable\n\nName from public NativeDB (scripthook-vi, build 1794606036), confidence high.\n\nguide name; position in the code layout matches the sort key CommandAdvanceClockTimeTo; reference signature fit: cost 0.00\n\n## Programs that call it\n\n- [Shared mission script (Cash Injections, Amateur Hour, Fully Catered + 85 more)](https://leonidapedia.wiki/code/app?p=hash_d2601e252151e04b&nat=0x03CCD7E0) 5×\n- [Smuggler Delivery Mission](https://"
+      "excerpt": "Native · time\n\n# `ADVANCE_CLOCK_TIME_TO`\n\n`void ADVANCE_CLOCK_TIME_TO(int hour, int minute, int second)`\n\n20 calls in 11 programs · address `0x03CCD7E0` in the executable\n\nName from public NativeDB (scripthook-vi, build 1794606036), confidence high.\n\nguide name; position in the code layout matches the sort key CommandAdvanceClockTimeTo; reference signature fit: cost 0.00\n\n## Programs that call it\n\n- [Shared mission script (Cash Injections, Amateur Hour, Fully Catered + 85 more)](https://leonidapedia.wiki/code/app?p=hash_d2601e252151e04b&nat=0x03CCD7E0) 5×\n- [Smuggler Delivery Mission](https://",
+      "callerListComplete": true
     },
     {
       "name": "ADD_TO_CLOCK_TIME",
@@ -5253,7 +5277,8 @@
         }
       ],
       "source": "https://leonidapedia.wiki/code/app?n=0x03CCD6D0",
-      "excerpt": "Native · time\n\n# `ADD_TO_CLOCK_TIME`\n\n`void ADD_TO_CLOCK_TIME(int hours, int minutes, int seconds)`\n\n16 calls in 9 programs · address `0x03CCD6D0` in the executable\n\nName from public NativeDB (scripthook-vi, build 1794606036), confidence high.\n\nguide name; position in the code layout matches the sort key CommandAddToClockTime; reference signature fit: cost 0.00\n\n## Programs that call it\n\n- [Shared](https://leonidapedia.wiki/code/app?p=shared&nat=0x03CCD6D0) 5×\n- [Shared mission script (Cash Injections, Amateur Hour, Fully Catered + 85 more)](https://leonidapedia.wiki/code/app?p=hash_d2601e2521"
+      "excerpt": "Native · time\n\n# `ADD_TO_CLOCK_TIME`\n\n`void ADD_TO_CLOCK_TIME(int hours, int minutes, int seconds)`\n\n16 calls in 9 programs · address `0x03CCD6D0` in the executable\n\nName from public NativeDB (scripthook-vi, build 1794606036), confidence high.\n\nguide name; position in the code layout matches the sort key CommandAddToClockTime; reference signature fit: cost 0.00\n\n## Programs that call it\n\n- [Shared](https://leonidapedia.wiki/code/app?p=shared&nat=0x03CCD6D0) 5×\n- [Shared mission script (Cash Injections, Amateur Hour, Fully Catered + 85 more)](https://leonidapedia.wiki/code/app?p=hash_d2601e2521",
+      "callerListComplete": true
     },
     {
       "name": "_SET_CLOCK_HOUR",
@@ -5293,7 +5318,8 @@
         }
       ],
       "source": "https://leonidapedia.wiki/code/app?n=0x03CD7640",
-      "excerpt": "Native · time\n\n# `_SET_CLOCK_HOUR`\n\n`void _SET_CLOCK_HOUR(int hour)`\n\n16 calls in 6 programs · address `0x03CD7640` in the executable\n\nA name we gave it from how the scripts use it (confidence medium).\n\nSets the in-game hour.\n\n## Why this name\n\n- hunt-r3-side\n- earlier project name SET\\_CLOCK\\_HOUR\\_03CD7640: H3: sets the in-game hour (hunt-r3-side)\n\n## Programs that call it\n\n- [Shared mission script (Cash Injections, Amateur Hour, Fully Catered + 85 more)](https://leonidapedia.wiki/code/app?p=hash_d2601e252151e04b&nat=0x03CD7640) 5×\n- [Game Modes](https://leonidapedia.wiki/code/app?p=gamemode"
+      "excerpt": "Native · time\n\n# `_SET_CLOCK_HOUR`\n\n`void _SET_CLOCK_HOUR(int hour)`\n\n16 calls in 6 programs · address `0x03CD7640` in the executable\n\nA name we gave it from how the scripts use it (confidence medium).\n\nSets the in-game hour.\n\n## Why this name\n\n- hunt-r3-side\n- earlier project name SET\\_CLOCK\\_HOUR\\_03CD7640: H3: sets the in-game hour (hunt-r3-side)\n\n## Programs that call it\n\n- [Shared mission script (Cash Injections, Amateur Hour, Fully Catered + 85 more)](https://leonidapedia.wiki/code/app?p=hash_d2601e252151e04b&nat=0x03CD7640) 5×\n- [Game Modes](https://leonidapedia.wiki/code/app?p=gamemode",
+      "callerListComplete": true
     },
     {
       "name": "RESET_VEHICLE_STUCK_TIMER",
@@ -5328,7 +5354,8 @@
         }
       ],
       "source": "https://leonidapedia.wiki/code/app?n=0x04A8D900",
-      "excerpt": "Native · time\n\n# `RESET_VEHICLE_STUCK_TIMER`\n\n`void RESET_VEHICLE_STUCK_TIMER(Vehicle vehicle, int nullAttributes)`\n\n15 calls in 5 programs · address `0x04A8D900` in the executable\n\nName from public NativeDB (scripthook-vi, build 1794606036), confidence high.\n\nguide name; position in the code layout matches the sort key CommandResetVehicleStuckTimer; reference signature fit: cost 0.00\n\n## Programs that call it\n\n- [Shared](https://leonidapedia.wiki/code/app?p=shared&nat=0x04A8D900) 5×\n- [Robber Get Vehicle](https://leonidapedia.wiki/code/app?p=robbergetvehicle&nat=0x04A8D900) 4×\n- [Shared missi"
+      "excerpt": "Native · time\n\n# `RESET_VEHICLE_STUCK_TIMER`\n\n`void RESET_VEHICLE_STUCK_TIMER(Vehicle vehicle, int nullAttributes)`\n\n15 calls in 5 programs · address `0x04A8D900` in the executable\n\nName from public NativeDB (scripthook-vi, build 1794606036), confidence high.\n\nguide name; position in the code layout matches the sort key CommandResetVehicleStuckTimer; reference signature fit: cost 0.00\n\n## Programs that call it\n\n- [Shared](https://leonidapedia.wiki/code/app?p=shared&nat=0x04A8D900) 5×\n- [Robber Get Vehicle](https://leonidapedia.wiki/code/app?p=robbergetvehicle&nat=0x04A8D900) 4×\n- [Shared missi",
+      "callerListComplete": true
     },
     {
       "name": "GET_CLOCK_DAY_OF_WEEK",
@@ -5363,7 +5390,8 @@
         }
       ],
       "source": "https://leonidapedia.wiki/code/app?n=0x03CD0DC0",
-      "excerpt": "Native · time\n\n# `GET_CLOCK_DAY_OF_WEEK`\n\n`int GET_CLOCK_DAY_OF_WEEK()`\n\n14 calls in 5 programs · address `0x03CD0DC0` in the executable\n\nName from public NativeDB (scripthook-vi, build 1794606036), confidence high.\n\nbehaviour-checked: returns clock\\[+0x0\\] of ymmword\\_14AB5CDC0; +0x0 is the date field left over once day/month/year are placed (0x145351E40, 0x145351DF0)\n\n## Programs that call it\n\n- [Shared mission script (Cash Injections, Amateur Hour, Fully Catered + 85 more)](https://leonidapedia.wiki/code/app?p=hash_d2601e252151e04b&nat=0x03CD0DC0) 7×\n- [Game Modes](https://leonidapedia.wiki"
+      "excerpt": "Native · time\n\n# `GET_CLOCK_DAY_OF_WEEK`\n\n`int GET_CLOCK_DAY_OF_WEEK()`\n\n14 calls in 5 programs · address `0x03CD0DC0` in the executable\n\nName from public NativeDB (scripthook-vi, build 1794606036), confidence high.\n\nbehaviour-checked: returns clock\\[+0x0\\] of ymmword\\_14AB5CDC0; +0x0 is the date field left over once day/month/year are placed (0x145351E40, 0x145351DF0)\n\n## Programs that call it\n\n- [Shared mission script (Cash Injections, Amateur Hour, Fully Catered + 85 more)](https://leonidapedia.wiki/code/app?p=hash_d2601e252151e04b&nat=0x03CD0DC0) 7×\n- [Game Modes](https://leonidapedia.wiki",
+      "callerListComplete": true
     },
     {
       "name": "N_03CD6940",
@@ -5398,7 +5426,8 @@
         }
       ],
       "source": "https://leonidapedia.wiki/code/app?n=0x03CD6940",
-      "excerpt": "Native · time\n\n# `N_03CD6940`\n\n`void N_03CD6940(float f0, BOOL b1)`\n\n14 calls in 5 programs · address `0x03CD6940` in the executable\n\nNobody has named this native yet; the name is its address.\n\n## Programs that call it\n\n- [Script for an untitled scene group “Hello?” (script 2)](https://leonidapedia.wiki/code/app?p=hash_7129a84ef94b8b80&nat=0x03CD6940) 7×\n- [By Invitation Only](https://leonidapedia.wiki/code/app?p=hash_29a31a002356d6bc&nat=0x03CD6940) 3×\n- [Maritime Disputes](https://leonidapedia.wiki/code/app?p=hash_5f454671fb674ec9&nat=0x03CD6940) 2×\n- [Shared](https://leonidapedia.wiki/code/"
+      "excerpt": "Native · time\n\n# `N_03CD6940`\n\n`void N_03CD6940(float f0, BOOL b1)`\n\n14 calls in 5 programs · address `0x03CD6940` in the executable\n\nNobody has named this native yet; the name is its address.\n\n## Programs that call it\n\n- [Script for an untitled scene group “Hello?” (script 2)](https://leonidapedia.wiki/code/app?p=hash_7129a84ef94b8b80&nat=0x03CD6940) 7×\n- [By Invitation Only](https://leonidapedia.wiki/code/app?p=hash_29a31a002356d6bc&nat=0x03CD6940) 3×\n- [Maritime Disputes](https://leonidapedia.wiki/code/app?p=hash_5f454671fb674ec9&nat=0x03CD6940) 2×\n- [Shared](https://leonidapedia.wiki/code/",
+      "callerListComplete": true
     },
     {
       "name": "STAT_ID_GET_DATE",
@@ -5433,7 +5462,8 @@
         }
       ],
       "source": "https://leonidapedia.wiki/code/app?n=0x04463D20",
-      "excerpt": "Native · time\n\n# `STAT_ID_GET_DATE`\n\n`BOOL STAT_ID_GET_DATE(Any* statId, Any* date, int i2)`\n\n12 calls in 5 programs · address `0x04463D20` in the executable\n\nName from public NativeDB (scripthook-vi, build 1794606036), confidence medium.\n\nlayout bracket STAT\\_ID\\_GET\\_BOOL .. STAT\\_ID\\_GET\\_FLOAT; 1 candidate name(s) for 1 unnamed handler(s); signature cost 1.35, margin 1.05, chance fit 24.1% (62% right in hold-out tests with absent names)\n\n## Programs that call it\n\n- [Shared mission script (Elimination Races, Oval Track Races, Dirt Track Races + 3 more)](https://leonidapedia.wiki/code/app?p="
+      "excerpt": "Native · time\n\n# `STAT_ID_GET_DATE`\n\n`BOOL STAT_ID_GET_DATE(Any* statId, Any* date, int i2)`\n\n12 calls in 5 programs · address `0x04463D20` in the executable\n\nName from public NativeDB (scripthook-vi, build 1794606036), confidence medium.\n\nlayout bracket STAT\\_ID\\_GET\\_BOOL .. STAT\\_ID\\_GET\\_FLOAT; 1 candidate name(s) for 1 unnamed handler(s); signature cost 1.35, margin 1.05, chance fit 24.1% (62% right in hold-out tests with absent names)\n\n## Programs that call it\n\n- [Shared mission script (Elimination Races, Oval Track Races, Dirt Track Races + 3 more)](https://leonidapedia.wiki/code/app?p=",
+      "callerListComplete": true
     },
     {
       "name": "GET_MILLISECONDS_PER_GAME_MINUTE",
@@ -5473,7 +5503,8 @@
         }
       ],
       "source": "https://leonidapedia.wiki/code/app?n=0x03CD24F0",
-      "excerpt": "Native · time\n\n# `GET_MILLISECONDS_PER_GAME_MINUTE`\n\n`int GET_MILLISECONDS_PER_GAME_MINUTE()`\n\n9 calls in 6 programs · address `0x03CD24F0` in the executable\n\nName from public NativeDB (scripthook-vi, build 1794606036), confidence high.\n\nguide name; position in the code layout matches the sort key CommandGetMillisecondsPerGameMinute; reference signature fit: cost 0.00\n\n## Programs that call it\n\n- [Shared mission script (untitled scene group “I need a dancer to main stage! A dancer to that t…”, untitled scene group “Ay! What's goin' on? You know who it is... DJ Tip…”, untitled scene group “Mr. "
+      "excerpt": "Native · time\n\n# `GET_MILLISECONDS_PER_GAME_MINUTE`\n\n`int GET_MILLISECONDS_PER_GAME_MINUTE()`\n\n9 calls in 6 programs · address `0x03CD24F0` in the executable\n\nName from public NativeDB (scripthook-vi, build 1794606036), confidence high.\n\nguide name; position in the code layout matches the sort key CommandGetMillisecondsPerGameMinute; reference signature fit: cost 0.00\n\n## Programs that call it\n\n- [Shared mission script (untitled scene group “I need a dancer to main stage! A dancer to that t…”, untitled scene group “Ay! What's goin' on? You know who it is... DJ Tip…”, untitled scene group “Mr. ",
+      "callerListComplete": true
     },
     {
       "name": "SET_CLOCK_DATE",
@@ -5503,7 +5534,8 @@
         }
       ],
       "source": "https://leonidapedia.wiki/code/app?n=0x03CD68F0",
-      "excerpt": "Native · time\n\n# `SET_CLOCK_DATE`\n\n`void SET_CLOCK_DATE(int day, int month, int year)`\n\n8 calls in 4 programs · address `0x03CD68F0` in the executable\n\nName from public NativeDB (scripthook-vi, build 1794606036), confidence high.\n\nguide name; position in the code layout matches the sort key CommandSetClockDate; reference signature fit: cost 0.00\n\n## Programs that call it\n\n- [Game Modes](https://leonidapedia.wiki/code/app?p=gamemodes&nat=0x03CD68F0) 5×\n- [Shared](https://leonidapedia.wiki/code/app?p=shared&nat=0x03CD68F0) 1×\n- [Shared mission script (Cash Injections, Amateur Hour, Fully Catered"
+      "excerpt": "Native · time\n\n# `SET_CLOCK_DATE`\n\n`void SET_CLOCK_DATE(int day, int month, int year)`\n\n8 calls in 4 programs · address `0x03CD68F0` in the executable\n\nName from public NativeDB (scripthook-vi, build 1794606036), confidence high.\n\nguide name; position in the code layout matches the sort key CommandSetClockDate; reference signature fit: cost 0.00\n\n## Programs that call it\n\n- [Game Modes](https://leonidapedia.wiki/code/app?p=gamemodes&nat=0x03CD68F0) 5×\n- [Shared](https://leonidapedia.wiki/code/app?p=shared&nat=0x03CD68F0) 1×\n- [Shared mission script (Cash Injections, Amateur Hour, Fully Catered",
+      "callerListComplete": true
     },
     {
       "name": "_SET_MILLISECONDS_PER_GAME_MINUTE",
@@ -5533,7 +5565,8 @@
         }
       ],
       "source": "https://leonidapedia.wiki/code/app?n=0x03CD7780",
-      "excerpt": "Native · time\n\n# `_SET_MILLISECONDS_PER_GAME_MINUTE`\n\n`void _SET_MILLISECONDS_PER_GAME_MINUTE(int ms)`\n\n4 calls in 4 programs · address `0x03CD7780` in the executable\n\nName from public NativeDB (scripthook-vi, build 1794606036), confidence medium.\n\nguide name only (community-invented name: no sort key to check against the layout); reference signature fit: cost 0.00\n\n## Programs that call it\n\n- [Shared mission script (untitled scene group “I need a dancer to main stage! A dancer to that t…”, untitled scene group “Ay! What's goin' on? You know who it is... DJ Tip…”, untitled scene group “Mr. Wal"
+      "excerpt": "Native · time\n\n# `_SET_MILLISECONDS_PER_GAME_MINUTE`\n\n`void _SET_MILLISECONDS_PER_GAME_MINUTE(int ms)`\n\n4 calls in 4 programs · address `0x03CD7780` in the executable\n\nName from public NativeDB (scripthook-vi, build 1794606036), confidence medium.\n\nguide name only (community-invented name: no sort key to check against the layout); reference signature fit: cost 0.00\n\n## Programs that call it\n\n- [Shared mission script (untitled scene group “I need a dancer to main stage! A dancer to that t…”, untitled scene group “Ay! What's goin' on? You know who it is... DJ Tip…”, untitled scene group “Mr. Wal",
+      "callerListComplete": true
     },
     {
       "name": "_SHOULD_USE_24_HOUR_CLOCK",
@@ -5553,7 +5586,8 @@
         }
       ],
       "source": "https://leonidapedia.wiki/code/app?n=0x03E92380",
-      "excerpt": "Native · time\n\n# `_SHOULD_USE_24_HOUR_CLOCK`\n\n`BOOL _SHOULD_USE_24_HOUR_CLOCK()`\n\n3 calls in 2 programs · address `0x03E92380` in the executable\n\nName from public NativeDB (scripthook-vi, build 1794606036), confidence medium.\n\nguide name only (community-invented name: no sort key to check against the layout); reference signature fit: cost 0.00\n\n## Programs that call it\n\n- [Game Modes](https://leonidapedia.wiki/code/app?p=gamemodes&nat=0x03E92380) 2×\n- [Smuggler Delivery Mission](https://leonidapedia.wiki/code/app?p=smugglerdeliverymission&nat=0x03E92380) 1×"
+      "excerpt": "Native · time\n\n# `_SHOULD_USE_24_HOUR_CLOCK`\n\n`BOOL _SHOULD_USE_24_HOUR_CLOCK()`\n\n3 calls in 2 programs · address `0x03E92380` in the executable\n\nName from public NativeDB (scripthook-vi, build 1794606036), confidence medium.\n\nguide name only (community-invented name: no sort key to check against the layout); reference signature fit: cost 0.00\n\n## Programs that call it\n\n- [Game Modes](https://leonidapedia.wiki/code/app?p=gamemodes&nat=0x03E92380) 2×\n- [Smuggler Delivery Mission](https://leonidapedia.wiki/code/app?p=smugglerdeliverymission&nat=0x03E92380) 1×",
+      "callerListComplete": true
     },
     {
       "name": "N_03CCD790",
@@ -5561,7 +5595,8 @@
       "totalCalls": null,
       "programCount": null,
       "callers": [],
-      "excerpt": ""
+      "excerpt": "",
+      "callerListComplete": false
     }
   ]
 }
