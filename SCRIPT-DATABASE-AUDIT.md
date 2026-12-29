@@ -122,6 +122,10 @@ The script archive is only one part of the available source material. The publis
 
 The per-language packs are separately indexed for German, English-US, Spanish-ES, Spanish-MX, French, Italian, Japanese, Korean, Polish, Portuguese-BR, Russian, Simplified Chinese and Traditional Chinese. The German pack alone reports 579,260 strings plus 134,711 dialogue subtitle lines. Exact archive URLs, row counts, file sizes and ingestion status are recorded in [data/source-corpus-inventory.json](./data/source-corpus-inventory.json).
 
+### Separate mission-dialogue audio archive
+
+The source manifest also lists `gta6-dialogue-all.zip`: **1,186 files / 2.906 GB**, containing one AAC/M4A reel per mission and a cue sheet per mission with start/end times, speaker and the corresponding line in all 13 languages. This is separate from the 111 MB JSONL/CSV dialogue-text archive and is not included in the 23 transcript/text download-page count. It is identified but not ingested; the manifest SHA-256 is recorded in [data/source-corpus-inventory.json](./data/source-corpus-inventory.json).
+
 ### Full SQLite data model
 
 The 485 MB SQLite archive contains 52 joined tables. Relevant text/script tables documented in its schema include:
