@@ -229,4 +229,58 @@ export const dialogueEvidence = [
   branchImpact:"minigame-only"
  }
 
+
+ ,
+ {
+  id:"ghost-ship-night-season-gate",kind:"time-weather-hidden-event",
+  title:"St. Lucia Lighthouse — ghost ship night and season gate",
+  missionName:"St. Lucia Lighthouse ghosts and the ghost ship",
+  relatedQuestNames:["Ghost ship","St. Lucia Lighthouse ghosts and the ghost ship"],
+  sourceUrl:"https://www.leonidapedia.wiki/systems/conditions?kind=time",
+  evidenceStatus:"EXTRACTED_CODE_REPORT",
+  availability:{status:"script-condition",location:"St. Lucia Lighthouse",timeOfDay:{start:"20:00",end:"05:00"},season:"storm profile selected by current season"},
+  conditions:[
+   {type:"time-of-day",status:"extracted-code-report",value:"The script reportedly runs between 20:00 and 05:00."},
+   {type:"weather",status:"extracted-code-report",value:"If a thunderstorm is not active, the script triggers one."},
+   {type:"celestial",status:"unknown",value:"No verified lunar or constellation condition is listed."},
+   {type:"world-state",status:"extracted-code-report",value:"Storm type is selected using the current season; lightning and a seen-story flag follow."}
+  ],
+  conditionGroups:[{operator:"all",conditions:["time-of-day:20:00–05:00","weather:thunderstorm absent or event-controlled","season:storm variant selected"]}],
+  summary:"An externally reported extracted script combines a strict night window with season-dependent storm selection. This is a useful controlled test for the seasonal clock; the exact code should still be independently inspected before classifying it as our own CODE_CONFIRMED result.",
+  branchImpact:"hidden-event-time-weather-gate"
+ },
+ {
+  id:"jose-bermudez-russo-time-rain-gate",kind:"time-weather-dialogue",
+  title:"José Bermúdez — post-Russo bar conversation expires",
+  missionName:"After the Russo bunkers — José Bermúdez bar scene",
+  relatedQuestNames:["After the Russo bunkers","José Bermúdez"],
+  sourceUrl:"https://www.leonidapedia.wiki/systems/conditions?kind=time",
+  evidenceStatus:"EXTRACTED_CODE_REPORT",
+  availability:{status:"limited-window",location:"José Bermúdez's bar",timeOfDay:{end:"23:00"},weather:"dry / rain below threshold"},
+  conditions:[
+   {type:"time-of-day",status:"extracted-code-report",value:"José leaves from 23:00 onward."},
+   {type:"weather",status:"extracted-code-report",value:"The scene also ends when rain intensity passes the reported threshold."}
+  ],
+  conditionGroups:[{operator:"any",conditions:["time-of-day:23:00 or later","weather:rain threshold exceeded"]}],
+  summary:"A reported script-level time/weather gate can end an optional conversation. Record this as an expiring dialogue opportunity, not a simple opening-hours rule.",
+  branchImpact:"dialogue-window"
+ },
+ {
+  id:"vicki-public-show-same-day-window",kind:"same-day-performance",
+  title:"Vicki — Delights Cabaret public show",
+  missionName:"Vicki public performance at Delights Cabaret",
+  relatedQuestNames:["Girls' Trip","Delights Cabaret","Vicki"],
+  sourceUrl:"https://games.gg/grand-theft-auto-vi/guides/nude-scenes-gta-6/",
+  evidenceStatus:"GUIDE_DOCUMENTED",
+  availability:{status:"same-day-window",afterMission:"Girls' Trip",location:"Delights Cabaret, Port Gellhorn",timeOfDay:{start:"15:00",end:"18:00"},deadline:"same in-game day"},
+  conditions:[
+   {type:"mission-complete",status:"guide-documented",value:"Girls' Trip completed on the current in-game day."},
+   {type:"time-of-day",status:"guide-documented",value:"Visit between 15:00 and 18:00."},
+   {type:"calendar-date",status:"guide-documented",value:"The opportunity is limited to the same in-game day as Girls' Trip."}
+  ],
+  conditionGroups:[{operator:"all",conditions:["mission-complete:Girls' Trip today","time-of-day:15:00–18:00","calendar-date:same in-game day"]}],
+  summary:"A concrete example of a same-day performance window. It is a useful test case for the map's hourglass/deadline classification and for distinguishing same-day deadlines from recurring time-of-day schedules.",
+  branchImpact:"same-day-deadline"
+ }
+
 ];
