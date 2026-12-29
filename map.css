@@ -64,3 +64,13 @@
 .time-evidence-item .research-note{color:#eab96b}
 #time-sky-panel[hidden]{display:none!important}
 @media(max-width:650px){.time-sky-panel{top:68px;right:10px;width:calc(100% - 20px);max-height:calc(100% - 90px)}.nav-tool{font-size:7px;padding:5px}}
+
+.daylight-model{margin:12px 0;padding:10px;border:1px solid #5be3db55;background:#5be3db08}
+.daylight-model>strong{display:block;color:var(--cyan);font:9px var(--mono);letter-spacing:.09em}
+.daylight-model p{font:10px/1.5 var(--body);color:#c7c6d4;margin:6px 0}
+.daylight-model table{width:100%;border-collapse:collapse;font:8px var(--mono);color:var(--paper)}
+.daylight-model th,.daylight-model td{padding:6px 4px;border-bottom:1px solid #53635a55;text-align:left}
+.daylight-model th{color:var(--gold);font-weight:500}
+.daylight-model td:nth-child(2),.daylight-model td:nth-child(3){text-align:right;color:var(--cyan);white-space:nowrap}
+.daylight-model small{display:block;margin-top:8px;color:var(--gold);font:7px/1.5 var(--mono)}
+.daylight-model>a{display:inline-block;margin-top:8px;color:var(--cyan);font:8px var(--mono)}
