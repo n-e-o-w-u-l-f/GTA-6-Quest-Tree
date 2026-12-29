@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#090a1b">
+  <meta name="description" content="Interaktive Leonida-Weltkarte mit mehrstufigem Zoom und separater Florida-Satellitenreferenz.">
+  <title>LEONIDA // WORLD MAP</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800;900&family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">
+  <link rel="stylesheet" href="./map.css">
+  <script defer src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+  <script type="module" src="./map.js"></script>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="./map.html" aria-label="Leonida World Map Startseite">
+      <span class="brand-mark">VI</span>
+      <span><small>LEONIDA FIELD INTELLIGENCE</small><strong>WORLD MAP</strong></span>
+    </a>
+    <nav aria-label="Hauptnavigation">
+      <a class="active" href="./map.html">Weltkarte</a>
+      <a href="./quest-tree.html">Quest Intelligence</a>
+      <a href="./glyph-atlas.html">Glyph Atlas</a>
+    </nav>
+    <div class="top-meta"><span class="live-dot"></span> MAP SYSTEM / 01</div>
+  </header>
+
+  <main class="map-stage">
+    <div id="leonida-map" role="application" aria-label="Interaktive Karte des Bundesstaats Leonida"></div>
+    <div class="map-vignette" aria-hidden="true"></div>
+
+    <section class="map-card overview-card" aria-label="Kartenübersicht">
+      <div class="card-kicker">01 / THE GREAT STATE OF LEONIDA</div>
+      <h1>One state.<br><em>Endless stories.</em></h1>
+      <p>Die vollständige Weltkarte ist der Startpunkt. Zoome stufenweise in Regionen, Städte und Straßenzüge.</p>
+      <div class="overview-meta"><span>FULL WORLD VIEW</span><span>GTADB · COMMUNITY MAP</span></div>
+      <a class="text-link" href="./quest-tree.html">Quest-Netzwerk öffnen ↗</a>
+    </section>
+
+    <section class="map-card layer-card" aria-label="Kartenebenen">
+      <div class="card-heading"><span>MAP LAYERS</span><span class="layer-state">COORDINATES PENDING</span></div>
+      <div class="layer-row"><span class="layer-symbol story"></span><span><b>Story & Missionen</b><small>Questgraph vorhanden · Kartenkoordinaten fehlen</small></span><strong>—</strong></div>
+      <div class="layer-row"><span class="layer-symbol side"></span><span><b>Nebenquests & Events</b><small>Questindex vorhanden · Kartenkoordinaten fehlen</small></span><strong>—</strong></div>
+      <div class="layer-row"><span class="layer-symbol activity"></span><span><b>Aktivitäten & Sammelobjekte</b><small>Wird als eigene Ebene ergänzt</small></span><strong>—</strong></div>
+      <div class="layer-row"><span class="layer-symbol secrets"></span><span><b>Geheimnisse & Wildlife</b><small>Nur belegte Positionen werden markiert</small></span><strong>—</strong></div>
+      <p class="layer-note">Keine erfundenen Pins: Quest- und POI-Marker werden erst eingeblendet, wenn belastbare Leonida-Koordinaten zugeordnet sind.</p>
+    </section>
+
+    <section class="zoom-panel" aria-label="Zoomsteuerung">
+      <div class="zoom-head"><span>DETAIL LEVEL</span><strong id="zoom-value">0</strong></div>
+      <div class="zoom-stage"><b id="zoom-stage">Leonida gesamt</b><small id="zoom-detail">Gesamter Bundesstaat · Küsten und Inseln</small></div>
+      <input id="zoom-range" type="range" min="0" max="5" step="1" value="0" aria-label="Zoomstufe 0 bis 5">
+      <div class="zoom-stops">
+        <button data-zoom="0" aria-pressed="true">WORLD</button><button data-zoom="1" aria-pressed="false">REGION</button><button data-zoom="2" aria-pressed="false">TOWNS</button><button data-zoom="3" aria-pressed="false">DISTRICT</button><button data-zoom="4" aria-pressed="false">STREETS</button><button data-zoom="5" aria-pressed="false">CLOSE</button>
+      </div>
+      <div class="zoom-actions"><button id="zoom-out" aria-label="Verkleinern">−</button><button id="zoom-home" aria-label="Gesamte Leonida anzeigen">⌂</button><button id="zoom-in" aria-label="Vergrößern">+</button></div>
+    </section>
+
+    <button id="reference-toggle" class="reference-button" aria-expanded="false" aria-controls="reference-panel">
+      <span class="reference-icon">◉</span><span><b>FLORIDA SATELLITE REFERENCE</b><small>Reale Vegetation · Wasser · Küsten</small></span><span class="reference-arrow">↗</span>
+    </button>
+
+    <div class="map-status"><span id="tile-status">LADE KARTENKACHELN …</span><span id="map-coords">LOCAL GRID</span><span>DATA / CC BY 4.0</span></div>
+
+    <aside id="reference-panel" class="reference-panel" hidden aria-label="Florida Satellitenreferenz">
+      <div class="reference-head"><div><small>VISUAL REFERENCE ONLY</small><h2>Real Florida</h2></div><button id="reference-close" aria-label="Schließen">×</button></div>
+      <p>Diese Satellitenbilder zeigen reale Landschaften Floridas. Sie sind eine separate Referenz für Vegetations-, Wasser- und Küstentexturen – keine geografische Vorlage oder Überlagerung für Leonida.</p>
+      <div class="reference-presets"><button data-reference="everglades" aria-pressed="true">Everglades</button><button data-reference="keys" aria-pressed="false">Florida Keys</button><button data-reference="miami" aria-pressed="false">Miami Coast</button></div>
+      <div id="florida-map" aria-label="Reale Satellitenbilder aus Florida"></div>
+      <div id="florida-caption" class="reference-caption">Everglades · Sumpf- und Feuchtgebiete</div>
+      <div id="florida-status" class="reference-credit">SATELLITE IMAGERY © ESRI / MAXAR / CONTRIBUTORS</div>
+    </aside>
+  </main>
+</body>
+</html>
