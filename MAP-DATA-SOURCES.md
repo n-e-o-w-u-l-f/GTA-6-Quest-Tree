@@ -84,6 +84,7 @@ The current external extraction reports add several concrete findings:
 NPC schedule research:
 
 - The public schedule index reports 4,861 schedule names across 37 districts, 226 groups and 219 packs.
+- The Quest Tree now has evidence entries for the ghost ship's 20:00–05:00/season gate, José's 23:00-or-rain cutoff, and Vicki's same-day 15:00–18:00 performance. These appear in the map condition inspector and are still labelled according to their evidence source.
 - Its index contains folder paths, district/group names and internal tile-code prefixes, but not exact times, ped models or coordinates. Those details are in separate schedule files that have not yet been extracted from this index.
 - Next technical task: retrieve and parse the schedule packs; map each schedule's internal tile code to the Leonida map grid; recover time windows and waypoint/scenario transitions; then validate against in-game captures.
 
