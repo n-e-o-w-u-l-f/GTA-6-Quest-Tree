@@ -96,3 +96,10 @@ Sources:
 - https://six.mics.dev/locals?role=Stripclub
 - https://zero1gaming.io/guides/gta-6-skip-time-sleep-and-pass-the-hours
 - https://games.gg/grand-theft-auto-vi/guides/nude-scenes-gta-6/
+
+
+## Dalton Island astronomy lead: March 12, 1982 at 03:34
+
+A community video claims that 15 of 16 ceiling lights in the Dalton room align with Virgo and that reconstructing the Miami sky for March 12, 1982 at 03:34 places Mars and the Moon inside the floor ring. A separate report describes a ferry ticket with a March 12, 03:34 AM validity time but no year.
+
+This is recorded in `data/celestial-evidence.js` as `UNVERIFIED_COMMUNITY_HYPOTHESIS`, not a confirmed puzzle solution. Independent reconstruction must check the ticket image, all 16 star coordinates, alternative constellations, sky positions across candidate years, and whether the 1982 plaque is actually connected. Current reporting still describes the Dalton door as unsolved.
