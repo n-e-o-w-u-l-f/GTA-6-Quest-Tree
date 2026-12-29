@@ -7,7 +7,22 @@ export const MAP_TILE_BOUNDS = Object.freeze({
   east: 1024
 });
 
-export const MAP_TILE_RANGES = Object.freeze({\n  0: { minX: 0, maxX: 2, minY: 0, maxY: 3 },\n  1: { minX: 1, maxX: 5, minY: 1, maxY: 6 },\n  2: { minX: 2, maxX: 10, minY: 2, maxY: 12 },\n  3: { minX: 4, maxX: 20, minY: 4, maxY: 25 },\n  4: { minX: 8, maxX: 41, minY: 8, maxY: 51 },\n  5: { minX: 17, maxX: 83, minY: 17, maxY: 103 },\n  6: { minX: 34, maxX: 167, minY: 34, maxY: 206 }\n});\n\nexport function isTileInBounds(z, x, y) {\n  const range = MAP_TILE_RANGES[z];\n  return Boolean(range && Number.isInteger(x) && Number.isInteger(y) && x >= range.minX && x <= range.maxX && y >= range.minY && y <= range.maxY);\n}\n\nexport const MAP_TILE_BASE =
+export const MAP_TILE_RANGES = Object.freeze({
+  0: { minX: 0, maxX: 2, minY: 0, maxY: 3 },
+  1: { minX: 1, maxX: 5, minY: 1, maxY: 6 },
+  2: { minX: 2, maxX: 10, minY: 2, maxY: 12 },
+  3: { minX: 4, maxX: 20, minY: 4, maxY: 25 },
+  4: { minX: 8, maxX: 41, minY: 8, maxY: 51 },
+  5: { minX: 17, maxX: 83, minY: 17, maxY: 103 },
+  6: { minX: 34, maxX: 167, minY: 34, maxY: 206 }
+});
+
+export function isTileInBounds(z, x, y) {
+  const range = MAP_TILE_RANGES[z];
+  return Boolean(range && Number.isInteger(x) && Number.isInteger(y) && x >= range.minX && x <= range.maxX && y >= range.minY && y <= range.maxY);
+}
+
+export const MAP_TILE_BASE =
   "https://raw.githubusercontent.com/rolux/gtadb.org/main/maps/tiles/6/day";
 
 const ZOOM_STAGES = Object.freeze([
