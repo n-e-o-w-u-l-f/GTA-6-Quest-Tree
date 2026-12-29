@@ -201,6 +201,15 @@ export const WORLD_TIME_EVIDENCE = Object.freeze([
     note: "The season getter is used by Discoverables to choose a seasonal thunderstorm; the ordinary weather cycle and season duration remain engine data."
   },
   {
+    id: "clock-hour-program-audit",
+    topic: "clock",
+    status: "EXTRACTED_PROGRAM_SUMMARIES",
+    finding: "All 106 programs listed as GET_CLOCK_HOURS callers were inspected through their public program summaries. 106/106 summaries were retrieved; 93 expose a Conditions section and 41 contain clock/date/weather/season-related wording. A curated 34-entry gate catalog separates business hours, scene variants, dialogue, clock pauses, daily caps, deadlines and weather responses.",
+    scope: "Targeted program-summary audit of every GET_CLOCK_HOURS caller, not a function-by-function audit of all 746 programs",
+    source: "https://leonidapedia.wiki/code/app?n=0x03CD0E10",
+    note: "The complete summary dataset is data/clock-hour-program-audit.json and the curated gate catalogue is data/clock-hour-gates.json. A clock-native call alone is not proof of an availability gate; cooldowns and elapsed-time bookkeeping are kept distinct."
+  },
+  {
     id: "script-daylight-curve-not-found",
     topic: "daylight",
     status: "UNKNOWN",
