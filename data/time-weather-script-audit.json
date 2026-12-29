@@ -212,6 +212,146 @@
   },
   "daylight": {
     "verifiedNativeDaylightCurve": false,
-    "finding": "The 31 time natives expose clock/calendar/date operations, but the inspected native index does not establish a sunrise, sunset, solar-elevation or annual daylight-duration API. The user-requested 23 December equal-day/night anchor therefore remains a configurable model hypothesis, not a script-derived fact."
+    "finding": "The 31 time natives expose clock/date/weekday and clock-rate operations. _GET_HOUR_AS_DAY_FRACTION (37 calls in 9 programs) normalizes clock time to a 0..1 day fraction; it is not a solar-position or sunrise/sunset API. The inspected scripts use fixed thresholds such as 06:00/18:00 and 05:00/20:00. No native establishes an annual daylight-duration curve. The user-requested 23 December equal-day/night anchor therefore remains a configurable model hypothesis, not a script-derived fact."
+  },
+  "seasonModel": {
+    "native": "_GET_CURRENT_SEASON",
+    "calls": 12,
+    "programs": 7,
+    "seasons": [
+      {
+        "name": "Spring",
+        "hash": "0x6A4FDBC9",
+        "weatherHash": "0x5C46EF51",
+        "source": "https://leonidapedia.wiki/code/app?p=hash_15642da03cfece9e&f=20F9"
+      },
+      {
+        "name": "Summer",
+        "hash": "0x91F6D955",
+        "weatherHash": "0x939FDE02",
+        "source": "https://leonidapedia.wiki/code/app?p=hash_15642da03cfece9e&f=20F9"
+      },
+      {
+        "name": "Autumn",
+        "hash": "0x6C51F409",
+        "weatherHash": "0x73E28C8A",
+        "source": "https://leonidapedia.wiki/code/app?p=hash_15642da03cfece9e&f=20F9"
+      },
+      {
+        "name": "Winter",
+        "hash": "0x3EAC282A",
+        "weatherHash": "0x065B91AE",
+        "source": "https://leonidapedia.wiki/code/app?p=hash_15642da03cfece9e&f=20F9"
+      }
+    ],
+    "note": "Season hashes are identified by matching the explicit Spring string and the three constants in the decompiled code to JOAAT season hashes. Weather hashes are opaque weather-type values, not yet resolved to display names. The script sets the selected weather with a 30-second transition.",
+    "callers": [
+      {
+        "program": "Unnamed script (9,883 instructions)",
+        "function": "setSeasonalWeather (func_20F9)",
+        "source": "https://leonidapedia.wiki/code/app?p=hash_15642da03cfece9e&f=20F9",
+        "effect": "Maps each of the four season hashes to one weather hash and applies it with a 30-second transition."
+      },
+      {
+        "program": "Discoverables",
+        "function": "pickSeasonalStorm (func_10785)",
+        "source": "https://leonidapedia.wiki/code/app?p=discoverables&f=10785",
+        "effect": "Summer and autumn select separate thunderstorm types; spring and winter fall through to a shared default thunderstorm. 90-second transition; previous weather saved for restoration."
+      },
+      {
+        "program": "Unnamed script (106,619 instructions)",
+        "function": "configureMissionMenuEntry (func_4D092)",
+        "source": "https://leonidapedia.wiki/code/app?p=hash_80ee68a0cefb8bee&f=4D092",
+        "effect": "Stores current season alongside current/next weather in a mission-menu/environment record; effect of season field is not fully exposed."
+      },
+      {
+        "program": "Game Modes",
+        "function": "func_1492FA",
+        "source": "https://leonidapedia.wiki/code/app?p=gamemodes&f=1492FA",
+        "effect": "Compares current season with a stored season and calls one of two unnamed natives; downstream behavior remains unknown."
+      },
+      {
+        "program": "Unnamed script (225,229 instructions)",
+        "function": "func_38F02",
+        "source": "https://leonidapedia.wiki/code/app?p=hash_a7817a59108476f1&f=38F02",
+        "effect": "Captures next weather, current season and two other environment values in a shared activity-state record."
+      },
+      {
+        "program": "Arcade Game Survivor",
+        "function": "func_984E5",
+        "source": "https://leonidapedia.wiki/code/app?p=arcadegamesurvivor&f=984E5",
+        "effect": "Stores current season next to next-weather and other state values; exact gameplay use not established."
+      },
+      {
+        "program": "Unnamed script (150,336 instructions)",
+        "function": "setupPrologueSequence (func_7224C)",
+        "source": "https://leonidapedia.wiki/code/app?p=hash_606e4cde42af22b3&f=7224C",
+        "effect": "Stores current time, next weather, season and related environment values in a prologue sequence record."
+      }
+    ]
+  },
+  "dayFractionNative": {
+    "name": "_GET_HOUR_AS_DAY_FRACTION",
+    "rva": "0x03CCF8C0",
+    "calls": 37,
+    "programs": 9,
+    "meaning": "Converts a supplied clock time to a 0..1 fraction of the day. The reference gives low confidence to the inferred name; code uses it as normalized time-of-day, not a sun-angle or sunrise/sunset API.",
+    "callers": [
+      {
+        "program": "Climbing the Cellerichain",
+        "function": "setLateNightClock (func_FE4), scheduleByClockHour (func_7A84), clearLateNightFlag (func_7E74)",
+        "source": "https://leonidapedia.wiki/code/app?p=hash_3efe23b87c359167&nat=0x03CCF8C0",
+        "finding": "Night-boundary logic uses 0.8 and 0.25; another state compares 06:30 and 23:00."
+      },
+      {
+        "program": "Shared mission script (Cash Injections, Amateur Hour, Fully Catered + 85 more)",
+        "function": "func_1C92C8",
+        "source": "https://leonidapedia.wiki/code/app?p=hash_d2601e252151e04b&f=1C92C8",
+        "finding": "Time-skip helper uses 17:30, 21:00, 05:00 and 07:30 boundaries."
+      },
+      {
+        "program": "Shared",
+        "function": "func_4F59DA, func_7EDA57",
+        "source": "https://leonidapedia.wiki/code/app?p=shared&nat=0x03CCF8C0",
+        "finding": "Caller functions require inspection; shared helper library."
+      },
+      {
+        "program": "Untitled scene: The hell?",
+        "function": "func_9C70, func_11FF9",
+        "source": "https://leonidapedia.wiki/code/app?p=hash_d640ff2b2fdbc02f&nat=0x03CCF8C0",
+        "finding": "Caller functions require inspection."
+      },
+      {
+        "program": "Haunted Warehouse",
+        "function": "func_FA0B",
+        "source": "https://leonidapedia.wiki/code/app?p=hauntedwarehouse&f=FA0B",
+        "finding": "Night condition is fraction <=0.25 or >=0.75 (approximately 18:00–06:00); mission also sets clock to midnight and pauses it."
+      },
+      {
+        "program": "Untitled scene: The fuck are you doing in my car?",
+        "function": "func_1C91E",
+        "source": "https://leonidapedia.wiki/code/app?p=hash_56339e59c25df506&nat=0x03CCF8C0",
+        "finding": "Caller function requires inspection."
+      },
+      {
+        "program": "High Tech Fishing",
+        "function": "chooseBoatIdleStage (func_24A06)",
+        "source": "https://leonidapedia.wiki/code/app?p=hightechfishing&nat=0x03CCF8C0",
+        "finding": "Caller function requires inspection."
+      },
+      {
+        "program": "Untitled scene: Oh shit... The fuck?",
+        "function": "advanceCueWhenIdle (func_14CBE)",
+        "source": "https://leonidapedia.wiki/code/app?p=hash_7408b51726cf6cc1&nat=0x03CCF8C0",
+        "finding": "Caller function requires inspection."
+      },
+      {
+        "program": "Climbing the Cellerichain (script 3)",
+        "function": "func_61E",
+        "source": "https://leonidapedia.wiki/code/app?p=hash_39705c648c9767b3&nat=0x03CCF8C0",
+        "finding": "Caller function requires inspection."
+      }
+    ],
+    "conclusion": "This native normalizes clock time into a day fraction. It does not expose solar elevation, sunrise, sunset or variable day length. The inspected scripts use fixed clock thresholds such as 06:00/18:00 or 05:00/20:00; these are script-specific day/night labels, not evidence that the actual sun follows those boundaries."
   }
 }
