@@ -111,6 +111,24 @@ export const WORLD_TIME_EVIDENCE = Object.freeze([
     note: "A combined clock/weather gate can remove a dialogue opportunity. Capture before 23:00 and in dry weather when testing."
   },
   {
+    id: "npc-dialogue-clock-windows",
+    topic: "npc-schedule",
+    status: "EXTRACTED_CODE_REPORT",
+    finding: "Extracted script conditions report NPC/dialogue variants for Andy at 21:00–04:00 and 04:00–09:00; a world-scene encounter has a 03:00–07:59 line window. Other scripts branch by day/night.",
+    scope: "Several NPC greetings and world-scene dialogue functions",
+    source: "https://www.leonidapedia.wiki/systems/conditions?kind=time",
+    note: "These are dialogue/time windows, not proof of full NPC patrol paths. Rain checks can override the time-specific line."
+  },
+  {
+    id: "phone-message-hour-windows",
+    topic: "phone-notification-schedule",
+    status: "EXTRACTED_CODE_REPORT",
+    finding: "The story/phone flow graph contains messages and calls queued for hour windows, including 03:00–06:00, 06:00–20:00, 07:00–23:00, 23:00–03:00 and 23:00–07:00.",
+    scope: "Phone message and call delivery",
+    source: "https://www.leonidapedia.wiki/systems/conditions?kind=time",
+    note: "A message not arriving immediately may be waiting for its permitted clock window. Log message ID, sender, character, chapter and current time before advancing the clock."
+  },
+  {
     id: "vicki-same-day-performance-window",
     topic: "deadline-time-window",
     status: "GUIDE_DOCUMENTED",
