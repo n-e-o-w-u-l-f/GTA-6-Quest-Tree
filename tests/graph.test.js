@@ -7,8 +7,8 @@ test("the expanded research dataset has unique IDs and five story chapters",()=>
  const ids=quests.map(q=>q.id);
  assert.equal(new Set(ids).size,ids.length);
  assert.equal(quests.filter(q=>q.kind==="main").length,91);
- assert.equal(quests.length,229);
- assert.equal(quests.filter(q=>q.evidenceStatus).length,6);
+ assert.equal(quests.length,232);
+ assert.equal(quests.filter(q=>q.evidenceStatus).length,9);
  assert.ok(quests.filter(q=>q.evidenceStatus==="FILE_EVIDENCE").every(q=>q.links.some(l=>l.relation==="dialogue-evidence")));
  for(let c=1;c<=5;c++)assert.ok(quests.some(q=>q.chapter===c&&q.kind==="main"));
  assert.ok(quests.some(q=>q.kind==="side"&&q.missable));
@@ -64,4 +64,6 @@ test("dialogue evidence records mission identity, trigger timing, and uncertaint
  assert.ok(conditionTypes.includes("inventory"));
  assert.ok(conditionTypes.includes("celestial"));
  assert.ok(sourceCatalog.some(x=>x.id==="leonidapedia-full-dialogue"));
+ assert.ok(dialogueEvidence.some(x=>x.id==="donnie-gear-long-range-hypothesis"));
+ assert.ok(dialogueEvidence.some(x=>x.id==="tallaloko-dalton-monument-sequence-hypothesis"));
 });
