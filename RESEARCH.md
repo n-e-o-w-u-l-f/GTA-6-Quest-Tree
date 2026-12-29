@@ -14,7 +14,7 @@ There is a real source-count disagreement:
 - iGrandTheftAuto search indexing reports 96 story missions plus 22 required tasks (118 progression entries): https://www.igrandtheftauto.com/gta6/guides/story
 - PowerPyx provides a broader index of main missions, optional tasks, Strangers & Freaks, hidden missions and secrets: https://www.powerpyx.com/gta-6-full-walkthrough-all-missions/
 
-The 91 / 96 / 97 counts are not reconciled yet. The first chapter's order also differs between guides (for example, Lab Fees and Just a Scratch appear in opposite order), so graph edges are explicitly labelled walkthrough-order rather than hard unlock requirements. The site therefore uses the PC Gamer 91-node list as its core story baseline, while keeping additional named steps and sub-missions visible as optional / grouped research entries where their classification differs. This is a working taxonomy, not an official Rockstar mission count.
+The 91 / 92 / 96 / 97 counts are not reconciled yet. LeonidaPedia's 92-mission list is based on game-file metadata from Xbox 1.0.2.1, and should be treated as the strongest available game-order reference pending our own RPF analysis. The first chapter's order also differs between guides (for example, Lab Fees and Just a Scratch appear in opposite order), so graph edges are explicitly labelled walkthrough-order rather than hard unlock requirements. The site therefore uses the PC Gamer 91-node list as its core story baseline, while keeping additional named steps and sub-missions visible as optional / grouped research entries where their classification differs. This is a working taxonomy, not an official Rockstar mission count.
 
 ## Confirmed guide-level behavior and warnings
 
@@ -48,25 +48,50 @@ The extracted dialogue records two escape plans being discussed:
 
 Related source: [Billionaire Finale script overview](https://www.leonidapedia.wiki/code/programs/billionaire-finale). The RPF archives are not yet available locally, so this is a secondary extraction of game files, not our own independent RPF parse.
 
-## File-backed finding: Home Sweet Home escape routes (2026-12-29)
+## File-backed finding: Home Sweet Home and dialogue timing (2026-12-29)
 
-Sources:
-- [LeonidaPedia mission extraction — Home Sweet Home](https://www.leonidapedia.wiki/missions/home-sweet-home)
-- [LeonidaPedia decompiled BIL_HOUSE script summary](https://www.leonidapedia.wiki/code/programs/home-sweet-home)
-- [GTA Culture walkthrough](https://gtaculture.com/missions/gta-6-home-sweet-home-mission)
-- [GTA Bible walkthrough](https://www.gtabible.com/missions/home-sweet-home/)
-- [Community reports](https://www.reddit.com/r/grandtheftauto/comments/1ymkk5o/real_data_the_most_missable_items_in_gta_6/)
+Source: [LeonidaPedia — Home Sweet Home](https://www.leonidapedia.wiki/missions/home-sweet-home). The page identifies this as mission 17 of the game's own main-story order, after Tourist Trap and before Discharge Time. It starts when the player enters the Shoeless Keys mission trigger area.
 
-**Confirmed mission context:** `Home Sweet Home` follows `Tourist Trap` and leads directly to `Discharge Time`. The extracted BIL_HOUSE script explicitly starts with the optional objective "(Optional) Return Andy's call". Its stage logic handles reaching Andy, entering her car, losing the wanted level, and an Andy-bails fallback. The script also records failure conditions for Andy dying or her car being destroyed. Guides identify Andy's Biker Jacket as a unique, missable reward.
+The extracted objective sequence is:
+1. Return home.
+2. Grab Jason's stash.
+3. Escape the house.
+4. Escape the area.
+5. Go to Andy.
+6. Get in Andy's car.
+7. Lose the cops.
+8. Escape Key Lento.
+9. Get Up.
 
-**Separate escape routes documented by guides / players:**
-- Andy's pickup: answer her call and reach her car; this is the route with the unique jacket.
-- Independent escape: leave Key Lento without Andy, including car or on-foot routes.
-- Water escape: players report taking Jason's boat and leaving by sea.
+The source explicitly records mission failure if Andy dies or her car is destroyed. It lists Andy's Biker Jacket among the mission award items. It reports 272 lines / 265 recordings and two cutscenes; 205 lines are described separately as reactions, driving chatter and optional conversations. Those optional conversations must not be conflated with optional mission exits.
 
-**Brian's Marina / aircraft:** Some guides describe a plane at Brian's Marina as an escape route, and the player specifically wants this path preserved. The current BIL_HOUSE script summary does not yet expose a plane-specific control-flow branch. It is therefore listed as a player-observation / guide lead, not code-confirmed. RPF inspection or a reproducible in-game save/checkpoint is required to settle whether this is a distinct route, a default route, or a guide conflation.
+**Correction to earlier research wording:** The currently published objective data does not show an optional objective to return Andy's call, nor does it confirm an Andy-vs-Brian-vs-boat choice. The previously entered Andy rescue branch is now described as the scripted objective sequence. Solo, water/boat and Brian's Marina aircraft exits remain player/guide leads only until the RPF control flow or a reproducible in-game save confirms them.
 
-**Story consequence:** The documented Andy / solo routes converge on `Discharge Time`. Available guides report the unique jacket as the main route-specific reward; no different main-story ending or epilogue consequence is established. The route nodes are connected to `Home Sweet Home` in the graph and deliberately remain visible even though they are not known to alter the final ending.
+## File-backed finding: The End of the Road dialogue timing (2026-12-29)
+
+Source: [LeonidaPedia — The End of the Road (part 2)](https://www.leonidapedia.wiki/missions/the-end-of-the-road-bil-final). This is mission 92 of the main story in the source's game order, after Protective Custody. It starts when the player enters its trigger area at Tequesta Retreat, Vice-Dale County.
+
+The source records Jason proposing Brian's Dodo at Southwind, Lucia declining, and Jason then stating that they will go to Cal and take his boat. The objective sequence proceeds through defending Jason, staying down, swimming, taking the elevator, driving to Cal's house and going to Fleming Key. This is not evidence of a selectable aircraft branch or alternate epilogue.
+
+The mission page's summary gives 49 lines / 51 recordings, while its technical block gives 50 subtitle slots / 56 takes. The dialogue index preserves both figures rather than silently reconciling them. No waiting period, day-of-week condition or time-of-day requirement is documented; the known availability gate is story progression plus entering the mission trigger area.
+
+## Dialogue, random-event and condition index
+
+The site now maintains `data/dialogue-index.js`, a metadata-only index connecting source script codes to named missions, ambient conversations and street encounters. Each record can carry:
+- mission/script code and source archive;
+- line-slot / recording counts and speakers;
+- mission predecessor, trigger type and known start location;
+- waiting-time and time-of-day status, including explicit `unknown`;
+- AND/OR-capable condition categories for story flags, NPC states, inventory/equipment, location, time, calendar date, weather and celestial state;
+- branch impact and evidence class.
+
+Initial records cover `BIL_HOUSE`, `BIL_FINAL`, the ambient scene `SCV_MTLCRP`, the street encounter `IE_QQADV`, and the Laser Room / Cal's glasses hypothesis. The latter remains `COMMUNITY_THEORY`; it is not presented as a verified game mechanic.
+
+The dialogue UI shows these records when a related quest is selected. Unknown waiting periods remain unknown; the site must not invent a delay merely because a conversation may appear later.
+
+## Source-data preservation policy
+
+The source catalog records direct download links and reported sizes for LeonidaPedia's 2.5 MB story metadata export and 111 MB 13-language dialogue corpus. The Quest Tree repository stores our own normalized index, source references, identifiers, provenance and independently written summaries—not a public mirror of the full copyrighted dialogue corpus or extracted voice audio. This keeps the repository useful for research without republishing the game's full dialogue. The OpenVI-CE StringsDatabase is marked all-rights-reserved; link to it and credit it, but do not mirror its archive-name files.
 
 ## Open research leads
 
