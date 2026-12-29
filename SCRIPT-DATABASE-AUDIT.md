@@ -68,6 +68,16 @@ High-frequency chapter flags:
 
 `UNLOCK_IS_UNLOCKED` is called 206 times in 10 programs and is separate from story flags. This means mission prerequisites must be reconstructed from both flag checks and unlock checks, then joined with the mission's world-data launch definition. The index-level counts alone do not prove chronological order or every unlock edge. Source: https://leonidapedia.wiki/code/flags
 
+### The story-flow library `story000`
+
+`story000` is a 1,088-function / 46,977-line story-mode library. Its program summary shows several important responsibilities:
+- It maps story flags to contact states: Tyrone responds to `FlowDealerSummonUnlocked` / `FlowPlayerSoldToDealer`; Yasmani responds to `FlowCubanSummonUnlocked` / `FlowPlayerSoldToCuban`.
+- It reads `FlowChapter1`, `FlowChapter2` and later chapter flags to choose a state passed to an unnamed engine native.
+- It controls the Tourist Trap text variant when the in-game hour is 10:00–16:00.
+- It queues delayed follow-ups: one Jason event at (-2513.6, -2999.3, 11.6) two in-game hours after a story event; Lucia follow-ups at (-373.4, 206.2, 2.6), at midnight the next in-game day after `FlowMoneyKidnapComplete`, and at 17:00.
+
+This is strong evidence that the game uses a story-state/follow-up queue in addition to the mission programs' own state machines. It is not a single complete mission-order table. Source: https://leonidapedia.wiki/code/programs/story000
+
 ### Random and interactive events
 
 **174 programs** carry an `IE_` mission key. Most are launched by the engine from mission-definition or location data; the program then runs a state machine using actor names supplied by world data. The engine's offer frequency and event selection are not determined by the script archive.
