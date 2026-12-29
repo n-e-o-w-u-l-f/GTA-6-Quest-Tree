@@ -1,6 +1,6 @@
 # GTA VI quest research ledger
 
-Last checked: 2026-12-28
+Last checked: 2026-12-29
 
 ## Scope and counting methodology
 
@@ -35,6 +35,18 @@ The 91 / 96 / 97 counts are not reconciled yet. The first chapter's order also d
 - Chapter 4: Eddie Acosta, Pilot Pete, Shayna, Nate / VCIA preparation, Pool Day, dates and encounters.
 - Chapter 5: Abe / endgame tasks and ending-related entries.
 - Any chapter / secret: The Final Flush, Freddie's defense retest, By Invitation Only, Dodos Rising tasks, Scarlet Sun, and unmarked Easter-egg questlines.
+
+## File-backed finding: BIL_FINAL escape-plan dialogue (2026-12-29)
+
+Source: [LeonidaPedia — The End of the Road (part 2), mission code BIL_FINAL](https://www.leonidapedia.wiki/missions/the-end-of-the-road-bil-final). This page attributes the dialogue and objective list to extracted Xbox build 1.0.2.1 files, including `story000.rpf`; it identifies the mission as following Protective Custody in Chapter 5.
+
+The extracted dialogue records two escape plans being discussed:
+- **Southwind airfield / Dodo:** Jason says Brian used to send the Dodo to Southwind for repairs, notes that planes are usually there, and proposes taking one. Lucia answers, **“No. Think we're okay.”** The available text therefore documents a proposed and explicitly declined plan, not a confirmed playable branch.
+- **Cal Hampton / boat:** Jason then says they will get to Cal, take the boat and disappear. The mission's objective list independently includes **Drive to Cal's house** and **Go to Fleming Key**. This is the plan supported by the mission objectives.
+
+**Branch / ending impact: UNKNOWN.** The dialogue evidence does not establish a player-selectable decision, a distinct mission outcome, or a different epilogue. Do not label the Dodo plan as an alternate ending unless mission-script control flow or an in-game test proves it. Both dialogue findings are now represented as separate, parallel evidence nodes connected to the Chapter 5 finale in `data/quests.js`; they are visible for players even without a proven effect on the ending.
+
+Related source: [Billionaire Finale script overview](https://www.leonidapedia.wiki/code/programs/billionaire-finale). The RPF archives are not yet available locally, so this is a secondary extraction of game files, not our own independent RPF parse.
 
 ## Open research leads
 
