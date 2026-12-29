@@ -48,6 +48,9 @@ export function getDaylightProfile(value, options = {}) {
     const elapsed = daysBetween(anchor, date);
     daylightHours = interpolate(12, peakDaylightHours, elapsed / span);
     trend = "lengthening";
+  } else if (date.getTime() === summerPeak.getTime()) {
+    daylightHours = peakDaylightHours;
+    trend = "peak";
   } else {
     const span = daysBetween(summerPeak, preAnchorMinimum);
     const elapsed = daysBetween(summerPeak, date);
