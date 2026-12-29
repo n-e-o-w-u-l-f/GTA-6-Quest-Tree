@@ -32,8 +32,8 @@ export function getDaylightProfile(value, options = {}) {
 
   const year = date.getUTCFullYear();
   const thisYearAnchor = new Date(Date.UTC(year, 11, 23));
-  const isOnOrAfterAnchor = date.getTime() >= thisYearAnchor.getTime();
-  const cycleYear = isOnOrAfterAnchor ? year : year - 1;
+  const isAnchorOrLaterInDecember = date.getTime() >= thisYearAnchor.getTime();
+  const cycleYear = isAnchorOrLaterInDecember ? year : year - 1;
   const anchor = new Date(Date.UTC(cycleYear, 11, 23));
   const summerPeak = new Date(Date.UTC(cycleYear + 1, 5, 21));
   const preAnchorMinimum = new Date(Date.UTC(cycleYear + 1, 11, 22));
