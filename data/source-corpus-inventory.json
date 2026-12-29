@@ -12,7 +12,7 @@
       "sizeMB": 84,
       "contains": "One text file per program plus opcode table, native-function list and VM write-up.",
       "availability": "identified-not-ingested",
-      "url": "https://leonidapedia.wiki/media/downloads/data/gta6-scripts-decompiled.zip",
+      "url": "https://leonidapedia.wiki/media/downloads/code/scripts-decompiled-96e538de27.zip",
       "analysis": "Only the public program index and selected per-program summaries are represented in this repository; raw bodies have not been read end-to-end."
     },
     {
@@ -23,7 +23,7 @@
       "sizeMB": 448,
       "contains": "Function bodies, strings, native references, globals/statics, caller/callee and cross-reference indexes.",
       "availability": "identified-not-ingested",
-      "url": "https://leonidapedia.wiki/media/downloads/data/gta6-scripts-vm-exports.zip",
+      "url": "https://leonidapedia.wiki/media/downloads/code/scripts-vm-exports-67bdc711ff.zip",
       "analysis": "Not ingested; this is the primary missing source needed for full program and call-graph analysis."
     },
     {
@@ -34,7 +34,7 @@
       "sizeMB": 12,
       "contains": "Every native call site with program, address and native.",
       "availability": "identified-not-ingested",
-      "url": "https://leonidapedia.wiki/media/downloads/data/gta6-data-script-native-calls.zip",
+      "url": "https://leonidapedia.wiki/media/downloads/data/script-native-calls-5b73e0db00.zip",
       "analysis": "Aggregate native caller summaries and selected caller lists are present; complete row-level inventory is not ingested."
     },
     {
@@ -45,7 +45,7 @@
       "sizeMB": 1.8,
       "contains": "Opcodes, natives, programs, launch graph, cross-references and VM/system write-ups.",
       "availability": "identified-not-ingested",
-      "url": "https://leonidapedia.wiki/media/downloads/data/gta6-data-script-vm.zip",
+      "url": "https://leonidapedia.wiki/media/downloads/data/script-vm-aaddb1a2c3.zip",
       "analysis": "Some index-level summaries have been manually normalized into repository data; complete structured source remains absent."
     },
     {
@@ -173,6 +173,10 @@
       {
         "url": "https://leonidapedia.wiki/downloads/scripts-and-code",
         "result": "page-readable"
+      },
+      {
+        "url": "https://leonidapedia.wiki/media/downloads/data/script-vm-aaddb1a2c3.zip",
+        "result": "target_unreachable"
       }
     ],
     "note": "The current connected fetch path can read the download index page but cannot ingest the binary ZIP archives. Do not claim complete analysis until the archives are available as files in the working environment."
