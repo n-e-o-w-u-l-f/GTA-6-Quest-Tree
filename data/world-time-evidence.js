@@ -208,9 +208,20 @@ export const WORLD_TIME_EVIDENCE = Object.freeze([
     id: "script-weekday-native",
     topic: "weekday",
     status: "EXTRACTED_NATIVE_AUDIT",
-    finding: "The GTA VI 1.0.2.1 script-native index lists GET_CLOCK_DAY_OF_WEEK with 14 call sites across five programs.",
-    scope: "Engine weekday API; caller identities and return-value numbering still to be resolved",
-    source: "https://www.leonidapedia.wiki/code/natives",
-    note: "This confirms that scripts can query the weekday. It does not yet identify the five programs, prove that a particular NPC uses it, or establish whether the return range starts at Sunday or Monday."
+    finding: "GET_CLOCK_DAY_OF_WEEK has 14 call sites in five programs: Game Modes (4), a shared mission library (7), a shared scene library (1), Vehicle Tip (1) and Vehicle Racing (1). Game Modes::func_E6159 calculates the days until a stored weekday and advances the game date with _ADD_TO_DATE / SET_CLOCK_DATE; func_15C3D6 advances the date by one day when the current weekday differs.",
+    scope: "Engine weekday API and recurring weekly date scheduler",
+    source: "https://leonidapedia.wiki/code/app?p=gamemodes&f=E6159",
+    note: "The game demonstrably has weekday-based scheduling. The five callers do not include Hunter Contact or a named Rita/Grayson script, so Rita's Tuesday line remains unverified as a weekly schedule. The numeric weekday mapping (Sunday-first or Monday-first) still needs confirmation."
+  }
+
+  ,
+  {
+    id: "weekly-date-scheduler",
+    topic: "weekday",
+    status: "EXTRACTED_CODE_REPORT",
+    finding: "Game Modes::func_E6159 compares GET_CLOCK_DAY_OF_WEEK with a stored target weekday. If they differ, it computes the forward day delta (wrapping across seven), adds that many days to VI_GET_CLOCK_EPOCH_SECONDS via _ADD_TO_DATE, then calls SET_CLOCK_DATE. Game Modes::func_15C3D6 has a related one-day advance branch.",
+    scope: "Game Modes shared scheduling helpers; exact user-facing event mapping still open",
+    source: "https://leonidapedia.wiki/code/app?p=gamemodes&f=E6159",
+    note: "This is direct code evidence of recurring weekday scheduling and automatic date advancement. It does not prove that the open-world NPC Rita uses this mechanism."
   }
 ]);
