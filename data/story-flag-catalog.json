@@ -9,7 +9,7 @@
     "set": 860,
     "cleared": 440
   },
-  "note": "Per-flag test/set/clear counts and program counts from the public flag index. This index does not establish chronological mission order by itself; each flag detail page is needed for program-level call sites.",
+  "note": "The public index reports 729 flag rows and 53 named flags. One row is an unknown/aggregate bucket ('?') rather than a resolvable key; it is retained as a separate aggregate record and not treated as a literal flag identifier. Per-flag test/set/clear counts and program counts are from the public index. This index does not establish chronological mission order by itself; each flag detail page is needed for program-level call sites.",
   "flags": [
     {
       "name": "flowchapter3",
@@ -542,14 +542,15 @@
       "url": "https://leonidapedia.wiki/code/app?flag=0xFFA7A802"
     },
     {
-      "name": "?",
-      "key": "?",
+      "name": "Unknown/aggregate flag bucket",
+      "key": null,
       "known": false,
       "tested": 172,
       "set": 860,
       "cleared": 40,
       "programs": 176,
-      "url": "https://leonidapedia.wiki/code/app?flag=?"
+      "url": "https://leonidapedia.wiki/code/flags",
+      "aggregate": true
     },
     {
       "name": "FlowChapter2",
