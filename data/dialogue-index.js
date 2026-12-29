@@ -122,7 +122,7 @@ export const dialogueEvidence = [
  {
   id:"laser-room-celestial-theory",kind:"hidden-event-hypothesis",
   title:"Laser Room / Cititen of Sera — celestial alignment hypothesis",
-  missionName:"Unassigned hidden-event investigation",relatedQuestNames:[],
+  missionName:"Unassigned hidden-event investigation",relatedQuestNames:["Cal's glasses + Laser Room / Cititen of Sera celestial alignment"],
   sourceUrl:"https://www.leonidapedia.wiki/missions/",
   evidenceStatus:"COMMUNITY_THEORY",
   availability:{status:"hypothesis",trigger:"unknown",waitingTime:{status:"unknown"},timeOfDay:{status:"hypothesis"},calendarDate:{status:"hypothesis"}},
@@ -135,5 +135,41 @@ export const dialogueEvidence = [
   conditionGroups:[{operator:"all",conditions:["inventory:Cal's glasses equipped","celestial:Laser Room alignment","calendar-date:possible date window","location:matching monument"]}],
   summary:"A structured research hypothesis only. No causal link, required waiting period, constellation, inventory gate or secret outcome is confirmed by the cited source. Preserve it as a testable chain rather than a walkthrough instruction.",
   branchImpact:"unknown"
+ },
+ {
+  id:"donnie-gear-long-range-hypothesis",kind:"hidden-event-hypothesis",
+  title:"Donnie's revolver and aviators — long-range prerequisite hypothesis",
+  missionName:"Unassigned hidden-event investigation",
+  relatedQuestNames:["Donnie's revolver and aviators as possible long-range ending prerequisites"],
+  evidenceStatus:"COMMUNITY_THEORY",
+  availability:{status:"hypothesis",trigger:"unknown",waitingTime:{status:"unknown"},timeOfDay:{status:"unknown"}},
+  conditions:[
+   {type:"inventory",status:"hypothesis",value:"Donnie's unique revolver acquired and retained"},
+   {type:"inventory",status:"hypothesis",value:"Donnie's aviators acquired and retained"},
+   {type:"equipment",status:"unknown",value:"Whether either item must be equipped is unknown"},
+   {type:"story-flag",status:"unknown",value:"Possible late-game or epilogue flag"}
+  ],
+  conditionGroups:[{operator:"all",conditions:["inventory:Donnie's revolver retained","inventory:Donnie's aviators retained","story-flag:unknown late-game gate"]}],
+  summary:"Player hypothesis that seemingly unrelated missable gear could be a long-range prerequisite for a hidden or optional ending. No dependency is confirmed. Track acquisition, possession, equipment state and later callbacks independently.",
+  branchImpact:"unknown",
+  sourceNote:"Player-supplied research hypothesis; not an extracted game-file finding."
+ },
+ {
+  id:"tallaloko-dalton-monument-sequence-hypothesis",kind:"hidden-event-hypothesis",
+  title:"Lake Tallaloko / Dalton Island — monument and symbol sequence hypothesis",
+  missionName:"Unassigned hidden-event investigation",
+  relatedQuestNames:["Lake Tallaloko + Dalton Island + monument / symbol visit sequence"],
+  evidenceStatus:"COMMUNITY_THEORY",
+  availability:{status:"hypothesis",trigger:"unknown",waitingTime:{status:"unknown"},timeOfDay:{status:"unknown"},calendarDate:{status:"unknown"}},
+  conditions:[
+   {type:"location",status:"hypothesis",value:"Visit Lake Tallaloko and Dalton Island sites"},
+   {type:"location",status:"hypothesis",value:"Inspect related monuments and symbols"},
+   {type:"player-action",status:"unknown",value:"Possible visit order or interaction sequence"},
+   {type:"celestial",status:"unknown",value:"Possible sky / constellation alignment"}
+  ],
+  conditionGroups:[{operator:"all",conditions:["location:Lake Tallaloko","location:Dalton Island","player-action:monument sequence","celestial:unknown"]}],
+  summary:"A location-linked puzzle hypothesis. The graph records the candidate places and possible order-sensitive interactions without claiming that the sites are causally connected or that a celestial condition exists.",
+  branchImpact:"unknown",
+  sourceNote:"Player-supplied research hypothesis; requires coordinate, script and in-game validation."
  }
 ];
