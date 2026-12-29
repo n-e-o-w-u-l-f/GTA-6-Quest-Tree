@@ -46,3 +46,5 @@
 .evidence-body>a,.evidence-jump{display:inline-block;margin:7px 8px 0 0;padding:7px 9px;border:1px solid #5be3db77;background:#5be3db10;color:var(--cyan);font:8px var(--mono);text-decoration:none;cursor:pointer}
 #evidence-close{border:1px solid #ff6b85;color:#ff6b85;background:transparent;font:18px var(--mono);cursor:pointer;padding:1px 8px}
 @media(max-width:650px){.evidence-card{right:10px;bottom:66px;width:calc(100% - 20px);max-height:55%}.evidence-body{max-height:calc(55vh - 100px)}}
+
+#evidence-card[hidden]{display:none!important}
