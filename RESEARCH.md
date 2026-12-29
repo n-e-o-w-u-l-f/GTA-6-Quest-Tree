@@ -6,7 +6,7 @@ Last checked: 2026-12-29
 
 The dataset separates the core story path from optional questlines, smaller side activities, hidden events, and walkthrough sub-sections. Do not treat every line in a video walkthrough as a separate mandatory story mission.
 
-Current canonical story baseline: **91 story missions across five chapters**, following PC Gamer's chapter-by-chapter guide (updated 2026-12-01). The current site stores 91 main-path nodes. The five chapter counts in that guide are 22 / 11 / 26 / 25 / 7. The working index currently contains 132 additional optional / side-activity / secret-event entries, for 225 total selectable nodes (including two separately classified dialogue-evidence nodes, which are not optional quests). The 132 count is a catalog count, not a claim that all 132 are standalone missions.
+Current canonical story baseline: **91 story missions across five chapters**, following PC Gamer's chapter-by-chapter guide (updated 2026-12-01). The current site stores 91 main-path nodes. The five chapter counts in that guide are 22 / 11 / 26 / 25 / 7. The working index currently contains 132 additional optional / side-activity / secret-event entries, for 229 total selectable nodes (including six separately classified mission-evidence nodes, which are not optional quests). The 132 count is a catalog count, not a claim that all 132 are standalone missions.
 
 There is a real source-count disagreement:
 - PC Gamer reports 91 story missions and lists five chapters: https://www.pcgamer.com/games/grand-theft-auto/gta-6-mission-list/
@@ -47,6 +47,26 @@ The extracted dialogue records two escape plans being discussed:
 **Branch / ending impact: UNKNOWN.** The dialogue evidence does not establish a player-selectable decision, a distinct mission outcome, or a different epilogue. Do not label the Dodo plan as an alternate ending unless mission-script control flow or an in-game test proves it. Both dialogue findings are now represented as separate, parallel evidence nodes connected to the Chapter 5 finale in `data/quests.js`; they are visible for players even without a proven effect on the ending.
 
 Related source: [Billionaire Finale script overview](https://www.leonidapedia.wiki/code/programs/billionaire-finale). The RPF archives are not yet available locally, so this is a secondary extraction of game files, not our own independent RPF parse.
+
+## File-backed finding: Home Sweet Home escape routes (2026-12-29)
+
+Sources:
+- [LeonidaPedia mission extraction — Home Sweet Home](https://www.leonidapedia.wiki/missions/home-sweet-home)
+- [LeonidaPedia decompiled BIL_HOUSE script summary](https://www.leonidapedia.wiki/code/programs/home-sweet-home)
+- [GTA Culture walkthrough](https://gtaculture.com/missions/gta-6-home-sweet-home-mission)
+- [GTA Bible walkthrough](https://www.gtabible.com/missions/home-sweet-home/)
+- [Community reports](https://www.reddit.com/r/grandtheftauto/comments/1ymkk5o/real_data_the_most_missable_items_in_gta_6/)
+
+**Confirmed mission context:** `Home Sweet Home` follows `Tourist Trap` and leads directly to `Discharge Time`. The extracted BIL_HOUSE script explicitly starts with the optional objective "(Optional) Return Andy's call". Its stage logic handles reaching Andy, entering her car, losing the wanted level, and an Andy-bails fallback. The script also records failure conditions for Andy dying or her car being destroyed. Guides identify Andy's Biker Jacket as a unique, missable reward.
+
+**Separate escape routes documented by guides / players:**
+- Andy's pickup: answer her call and reach her car; this is the route with the unique jacket.
+- Independent escape: leave Key Lento without Andy, including car or on-foot routes.
+- Water escape: players report taking Jason's boat and leaving by sea.
+
+**Brian's Marina / aircraft:** Some guides describe a plane at Brian's Marina as an escape route, and the player specifically wants this path preserved. The current BIL_HOUSE script summary does not yet expose a plane-specific control-flow branch. It is therefore listed as a player-observation / guide lead, not code-confirmed. RPF inspection or a reproducible in-game save/checkpoint is required to settle whether this is a distinct route, a default route, or a guide conflation.
+
+**Story consequence:** The documented Andy / solo routes converge on `Discharge Time`. Available guides report the unique jacket as the main route-specific reward; no different main-story ending or epilogue consequence is established. The route nodes are connected to `Home Sweet Home` in the graph and deliberately remain visible even though they are not known to alter the final ending.
 
 ## Open research leads
 
