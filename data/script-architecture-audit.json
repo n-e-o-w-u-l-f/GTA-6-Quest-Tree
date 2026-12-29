@@ -62,7 +62,8 @@
         "calls": 206,
         "programs": 10
       },
-      "note": "Most flag keys are hashes and only 53 are named in the public index. Program-level flag details are needed to reconstruct each prerequisite/trigger edge."
+      "note": "Most flag keys are hashes and only 53 are named in the public index. Program-level flag details are needed to reconstruct each prerequisite/trigger edge.",
+      "detailStatus": "The 729-row index-level flag catalogue is complete. Program-level details were retrieved for a subset of named flags, but the public detail pages expose partial call-site lists for some high-frequency chapter flags; no complete 729-flag dependency graph is claimed."
     },
     "randomAndInteractiveEvents": {
       "programsWithIEPrefix": 174,
@@ -107,5 +108,67 @@
     "The engine decides how often random events are offered and which one is selected; this is not reconstructible from the script code alone.",
     "Ped and vehicle spawn-set to population-zone mappings are in engine population data, not in the script archive alone.",
     "Phone thread delivery is engine/data-driven; script code alone does not identify every sender-to-message mapping."
-  ]
+  ],
+  "scriptCataloguedProgram": {
+    "name": "story000",
+    "hash": "0x5B5EEFFE",
+    "functions": 1088,
+    "pseudoCodeLines": 46977,
+    "instructions": 93797,
+    "bytes": 373542,
+    "role": "Story-mode library and cross-system state handler; the public summary does not show how the engine starts it.",
+    "responsibilities": [
+      "Shows hunting, vehicle-theft, wanted-level, robbery-bag and unique-vehicle help tips.",
+      "Sets contact states from story flags: Tyrone responds to FlowDealerSummonUnlocked / FlowPlayerSoldToDealer; Yasmani responds to FlowCubanSummonUnlocked / FlowPlayerSoldToCuban.",
+      "Reads chapter flags FlowChapter1, FlowChapter2 and later chapter flags to choose a state passed to an unnamed engine native.",
+      "Queues timed follow-ups for Jason and Lucia after story events.",
+      "Controls Tourist Trap text variant based on the in-game hour 10:00–16:00."
+    ],
+    "timedFollowUps": [
+      {
+        "character": "Jason",
+        "coords": [
+          -2513.6,
+          -2999.3,
+          11.6
+        ],
+        "delay": "2 in-game hours after a story event"
+      },
+      {
+        "character": "Lucia",
+        "coords": [
+          -373.4,
+          206.2,
+          2.6
+        ],
+        "delay": "queued after a story event; exact delay not stated in summary"
+      },
+      {
+        "character": "Lucia",
+        "delay": "00:00 on the next in-game day after FlowMoneyKidnapComplete",
+        "count": 2
+      },
+      {
+        "character": "Lucia",
+        "delay": "17:00"
+      }
+    ],
+    "keyFlags": [
+      "FlowAntiqueChaseComplete",
+      "flowchapter3",
+      "flowchapter4",
+      "FlowIntroAirBoatComplete",
+      "flowchapter5",
+      "FlowAntiqueSearchComplete",
+      "FlowClubLaunchPartyComplete",
+      "FlowChapter1",
+      "FlowChapter2",
+      "FlowCubanSummonUnlocked",
+      "FlowDealerSummonUnlocked",
+      "FlowPlayerSoldToCuban",
+      "FlowPlayerSoldToDealer"
+    ],
+    "source": "https://leonidapedia.wiki/code/programs/story000",
+    "note": "This program is a central story-state and follow-up handler, but it does not replace the engine's mission-data launch system. It exposes timed follow-up examples and 20 story-flag references in its program summary."
+  }
 }
