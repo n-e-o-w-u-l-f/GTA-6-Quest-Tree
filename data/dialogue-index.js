@@ -283,4 +283,40 @@ export const dialogueEvidence = [
   branchImpact:"same-day-deadline"
  }
 
+
+ ,
+ {
+  id:"andy-time-weather-greeting-windows",kind:"npc-dialogue-schedule",
+  title:"Andy — time- and weather-dependent greetings",
+  missionName:"If the Clothes Fit",
+  relatedQuestNames:["If the Clothes Fit","Andy"],
+  sourceUrl:"https://www.leonidapedia.wiki/systems/conditions?kind=time",
+  evidenceStatus:"EXTRACTED_CODE_REPORT",
+  availability:{status:"reactive-dialogue-windows",npc:"Andy",location:"Andy scene trigger",timeWindows:[{start:"21:00",end:"04:00"},{start:"04:00",end:"09:00"}],weather:"rain check has priority"},
+  conditions:[
+   {type:"weather",status:"extracted-code-report",value:"Rain dialogue is checked before the time-specific greeting."},
+   {type:"time-of-day",status:"extracted-code-report",value:"Late greeting window 21:00–04:00."},
+   {type:"time-of-day",status:"extracted-code-report",value:"Early greeting window 04:00–09:00."}
+  ],
+  conditionGroups:[{operator:"priority",conditions:["weather:rain line overrides","time-of-day:21:00–04:00","time-of-day:04:00–09:00"]}],
+  summary:"A script-level example of NPC dialogue changing by clock time, with weather taking precedence. Useful to test that the world clock affects NPC interaction even where no weekly calendar is shown.",
+  branchImpact:"npc-dialogue-variant"
+ },
+ {
+  id:"phone-message-clock-windows",kind:"phone-notification-schedule",
+  title:"Phone messages and calls — hour-window delivery",
+  missionName:"Time-gated phone messages and calls",
+  relatedQuestNames:[],
+  sourceUrl:"https://www.leonidapedia.wiki/systems/conditions?kind=time",
+  evidenceStatus:"EXTRACTED_CODE_REPORT",
+  availability:{status:"clock-window-queue",timeWindows:["03:00–06:00","06:00–20:00","07:00–23:00","23:00–03:00","23:00–07:00"]},
+  conditions:[
+   {type:"time-of-day",status:"extracted-code-report",value:"The story/phone flow graph contains multiple message and call delivery windows."},
+   {type:"world-state",status:"unknown",value:"The exact message IDs, character, chapter and prerequisite flags must be matched to the flow graph."}
+  ],
+  conditionGroups:[{operator:"unknown",conditions:["time-of-day:message-specific delivery window","world-state:message prerequisite flags"]}],
+  summary:"A queued message may be waiting for its permitted clock window rather than being missing. Capture sender, character, chapter and time before advancing the clock.",
+  branchImpact:"phone-notification-window"
+ }
+
 ];
