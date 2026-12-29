@@ -1,0 +1,181 @@
+{
+  "source": "https://leonidapedia.wiki/downloads/scripts-and-code",
+  "dataDocumentation": "https://leonidapedia.wiki/downloads/use-the-data",
+  "gameBuild": "Xbox / PS5 1.0.2.1",
+  "checked": "2026-12-29",
+  "corpora": [
+    {
+      "id": "decompiled-scripts",
+      "name": "All 746 decompiled scripts",
+      "format": "ZIP of readable pseudo-code text files",
+      "files": 751,
+      "sizeMB": 84,
+      "contains": "One text file per program plus opcode table, native-function list and VM write-up.",
+      "availability": "identified-not-ingested",
+      "url": "https://leonidapedia.wiki/media/downloads/data/gta6-scripts-decompiled.zip",
+      "analysis": "Only the public program index and selected per-program summaries are represented in this repository; raw bodies have not been read end-to-end."
+    },
+    {
+      "id": "script-vm-exports",
+      "name": "Script VM exports",
+      "format": "ZIP of gzipped JSON per program and cross-reference indexes",
+      "files": 756,
+      "sizeMB": 448,
+      "contains": "Function bodies, strings, native references, globals/statics, caller/callee and cross-reference indexes.",
+      "availability": "identified-not-ingested",
+      "url": "https://leonidapedia.wiki/media/downloads/data/gta6-scripts-vm-exports.zip",
+      "analysis": "Not ingested; this is the primary missing source needed for full program and call-graph analysis."
+    },
+    {
+      "id": "native-call-sites",
+      "name": "Native call-site inventory",
+      "format": "ZIP of JSONL + CSV",
+      "rows": 1310990,
+      "sizeMB": 12,
+      "contains": "Every native call site with program, address and native.",
+      "availability": "identified-not-ingested",
+      "url": "https://leonidapedia.wiki/media/downloads/data/gta6-data-script-native-calls.zip",
+      "analysis": "Aggregate native caller summaries and selected caller lists are present; complete row-level inventory is not ingested."
+    },
+    {
+      "id": "script-vm-data",
+      "name": "Script VM data",
+      "format": "ZIP of JSONL + CSV",
+      "rows": 13128,
+      "sizeMB": 1.8,
+      "contains": "Opcodes, natives, programs, launch graph, cross-references and VM/system write-ups.",
+      "availability": "identified-not-ingested",
+      "url": "https://leonidapedia.wiki/media/downloads/data/gta6-data-script-vm.zip",
+      "analysis": "Some index-level summaries have been manually normalized into repository data; complete structured source remains absent."
+    },
+    {
+      "id": "multilingual-dialogue-script",
+      "name": "Full dialogue script",
+      "format": "ZIP of JSONL + CSV",
+      "sizeMB": 111,
+      "languages": 13,
+      "reportedLines": 134711,
+      "reportedPlayableLines": 119500,
+      "contains": "Full dialogue script with speakers and language variants.",
+      "availability": "too-large-for-current-fetch",
+      "url": "https://www.leonidapedia.wiki/media/downloads/data/dialogue-script-edd15b538e.zip",
+      "analysis": "The public fetch returned content_too_large. The Quest Tree currently contains selected metadata/evidence records, not the complete dialogue corpus."
+    },
+    {
+      "id": "story-data",
+      "name": "Story mission and objective data",
+      "format": "ZIP of JSONL + CSV",
+      "sizeMB": 2.5,
+      "reportedMainStoryMissions": 92,
+      "chapterMissionCounts": [
+        18,
+        15,
+        24,
+        25,
+        10
+      ],
+      "contains": "Missions, chapters, characters and objectives.",
+      "availability": "identified-not-ingested",
+      "url": "https://leonidapedia.wiki/media/downloads/data/story-3939d3ea81.zip",
+      "analysis": "Quest Tree currently maintains a provisional external-guide-based story list and selected file-backed findings; full structured story export is not ingested."
+    },
+    {
+      "id": "full-game-data-catalog",
+      "name": "Full extracted game-data catalog",
+      "format": "Catalog / SQLite schema, 716 files, 52 tables",
+      "tables": 52,
+      "catalogFiles": 716,
+      "availability": "documentation-read-only",
+      "url": "https://leonidapedia.wiki/downloads/use-the-data",
+      "contains": "Large extracted data corpus including dialogue, 7.53m text-table strings, phone messages, readables, police radio, ambient lines, mission metadata, scripts and world data.",
+      "analysis": "Schema and table row counts have been inspected from the documentation, but the SQLite database and 716 source files have not been ingested."
+    }
+  ],
+  "keyTextTables": [
+    {
+      "name": "strings",
+      "rows": 7530381,
+      "description": "Every string in every text table across 13 languages."
+    },
+    {
+      "name": "dialogue",
+      "rows": 134618,
+      "description": "Recorded dialogue lines with speaker, mission and 13 language columns."
+    },
+    {
+      "name": "police_radio",
+      "rows": 1067787,
+      "description": "Police radio transcripts."
+    },
+    {
+      "name": "ambient_lines",
+      "rows": 856768,
+      "description": "Ambient voice-line index."
+    },
+    {
+      "name": "phone_messages",
+      "rows": 7498,
+      "description": "Phone text messages in 13 languages, with timing and script references."
+    },
+    {
+      "name": "phone_threads",
+      "rows": 193,
+      "description": "Phone conversation threads and story-point metadata."
+    },
+    {
+      "name": "readables",
+      "rows": 726,
+      "description": "Documents, magazines and emails in 13 languages."
+    },
+    {
+      "name": "radio_transcripts",
+      "rows": 2796,
+      "description": "Radio talk, adverts, news and podcasts."
+    },
+    {
+      "name": "social_posts",
+      "rows": 2176,
+      "description": "Social network posts in 13 languages."
+    },
+    {
+      "name": "news_articles",
+      "rows": 340,
+      "description": "In-game news articles in 13 languages."
+    },
+    {
+      "name": "credits",
+      "rows": 12403,
+      "description": "End credits, in order."
+    },
+    {
+      "name": "script_programs",
+      "rows": 746,
+      "description": "Script program metadata and code reference."
+    },
+    {
+      "name": "program_summaries",
+      "rows": 746,
+      "description": "Per-program summary, launch metadata, location, dialogue/text/native references."
+    }
+  ],
+  "retrievalTest": {
+    "tool": "TinyFish public URL fetch",
+    "date": "2026-12-29",
+    "results": [
+      {
+        "url": "https://leonidapedia.wiki/media/downloads/data/story-3939d3ea81.zip",
+        "result": "target_unreachable"
+      },
+      {
+        "url": "https://www.leonidapedia.wiki/media/downloads/data/dialogue-script-edd15b538e.zip",
+        "result": "content_too_large"
+      },
+      {
+        "url": "https://leonidapedia.wiki/downloads/scripts-and-code",
+        "result": "page-readable"
+      }
+    ],
+    "note": "The current connected fetch path can read the download index page but cannot ingest the binary ZIP archives. Do not claim complete analysis until the archives are available as files in the working environment."
+  },
+  "legalAndIntegrity": "The repository should store analysis, hashes, indices and short evidence extracts rather than republishing large copyrighted dialogue or game script corpora. Preserve source attribution and the source archive checksums when the files become available."
+}
