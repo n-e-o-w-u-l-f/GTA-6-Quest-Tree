@@ -27,6 +27,7 @@ test("daylight increases toward the June peak and decreases afterward", () => {
   assert.ok(december.daylightHours < spring.daylightHours);
   assert.ok(spring.daylightHours < summer.daylightHours);
   assert.ok(summer.daylightHours > autumn.daylightHours);
+  assert.equal(summer.trend, "peak");
   assert.ok(autumn.daylightHours > nextDecember.daylightHours);
 });
 
