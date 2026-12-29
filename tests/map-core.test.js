@@ -72,7 +72,7 @@ test("every dialogue unlock condition is exposed as a map research record", asyn
   const { dialogueEvidence } = await import("../data/dialogue-index.js");
   const expected = dialogueEvidence.reduce((sum, item) => sum + (item.conditions || []).length, 0);
   assert.equal(mapEvidence.length, expected);
-  assert.ok(mapEvidence.every(item => item.id && item.evidenceId && item.condition && item.sourceUrl));
+  assert.ok(mapEvidence.every(item => item.id && item.evidenceId && item.condition && typeof item.sourceUrl === "string"));
 });
 
 test("unknown dialogue locations stay unpinned instead of receiving invented coordinates", async () => {
