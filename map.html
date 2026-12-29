@@ -22,6 +22,7 @@
       <a class="active" href="./map.html">Weltkarte</a>
       <a href="./quest-tree.html">Quest Intelligence</a>
       <a href="./glyph-atlas.html">Glyph Atlas</a>
+      <button id="time-sky-toggle" class="nav-tool" type="button" aria-expanded="false">TIME / SKY</button>
     </nav>
     <div class="top-meta"><span class="live-dot"></span> MAP SYSTEM / 01</div>
   </header>
@@ -59,6 +60,13 @@
       <div class="zoom-stops ultra-stops"><button data-zoom="21" aria-pressed="false">ULTRA 21</button><button data-zoom="22" aria-pressed="false">ULTRA 22</button><button data-zoom="23" aria-pressed="false">ULTRA 23</button><button data-zoom="24" aria-pressed="false">ULTRA 24</button><button data-zoom="25" aria-pressed="false">ULTRA 25</button></div>
       <div class="zoom-actions"><button id="zoom-out" aria-label="Verkleinern">−</button><button id="zoom-home" aria-label="Gesamte Leonida anzeigen">⌂</button><button id="zoom-in" aria-label="Vergrößern">+</button></div>
     </section>
+
+    <aside id="time-sky-panel" class="map-card time-sky-panel" hidden aria-label="Zeit-, Kalender- und Sternbildforschung">
+      <div class="card-heading"><span>WORLD TIME / CELESTIAL RESEARCH</span><button id="time-sky-close" type="button" aria-label="Schließen">×</button></div>
+      <div class="time-sky-summary"><strong>UHRZEIT</strong><p>Handy-Startbildschirm und Pausemenü-Karte zeigen die aktuelle Spielzeit. Die Wetter-App ergänzt Stundenprognose und Sonnenuntergang.</p><strong>WOCHENTAG / KALENDER</strong><p>Kein allgemeiner Weltkalender sicher nachgewiesen. Ritas Dienstag-Aussage ist ein konkreter, noch zu testender Hinweis. Tenebrae Lux besitzt einen eigenen Rätselkalender.</p><strong>JAHRESZEITEN</strong><p>Sonnenuntergang und Wetter verändern sich zwischen Kapiteln. Die Monatszuordnung bleibt mehrdeutig; zwei Community-Auswertungen widersprechen sich.</p><strong>STERNBILDER</strong><p>Dalton Island: Virgo-Muster, wechselnde Lichtsequenz und orangefarbener Spieler-Kreis. Ein Zusammenhang mit Snapmatic-Horoskop, verschlossener Tür oder Leonida-Kartenpunkten ist noch Hypothese.</p></div>
+      <div id="time-evidence-list" class="time-evidence-list"></div>
+      <div id="celestial-evidence-list" class="time-evidence-list"></div>
+    </aside>
 
     <aside id="evidence-card" class="map-card evidence-card" hidden aria-live="polite" aria-label="Dialog- und Freischaltbedingungen">
       <div class="card-heading"><span id="evidence-heading">QUEST / DIALOG INTELLIGENCE</span><button id="evidence-close" type="button" aria-label="Schließen">×</button></div>
