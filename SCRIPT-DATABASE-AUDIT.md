@@ -100,6 +100,55 @@ The code index reports **8,743 named ped/vehicle spawn sets**. It found 6,259 us
 
 The combined counts and limitations are also recorded in [data/script-architecture-audit.json](./data/script-architecture-audit.json).
 
+## Full text, dialogue and game-data corpora
+
+The script archive is only one part of the available source material. The published download index lists **23 transcript/text archives totalling 895 MB** and a separate **485 MB SQLite database with 52 tables and 9,876,688 rows**. These are source-published counts for Xbox/PS5 build 1.0.2.1, not independently re-counted archive contents.
+
+### Text datasets identified
+
+| Dataset | Rows / lines | Size | What it contains |
+|---|---:|---:|---|
+| Multilingual dialogue script | 1,886,057 rows; 134,711 English-US dialogue lines | 111 MB | Line IDs, conversation keys, labels, speakers/listeners and 13 language variants |
+| Ambient voice lines | 856,768 | 41 MB | Pedestrian, shopkeeper, police and gang ambient speech |
+| Police radio | 1,156,480 | 120 MB | Dispatcher transcripts, slots and vocabulary |
+| In-game phone | 8,264 | 6.6 MB | Threads, texts, contacts, calls and apps with timing/story points |
+| In-game news and social | 5,598 | 22 MB | 340 news articles, 3,005 social accounts, 2,176 posts and 14,479 comments |
+| Readables | 3,419 | 8.7 MB | Documents, magazines, emails, help/tutorial text and in-game game text |
+| Radio transcripts | 5,034 | 7.4 MB | DJ links, adverts, station IDs, news, podcasts and talk shows |
+| Story data | 1,672 | 2.5 MB | Missions, chapters, cutscenes, characters, objectives and fail lines |
+| TV/video | 1,265 | 474 KB | Video inventory, titles, channels and subtitles |
+| Per-language text packs | 13 packs, about 579k strings each | 37–49 MB each | Every string in each language plus dialogue subtitles; Traditional Chinese reports zero dialogue subtitle lines |
+| Text-table index | 203,556 | 16 MB | 30,511 text tables, archive/language mapping and label-hash dictionary |
+
+The per-language packs are separately indexed for German, English-US, Spanish-ES, Spanish-MX, French, Italian, Japanese, Korean, Polish, Portuguese-BR, Russian, Simplified Chinese and Traditional Chinese. The German pack alone reports 579,260 strings plus 134,711 dialogue subtitle lines. Exact archive URLs, row counts, file sizes and ingestion status are recorded in [data/source-corpus-inventory.json](./data/source-corpus-inventory.json).
+
+### Full SQLite data model
+
+The 485 MB SQLite archive contains 52 joined tables. Relevant text/script tables documented in its schema include:
+- `dialogue`: 134,618 line records with speaker, mission and 13 language columns;
+- `strings`: 7,530,381 records from all text tables and 13 languages;
+- `police_radio`: 1,067,787 transcript rows;
+- `ambient_lines`: 856,768 rows;
+- `phone_messages`: 7,498 messages;
+- `phone_threads`: 193 conversations;
+- `readables`: 726 documents;
+- `radio_transcripts`: 2,796 transcripts;
+- `social_posts`: 2,176 posts;
+- `news_articles`: 340 articles;
+- `script_programs` and `program_summaries`: 746 each.
+
+Some row counts differ between the per-archive export and the SQLite schema (for example dialogue 134,711 English-US lines in the dialogue ZIP versus 134,618 rows in the SQLite `dialogue` table). These are different source representations and must be reconciled by IDs and export rules, not silently treated as identical. The full database also includes 9,374 entities and 23,965 typed entity-graph edges.
+
+### Ingestion status — explicit blocker
+
+The public download pages are readable, but the current connected retrieval path cannot ingest the binary source archives: the 111 MB dialogue ZIP returned `content_too_large`; the 84 MB script ZIP and the 1.8 MB VM-data ZIP returned `target_unreachable`. The 485 MB SQLite ZIP is identified but not downloaded. Therefore:
+- The 746-row program metadata index is fully catalogued, but the 746 raw pseudo-code bodies have **not** been read end-to-end.
+- The 756 VM JSON exports and 1,310,990 native call-site rows have **not** been ingested.
+- The 134k dialogue lines, 7.53m strings and 23 text archives have **not** been analyzed line-by-line.
+- Existing findings are targeted source-page inspections and index-level analyses, not a complete raw-corpus audit.
+
+This is recorded in [data/source-corpus-inventory.json](./data/source-corpus-inventory.json). The source landing pages are [scripts and code](https://leonidapedia.wiki/downloads/scripts-and-code), [transcripts and text](https://leonidapedia.wiki/downloads/transcripts-and-text), [game data](https://leonidapedia.wiki/downloads/game-data), and [data-use documentation](https://leonidapedia.wiki/downloads/use-the-data).
+
 ## Metadata coverage across all 746 catalogued programs
 
 The normalized catalog reconciles exactly to the published totals: **582,740 functions** and **15,102,712 pseudo-code lines**. System tags are non-exclusive; one program can belong to several systems.
