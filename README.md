@@ -12,10 +12,11 @@ The site opens at [Leonida World Map](./map.html), a full-world interactive map 
 - Retrowave interface styling, responsive map controls and navigation to the quest graph and glyph atlas.
 - Evidence layer indexes every currently catalogued dialogue / event unlock condition (mission flags, NPC states, inventory, location, time, celestial and player actions). The Quest Tree links each dialogue record to a map inspector; the inspector shows its condition logic and source, and centers the map when a verified coordinate exists. Missing coordinates remain explicitly unlocated rather than guessed.
 - Sourced POI, NPC patrol-route and NPC activity-zone layers are ready for verified coordinates and ordered waypoints. No NPC routes or POIs are fabricated.
+- **World Time / Celestial Research** panel tracks the in-game clock, weather and sunset UI, reported time scale, weekday/calendar uncertainty, Rita's Tuesday-night cemetery line, Tenebrae Lux's puzzle calendar, chapter sunset changes and the Dalton Island Virgo room. Every entry is status-labelled (in-game UI, observation, inference, unknown) and linked to its source.
 
 ### Map data and attribution
 
-See [MAP-DATA-SOURCES.md](./MAP-DATA-SOURCES.md) for source URLs, tile addressing, attribution and the Florida reference scope. GTADB raster tiles are licensed under CC BY 4.0 and are attributed in the map footer. Native source resolution ends at Z6; zoom beyond that is an upscale, not new detail.
+See [MAP-DATA-SOURCES.md](./MAP-DATA-SOURCES.md) for source URLs, tile addressing, attribution and the Florida reference scope. Timekeeping evidence is in [data/world-time-evidence.js](./data/world-time-evidence.js); constellation and astronomy research is in [data/celestial-evidence.js](./data/celestial-evidence.js). GTADB raster tiles are licensed under CC BY 4.0 and are attributed in the map footer. Native source resolution ends at Z6; zoom beyond that is an upscale, not new detail.
 
 The separate game-archive elevation/bathymetry extraction workflow is documented in [BATHYMETRY.md](./BATHYMETRY.md). Its status remains blocked until the required local game archives are available.
 
