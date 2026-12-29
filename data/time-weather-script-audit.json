@@ -1,0 +1,217 @@
+{
+  "source": "https://leonidapedia.wiki/code/app?natives=1&sys=time",
+  "build": "GTA VI Xbox/PS5 1.0.2.1",
+  "summary": {
+    "timeNatives": 31,
+    "timeNativeCalls": 35820,
+    "weatherNatives": 18,
+    "weatherNativeCalls": 394,
+    "nativeCallInventory": "./time-native-callers.json",
+    "caveat": "Native categories include timer and vehicle-stuck APIs, not only the in-game civil clock. Per-native caller inventories are complete only where callerListComplete=true."
+  },
+  "clockReadAndControl": {
+    "GET_CLOCK_HOURS": {
+      "calls": 508,
+      "programs": 106
+    },
+    "GET_CLOCK_MINUTES": {
+      "calls": 337,
+      "programs": 81
+    },
+    "GET_CLOCK_SECONDS": {
+      "calls": 192,
+      "programs": 35
+    },
+    "GET_CLOCK_DAY_OF_MONTH": {
+      "calls": 160,
+      "programs": 25
+    },
+    "GET_CLOCK_MONTH": {
+      "calls": 160,
+      "programs": 25
+    },
+    "GET_CLOCK_YEAR": {
+      "calls": 160,
+      "programs": 25
+    },
+    "GET_CLOCK_DAY_OF_WEEK": {
+      "calls": 14,
+      "programs": 5
+    },
+    "SET_CLOCK_TIME": {
+      "calls": 159,
+      "programs": 43
+    },
+    "SET_CLOCK_DATE": {
+      "calls": 8,
+      "programs": 4
+    },
+    "PAUSE_CLOCK": {
+      "calls": 185,
+      "programs": 54
+    },
+    "VI_GET_CLOCK_EPOCH_SECONDS": {
+      "calls": 469,
+      "programs": 37
+    },
+    "GET_MILLISECONDS_PER_GAME_MINUTE": {
+      "calls": 9,
+      "programs": 6
+    },
+    "SET_MILLISECONDS_PER_GAME_MINUTE": {
+      "calls": 4,
+      "programs": 4
+    }
+  },
+  "clockRateOverrides": [
+    {
+      "program": "Buck Me",
+      "function": "func_9F86",
+      "source": "https://leonidapedia.wiki/code/app?p=hash_26d72e132872f6d7&f=9F86&find=%400x03CD7780",
+      "line": 135,
+      "millisecondsPerGameMinute": 6000,
+      "equivalentFullDayMinutes": 144,
+      "evidence": "The function calls _SET_MILLISECONDS_PER_GAME_MINUTE(6000). The function is a per-tick mission-state updater; the setter is in its setup branch.",
+      "confidence": "verified-callsite",
+      "caveat": "This proves the mission writes 6000 ms/minute. It does not by itself prove when or whether the value is restored after the mission."
+    },
+    {
+      "program": "Quit Your Job, Sell Your House",
+      "function": "func_A3E3",
+      "source": "https://leonidapedia.wiki/code/app?p=hash_90c5b8a2819b5387&f=A3E3&find=%400x03CD7780",
+      "lines": "34-36",
+      "millisecondsPerGameMinute": 2000,
+      "equivalentFullDayMinutes": 48,
+      "condition": "GET_CLOCK_HOURS() < 12 and a mission-state guard passes.",
+      "evidence": "The function sets _SET_MILLISECONDS_PER_GAME_MINUTE(2000) when the clock is before 12:00. At or after 17:00 another branch can pause the clock, subject to cinematic-idle-camera state.",
+      "confidence": "verified-callsite",
+      "caveat": "The exact restore/default behavior is not established by this function alone."
+    },
+    {
+      "program": "Arcade Game Survivor",
+      "function": "func_32DB5",
+      "source": "https://leonidapedia.wiki/code/app?p=arcadegamesurvivor&f=32DB5&find=%400x03CD7780",
+      "line": 2,
+      "expression": "arg0->f_38 / 660",
+      "millisecondsPerGameMinute": null,
+      "evidence": "The minigame sets the clock rate from a field in its state record divided by 660; the actual runtime field value is not available from this function alone.",
+      "confidence": "verified-callsite-dynamic-value"
+    },
+    {
+      "program": "Shared mission script (scene groups: dancer / DJ Tip / Y Hotel / WSC HotSec)",
+      "function": "func_FD559",
+      "source": "https://leonidapedia.wiki/code/app?p=hash_ed879e82b50285aa&f=FD559&find=%400x03CD7780",
+      "line": 75,
+      "expression": "arg0->f_F0",
+      "evidence": "When its state/scene checks pass, the script sets the game-minute duration from arg0->f_F0 and sets an internal flag. When the condition later fails it calls unnamed native N_03CD62D0; the native's effect is not named here.",
+      "confidence": "verified-callsite-dynamic-value"
+    }
+  ],
+  "selectedTimeGates": [
+    {
+      "program": "Hey Arnold! (script 2)",
+      "missionKey": "COM_KBOS_RADR",
+      "function": "func_3C58",
+      "lines": "7-11",
+      "window": "07:30-17:30",
+      "effect": "Loads/unloads an IPL, toggles beer-prop visibility/solidity and changes a character/car between alternate positions when the player is away and the spot is out of view.",
+      "source": "https://leonidapedia.wiki/code/app?p=hash_9b2ca8c7da7c36f2&f=3C58"
+    },
+    {
+      "program": "South Leonida Real Estate",
+      "function": "func_4149",
+      "lines": "79-105",
+      "window": "08:00-20:00",
+      "effect": "When the partner is outside a second area and more than 10 units from the player, a time gate selects a different path.",
+      "source": "https://leonidapedia.wiki/code/app?p=hash_7c06aac913a983af&f=4149"
+    },
+    {
+      "program": "Clock In",
+      "function": "func_1F1AB",
+      "windows": [
+        "08:30",
+        "09:00",
+        "09:30"
+      ],
+      "effect": "Changes the partner's work/arrival state and whether Lucia is still available to the player.",
+      "source": "https://leonidapedia.wiki/code/app?p=hash_2db0d2033b05484f&f=1F1AB"
+    },
+    {
+      "program": "Regions",
+      "functions": [
+        "func_62C",
+        "func_135A",
+        "func_2AD3",
+        "func_59D7"
+      ],
+      "windows": [
+        "12:00-19:00",
+        "hour < 18 or > 3",
+        "11:00-15:00",
+        "11:00-20:00",
+        "08:00-18:00"
+      ],
+      "effect": "Switches ambient region states based on clock hour and story flags; seven helper functions also set timed flow flags two date units ahead.",
+      "source": "https://leonidapedia.wiki/code/app?p=regions"
+    },
+    {
+      "program": "Shared mission script (scene groups: dancer / DJ Tip / Y Hotel / WSC HotSec)",
+      "function": "func_84F3F",
+      "window": "13:00-19:00",
+      "effect": "Selects between two motel-scene variants based on in-game time.",
+      "source": "https://leonidapedia.wiki/code/app?p=hash_ed879e82b50285aa&f=84F3F"
+    },
+    {
+      "program": "Clock Out",
+      "function": "func_5CA2",
+      "threshold": "15:57 or later",
+      "effect": "Sets a flag when the in-game time reaches the threshold.",
+      "source": "https://leonidapedia.wiki/code/app?p=hash_dad91f42781f7bde&f=5CA2"
+    },
+    {
+      "program": "Quit Your Job, Sell Your House",
+      "function": "func_A3E3",
+      "windows": [
+        "before 12:00",
+        "17:00 or later"
+      ],
+      "effect": "Before noon, can accelerate the game clock to 2000 ms/minute; at/after 17:00, can pause it during the scene.",
+      "source": "https://leonidapedia.wiki/code/app?p=hash_90c5b8a2819b5387&f=A3E3"
+    }
+  ],
+  "weatherAndSeason": {
+    "weatherNatives": 18,
+    "weatherNativeCalls": 394,
+    "GET_RAIN_LEVEL": {
+      "calls": 72,
+      "programs": 43
+    },
+    "SET_WEATHER_TYPE": {
+      "calls": 89,
+      "programs": 38
+    },
+    "SET_WEATHER_TYPE_NOW": {
+      "calls": 48,
+      "programs": 2
+    },
+    "GET_CURRENT_SEASON": {
+      "calls": 12,
+      "programs": 7
+    },
+    "seasonStormLogic": {
+      "program": "Discoverables",
+      "function": "func_10785",
+      "source": "https://leonidapedia.wiki/code/app?p=discoverables&f=10785",
+      "finding": "Reads _GET_CURRENT_SEASON, compares summer/autumn hashes and selects one of three thunderstorm weather types; transition duration is 90 seconds. It stores previous weather for later restoration."
+    }
+  },
+  "ambientEvents": {
+    "ieProgramCount": 174,
+    "finding": "174 programs carry IE_ mission keys. Most are launched by the engine from their mission definition and trigger/location data. The script database alone does not establish how often the engine offers each event or how it chooses among them.",
+    "source": "https://leonidapedia.wiki/code/how/random-events"
+  },
+  "daylight": {
+    "verifiedNativeDaylightCurve": false,
+    "finding": "The 31 time natives expose clock/calendar/date operations, but the inspected native index does not establish a sunrise, sunset, solar-elevation or annual daylight-duration API. The user-requested 23 December equal-day/night anchor therefore remains a configurable model hypothesis, not a script-derived fact."
+  }
+}
