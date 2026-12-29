@@ -23,7 +23,7 @@ The separate game-archive elevation/bathymetry extraction workflow is documented
 ## World time, daylight and script database
 
 - The map's TIME / SKY panel now includes a separate daylight model: **23 December = 12 h light / 12 h dark**, with daylight increasing again from 24 December. The 13.5 h summer peak and 11.99 h pre-anchor minimum are adjustable simulation assumptions, not confirmed Rockstar values.
-- The script database audit is documented in [SCRIPT-DATABASE-AUDIT.md](./SCRIPT-DATABASE-AUDIT.md). It reconciles the published 745/746 program counts, 2,116 script/layout name rows, 756 structured VM-export files, 1.31 million native call sites and 13,128 VM metadata rows.
+- The script database audit is documented in [SCRIPT-DATABASE-AUDIT.md](./SCRIPT-DATABASE-AUDIT.md); the complete 746-row metadata catalog is [data/script-program-catalog.json](./data/script-program-catalog.json). Its sums match the published 582,740 functions and 15,102,712 pseudo-code lines. The audit reconciles the 745/746 program counts, 2,116 script/layout name rows, 756 structured VM-export files, 1.31 million native call sites and 13,128 VM metadata rows.
 - The VISE 1.0.2.1 audit reports 5,000 ms per in-game minute (120 real minutes per full in-game day), a night predicate of 18:00–06:00, date support from 1970–2499, and script-visible season/cycle functions. This conflicts with an earlier community stopwatch estimate of 144 minutes per day; both remain tracked pending controlled gameplay measurement.
 - The complete 84 MB decompiled-program archive and 448 MB structured VM export have been located but not ingested into this working session. The audit therefore does not claim that all 746 program bodies have already been read.
 
