@@ -43,6 +43,46 @@ The published explorer classifies the 746 programs as follows:
 
 This is a classification of program files, not a count of missions or quest nodes. The explorer notes that 2.7% of pseudo-code lines still contain unstructured `goto` control flow, and some virtual/builtin call argument counts are inferred. Its AI-written program summaries are explanatory annotations; the cited pseudo-code remains the evidence.
 
+## Metadata coverage across all 746 catalogued programs
+
+The normalized catalog reconciles exactly to the published totals: **582,740 functions** and **15,102,712 pseudo-code lines**. System tags are non-exclusive; one program can belong to several systems.
+
+| System tag | Programs |
+|---|---:|
+| missions | 598 |
+| player | 486 |
+| audio | 63 |
+| time | 24 |
+| misc | 22 |
+| ui | 18 |
+| weapons | 7 |
+| world | 5 |
+| vehicles | 4 |
+| peds | 3 |
+| economy | 2 |
+| stats | 1 |
+| weather | 1 |
+| wanted | 3 |
+
+The time tag identifies programs that call time-related natives; it does not mean all 24 contain time-of-day gates. Some use frame timers, cooldowns or date helpers. Conversely, Hunter Contact has calendar-date checks while its program metadata is tagged only as player.
+
+### Largest programs by pseudo-code size
+
+| Program | Functions | Pseudo-code lines |
+|---|---:|---:|
+| Shared mission script (Cash Injections, Amateur Hour, Fully Catered + 85 more) | 26,225 | 624,353 |
+| Game Modes | 23,161 | 454,741 |
+| Shared mission script (Elimination Races, Oval Track Races, Dirt Track Races + 3 more) | 8,874 | 319,023 |
+| Shared mission script (dancer / DJ Tip / Y Hotel scene groups) | 6,301 | 169,147 |
+| Unnamed script (244,494 instructions) | 5,577 | 116,631 |
+| Arcade Game Survivor | 5,125 | 98,591 |
+| Vehicle Tip | 3,476 | 68,837 |
+| Act Hub | 1,271 | 52,732 |
+| Unnamed script (106,619 instructions) | 2,280 | 50,989 |
+| Vehicle Racing | 1,130 | 36,121 |
+
+This distribution shows that a large portion of the program database is concentrated in shared systems and generic activity frameworks rather than one-script-per-mission files. The body-level audit should therefore prioritize the shared mission libraries, Game Modes, World Events, story000, Act Hub and the schedule/population data they call.
+
 ## Count reconciliation — do not conflate these numbers
 
 - **746** is LeonidaPedia's published count of decompiled script programs.
