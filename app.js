@@ -1,5 +1,13 @@
 import {questsData,chaptersData} from "./data/quests.js";
 export const quests=questsData;
+export const LEONIDA_MAP_URL = "https://leonida-mapbox-explorer-513666.v2.appdeploy.ai/";
+export function mapUrlForQuest(id){
+ return LEONIDA_MAP_URL+"?quest="+encodeURIComponent(id);
+}
+export function requestedQuestId(search,items=quests){
+ const id=new URLSearchParams(search).get("quest");
+ return id&&items.some(q=>q.id===id)?id:null;
+}
 export function buildGraphLayout(items,cardW=230,cardH=92,gapY=18){
  const chapters=[1,2,3,4,5,0],blockW=820,baseX=60,topY=60,stepY=cardH+gapY,positioned=[];
  for(let ci=0;ci<chapters.length;ci++){
@@ -32,7 +40,7 @@ export function filteredQuests(items,{filter="all",query="",chapter="all"}={}){
 const $=id=>document.getElementById(id),svgNS="http://www.w3.org/2000/svg";
 if(typeof document!=="undefined")init();
 function init(){
- let selected=quests[0]?.id||"",lang="de",filter="all",chapter="all",query="",focus=true;
+ let selected=requestedQuestId(window.location.search,quests)||quests[0]?.id||"",lang="de",filter="all",chapter="all",query="",focus=true;
  const state=()=>({filter,chapter,query});
  const name=n=>n.name;
  const layout=buildGraphLayout(quests),svg=$("graph");
@@ -64,6 +72,10 @@ function init(){
   $("detail-id").textContent=n.id.toUpperCase();
   const meta=[n.chapterName||"Any chapter",n.character||"Variable",n.missable?"MISSABLE":n.pointOfNoReturn?"POINT OF NO RETURN":"",n.exclusive?"EDITION EXCLUSIVE":n.soloOnly?"SOLO ONLY":"",n.nightOnly?"NIGHT ONLY":"",n.source||"",n.confidence||""].filter(Boolean).join(" · ");
   $("detail-meta").textContent=meta;const source=$("source-link");source.href=n.sourceUrls?.[0]||"#";source.textContent=n.sourceUrls?.length?"OPEN SOURCE / SOURCE BELEG ↗":"SOURCE NOT LINKED";source.style.pointerEvents=n.sourceUrls?.length?"auto":"none";source.style.opacity=n.sourceUrls?.length?"1":".45";
+  const mapLink=$("map-link");
+  mapLink.href=mapUrlForQuest(n.id);
+  mapLink.textContent=lang==="de"?"AUF LEONIDA-KARTE ÖFFNEN ↗":"OPEN IN LEONIDA MAP ↗";
+  mapLink.dataset.questId=n.id;
  }
  $("search").addEventListener("input",e=>{query=e.target.value;render()});
  $("filter").addEventListener("change",e=>{filter=e.target.value;render()});
