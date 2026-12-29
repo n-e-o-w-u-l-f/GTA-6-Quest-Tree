@@ -35,7 +35,13 @@ if (target) {
     table.append(row);
   }
 
+  const auditLink = document.createElement("a");
+  auditLink.href = "./SCRIPT-DATABASE-AUDIT.md";
+  auditLink.textContent = "GTA-VI-SCRIPT-DATENBANK-AUDIT ÖFFNEN ↗";
+  auditLink.target = "_blank";
+  auditLink.rel = "noopener";
+
   const status = document.createElement("small");
   status.textContent = "STATUS: BENUTZERDEFINIERTE HYPOTHESE · NOCH NICHT AUS SCRIPT-DATEN BESTÄTIGT";
-  target.replaceChildren(heading, note, table, status);
+  target.replaceChildren(heading, note, table, status, auditLink);
 }
