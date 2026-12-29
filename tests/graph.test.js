@@ -50,7 +50,7 @@ test("dialogue evidence records mission identity, trigger timing, and uncertaint
  const finale=dialogueEvidence.find(x=>x.id==="bil-final-southwind-dialogue");
  assert.equal(finale.missionCode,"BIL_FINAL");
  assert.equal(finale.availability.trigger,"mission-area");
- assert.equal(finale.availability.waitingTime.status,"unknown");
+ assert.equal(finale.availability.waitingTime.status,"not-specified");
  assert.equal(finale.branchImpact,"none-confirmed");
  const home=dialogueEvidence.find(x=>x.id==="bil-house-andy-objectives");
  assert.equal(home.missionCode,"BIL_HOUSE");
