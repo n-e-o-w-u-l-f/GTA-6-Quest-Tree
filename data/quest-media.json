@@ -1,0 +1,222 @@
+[
+  {
+    "id": "gellhorn-s-missing-tourists-side-2-alvan-1",
+    "name": "Gellhorn's Missing Tourists",
+    "kind": "side",
+    "chapter": 2,
+    "chapterName": "Paradise Lost",
+    "group": "Alvan",
+    "character": "Variable",
+    "description": "Alvan West questline. The guide documents the missing-person posters, three photo locations, return to the trophy room and the mine-side Easter egg.",
+    "mapPosition": null,
+    "positionStatus": "not-yet-verified",
+    "evidence": "guide-video",
+    "video": {
+      "provider": "youtube",
+      "id": "amCW1LNOU68",
+      "language": "en",
+      "title": "GTA 6 - Gellhorn's Missing Tourists Locations Walkthrough",
+      "channel": "PowerPyx",
+      "startSeconds": 0,
+      "url": "https://www.youtube.com/watch?v=amCW1LNOU68"
+    }
+  },
+  {
+    "id": "search-for-the-skunk-ape-skunk-apeology-101-side-1-kirk-skunk-ape-1",
+    "name": "Search for the Skunk Ape (Skunk Apeology 101)",
+    "kind": "side",
+    "chapter": 1,
+    "chapterName": "Just Like Paradise",
+    "group": "Kirk / Skunk Ape",
+    "character": "Variable",
+    "description": "First stage of the Skunk Ape questline. The video covers the first sighting and contacting Kirk.",
+    "mapPosition": null,
+    "positionStatus": "not-yet-verified",
+    "evidence": "guide-video",
+    "video": {
+      "provider": "youtube",
+      "id": "eiYe8p13MPo",
+      "language": "en",
+      "title": "GTA 6 - Skunk Ape Mission Walkthrough (All Decisions and Rewards)",
+      "channel": "IGN",
+      "startSeconds": 0,
+      "url": "https://www.youtube.com/watch?v=eiYe8p13MPo"
+    }
+  },
+  {
+    "id": "search-for-tree-effigies-side-1-kirk-skunk-ape-2",
+    "name": "Search for Tree Effigies",
+    "kind": "side",
+    "chapter": 1,
+    "chapterName": "Just Like Paradise",
+    "group": "Kirk / Skunk Ape",
+    "character": "Variable",
+    "description": "Effigy-search stage in the Skunk Ape questline. The embedded video starts at the guide's effigy section.",
+    "mapPosition": null,
+    "positionStatus": "not-yet-verified",
+    "evidence": "guide-video",
+    "video": {
+      "provider": "youtube",
+      "id": "eiYe8p13MPo",
+      "language": "en",
+      "title": "GTA 6 - Skunk Ape Mission Walkthrough (All Decisions and Rewards)",
+      "channel": "IGN",
+      "startSeconds": 446,
+      "url": "https://www.youtube.com/watch?v=eiYe8p13MPo"
+    }
+  },
+  {
+    "id": "help-kirk-find-mr-mangrove-advanced-skunk-apeonomics-side-1-kirk-skunk-ape-3",
+    "name": "Help Kirk Find Mr. Mangrove (Advanced Skunk Apeonomics)",
+    "kind": "side",
+    "chapter": 1,
+    "chapterName": "Just Like Paradise",
+    "group": "Kirk / Skunk Ape",
+    "character": "Variable",
+    "description": "Final Kirk / Skunk Ape stage. The embedded video starts at the final mission and decision section.",
+    "mapPosition": null,
+    "positionStatus": "not-yet-verified",
+    "evidence": "guide-video",
+    "video": {
+      "provider": "youtube",
+      "id": "eiYe8p13MPo",
+      "language": "en",
+      "title": "GTA 6 - Skunk Ape Mission Walkthrough (All Decisions and Rewards)",
+      "channel": "IGN",
+      "startSeconds": 569,
+      "url": "https://www.youtube.com/watch?v=eiYe8p13MPo"
+    }
+  },
+  {
+    "id": "the-unknown-stuntman-side-3-papa-audacity-1",
+    "name": "The Unknown Stuntman",
+    "kind": "side",
+    "chapter": 3,
+    "chapterName": "Tits Ass Drug Money",
+    "group": "Papa Audacity",
+    "character": "Variable",
+    "description": "The initial stuntman task.",
+    "mapPosition": null,
+    "positionStatus": "not-yet-verified",
+    "evidence": "guide-video",
+    "video": {
+      "provider": "youtube",
+      "id": "XQQhMJuXUQc",
+      "language": "en",
+      "title": "GTA 6 Papa Audacity (Unknown Stuntman) Full Questline Walkthrough",
+      "channel": "ZaFrostPet",
+      "startSeconds": 0,
+      "url": "https://www.youtube.com/watch?v=XQQhMJuXUQc"
+    }
+  },
+  {
+    "id": "trial-by-tire-side-3-papa-audacity-2",
+    "name": "Trial by Tire",
+    "kind": "side",
+    "chapter": 3,
+    "chapterName": "Tits Ass Drug Money",
+    "group": "Papa Audacity",
+    "character": "Variable",
+    "description": "The dirt-bike trial and course.",
+    "mapPosition": null,
+    "positionStatus": "not-yet-verified",
+    "evidence": "guide-video",
+    "video": {
+      "provider": "youtube",
+      "id": "XQQhMJuXUQc",
+      "language": "en",
+      "title": "GTA 6 Papa Audacity (Unknown Stuntman) Full Questline Walkthrough",
+      "channel": "ZaFrostPet",
+      "startSeconds": 305,
+      "url": "https://www.youtube.com/watch?v=XQQhMJuXUQc"
+    }
+  },
+  {
+    "id": "quit-your-job-sell-your-house-side-3-papa-audacity-3",
+    "name": "Quit Your Job, Sell Your House",
+    "kind": "side",
+    "chapter": 3,
+    "chapterName": "Tits Ass Drug Money",
+    "group": "Papa Audacity",
+    "character": "Variable",
+    "description": "The helicopter / jump sequence.",
+    "mapPosition": null,
+    "positionStatus": "not-yet-verified",
+    "evidence": "guide-video",
+    "video": {
+      "provider": "youtube",
+      "id": "XQQhMJuXUQc",
+      "language": "en",
+      "title": "GTA 6 Papa Audacity (Unknown Stuntman) Full Questline Walkthrough",
+      "channel": "ZaFrostPet",
+      "startSeconds": 726,
+      "url": "https://www.youtube.com/watch?v=XQQhMJuXUQc"
+    }
+  },
+  {
+    "id": "audacity-stunts-side-3-papa-audacity-4",
+    "name": "AudaCity Stunts",
+    "kind": "side",
+    "chapter": 3,
+    "chapterName": "Tits Ass Drug Money",
+    "group": "Papa Audacity",
+    "character": "Variable",
+    "description": "The city-wide stunt challenges.",
+    "mapPosition": null,
+    "positionStatus": "not-yet-verified",
+    "evidence": "guide-video",
+    "video": {
+      "provider": "youtube",
+      "id": "XQQhMJuXUQc",
+      "language": "en",
+      "title": "GTA 6 Papa Audacity (Unknown Stuntman) Full Questline Walkthrough",
+      "channel": "ZaFrostPet",
+      "startSeconds": 1577,
+      "url": "https://www.youtube.com/watch?v=XQQhMJuXUQc"
+    }
+  },
+  {
+    "id": "catching-a-whale-side-3-papa-audacity-5",
+    "name": "Catching a Whale",
+    "kind": "side",
+    "chapter": 3,
+    "chapterName": "Tits Ass Drug Money",
+    "group": "Papa Audacity",
+    "character": "Variable",
+    "description": "The whale-flight challenge.",
+    "mapPosition": null,
+    "positionStatus": "not-yet-verified",
+    "evidence": "guide-video",
+    "video": {
+      "provider": "youtube",
+      "id": "XQQhMJuXUQc",
+      "language": "en",
+      "title": "GTA 6 Papa Audacity (Unknown Stuntman) Full Questline Walkthrough",
+      "channel": "ZaFrostPet",
+      "startSeconds": 2079,
+      "url": "https://www.youtube.com/watch?v=XQQhMJuXUQc"
+    }
+  },
+  {
+    "id": "the-audacity-side-3-papa-audacity-6",
+    "name": "The Audacity",
+    "kind": "side",
+    "chapter": 3,
+    "chapterName": "Tits Ass Drug Money",
+    "group": "Papa Audacity",
+    "character": "Variable",
+    "description": "The final party and escape sequence.",
+    "mapPosition": null,
+    "positionStatus": "not-yet-verified",
+    "evidence": "guide-video",
+    "video": {
+      "provider": "youtube",
+      "id": "XQQhMJuXUQc",
+      "language": "en",
+      "title": "GTA 6 Papa Audacity (Unknown Stuntman) Full Questline Walkthrough",
+      "channel": "ZaFrostPet",
+      "startSeconds": 2912,
+      "url": "https://www.youtube.com/watch?v=XQQhMJuXUQc"
+    }
+  }
+]
