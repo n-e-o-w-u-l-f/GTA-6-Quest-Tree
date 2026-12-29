@@ -118,7 +118,8 @@ This confirms that scripts actively read, pause, set and calculate against the c
 
 No inspected source in this audit establishes:
 - a global in-game date/weekday display;
-- a verified rule that 23 December has exactly 12 hours of daylight and 12 hours of darkness;\n- an extracted sunrise/sunset or day-length curve; the current script sources establish clock/date/weekday and weather-season APIs, but not the astronomical daylight calculation;
+- a verified rule that 23 December has exactly 12 hours of daylight and 12 hours of darkness;
+- an extracted sunrise/sunset or day-length curve; the current script sources establish clock/date/weekday and weather-season APIs, but not the astronomical daylight calculation;
 - the exact annual daylight curve or a GTA VI sunrise/sunset calculation;
 - the real-world month boundaries for the four weather seasons;
 - that every NPC schedule index entry has a fully extracted route and time table; spawn/population placement is also data-driven outside the mission-script corpus.
