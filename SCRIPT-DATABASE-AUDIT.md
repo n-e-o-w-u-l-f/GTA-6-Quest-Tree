@@ -180,7 +180,7 @@ The `_GET_CURRENT_SEASON` native is called 12 times across seven programs. Four 
 
 A story mission's `setSeasonalWeather (func_20F9)` maps those seasons to opaque weather hashes `0x5C46EF51`, `0x939FDE02`, `0x73E28C8A` and `0x065B91AE`, respectively, then calls `SET_WEATHER_TYPE` with a 30-second transition. The weather hashes have not yet been resolved to display names.
 
-`Discoverables::pickSeasonalStorm (func_10785)` is more specific: it saves the previous weather, selects one storm for summer and another for autumn, and uses a shared default thunderstorm for spring/winter, with a 90-second transition. This is a script-specific encounter rule, not the general weather-cycle algorithm. The normal weather cycle and season durations remain engine data. <Cite refs={["turn327978view0"]}/>
+`Discoverables::pickSeasonalStorm (func_10785)` is more specific: it saves the previous weather, selects one storm for summer and another for autumn, and uses a shared default thunderstorm for spring/winter, with a 90-second transition. This is a script-specific encounter rule, not the general weather-cycle algorithm. The normal weather cycle and season durations remain engine data. Source: https://leonidapedia.wiki/code/how/time-weather
 
 ### The day-fraction native is not a daylight model
 
