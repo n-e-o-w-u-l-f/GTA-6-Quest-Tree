@@ -6,11 +6,12 @@ Interactive, bilingual (DE/EN) research interface for GTA VI's Leonida world map
 
 The site opens at [Leonida World Map](./map.html), a full-world interactive map with:
 - Full Leonida overview as the initial view.
-- Five explicit additional zoom stops (levels 1–5), plus native source levels 6 and an optional 7.5 upscale.
+- 26 zoom stops (0–25), including five ultra-close positions (21–25). GTADB source detail remains native only through Z6; levels above Z6 are explicitly marked as upscaling and do not reveal new building-level detail.
 - GTADB Z0–Z6 daytime game-map raster tiles, loaded on demand and clamped to the source's documented tile coverage. This first map build is not yet a satellite-textured Leonida rendering; the Florida imagery remains a separate visual reference.
 - A separate Florida satellite reference panel for real-world vegetation, wetlands, water and coastal texture. Florida imagery is not overlaid on Leonida and is not represented as a satellite capture of the fictional game world.
 - Retrowave interface styling, responsive map controls and navigation to the quest graph and glyph atlas.
-- Map layers are shown as planned categories, but quest and POI markers are not fabricated: the current quest graph has no verified Leonida map coordinates attached to its nodes.
+- Evidence layer indexes every currently catalogued dialogue / event unlock condition (mission flags, NPC states, inventory, location, time, celestial and player actions). The Quest Tree links each dialogue record to a map inspector; the inspector shows its condition logic and source, and centers the map when a verified coordinate exists. Missing coordinates remain explicitly unlocated rather than guessed.
+- Sourced POI, NPC patrol-route and NPC activity-zone layers are ready for verified coordinates and ordered waypoints. No NPC routes or POIs are fabricated.
 
 ### Map data and attribution
 
@@ -30,6 +31,7 @@ The existing quest research remains available at [Quest Intelligence](./quest-tr
 - Dynamic SVG layout generated from structured quest data in `data/quests.js`.
 - Dialogue / event index in `data/dialogue-index.js`: mission dialogue, ambient scenes, street encounters, source archive IDs, trigger timing, condition categories, explicit AND / OR groups and evidence classes.
 - Detail panel links quests to known dialogue, start triggers, locations, waiting-time status and unresolved conditions without inventing unknown gates.
+- Each dialogue record exposes an **Investigate on Map** link. Deep links open the corresponding evidence inspector; returning to Quest Intelligence selects the associated quest node.
 - Source catalog links the 2.5 MB mission metadata export and 111 MB multilingual dialogue corpus; the repository stores a normalized metadata index and provenance, not a verbatim mirror of the full copyrighted dialogue.
 
 ## Important research distinction
