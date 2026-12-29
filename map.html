@@ -63,7 +63,7 @@
 
     <aside id="time-sky-panel" class="map-card time-sky-panel" hidden aria-label="Zeit-, Kalender- und Sternbildforschung">
       <div class="card-heading"><span>WORLD TIME / CELESTIAL RESEARCH</span><button id="time-sky-close" type="button" aria-label="Schließen">×</button></div>
-      <div class="time-sky-summary"><strong>UHRZEIT</strong><p>Handy-Startbildschirm und Pausemenü-Karte zeigen die aktuelle Spielzeit. Die Wetter-App ergänzt Stundenprognose und Sonnenuntergang.</p><strong>WOCHENTAG / KALENDER</strong><p>Kein allgemeiner Kalender im Handy bestätigt. Skripte prüfen aber Jahr, Monat und Tag. Ritas Dienstag-Aussage ist ein testbarer Hinweis; Tenebrae Lux hat einen eigenen Rätselkalender.</p><strong>JAHRESZEITEN</strong><p>Die Spieldaten enthalten vier Wetterjahreszeiten: Winter, Frühling, Sommer und Herbst. Die konkrete Zuordnung zu Monaten und der aktuelle Saisonstand bleiben offen.</p><strong>STERNBILDER</strong><p>Dalton Island: Virgo-Muster, wechselnde Lichtsequenz und orangefarbener Spieler-Kreis. Ein Zusammenhang mit Snapmatic-Horoskop, verschlossener Tür oder Leonida-Kartenpunkten ist noch Hypothese.</p></div>
+      <div class="time-sky-summary"><strong>UHRZEIT</strong><p>Handy-Startbildschirm und Pausemenü-Karte zeigen die aktuelle Spielzeit. Die Wetter-App ergänzt Stundenprognose und Sonnenuntergang.</p><strong>WOCHENTAG / KALENDER</strong><p>Kein allgemeiner Kalender im Handy bestätigt. Skripte prüfen aber Jahr, Monat und Tag. Ritas Dienstag-Aussage ist ein testbarer Hinweis; Tenebrae Lux hat einen eigenen Rätselkalender.</p><strong>JAHRESZEITEN</strong><p>Die Spieldaten enthalten vier Wetterjahreszeiten: Winter, Frühling, Sommer und Herbst. Die konkrete Zuordnung zu Monaten und der aktuelle Saisonstand bleiben offen.</p><div id="daylight-model" class="daylight-model"></div><strong>STERNBILDER</strong><p>Dalton Island: Virgo-Muster, wechselnde Lichtsequenz und orangefarbener Spieler-Kreis. Ein Zusammenhang mit Snapmatic-Horoskop, verschlossener Tür oder Leonida-Kartenpunkten ist noch Hypothese.</p></div>
       <div id="time-evidence-list" class="time-evidence-list"></div>
       <div id="celestial-evidence-list" class="time-evidence-list"></div>
     </aside>
@@ -91,5 +91,6 @@
   </main>
   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
   <script type="module" src="./map.js"></script>
+  <script type="module" src="./daylight-model.js"></script>
 </body>
 </html>
