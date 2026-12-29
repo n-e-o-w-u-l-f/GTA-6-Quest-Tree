@@ -75,6 +75,51 @@ export const WORLD_TIME_EVIDENCE = Object.freeze([
     note: "A useful candidate date anchor, not a displayed current-date field. Validate against exact dialogue, document images and chronology."
   },
   {
+    id: "script-date-check",
+    topic: "calendar-date",
+    status: "EXTRACTED_CODE_REPORT",
+    finding: "LeonidaPedia reports three explicit year/month/day condition checks in the Hunter Contact script, based on GTA VI Xbox v1.0.2.1 file/decompilation analysis.",
+    scope: "One mission script; not proof of a visible global calendar or a full weekday cycle",
+    source: "https://www.leonidapedia.wiki/systems/conditions?kind=time",
+    note: "The game scripts can read calendar fields. Identify the exact condition and branch in the source function before assigning a date-gated quest or using it to infer the global current date."
+  },
+  {
+    id: "four-season-weather-config",
+    topic: "season",
+    status: "EXTRACTED_DATA_REPORT",
+    finding: "A game-data database reports four configured weather seasons: Winter, Spring, Summer and Autumn. Its indexed schedule counts are 109, 104, 111 and 106 entries respectively; storm/hurricane entries differ by season.",
+    scope: "Weather profile configuration, not yet a real-world month mapping",
+    source: "https://www.thatsgta.com/database/weather/seasons/",
+    note: "The seasonal lists are real game data structure. The page does not establish exact calendar dates, duration, current season at story start or a month-by-month schedule."
+  },
+  {
+    id: "ghost-ship-season-night-gate",
+    topic: "time-weather-trigger",
+    status: "EXTRACTED_CODE_REPORT",
+    finding: "The St Lucia Lighthouse ghost-ship script reportedly runs from 20:00 to 05:00; if no thunderstorm exists, it triggers one and selects the storm type by season.",
+    scope: "St Lucia Lighthouse ghost-ship event",
+    source: "https://www.leonidapedia.wiki/systems/conditions?kind=time",
+    note: "A direct example of a combined time-of-day plus season-dependent event. Test exact trigger, story flag and repeatability."
+  },
+  {
+    id: "jose-bar-time-weather-gate",
+    topic: "time-weather-trigger",
+    status: "EXTRACTED_CODE_REPORT",
+    finding: "The post-Russo-bunkers José Bermúdez bar scene ends from 23:00 or when rain intensity passes the reported threshold.",
+    scope: "José Bermúdez post-Russo scene",
+    source: "https://www.leonidapedia.wiki/systems/conditions?kind=time",
+    note: "A combined clock/weather gate can remove a dialogue opportunity. Capture before 23:00 and in dry weather when testing."
+  },
+  {
+    id: "hourglass-expiring-opportunity",
+    topic: "deadline-icon",
+    status: "REPORTED_UI_MEANING",
+    finding: "An hourglass/clock marker on a mission or activity indicates a time-limited opportunity that may expire; it is distinct from a simple time-of-day opening window.",
+    scope: "Map mission/activity icons",
+    source: "https://zero1gaming.io/guides/gta-6-skip-time-sleep-and-pass-the-hours",
+    note: "Do not sleep through an hourglass opportunity before recording it. Record the icon, first-seen time, deadline behavior and whether it is story-clock or same-day limited."
+  },
+  {
     id: "sunset-season-model",
     topic: "season",
     status: "INFERENCE",
