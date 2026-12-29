@@ -52,6 +52,7 @@ test("dialogue evidence records mission identity, trigger timing, and uncertaint
  assert.equal(finale.availability.trigger,"mission-area");
  assert.equal(finale.availability.waitingTime.status,"not-specified");
  assert.equal(finale.branchImpact,"none-confirmed");
+ assert.equal(finale.conditionGroups[0].operator,"all");
  const home=dialogueEvidence.find(x=>x.id==="bil-house-andy-objectives");
  assert.equal(home.missionCode,"BIL_HOUSE");
  assert.equal(home.availability.status,"mission-sequence");
@@ -59,6 +60,7 @@ test("dialogue evidence records mission identity, trigger timing, and uncertaint
  const theory=dialogueEvidence.find(x=>x.id==="laser-room-celestial-theory");
  assert.equal(theory.evidenceStatus,"COMMUNITY_THEORY");
  assert.ok(theory.conditions.some(c=>c.type==="celestial"));
+ assert.equal(theory.conditionGroups[0].operator,"all");
  assert.ok(conditionTypes.includes("inventory"));
  assert.ok(conditionTypes.includes("celestial"));
  assert.ok(sourceCatalog.some(x=>x.id==="leonidapedia-full-dialogue"));
