@@ -288,6 +288,18 @@ A story mission's `setSeasonalWeather (func_20F9)` maps those seasons to opaque 
 
 `Discoverables::pickSeasonalStorm (func_10785)` is more specific: it saves the previous weather, selects one storm for summer and another for autumn, and uses a shared default thunderstorm for spring/winter, with a 90-second transition. This is a script-specific encounter rule, not the general weather-cycle algorithm. The normal weather cycle and season durations remain engine data. Source: https://leonidapedia.wiki/code/how/time-weather
 
+### User-defined annual daylight model — implementation and validation
+
+The project implements the requested model in `data/daylight-cycle.js`:
+- 23 December: exactly 12 hours light / 12 hours dark;
+- from 24 December: daylight increases daily;
+- modelled maximum: 13.5 hours on 21 June (configurable; not a Rockstar-derived value);
+- after 21 June: daylight decreases toward the next 23 December anchor.
+
+An annual rollover defect was found during this audit: the first implementation treated dates after 23 December as belonging to the following summer cycle, so the 23 December equality rule did not repeat correctly in later years. The cycle-year selection has been corrected and a regression test now checks the anchor for 2026, 2027, 2028 and 2030.
+
+Validation: **six isolated Node.js tests passed** for the copied current model logic, including annual rollover and the 24-hour total. The repository's GitHub Actions run still fails before any test step is created (zero job steps / runner not assigned), so the repository CI result remains unverified. This model is an explicit user-defined simulation hypothesis; it is not evidence that the game engine itself implements a 23 December equinox. The world-tuning archive (weather types, cycles and forecasts) and full game-file index are now listed as high-priority sources for further validation.
+
 ### The day-fraction native is not a daylight model
 
 `_GET_HOUR_AS_DAY_FRACTION` converts clock time to a normalized fraction from 0 to 1; it is called 37 times in nine programs. Examples include:
