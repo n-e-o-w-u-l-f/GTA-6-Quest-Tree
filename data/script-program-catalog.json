@@ -2,7 +2,7 @@
   "source": "https://leonidapedia.wiki/code/programs/",
   "build": "GTA VI Xbox/PS5 1.0.2.1",
   "reportedTotal": 746,
-  "retrievedIndexRows": 745,
+  "retrievedIndexRows": 746,
   "note": "The explorer page exposes 746 numbered entries. Some entries link only to the interactive code viewer and do not expose per-program function/line metadata in the index scrape; those fields are null rather than guessed.",
   "programs": [
     {
@@ -5613,6 +5613,17 @@
       "pseudoCodeLines": 5415,
       "systems": "missions, player",
       "programKey": "hash_5ab2ea1715d665c4",
+      "startCondition": "the game from its own mission data (first state INTRO)"
+    },
+    {
+      "index": 511,
+      "name": "Script for an untitled scene group “~tone~[exerting]~tone~”",
+      "url": "https://leonidapedia.wiki/code/programs/script-for-an-untitled-scene-group-tone-exerting-tone",
+      "category": "Side mission or contact",
+      "functions": 144,
+      "pseudoCodeLines": 5664,
+      "systems": "missions, audio",
+      "programKey": "hash_5a6a6e5e23c83d55",
       "startCondition": "the game from its own mission data (first state INTRO)"
     },
     {
