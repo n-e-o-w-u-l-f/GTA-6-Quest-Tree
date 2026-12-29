@@ -115,3 +115,12 @@ test("time/weather gated mystery and same-day performance conditions enter map e
     assert.ok(mapEvidence.some(item => item.evidenceId === id));
   }
 });
+
+test("NPC and phone notification clock windows are linked from Quest Tree to map evidence", async () => {
+  const { dialogueEvidence } = await import("../data/dialogue-index.js");
+  const { mapEvidence } = await import("../data/map-evidence.js");
+  for (const id of ["andy-time-weather-greeting-windows", "phone-message-clock-windows"]) {
+    assert.ok(dialogueEvidence.some(item => item.id === id));
+    assert.ok(mapEvidence.some(item => item.evidenceId === id));
+  }
+});
