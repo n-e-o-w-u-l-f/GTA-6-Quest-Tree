@@ -168,6 +168,20 @@
       "sha256": "5e6e081d1c62eaff4455a3f94a8161ea49cd09aa60b8b9b3cda79e80e697739b",
       "manifestRows": 1933471,
       "manifestFiles": 3
+    },
+    {
+      "id": "full-mission-dialogue-audio",
+      "name": "All mission and side-content dialogue audio with full cue-sheet script",
+      "format": "ZIP of AAC/M4A audio reels and cue sheets",
+      "files": 1186,
+      "sizeBytes": 2905907302,
+      "sizeGB": 2.906,
+      "contains": "One AAC/M4A reel per mission, with cue sheet per mission containing start/end, speaker and line in all 13 languages; includes the whole script in one file.",
+      "availability": "identified-not-ingested",
+      "url": "https://leonidapedia.wiki/media/downloads/story/dialogue-all-59655f3c7d.zip",
+      "manifestId": "dialogue-all",
+      "sha256": "50748661f7e3d3ae98f3464918b1675e469ece99d37ae0df7ab390a5dd4d84ec",
+      "note": "This is the audio-plus-cue-sheet dialogue corpus, distinct from the 111 MB JSONL/CSV multilingual text archive."
     }
   ],
   "keyTextTables": [
