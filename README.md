@@ -9,7 +9,7 @@ The current Leonida / Vice City visual identity remains the design baseline: cus
 
 - **Glyph atlas:** [Dalton Island / Marcus Fielding key](./glyph-atlas.html) — bilingual DE/EN reference, original in-game key image, 10 letter/number pairs, four deity glyphs, and separately labeled community readings for the Dalton inscriptions.
 - 91 core story-mission nodes across five chapters (PC Gamer chapter-guide baseline).
-- Additional optional questlines, side activities, hidden / unmarked events and chapter-specific tasks.
+- Additional optional questlines, side activities, hidden / unmarked events and chapter-specific tasks, plus separately classified file-evidence nodes for dialogue-mentioned finale escape plans.
 - Chapter filter, search, main / side filters, path focus and selected-quest detail panel.
 - Missable and major-transition warnings, character restrictions, source links and confidence labels.
 - Dynamic SVG layout generated from structured quest data in `data/quests.js`.
