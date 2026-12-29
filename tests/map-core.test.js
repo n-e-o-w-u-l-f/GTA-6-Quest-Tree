@@ -106,3 +106,12 @@ test("world-time evidence includes extracted seasons, date fields and expiring o
   assert.ok(WORLD_TIME_EVIDENCE.some(item => item.id === "hourglass-expiring-opportunity"));
   assert.ok(WORLD_TIME_EVIDENCE.some(item => item.id === "npc-schedule-index"));
 });
+
+test("time/weather gated mystery and same-day performance conditions enter map evidence index", async () => {
+  const { dialogueEvidence } = await import("../data/dialogue-index.js");
+  const { mapEvidence } = await import("../data/map-evidence.js");
+  for (const id of ["ghost-ship-night-season-gate", "jose-bermudez-russo-time-rain-gate", "vicki-public-show-same-day-window"]) {
+    assert.ok(dialogueEvidence.some(item => item.id === id));
+    assert.ok(mapEvidence.some(item => item.evidenceId === id));
+  }
+});
