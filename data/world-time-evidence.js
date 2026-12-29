@@ -33,10 +33,10 @@ export const WORLD_TIME_EVIDENCE = Object.freeze([
     id: "time-rate",
     topic: "clock",
     status: "REPORTED_OBSERVATION",
-    finding: "Earlier community stopwatch reports estimate about 144 real minutes per in-game day. A newer low-level VISE audit instead reports CClock at 5,000 ms per in-game minute, implying 120 real minutes per 24-hour game day when that base scale is active.",
-    scope: "Conflicting free-roam clock-rate estimates",
-    source: "https://letilav0.github.io/VISE/",
-    note: "Do not combine the 120- and 144-minute figures. The 120-minute figure comes from a native/clock implementation audit; verify both against a controlled in-game stopwatch capture."
+    finding: "The engine-level CClock base rate is reported as 5,000 ms per game minute (120 real minutes per full in-game day), but scripts can override it. Buck Me writes 6,000 ms/minute (144 real minutes/day); Quit Your Job, Sell Your House writes 2,000 ms/minute (48 real minutes/day) before noon under a mission-state guard. Arcade Game Survivor and a shared scene library use dynamic values.",
+    scope: "Engine base rate plus mission/script-specific clock-rate overrides",
+    source: "https://leonidapedia.wiki/code/app?p=hash_26d72e132872f6d7&f=9F86&find=%400x03CD7780",
+    note: "The 144-minute community stopwatch estimate now has a plausible code-grounded explanation: Buck Me explicitly sets 6,000 ms per game minute. Do not treat 5,000 ms as universal. Record active mission, scene and clock-rate context in every stopwatch test; restore behavior is not fully established for every setter."
   },
   {
     id: "no-general-calendar",
@@ -172,6 +172,42 @@ export const WORLD_TIME_EVIDENCE = Object.freeze([
     scope: "Clock implementation / build 1.0.2.1",
     source: "https://letilav0.github.io/VISE/",
     note: "This conflicts with a community stopwatch estimate of 144 real minutes per day. Treat the native audit as the stronger implementation lead, but confirm with a controlled gameplay measurement."
+  },
+  {
+    id: "script-time-scale-overrides",
+    topic: "clock",
+    status: "EXTRACTED_CODE",
+    finding: "Four scripts call _SET_MILLISECONDS_PER_GAME_MINUTE. Buck Me::func_9F86 writes 6000 ms/minute (144 real minutes per game day); Quit Your Job, Sell Your House::func_A3E3 writes 2000 ms/minute before 12:00 when its mission-state guard passes; Arcade Game Survivor::func_32DB5 uses arg0->f_38 / 660; a shared scene library::func_FD559 uses arg0->f_F0. The latter two are dynamic values.",
+    scope: "Mission/minigame/scene clock-rate changes; base CClock rate is not universal",
+    source: "https://leonidapedia.wiki/code/app?p=hash_90c5b8a2819b5387&f=A3E3&find=%400x03CD7780",
+    note: "The Buck Me value explains why a 144-minute day may be observed in some gameplay contexts. Quit Your Job's 2000 ms/minute implies 48 real minutes per in-game day while active. Exact reset/default behavior is not established for all four callers. See data/time-weather-script-audit.json and data/time-native-callers.json."
+  },
+  {
+    id: "script-clock-native-coverage",
+    topic: "clock",
+    status: "EXTRACTED_NATIVE_AUDIT",
+    finding: "The 1.0.2.1 native index reports 31 time natives and 35,820 calls. GET_CLOCK_HOURS is used 508 times in 106 programs; GET_CLOCK_MINUTES 337 times in 81; GET_CLOCK_SECONDS 192 times in 35; day/month/year getters each 160 times in 25 programs; GET_CLOCK_DAY_OF_WEEK 14 times in five programs. PAUSE_CLOCK is called 185 times in 54 programs; VI_GET_CLOCK_EPOCH_SECONDS 469 times in 37.",
+    scope: "Clock/date native call graph, not 35,820 time-of-day gates",
+    source: "https://leonidapedia.wiki/code/app?natives=1&sys=time",
+    note: "Many calls are timers, cooldowns or date arithmetic, not NPC schedule gates. data/time-native-callers.json contains caller inventories; four high-volume timer-native pages expose only partial top-100 caller lists."
+  },
+  {
+    id: "script-weather-native-coverage",
+    topic: "weather",
+    status: "EXTRACTED_NATIVE_AUDIT",
+    finding: "The native index reports 18 weather natives and 394 calls. GET_RAIN_LEVEL has 72 calls in 43 programs; SET_WEATHER_TYPE 89 in 38; _SET_WEATHER_TYPE_NOW 48 in two; _GET_CURRENT_SEASON 12 in seven.",
+    scope: "Weather/season native call graph",
+    source: "https://leonidapedia.wiki/code/app?natives=1&sys=weather",
+    note: "The season getter is used by Discoverables to choose a seasonal thunderstorm; the ordinary weather cycle and season duration remain engine data."
+  },
+  {
+    id: "script-daylight-curve-not-found",
+    topic: "daylight",
+    status: "UNKNOWN",
+    finding: "The inspected time-native reference exposes clock/date/weekday and clock-rate operations, but no named sunrise, sunset, solar-elevation or annual daylight-duration API. The current 23 December equal-day/night curve is not established by these script natives.",
+    scope: "Annual daylight curve and astronomical model",
+    source: "https://leonidapedia.wiki/code/app?natives=1&sys=time",
+    note: "Keep the user-requested 23 December 12h/12h anchor as a configurable hypothesis until game-engine data or controlled sunrise/sunset observations establish the real curve."
   },
   {
     id: "script-night-boundary",
