@@ -1,6 +1,5 @@
 /** Local-only Leonida raster map contract. Coordinates use native source pixels. */
 export const MAP_TILE_SIZE = 256;
-export const MAP_ZOOM_STOPS = Object.freeze(Array.from({ length: 26 }, (_, index) => index));
 
 export function validateTileManifest(manifest) {
   if (!manifest || manifest.schemaVersion !== 1) return false;
@@ -11,8 +10,11 @@ export function validateTileManifest(manifest) {
       !Array.isArray(manifest.levels) || manifest.levels.length !== manifest.maxZoom + 1) return false;
   for (let z = 0; z <= manifest.maxZoom; z += 1) {
     const level = manifest.levels[z];
+    const divisor = 2 ** (manifest.maxZoom - z);
+    const expectedWidth = Math.max(1, Math.floor(manifest.width / divisor));
+    const expectedHeight = Math.max(1, Math.floor(manifest.height / divisor));
     if (!level || level.zoom !== z || !Number.isInteger(level.width) || !Number.isInteger(level.height) ||
-        level.width < 1 || level.height < 1 || level.width > manifest.width || level.height > manifest.height ||
+        level.width !== expectedWidth || level.height !== expectedHeight ||
         level.tileSize !== MAP_TILE_SIZE || !Number.isInteger(level.tilesX) || !Number.isInteger(level.tilesY) ||
         level.tilesX !== Math.ceil(level.width / MAP_TILE_SIZE) || level.tilesY !== Math.ceil(level.height / MAP_TILE_SIZE) ||
         typeof level.path !== "string" || !level.path.startsWith("./assets/maps/tiles/")) return false;

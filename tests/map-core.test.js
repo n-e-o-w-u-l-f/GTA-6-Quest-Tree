@@ -38,6 +38,6 @@ test("tile addressing is local and rejects invalid coordinates", () => {
 test("manifest cannot advertise levels without native rasters", () => {
   assert.equal(validateTileManifest({ ...ready, maxZoom: 5 }), false);
   const invalid = structuredClone(ready);
-  invalid.levels[3].width = 512;
+  invalid.levels[2].width = 900;
   assert.equal(validateTileManifest(invalid), false);
 });
