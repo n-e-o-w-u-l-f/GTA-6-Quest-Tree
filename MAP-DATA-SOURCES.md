@@ -2,33 +2,41 @@
 
 ## Active map policy
 
-The active map viewer is local-raster-only. It does not load GTADB tiles, Esri imagery, external satellite layers, or other third-party map tiles. Older attribution and remote-tile references have been removed from the active UI and are not valid dependencies for the current branch.
+The app uses only locally imported map tiles generated from the user's own GTA VI installation. It does not load GTADB tiles, Esri imagery, external satellite layers, or other third-party map tiles.
 
-## Original raster and tile pyramid
+## Own-game source: SixNG
 
-The map requires an original, high-resolution Leonida raster reconstructed from game-derived material. No verified master raster is currently present in this repository. The manifest at `data/map-tile-manifest.json` therefore remains `awaiting_source`.
+SixNG is an external open-source extractor for a user's own GTA VI installation (Xbox Series build / RPF9). The QuestTree project does not vendor SixNG source code. SixNG's map baker reads the world exports and creates:
+- a 256 px raster pyramid with seven levels (z0–z6; 2 m per pixel at z6);
+- terrain hillshade, inferred surfaces, building footprints, navmesh, vegetation/prop density, texture-gap heatmap, LOD regions and water/no-collision layers;
+- RAGE world-space vector data such as roads, junctions, lights, entities, strings, interiors and an 8 m height grid.
 
-The local pipeline is documented in [MAP-RASTER-PIPELINE.md](./MAP-RASTER-PIPELINE.md) and implemented in `tools/build_map_tiles.py`. It:
-- accepts an explicitly supplied original raster;
-- preserves its exact portrait/landscape aspect ratio;
-- records source filename and SHA-256;
-- creates a separate local WebP tile set for every native zoom level;
-- refuses zoom levels that would upscale beyond the source resolution;
-- writes a manifest with dimensions, tile counts and source provenance.
+References: [SixNG repository](https://github.com/holdmysocks/SixNG), [map baker source](https://github.com/holdmysocks/SixNG/blob/master/crates/sixng-gui/src/mapbake.rs). The active import workflow is documented in [MAP-RASTER-PIPELINE.md](./MAP-RASTER-PIPELINE.md).
 
-No missing source imagery is replaced with generated fictional cartography or third-party map tiles. Until the original raster is available, the map reports the blocker and disables zoom controls.
+SixNG's current map-baker constants define a 7,936 × 9,600 cell grid at 2 m per cell, giving 15,872 × 19,200 metres. This is portrait geometry (width / height ≈ 0.8267). The importer reads the actual meta.json values rather than assuming these constants remain fixed.
+
+## Local game-data handling
+
+SixNG output contains copyrighted game-derived data. Keep the SixNG work folder and the imported QuestTree work/gta6-map directory local and ignored by Git. Do not upload extracted map tiles, models, textures or vector data to the public repository. The public repository contains only the importer, app code, schemas and documentation.
+
+## Satellite-style imagery distinction
+
+The SixNG terrain layer is a hill-shaded top collision surface, not a photorealistic satellite image. A genuine aerial/satellite-style view must be rendered from the user's own game geometry and material textures (e.g. through SixNG Map 3D), then registered to the same RAGE world coordinates. Do not use a third-party community map image as a substitute and do not describe the hillshade as satellite photography.
 
 ## Coordinate contract
 
-Map features use native source pixels at the highest-resolution raster: x increases from left to right, y increases from top to bottom. Leaflet CRS.Simple coordinates are derived from the source dimensions and native maximum zoom. A replacement master raster requires explicit georeferencing before existing coordinates can be migrated.
+- RAGE world-space metres, Z-up; x increases east and y increases north.
+- The top raster row corresponds to y1; rows progress north to south.
+- Pins, routes and zones store x/y in world metres.
+- The browser adapter converts coordinates using x0, y1, cell_m and zmax from the imported SixNG manifest.
 
-## Data integrity and current limitations
+## Current limitations
 
-- The map feature arrays currently contain no POIs, NPC routes or NPC zones.
-- Dialogue unlock conditions are indexed, but `MAP_EVIDENCE_LOCATIONS` remains empty until positions are verified against the original game-derived raster.
-- Layer toggles start disabled to avoid marker spam.
+- No SixNG work/map/meta.json or local game-derived tile set is present in the current connected environment or available Library files; the manifest remains awaiting_source.
+- POI, NPC route and NPC zone arrays remain empty.
+- MAP_EVIDENCE_LOCATIONS remains empty until positions are verified against the game world.
+- The satellite-style aerial imagery layer is not yet rendered or registered.
 - No mission, NPC spawn, route, secret or collectible position is fabricated.
-- The map is not ready for publication as a finished satellite map until original raster data, local tiles, verified feature coordinates and visual tests exist.
 
 ## Dialogue unlock conditions and spatial evidence
 

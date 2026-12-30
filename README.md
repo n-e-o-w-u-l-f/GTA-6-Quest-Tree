@@ -4,18 +4,19 @@ Interactive, bilingual (DE/EN) research interface for GTA VI's Leonida world map
 
 ## World map — default entry point
 
-The site opens at [Leonida World Map](./map.html). The map implementation is now local-raster-only:
-- No third-party map tile service or remote satellite layer is used by the Leonida map.
-- The map bounds and aspect ratio are derived from the imported original raster; portrait geometry is preserved without forcing a square.
-- The zoom slider exposes only zoom levels that have their own generated local raster tiles. The UI never advertises an upscale as new detail.
-- Each zoom level has a separate local tile pyramid and a recorded width/height in `data/map-tile-manifest.json`.
+The site opens at [Leonida World Map](./map.html). The map app consumes a private, local SixNG map bake from the user's own GTA VI installation:
+- Seven native raster levels (z0–z6) from SixNG's current map baker; z6 is 2 m per pixel.
+- Rectangular world geometry derived from SixNG metadata (current baker grid: 15,872 × 19,200 m), never forced into a square.
+- A terrain/hillshade base layer plus independent surfaces, buildings, navmesh, vegetation/prop density, LOD, texture-gap and water overlays.
+- RAGE world-space metre coordinates shared by the map, NPC routes, POIs and QuestTree evidence.
 - POI, NPC route, zone and evidence layers start disabled to prevent marker spam.
-- Quest/evidence records retain their deep links. Coordinates use native pixels of the highest-resolution source raster.
-- The Florida satellite comparison panel and its remote imagery dependency have been removed from the map app.
+- No third-party map tiles, satellite-image fallback, or external map service is used.
 
-### Original raster import and tile generation
+### Own-game extraction and local import
 
-See [MAP-RASTER-PIPELINE.md](./MAP-RASTER-PIPELINE.md). The generator at `tools/build_map_tiles.py` creates local WebP tile pyramids from an original high-resolution Leonida raster, records its SHA-256, preserves its aspect ratio, and refuses zoom levels that would require upscaling. The manifest currently reports `awaiting_source`: the original game-derived master raster has not been supplied or verified, so no authentic map tiles exist yet. The app deliberately shows a source-missing state rather than a green grid, a fake map, or third-party tiles.
+See [MAP-RASTER-PIPELINE.md](./MAP-RASTER-PIPELINE.md). SixNG runs against the user's own game files and creates the local tile pyramid in its work folder. Run the QuestTree importer with the resulting SixNG work/map directory. All game-derived tiles and vectors remain under the ignored local work/ folder and are never committed to this public repository.
+
+Important distinction: SixNG's 2D terrain base is a game-derived hill-shaded collision surface, not photorealistic satellite imagery. A satellite-style aerial layer still needs to be rendered from the actual game geometry and material textures and georeferenced to the same RAGE world coordinates. The map must not label terrain hillshade as satellite imagery.
 
 ## World time, daylight and script database
 

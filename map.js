@@ -1,19 +1,21 @@
-import { getZoomStage, nativeMapBounds, validateTileManifest, resolvePoiSprite } from "./map-core.js";
+import { getZoomStage, nativeMapBounds, validateTileManifest, resolvePoiSprite, worldToMapPoint, mapToWorldPoint, tileTemplate } from "./map-core.js";
 import { MAP_FEATURES } from "./data/map-features.js";
 import { mapEvidence, MAP_EVIDENCE_LOCATIONS } from "./data/map-evidence.js";
 import { WORLD_TIME_EVIDENCE } from "./data/world-time-evidence.js";
 import { CELESTIAL_EVIDENCE } from "./data/celestial-evidence.js";
-import MAP_TILE_MANIFEST from "./data/map-tile-manifest.json" with { type: "json" };
+import FALLBACK_TILE_MANIFEST from "./data/map-tile-manifest.json" with { type: "json" };
 import iconCatalog from "./data/map-icon-catalog.json" with { type: "json" };
 
 const $ = (id) => document.getElementById(id);
+const MAP_TILE_MANIFEST = await fetch("./work/gta6-map/manifest.json", { cache: "no-store" })
+  .then((response) => response.ok ? response.json() : FALLBACK_TILE_MANIFEST)
+  .catch(() => FALLBACK_TILE_MANIFEST);
 const hasMapSource = validateTileManifest(MAP_TILE_MANIFEST) && MAP_TILE_MANIFEST.status === "ready";
 $("map-source-empty").hidden = hasMapSource;
 const maxNativeZoom = hasMapSource ? MAP_TILE_MANIFEST.maxZoom : 0;
-const coordinateScale = 2 ** maxNativeZoom;
 const boundsData = nativeMapBounds(MAP_TILE_MANIFEST);
 const bounds = boundsData ? L.latLngBounds([boundsData.south, boundsData.west], [boundsData.north, boundsData.east]) : null;
-const toMapPoint = (point) => [-point.y / coordinateScale, point.x / coordinateScale];
+const toMapPoint = (point) => worldToMapPoint(point, MAP_TILE_MANIFEST);
 
 const map = L.map("leonida-map", {
   crs: L.CRS.Simple, minZoom: 0, maxZoom: maxNativeZoom,
@@ -23,11 +25,14 @@ const map = L.map("leonida-map", {
 });
 
 let baseTiles = null;
+const rasterLayers = new Map();
 if (hasMapSource) {
-  baseTiles = L.tileLayer("./assets/maps/tiles/{z}/{x}_{y}.webp", {
-    tileSize: 256, minZoom: 0, maxNativeZoom, maxZoom: maxNativeZoom,
-    noWrap: true, bounds, keepBuffer: 3, updateWhenZooming: false
-  }).addTo(map);
+  const tileOptions = { tileSize: 256, minZoom: 0, maxNativeZoom, maxZoom: maxNativeZoom, noWrap: true, bounds, keepBuffer: 3, updateWhenZooming: false };
+  baseTiles = L.tileLayer(tileTemplate(MAP_TILE_MANIFEST.tileBaseUrl, "terrain"), tileOptions).addTo(map);
+  for (const layer of MAP_TILE_MANIFEST.layers) {
+    if (layer.name === "terrain") continue;
+    rasterLayers.set(layer.name, L.tileLayer(tileTemplate(MAP_TILE_MANIFEST.tileBaseUrl, layer.name), { ...tileOptions, opacity: 0.82 }));
+  }
   map.fitBounds(bounds, { animate: false, padding: [12, 12] });
   map.setMaxBounds(L.latLngBounds(
     [boundsData.south - boundsData.east * 0.15, -boundsData.east * 0.15],
@@ -35,13 +40,22 @@ if (hasMapSource) {
   ));
 } else {
   map.setView([0, 0], 0);
-  $("tile-status").textContent = "KARTENQUELLE FEHLT · ORIGINALES LEONIDA-RASTER IMPORTIEREN";
+  $("tile-status").textContent = "SIXNG-KARTENQUELLE FEHLT · EIGENE SPIELWELTDATEN IMPORTIEREN";
   $("tile-status").classList.add("is-warning");
   $("zoom-range").disabled = true;
   $("zoom-in").disabled = true;
   $("zoom-out").disabled = true;
   $("zoom-home").disabled = true;
 }
+document.querySelectorAll("[data-raster-layer]").forEach((control) => {
+  const layer = rasterLayers.get(control.dataset.rasterLayer);
+  control.disabled = !layer;
+  if (!layer) return;
+  control.addEventListener("change", () => {
+    if (control.checked) layer.addTo(map);
+    else map.removeLayer(layer);
+  });
+});
 
 function updateZoomUI() {
   const zoom = map.getZoom();
@@ -52,7 +66,7 @@ function updateZoomUI() {
   $("zoom-range").max = String(maxNativeZoom);
   $("zoom-range").step = "1";
   $("zoom-range").value = String(zoom);
-  $("zoom-quality").textContent = hasMapSource ? "EIGENE LOKALE RASTER · NATIVER DETAILGRAD" : "KEINE KACHELN · KEIN UPSCALING";
+  $("zoom-quality").textContent = hasMapSource ? "SIXNG · EIGENE SPIELDATEN · NATIVE RASTERSTUFEN" : "KEINE KACHELN · KEIN UPSCALING";
   $("zoom-quality").classList.toggle("is-upscaled", !hasMapSource);
   document.querySelectorAll("[data-zoom]").forEach((button) => {
     const target = Number(button.dataset.zoom);
@@ -62,18 +76,18 @@ function updateZoomUI() {
 }
 map.on("zoomend", updateZoomUI);
 map.on("moveend", () => {
-  const center = map.getCenter();
-  $("map-coords").textContent = hasMapSource
-    ? `SOURCE PIXEL  ${Math.round(center.lng * coordinateScale)} / ${Math.round(-center.lat * coordinateScale)}`
-    : "SOURCE PIXEL · NICHT VERFÜGBAR";
+  const world = hasMapSource ? mapToWorldPoint(map.getCenter(), MAP_TILE_MANIFEST) : null;
+  $("map-coords").textContent = world
+    ? `RAGE WORLD  X ${world.x.toFixed(0)} · Y ${world.y.toFixed(0)} M`
+    : "RAGE WORLD · NICHT VERFÜGBAR";
 });
 if (baseTiles) {
   baseTiles.on("tileerror", () => {
-    $("tile-status").textContent = "LOKALE KACHEL FEHLT · TILE-MANIFEST UND ASSETS PRÜFEN";
+    $("tile-status").textContent = "LOKALE SIXNG-KACHEL FEHLT · IMPORT UND TILE-ORDNER PRÜFEN";
     $("tile-status").classList.add("is-warning");
   });
   baseTiles.on("load", () => {
-    $("tile-status").textContent = `EIGENE KARTENDATEN · ${MAP_TILE_MANIFEST.width} × ${MAP_TILE_MANIFEST.height} PX · ${MAP_TILE_MANIFEST.levels.length} NATIVSTUFEN`;
+    $("tile-status").textContent = `SIXNG SPIELWELT · ${MAP_TILE_MANIFEST.width} × ${MAP_TILE_MANIFEST.height} PIXEL · ${MAP_TILE_MANIFEST.maxZoom + 1} STUFEN · ${MAP_TILE_MANIFEST.world.cellMeters} M/PIXEL`;
     $("tile-status").classList.remove("is-warning");
   });
 }

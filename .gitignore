@@ -1,0 +1,5 @@
+# Local SixNG extraction and copyrighted game-derived output must never enter Git.
+/work/
+# Generated local map tiles (also covered by work/ when using the default importer output).
+/assets/maps/tiles/
+/data/map-tile-manifest.local.json
