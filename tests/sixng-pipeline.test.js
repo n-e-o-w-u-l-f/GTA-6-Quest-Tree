@@ -183,3 +183,67 @@ test("aerial capture planner uses the pinned GUI binary and hides interface over
     rmSync(f.dir, { recursive: true, force: true });
   }
 });
+
+
+test("installer writes the pinned checksum marker as one exact line", () => {
+  const f = fixture();
+  try {
+    executable(join(f.bin, "curl"), String.raw\`#!/usr/bin/env bash
+set -euo pipefail
+while (($#)); do
+  if [[ "$1" == --output ]]; then
+    shift
+    : > "$1"
+    exit 0
+  fi
+  shift
+done
+exit 2
+\`);
+    executable(join(f.bin, "sha256sum"), "#!/usr/bin/env bash\\nexit 0\\n");
+    executable(join(f.bin, "tar"), String.raw\`#!/usr/bin/env bash
+set -euo pipefail
+dest=""
+while (($#)); do
+  if [[ "$1" == -C ]]; then
+    shift
+    dest="$1"
+  fi
+  shift
+done
+mkdir -p "$dest/release"
+printf '#!/usr/bin/env bash\\nexit 0\\n' > "$dest/release/sixng"
+printf '#!/usr/bin/env bash\\nexit 0\\n' > "$dest/release/sixng-gui"
+chmod +x "$dest/release/sixng" "$dest/release/sixng-gui"
+\`);
+    const result = spawnSync("bash", [installer], {
+      encoding: "utf8",
+      env: {
+        ...process.env,
+        PATH: f.bin + ":" + process.env.PATH,
+        SIXNG_BIN_DIR: f.bin
+      }
+    });
+    assert.equal(result.status, 0, result.stderr);
+    assert.equal(readFileSync(join(f.bin, ".sixng-release-sha256"), "utf8"), sha + "\\n");
+
+    const curlMarker = join(f.dir, "curl-called");
+    executable(join(f.bin, "curl"), String.raw\`#!/usr/bin/env bash
+: > "\${curlMarker}"
+exit 77
+\`);
+    const secondRun = spawnSync("bash", [installer], {
+      encoding: "utf8",
+      env: {
+        ...process.env,
+        PATH: f.bin + ":" + process.env.PATH,
+        SIXNG_BIN_DIR: f.bin
+      }
+    });
+    assert.equal(secondRun.status, 0, secondRun.stderr);
+    assert.match(secondRun.stdout, /release marker verified/);
+    assert.equal(existsSync(curlMarker), false);
+  } finally {
+    rmSync(f.dir, { recursive: true, force: true });
+  }
+});
