@@ -1,26 +1,63 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-SIXNG_SOURCE_DIR="${SIXNG_SOURCE_DIR:-$HOME/src/SixNG}"
-if ! command -v cargo >/dev/null 2>&1 || ! command -v rustc >/dev/null 2>&1; then
-  echo "BLOCKED: Rust and Cargo are required on Omarchy." >&2
+# SixNG v0.58.1 has an official Linux x86_64 release. Keep this version pinned
+# and verify the publisher's SHA-256 before extracting any executable.
+SIXNG_VERSION="${SIXNG_VERSION:-v0.58.1}"
+if [ "$SIXNG_VERSION" != "v0.58.1" ]; then
+  echo "BLOCKED: No pinned checksum is configured for $SIXNG_VERSION." >&2
   exit 2
 fi
-if [ ! -f "$SIXNG_SOURCE_DIR/Cargo.toml" ]; then
-  echo "BLOCKED: SixNG source checkout not found at $SIXNG_SOURCE_DIR." >&2
-  echo "Set SIXNG_SOURCE_DIR to the existing SixNG source directory." >&2
-  exit 2
-fi
-version="$(rustc --version | awk '{print $2}')"
-if [ "$(printf '%s\n' 1.85.0 "$version" | sort -V | head -n1)" != "1.85.0" ]; then
-  echo "BLOCKED: SixNG requires Rust 1.85 or newer; found $version." >&2
-  exit 2
+SIXNG_ARCHIVE="SixNG-v0.58.1-linux-x64.tar.gz"
+SIXNG_SHA256="9e559a6c09fb6162d47a2f7368bc610582073c5f7cf067f4ce18f4a658e4bad4"
+SIXNG_BIN_DIR="${SIXNG_BIN_DIR:-$HOME/.local/opt/SixNG-v0.58.1}"
+SIXNG_URL="https://github.com/holdmysocks/SixNG/releases/download/v0.58.1/$SIXNG_ARCHIVE"
+
+if [ -x "$SIXNG_BIN_DIR/sixng" ] && [ -x "$SIXNG_BIN_DIR/sixng-gui" ]; then
+  echo "SIXNG_READY: $SIXNG_BIN_DIR (pinned v0.58.1)"
+  exit 0
 fi
 
-cd "$SIXNG_SOURCE_DIR"
-echo "Building SixNG CLI + GUI on Omarchy (Linux); Linux is not listed as a supported platform in the current README, so this is a compatibility check."
-cargo build --release --no-default-features -p sixng-cli -p sixng-gui
-test -x target/release/sixng
-test -x target/release/sixng-gui
-echo "BUILD_OK: $SIXNG_SOURCE_DIR/target/release/sixng"
-echo "BUILD_OK: $SIXNG_SOURCE_DIR/target/release/sixng-gui"
+for cmd in curl sha256sum tar find install cp; do
+  if ! command -v "$cmd" >/dev/null 2>&1; then
+    echo "BLOCKED: Required command not found: $cmd" >&2
+    exit 2
+  fi
+done
+
+tmp="$(mktemp -d)"
+trap 'rm -rf "$tmp"' EXIT
+archive="$tmp/$SIXNG_ARCHIVE"
+unpack="$tmp/unpack"
+mkdir -p "$unpack" "$(dirname "$SIXNG_BIN_DIR")"
+
+echo "Downloading official SixNG $SIXNG_VERSION Linux x86_64 release..."
+curl --fail --location --silent --show-error "$SIXNG_URL" --output "$archive"
+printf '%s  %s\n' "$SIXNG_SHA256" "$archive" | sha256sum --check --status || {
+  echo "BLOCKED: SixNG archive SHA-256 mismatch; refusing to install." >&2
+  exit 3
+}
+
+tar -xzf "$archive" -C "$unpack"
+cli="$(find "$unpack" -type f -name sixng -print -quit)"
+gui="$(find "$unpack" -type f -name sixng-gui -print -quit)"
+if [ -z "$cli" ] || [ -z "$gui" ] || [ "$(dirname "$cli")" != "$(dirname "$gui")" ]; then
+  echo "BLOCKED: Release archive does not contain sixng and sixng-gui together." >&2
+  exit 3
+fi
+
+release_dir="$(dirname "$cli")"
+staging="$tmp/install"
+mkdir -p "$staging"
+cp -a "$release_dir/." "$staging/"
+if [ ! -f "$staging/sixng" ] || [ ! -f "$staging/sixng-gui" ]; then
+  echo "BLOCKED: Extracted release layout is not supported." >&2
+  exit 3
+fi
+chmod u+x "$staging/sixng" "$staging/sixng-gui"
+rm -rf "$SIXNG_BIN_DIR"
+mv "$staging" "$SIXNG_BIN_DIR"
+
+test -x "$SIXNG_BIN_DIR/sixng"
+test -x "$SIXNG_BIN_DIR/sixng-gui"
+echo "SIXNG_READY: $SIXNG_BIN_DIR (v0.58.1, SHA-256 verified)"
