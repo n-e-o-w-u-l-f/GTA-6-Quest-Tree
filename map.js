@@ -14,12 +14,16 @@ const map = L.map("leonida-map", {
   crs: L.CRS.Simple,
   minZoom: 0,
   maxZoom: 25,
-  zoomSnap: 1,
-  zoomDelta: 1,
+  // Fractional zoom keeps mouse-wheel and touch gestures continuous.
+  // Named detail stages remain integer levels; the map can move smoothly between them.
+  zoomSnap: 0.25,
+  zoomDelta: 0.5,
+  wheelPxPerZoomLevel: 80,
   zoomControl: false,
   attributionControl: false,
   preferCanvas: true,
-  zoomAnimation: false
+  zoomAnimation: true,
+  zoomAnimationThreshold: 4
 });
 
 class GtadbDayLayer extends L.GridLayer {
