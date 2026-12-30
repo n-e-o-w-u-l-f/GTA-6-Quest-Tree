@@ -134,6 +134,7 @@ function createPoiIcon(poi) {
 }
 
 let unmappedPoiCount = 0;
+if (hasMapSource) {
 for (const poi of MAP_FEATURES.pois) {
   const icon = createPoiIcon(poi);
   if (!icon) {
@@ -175,6 +176,7 @@ for (const zone of MAP_FEATURES.npcZones) {
     dashArray: zone.status === "hypothesis" ? "5 8" : null
   }).bindPopup(popupNode(zone.name, `NPC-Bereich: ${zone.npc}`, zone.source, zone.status)).addTo(zoneLayer);
 }
+}
 
 const featureCounts = {
   pois: MAP_FEATURES.pois.length,
@@ -183,7 +185,7 @@ const featureCounts = {
 };
 $("feature-counts").textContent = `${featureCounts.pois - unmappedPoiCount} SPRITE-POIs · ${featureCounts.routes} NPC-ROUTEN · ${featureCounts.zones} BEREICHE${unmappedPoiCount ? ` · ${unmappedPoiCount} OHNE ORIGINAL-BLIP AUSGEBLENDET` : ""}`;
 
-const evidenceLocations = mapEvidence.filter((item) => MAP_EVIDENCE_LOCATIONS[item.id]);
+const evidenceLocations = hasMapSource ? mapEvidence.filter((item) => MAP_EVIDENCE_LOCATIONS[item.id]) : [];
 for (const item of evidenceLocations) {
   const location = MAP_EVIDENCE_LOCATIONS[item.id];
   L.circleMarker(toMapPoint(location), {
@@ -225,7 +227,7 @@ function openEvidenceInspector(evidenceId) {
     detail.textContent = item.condition.value;
     row.append(heading, detail);
     const pin = MAP_EVIDENCE_LOCATIONS[item.id];
-    if (pin) {
+    if (pin && hasMapSource) {
       const jump = document.createElement("button");
       jump.type = "button";
       jump.className = "evidence-jump";
@@ -253,10 +255,10 @@ function openEvidenceInspector(evidenceId) {
   body.append(source);
   $("evidence-quest-link").href = `./quest-tree.html?evidence=${encodeURIComponent(evidenceId)}`;
   card.hidden = false;
-  const mapped = entries.find((item) => MAP_EVIDENCE_LOCATIONS[item.id]);
+  const mapped = hasMapSource ? entries.find((item) => MAP_EVIDENCE_LOCATIONS[item.id]) : null;
   if (mapped) {
     const pin = MAP_EVIDENCE_LOCATIONS[mapped.id];
-    map.setView([pin.y, pin.x], Math.min(6, map.getMaxZoom()));
+    map.setView(toMapPoint(pin), Math.min(maxNativeZoom, map.getMaxZoom()));
   }
 }
 $("evidence-close").addEventListener("click", () => { $("evidence-card").hidden = true; });
