@@ -14,8 +14,8 @@ function card(q){
  const article=make("article","quest-card "+q.kind+(q.missable?" missable":""));article.id="quest-"+q.id;
  const art=make("div","quest-art");
  if(q.cutsceneImage){const img=document.createElement("img");img.src=q.cutsceneImage;img.alt="Cutscene: "+q.name;img.loading="lazy";art.append(img)}
- else {const placeholder=make("div","quest-art-placeholder");const stamp=make("div","");const mark=make("b","",q.kind==="main"?"STORY":"SIDE");stamp.append(mark,document.createTextNode("CUTSCENE-FRAME NOCH NICHT IMPORTIERT"));placeholder.append(stamp);art.append(placeholder)}
- art.append(make("span","quest-art-tag",q.cutsceneImage?"CUTSCENE":"BILDQUELLE OFFEN"));
+ else {const placeholder=make("div","quest-art-placeholder");const stamp=make("div","");const mark=make("b","","ORIGINALAUFNAHME");stamp.append(mark,document.createTextNode("CUTSCENE-SCREENSHOT FEHLT"));placeholder.append(stamp);art.append(placeholder)}
+ art.append(make("span","quest-art-tag",q.cutsceneImage?"ORIGINAL-CUTSCENE":"SCREENSHOT FEHLT"));
  const copy=make("div","quest-copy");copy.append(make("div","quest-meta",(q.kind==="main"?"KAPITEL "+q.chapter+" · STORY":"NEBENQUEST · "+(q.group||"OPTIONAL"))+(q.missable?" · VERPASSBAR":"")));
  copy.append(make("h4","",q.name));
  const bullets=make("ul","");
