@@ -20,8 +20,8 @@ test("all primary view destinations exist",()=>{
 
 test("walkthrough sends selected missions to the quest tree without inventing map deep links",()=>{
  const source=readFileSync(new URL("../walkthrough.js",import.meta.url),"utf8");
- assert.match(source,/quest-tree\\.html\\?mission=/);
- assert.match(source,/map\\.href="\\.\\/map\\.html"/);
+ assert.ok(source.includes('quest.href="./quest-tree.html?mission="'));
+ assert.ok(source.includes('map.href="./map.html"'));
 });
 
 test("view transition controller uses Web Animations and respects reduced motion",()=>{
