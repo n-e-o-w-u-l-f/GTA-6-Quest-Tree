@@ -2,7 +2,8 @@ import {questsData,chaptersData} from "./data/quests.js";
 const root=document.getElementById("walkthrough-content");
 const search=document.getElementById("walk-search");
 const chapterFilter=document.getElementById("walk-chapter");
-const mains=questsData.filter(q=>q.kind==="main").sort((a,b)=>a.chapter-b.chapter||a.sequence-b.sequence);\nconst requestedMission=new URLSearchParams(location.search).get("mission");
+const mains=questsData.filter(q=>q.kind==="main").sort((a,b)=>a.chapter-b.chapter||a.sequence-b.sequence);
+const requestedMission=new URLSearchParams(location.search).get("mission");
 const requestedQuest=questsData.find(q=>q.id===requestedMission);
 document.getElementById("mission-total").textContent=mains.length+" STORY-MISSIONEN · 5 KAPITEL";
 if(requestedQuest?.kind==="side"){
@@ -46,4 +47,5 @@ function render(){
  }
  if(!visible){const empty=document.createElement("p");empty.className="empty";empty.textContent="Keine passende Mission gefunden.";root.append(empty);}
 }
-search.addEventListener("input",render);chapterFilter.addEventListener("change",render);render();\nif(requestedMission){const target=mains.find(q=>q.id===requestedMission);if(target){chapterFilter.value=String(target.chapter);render();requestAnimationFrame(()=>{const row=document.getElementById("walk-"+requestedMission);if(row){row.classList.add("current");row.scrollIntoView({behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth",block:"center"});row.focus()}})}else if(requestedQuest?.kind==="side"){requestAnimationFrame(()=>document.getElementById("selected-side-quest")?.scrollIntoView({behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth",block:"start"}))}}}
+search.addEventListener("input",render);chapterFilter.addEventListener("change",render);render();
+if(requestedMission){const target=mains.find(q=>q.id===requestedMission);if(target){chapterFilter.value=String(target.chapter);render();requestAnimationFrame(()=>{const row=document.getElementById("walk-"+requestedMission);if(row){row.classList.add("current");row.scrollIntoView({behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth",block:"center"});row.focus()}})}else if(requestedQuest?.kind==="side"){requestAnimationFrame(()=>document.getElementById("selected-side-quest")?.scrollIntoView({behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth",block:"start"}))}}}
