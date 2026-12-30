@@ -18,7 +18,7 @@ if [ -x "$SIXNG_BIN_DIR/sixng" ] && [ -x "$SIXNG_BIN_DIR/sixng-gui" ]; then
   exit 0
 fi
 
-for cmd in curl sha256sum tar find install cp; do
+for cmd in curl sha256sum tar find cp; do
   if ! command -v "$cmd" >/dev/null 2>&1; then
     echo "BLOCKED: Required command not found: $cmd" >&2
     exit 2
@@ -55,8 +55,8 @@ if [ ! -f "$staging/sixng" ] || [ ! -f "$staging/sixng-gui" ]; then
   exit 3
 fi
 chmod u+x "$staging/sixng" "$staging/sixng-gui"
-rm -rf "$SIXNG_BIN_DIR"
-mv "$staging" "$SIXNG_BIN_DIR"
+mkdir -p "$SIXNG_BIN_DIR"
+cp -a "$staging/." "$SIXNG_BIN_DIR/"
 
 test -x "$SIXNG_BIN_DIR/sixng"
 test -x "$SIXNG_BIN_DIR/sixng-gui"
