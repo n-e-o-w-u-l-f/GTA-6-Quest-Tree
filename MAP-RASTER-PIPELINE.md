@@ -13,19 +13,19 @@ References:
 
 ## Execution machine: Omarchy
 
-Omarchy is the designated primary executor for this project. Do not route extraction to BMAX as a fallback. The SixNG README documents Windows and macOS builds but does not list Linux as a supported platform; its GUI dependencies do include WGPU, X11 and Wayland. Linux compatibility must therefore be verified by an actual build on Omarchy, not assumed.
+Omarchy is the designated primary executor for this project. Do not route extraction to BMAX as a fallback. SixNG now publishes an official Linux x86_64 release. The pipeline pins v0.58.1 and verifies the published SHA-256 `9e559a6c09fb6162d47a2f7368bc610582073c5f7cf067f4ce18f4a658e4bad4` before installing the binaries. This removes the Rust toolchain and local compilation as prerequisites. The release archive is downloaded only from the official SixNG GitHub release.
 
-Build the CLI and GUI from an existing SixNG source checkout:
+Prepare the pinned CLI and GUI on Omarchy:
 
-   SIXNG_SOURCE_DIR=$HOME/src/SixNG tools/build_sixng_omarchy.sh
+   tools/build_sixng_omarchy.sh
 
-The script uses Rust 1.85+ and builds without optional Opus playback/export. It deliberately does not clone code or access game files on its own.
+The binaries and their adjacent release files are installed under `$HOME/.local/opt/SixNG-v0.58.1` by default. Override `SIXNG_BIN_DIR` if a different local install path is required. The installer does not access the game directory or export game data.
 
 ## Extract from the user's own game files
 
 Set the environment variables on Omarchy:
 
-   export SIXNG_SOURCE_DIR=$HOME/src/SixNG
+   export SIXNG_BIN_DIR=$HOME/.local/opt/SixNG-v0.58.1
    export SIXNG_GAME=/path/to/the/users/own/GTA-VI-game-folder
    export SIXNG_WORK=$PWD/work/sixng
 
@@ -33,7 +33,7 @@ Then run:
 
    tools/run_sixng_map_bake.sh
 
-The script checks the game folder with SixNG, exports world data with sixng world all, invokes the SixNG map baker, and imports the local work/map output into QuestTree's private work/gta6-map directory.
+The script checks the game folder with the pinned SixNG CLI, exports world data with `sixng world all`, invokes the SixNG GUI map baker, and imports the local `work/map` output into QuestTree's private `work/gta6-map` directory.
 
 SixNG output includes meta.json, tile layers and vector data. The importer validates dimensions, the tile grid, PNG signatures, 256 × 256 tile dimensions and per-layer tile counts. It hashes the metadata and imported tile set. It copies roads, junctions, lights, entities, strings, interiors and height-grid outputs when present.
 

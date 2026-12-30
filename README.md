@@ -14,7 +14,7 @@ The site opens at [Leonida World Map](./map.html). The map app consumes a privat
 
 ### Own-game extraction and aerial imagery
 
-See [MAP-RASTER-PIPELINE.md](./MAP-RASTER-PIPELINE.md). SixNG is built and run on the designated Omarchy executor against the user's own game files. All extracted map tiles and vectors remain in the ignored local work/ folder and are never committed to this public repository.
+See [MAP-RASTER-PIPELINE.md](./MAP-RASTER-PIPELINE.md). SixNG is installed and run on the designated Omarchy executor against the user's own game files. The pipeline pins the official Linux x86_64 v0.58.1 release and verifies its SHA-256 before extraction. All extracted map tiles and vectors remain in the ignored local work/ folder and are never committed to this public repository.
 
 SixNG's 2D terrain base is a game-derived hill-shaded collision surface, not satellite photography. The project includes a Map3D aerial-crop planner for additional 1.0 m/px and 0.5 m/px stages (z7 and z8), plus a tile builder that accepts only a verified, orthorectified full-world mosaic. The actual screenshots and mosaic have not yet been captured or calibrated.
 
