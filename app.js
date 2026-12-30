@@ -1,6 +1,20 @@
 import {questsData,chaptersData} from "./data/quests.js";
 import {dialogueEvidence,sourceCatalog} from "./data/dialogue-index.js";
 export const quests=questsData;
+const relationshipTypes=new Set(["walkthrough-order","questline","group-list","chapter-context","dialogue-evidence"]);
+export function relationLabel(relation){
+ const labels={
+  "walkthrough-order":"Walkthrough order · not a confirmed unlock requirement",
+  "questline":"Questline sequence · unlock condition unverified",
+  "group-list":"Quest group · related entries",
+  "chapter-context":"Chapter context · not a confirmed prerequisite",
+  "dialogue-evidence":"Dialogue / script evidence · not a confirmed prerequisite"
+ };
+ return labels[relation]||"Unclassified relationship";
+}
+export function relationClass(relation){
+ return "edge "+(relationshipTypes.has(relation)?relation:"unknown");
+}
 export function buildGraphLayout(items,cardW=230,cardH=92,gapY=18){
  const chapters=[1,2,3,4,5,0],blockW=820,baseX=60,topY=60,stepY=cardH+gapY,positioned=[];
  for(let ci=0;ci<chapters.length;ci++){
@@ -53,7 +67,7 @@ function init(){
   const glow=el("filter",{id:"glow",x:"-50%",y:"-50%",width:"200%",height:"200%"},defs);el("feGaussianBlur",{stdDeviation:"5",result:"blur"},glow);const merge=el("feMerge",{},glow);el("feMergeNode",{in:"blur"},merge);el("feMergeNode",{in:"SourceGraphic"},merge);
   const bg=el("g",{opacity:".22"});for(let x=0;x<layout.width;x+=48)el("path",{d:`M${x} 0V${layout.height}`,stroke:"#9cb77d","stroke-width":".5"},bg);for(let y=0;y<layout.height;y+=48)el("path",{d:`M0 ${y}H${layout.width}`,stroke:"#9cb77d","stroke-width":".5"},bg);
   for(let ci=0;ci<6;ci++){const x=60+ci*820;const labels=["JUST LIKE PARADISE","PARADISE LOST","T**S A** DRUG MONEY","VICE CITY, BABY","TOP OF THE WORLD, MA","ANY CHAPTER / SECRET"];el("text",{x:x,y:30,fill:"#d8f36a","font-size":"11","font-family":"DM Mono","letter-spacing":"2"},bg).textContent=labels[ci]}
-  for(const n of layout.nodes)for(const link of n.links||[]){const p=byId.get(link.id);if(!p||!displayIds.has(n.id)||!displayIds.has(p.id))continue;const active=focusIds.has(n.id)&&focusIds.has(p.id),x1=p.x+layout.cardW/2,y1=p.y+layout.cardH/2,x2=n.x+layout.cardW/2,y2=n.y+layout.cardH/2,mid=(y1+y2)/2;const path=el("path",{d:`M${x1} ${y1} C${x1} ${mid},${x2} ${mid},${x2} ${y2}`,class:"edge "+(n.kind==="side"?"optional":""),opacity:active?"1":".17"});if(n.kind==="side")path.setAttribute("stroke-dasharray","7 8")}
+  for(const n of layout.nodes)for(const link of n.links||[]){const p=byId.get(link.id);if(!p||!displayIds.has(n.id)||!displayIds.has(p.id))continue;const active=focusIds.has(n.id)&&focusIds.has(p.id),x1=p.x+layout.cardW/2,y1=p.y+layout.cardH/2,x2=n.x+layout.cardW/2,y2=n.y+layout.cardH/2,mid=(y1+y2)/2;const path=el("path",{d:`M${x1} ${y1} C${x1} ${mid},${x2} ${mid},${x2} ${y2}`,class:relationClass(link.relation),opacity:active?"1":".17"});}
   for(const n of layout.nodes){if(!displayIds.has(n.id))continue;const active=n.id===selected,related=focusIds.has(n.id),g=el("g",{class:"quest-node "+(n.kind||"main")+(active?" selected":"")+(related?" related":"")+(n.missable?" missable":"")+(n.pointOfNoReturn?" lockout":""),transform:`translate(${n.x} ${n.y})`,tabindex:"0",role:"button","aria-label":name(n)});el("rect",{width:layout.cardW,height:layout.cardH,rx:"13"},g);el("rect",{x:"12",y:"13",width:"4",height:layout.cardH-26,rx:"2",class:"accent"},g);el("text",{x:"29",y:"31",class:"node-type"},g).textContent=n.evidenceStatus?n.evidenceStatus.replaceAll("_"," "):n.kind==="side"?(n.missable?"MISSABLE / OPTIONAL":"SIDE QUEST · "+(n.group||"OPTIONAL")):"CHAPTER "+n.chapter+" / STORY";el("text",{x:"29",y:"57",class:"node-title"},g).textContent=name(n);el("text",{x:"29",y:"77",class:"node-meta"},g).textContent=n.character+(n.missable?" · MISSABLE":n.pointOfNoReturn?" · POINT OF NO RETURN":"");g.addEventListener("click",()=>select(n.id));g.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();select(n.id)}})}
   $("visible-count").textContent=displayIds.size;$("focus-toggle").textContent=focus?(lang==="de"?"Pfad-Fokus: AN":"Path focus: ON"):(lang==="de"?"Pfad-Fokus: AUS":"Path focus: OFF");
  }
@@ -63,7 +77,7 @@ function init(){
   const linked=quests.filter(x=>(x.links||[]).some(l=>l.id===n.id)),parents=(n.links||[]).map(l=>({...quests.find(x=>x.id===l.id),relation:l.relation})).filter(x=>x.id);
   $("detail-title").textContent=name(n);$("detail-kind").textContent=n.evidenceStatus?n.evidenceStatus.replaceAll("_"," "):n.kind==="side"?"OPTIONAL / "+(n.group||"SIDE QUEST"):"CHAPTER "+n.chapter+" / STORY PATH";$("detail-desc").textContent=n.warning?n.desc+" "+n.warning:n.desc;
   $("detail-req").innerHTML="";$("detail-next").innerHTML="";
-  const fill=(arr,target,empty)=>{if(!arr.length){const li=document.createElement("li");li.className="empty";li.textContent=empty;target.append(li)}else for(const item of arr){const li=document.createElement("li"),b=document.createElement("button");b.textContent=item.name+(item.relation?" · "+item.relation:"");b.onclick=()=>select(item.id);li.append(b);target.append(li)}};
+  const fill=(arr,target,empty)=>{if(!arr.length){const li=document.createElement("li");li.className="empty";li.textContent=empty;target.append(li)}else for(const item of arr){const li=document.createElement("li"),b=document.createElement("button");b.textContent=item.name+(item.relation?" · "+relationLabel(item.relation):"");b.onclick=()=>select(item.id);li.append(b);target.append(li)}};
   fill(parents,$("detail-req"),lang==="de"?"Keine vorherige Verknüpfung":"No previous link");fill(linked,$("detail-next"),lang==="de"?"Keine Folge-Verknüpfung":"No next link");
   const dialogueList=$("detail-dialogue");dialogueList.replaceChildren();
   const datasetList=$("detail-datasets");datasetList.replaceChildren();
