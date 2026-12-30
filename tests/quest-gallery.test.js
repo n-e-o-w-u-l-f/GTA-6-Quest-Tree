@@ -6,15 +6,20 @@ const html=readFileSync(new URL("../quest-tree.html",import.meta.url),"utf8");
 const gallery=readFileSync(new URL("../quest-gallery.js",import.meta.url),"utf8");
 const walkthrough=readFileSync(new URL("../walkthrough.js",import.meta.url),"utf8");
 
-test("quest tree is a mission gallery, not the old neon graph or city illustration",()=>{
+test("quest tree is a cinematic screenshot gallery, not a fantasy family tree",()=>{
  assert.match(html,/id="quest-gallery"/);
  assert.doesNotMatch(html,/id="graph"/);
  assert.doesNotMatch(html,/city-art/);
- assert.match(html,/Quest Tree Gallery/);
+ assert.match(html,/CUTSCENE GALLERY/);
+ assert.doesNotMatch(html,/STORY FAMILY TREE|MAGIC|FANTASY|RUNE|CARD FRAME/i);
+ assert.match(html,/aspect-ratio:\s*16\s*\/\s*9/);
+ assert.doesNotMatch(html,/\.tree-lane:before|\.quest-card:before/);
 });
 
-test("quest cards prefer cutscene media and do not invent missing objectives",()=>{
+test("quest cards show only supplied cutscene images and clearly mark missing footage",()=>{
  assert.match(gallery,/q\.cutsceneImage/);
+ assert.match(gallery,/CUTSCENE-SCREENSHOT FEHLT/);
+ assert.doesNotMatch(gallery,/make\("b","",q\.kind==="main"\?"STORY"/);
  assert.match(gallery,/Einzelaufgaben noch nicht aus den Missionszielen importiert/);
 });
 
