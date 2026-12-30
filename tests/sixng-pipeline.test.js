@@ -188,34 +188,36 @@ test("aerial capture planner uses the pinned GUI binary and hides interface over
 test("installer writes the pinned checksum marker as one exact line", () => {
   const f = fixture();
   try {
-    executable(join(f.bin, "curl"), String.raw\`#!/usr/bin/env bash
-set -euo pipefail
-while (($#)); do
-  if [[ "$1" == --output ]]; then
-    shift
-    : > "$1"
-    exit 0
-  fi
-  shift
-done
-exit 2
-\`);
+    executable(join(f.bin, "curl"), [
+      "#!/usr/bin/env bash",
+      "set -euo pipefail",
+      "while (($#)); do",
+      "  if [[ \"$1\" == --output ]]; then",
+      "    shift",
+      "    : > \"$1\"",
+      "    exit 0",
+      "  fi",
+      "  shift",
+      "done",
+      "exit 2"
+    ].join("\\n"));
     executable(join(f.bin, "sha256sum"), "#!/usr/bin/env bash\\nexit 0\\n");
-    executable(join(f.bin, "tar"), String.raw\`#!/usr/bin/env bash
-set -euo pipefail
-dest=""
-while (($#)); do
-  if [[ "$1" == -C ]]; then
-    shift
-    dest="$1"
-  fi
-  shift
-done
-mkdir -p "$dest/release"
-printf '#!/usr/bin/env bash\\nexit 0\\n' > "$dest/release/sixng"
-printf '#!/usr/bin/env bash\\nexit 0\\n' > "$dest/release/sixng-gui"
-chmod +x "$dest/release/sixng" "$dest/release/sixng-gui"
-\`);
+    executable(join(f.bin, "tar"), [
+      "#!/usr/bin/env bash",
+      "set -euo pipefail",
+      "dest=\"\"",
+      "while (($#)); do",
+      "  if [[ \"$1\" == -C ]]; then",
+      "    shift",
+      "    dest=\"$1\"",
+      "  fi",
+      "  shift",
+      "done",
+      "mkdir -p \"$dest/release\"",
+      "printf '#!/usr/bin/env bash\\nexit 0\\n' > \"$dest/release/sixng\"",
+      "printf '#!/usr/bin/env bash\\nexit 0\\n' > \"$dest/release/sixng-gui\"",
+      "chmod +x \"$dest/release/sixng\" \"$dest/release/sixng-gui\""
+    ].join("\\n"));
     const result = spawnSync("bash", [installer], {
       encoding: "utf8",
       env: {
@@ -228,16 +230,14 @@ chmod +x "$dest/release/sixng" "$dest/release/sixng-gui"
     assert.equal(readFileSync(join(f.bin, ".sixng-release-sha256"), "utf8"), sha + "\\n");
 
     const curlMarker = join(f.dir, "curl-called");
-    executable(join(f.bin, "curl"), String.raw\`#!/usr/bin/env bash
-: > "\${curlMarker}"
-exit 77
-\`);
+    executable(join(f.bin, "curl"), "#!/usr/bin/env bash\\n: > \"$CURL_MARKER\"\\nexit 77\\n");
     const secondRun = spawnSync("bash", [installer], {
       encoding: "utf8",
       env: {
         ...process.env,
         PATH: f.bin + ":" + process.env.PATH,
-        SIXNG_BIN_DIR: f.bin
+        SIXNG_BIN_DIR: f.bin,
+        CURL_MARKER: curlMarker
       }
     });
     assert.equal(secondRun.status, 0, secondRun.stderr);
