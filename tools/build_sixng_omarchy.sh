@@ -13,9 +13,13 @@ SIXNG_SHA256="9e559a6c09fb6162d47a2f7368bc610582073c5f7cf067f4ce18f4a658e4bad4"
 SIXNG_BIN_DIR="${SIXNG_BIN_DIR:-$HOME/.local/opt/SixNG-v0.58.1}"
 SIXNG_URL="https://github.com/holdmysocks/SixNG/releases/download/v0.58.1/$SIXNG_ARCHIVE"
 
-if [ -x "$SIXNG_BIN_DIR/sixng" ] && [ -x "$SIXNG_BIN_DIR/sixng-gui" ]; then
-  echo "SIXNG_READY: $SIXNG_BIN_DIR (pinned v0.58.1)"
-  exit 0
+marker="$SIXNG_BIN_DIR/.sixng-release-sha256"
+if [ -x "$SIXNG_BIN_DIR/sixng" ] && [ -x "$SIXNG_BIN_DIR/sixng-gui" ] && [ -f "$marker" ]; then
+  IFS= read -r installed_sha < "$marker"
+  if [ "$installed_sha" = "$SIXNG_SHA256" ]; then
+    echo "SIXNG_READY: $SIXNG_BIN_DIR (v0.58.1, release marker verified)"
+    exit 0
+  fi
 fi
 
 for cmd in curl sha256sum tar find cp; do
@@ -57,6 +61,7 @@ fi
 chmod u+x "$staging/sixng" "$staging/sixng-gui"
 mkdir -p "$SIXNG_BIN_DIR"
 cp -a "$staging/." "$SIXNG_BIN_DIR/"
+printf '%s\\n' "$SIXNG_SHA256" > "$marker"
 
 test -x "$SIXNG_BIN_DIR/sixng"
 test -x "$SIXNG_BIN_DIR/sixng-gui"
