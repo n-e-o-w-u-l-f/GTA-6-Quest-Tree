@@ -22,5 +22,5 @@ test("every quest objective and card action links to the matching walkthrough mi
  assert.match(gallery,/walkthrough\.html\?mission=/);
  assert.match(gallery,/link\.textContent=task/);
  assert.match(walkthrough,/requestedMission/);
- assert.match(walkthrough,/walk-\"\+mission\.id/);
+ assert.ok(walkthrough.includes('li.id="walk-"+mission.id'));
 });
