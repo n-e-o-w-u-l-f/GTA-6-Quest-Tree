@@ -28,7 +28,7 @@ def make_plan(manifest_path: Path, output: Path, mpp_values: list[float], size: 
             cy=y1-(row+0.5)*(world_h/rows)
             for col in range(cols):
                 cx=x0+(col+0.5)*(world_w/cols); image=stage_dir/f"crop_{row:03d}_{col:03d}.png"
-                args=[sixng_gui,"--tab","map3d","--center",f"{cx:.3f},{cy:.3f}","--height",f"{height:.3f}","--yaw","0","--pitch",f"{pitch_deg:.2f}","--quality","ultra","--detail","1","--max-tex","8192","--tod","12","--no-clouds","--no-placed-lights","--size",f"{size}x{size}","--screenshot",str(image),"--exit"]
+                args=[sixng_gui,"--tab","map3d","--center",f"{cx:.3f},{cy:.3f}","--height",f"{height:.3f}","--yaw","0","--pitch",f"{pitch_deg:.2f}","--quality","ultra","--detail","1","--max-tex","8192","--tod","12","--no-clouds","--no-placed-lights","--no-windows","--size",f"{size}x{size}","--screenshot",str(image),"--exit"]
                 captures.append({"zoom":zoom,"mpp":mpp,"row":row,"column":col,"centerWorld":{"x":cx,"y":cy},"estimatedFootprintMeters":footprint,"cameraHeightMeters":height,"image":str(image),"command":args})
     plan={"schemaVersion":1,"status":"planned_not_calibrated","source":"SixNG Map3D rendered from the user's own game files","world":{"x0":x0,"y1":y1,"widthMeters":world_w,"heightMeters":world_h},"camera":{"baseFovDegrees":fov_deg,"map3dProjectionMultiplier":1.3,"effectiveFovDegrees":fov,"pitchDegrees":pitch_deg,"size":[size,size],"overlap":overlap},"requirements":["Inspect and calibrate one crop before batch capture.","Do not mosaic until perspective and terrain parallax are corrected.","Do not advertise these crops as native zoom until all tiles are present and georeferenced."],"captures":captures,"captureCount":len(captures),"zoomLevels":sorted({item["zoom"] for item in captures})}
     output.parent.mkdir(parents=True,exist_ok=True); output.write_text(json.dumps(plan,indent=2)+"\n",encoding="utf-8")
@@ -43,6 +43,8 @@ def main():
     parser.add_argument("--mpp",type=float,action="append",default=None,help="Native aerial resolution in m/px; default: 1.0 and 0.5")
     parser.add_argument("--size",type=int,default=4096); parser.add_argument("--overlap",type=float,default=0.10)
     parser.add_argument("--fov-deg",type=float,default=55.0); parser.add_argument("--pitch-deg",type=float,default=88.8)
-    parser.add_argument("--sixng-gui",default=os.environ.get("SIXNG_GUI","$HOME/src/SixNG/target/release/sixng-gui"))
+    default_bin_dir = os.environ.get("SIXNG_BIN_DIR", str(Path.home()/".local/opt/SixNG-v0.58.1"))
+    default_gui = os.environ.get("SIXNG_GUI", str(Path(default_bin_dir)/"sixng-gui"))
+    parser.add_argument("--sixng-gui",default=default_gui)
     args=parser.parse_args(); make_plan(args.manifest,args.output,args.mpp or [1.0,0.5],args.size,args.overlap,args.fov_deg,args.pitch_deg,args.sixng_gui)
 if __name__=="__main__": main()
