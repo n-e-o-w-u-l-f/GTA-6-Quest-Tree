@@ -84,3 +84,20 @@ export function validateMapFeatureCollection(collection) {
   if (!collection.npcZones.every((feature) => typeof feature.npc === "string" && feature.npc.trim() && Array.isArray(feature.polygon) && feature.polygon.length >= 3 && feature.polygon.every(validPoint))) return false;
   return true;
 }
+
+
+/**
+ * Resolve a POI's original GTA VI blip sprite by explicit catalog ID or exact
+ * in-game blip name. Unknown mappings return null; callers must not invent a
+ * generic replacement icon.
+ */
+export function resolvePoiSprite(poi, catalog) {
+  if (!poi || !Array.isArray(catalog)) return null;
+  const entry = catalog.find((item) =>
+    (poi.iconId && item.id === poi.iconId) ||
+    (poi.blip && item.blip === poi.blip)
+  );
+  return typeof entry?.spriteUrl === "string" && entry.spriteUrl.trim()
+    ? entry.spriteUrl
+    : null;
+}
