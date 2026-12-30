@@ -1,8 +1,9 @@
-import { MAP_TILE_BOUNDS, getZoomStage, formatTileUrl, isTileInBounds } from "./map-core.js";
+import { MAP_TILE_BOUNDS, getZoomStage, formatTileUrl, isTileInBounds, resolvePoiSprite } from "./map-core.js";
 import { MAP_FEATURES } from "./data/map-features.js";
 import { mapEvidence, MAP_EVIDENCE_LOCATIONS } from "./data/map-evidence.js";
 import { WORLD_TIME_EVIDENCE } from "./data/world-time-evidence.js";
 import { CELESTIAL_EVIDENCE } from "./data/celestial-evidence.js";
+import iconCatalog from "./data/map-icon-catalog.json" with { type: "json" };
 
 const $ = (id) => document.getElementById(id);
 const bounds = L.latLngBounds(
@@ -126,13 +127,35 @@ const routeLayer = L.layerGroup().addTo(map);
 const zoneLayer = L.layerGroup().addTo(map);
 const evidenceLayer = L.layerGroup().addTo(map);
 
+function createPoiIcon(poi) {
+  const spriteUrl = resolvePoiSprite(poi, iconCatalog.entries);
+  if (!spriteUrl) return null;
+
+  const image = document.createElement("img");
+  image.src = spriteUrl;
+  image.alt = poi.name;
+  image.decoding = "async";
+  image.draggable = false;
+
+  return L.divIcon({
+    className: "gta-poi-icon",
+    html: image,
+    iconSize: [28, 28],
+    iconAnchor: [14, 14]
+  });
+}
+
+let unmappedPoiCount = 0;
 for (const poi of MAP_FEATURES.pois) {
-  L.circleMarker([poi.y, poi.x], {
-    radius: 7,
-    color: poi.status === "confirmed" ? "#ff5e9c" : "#ffbf7c",
-    fillColor: poi.status === "confirmed" ? "#ff5e9c" : "#ffbf7c",
-    fillOpacity: 0.9,
-    weight: 2
+  const icon = createPoiIcon(poi);
+  if (!icon) {
+    unmappedPoiCount += 1;
+    continue;
+  }
+  L.marker([poi.y, poi.x], {
+    icon,
+    keyboard: true,
+    title: poi.name
   }).bindPopup(popupNode(poi.name, poi.category, poi.source, poi.status)).addTo(poiLayer);
 }
 
@@ -170,7 +193,7 @@ const featureCounts = {
   routes: MAP_FEATURES.npcRoutes.length,
   zones: MAP_FEATURES.npcZones.length
 };
-$("feature-counts").textContent = `${featureCounts.pois} POIs · ${featureCounts.routes} NPC-ROUTEN · ${featureCounts.zones} BEREICHE`;
+$("feature-counts").textContent = `${featureCounts.pois - unmappedPoiCount} SPRITE-POIs · ${featureCounts.routes} NPC-ROUTEN · ${featureCounts.zones} BEREICHE${unmappedPoiCount ? ` · ${unmappedPoiCount} OHNE ORIGINAL-BLIP AUSGEBLENDET` : ""}`;
 
 const evidenceLocations = mapEvidence.filter((item) => MAP_EVIDENCE_LOCATIONS[item.id]);
 for (const item of evidenceLocations) {
