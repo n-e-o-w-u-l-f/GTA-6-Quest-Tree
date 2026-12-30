@@ -200,7 +200,7 @@ test("installer writes the pinned checksum marker as one exact line", () => {
       "  shift",
       "done",
       "exit 2"
-    ].join("\\n"));
+    ].join("\n"));
     executable(join(f.bin, "sha256sum"), "#!/usr/bin/env bash\\nexit 0\\n");
     executable(join(f.bin, "tar"), [
       "#!/usr/bin/env bash",
@@ -217,7 +217,7 @@ test("installer writes the pinned checksum marker as one exact line", () => {
       "printf '#!/usr/bin/env bash\\nexit 0\\n' > \"$dest/release/sixng\"",
       "printf '#!/usr/bin/env bash\\nexit 0\\n' > \"$dest/release/sixng-gui\"",
       "chmod +x \"$dest/release/sixng\" \"$dest/release/sixng-gui\""
-    ].join("\\n"));
+    ].join("\n"));
     const result = spawnSync("bash", [installer], {
       encoding: "utf8",
       env: {
@@ -227,7 +227,7 @@ test("installer writes the pinned checksum marker as one exact line", () => {
       }
     });
     assert.equal(result.status, 0, result.stderr);
-    assert.equal(readFileSync(join(f.bin, ".sixng-release-sha256"), "utf8"), sha + "\\n");
+    assert.equal(readFileSync(join(f.bin, ".sixng-release-sha256"), "utf8"), sha + "\n");
 
     const curlMarker = join(f.dir, "curl-called");
     executable(join(f.bin, "curl"), "#!/usr/bin/env bash\\n: > \"$CURL_MARKER\"\\nexit 77\\n");
