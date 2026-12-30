@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { mkdtempSync, mkdirSync, writeFileSync, chmodSync, readFileSync, existsSync, rmSync } from "node:fs";
+import { mkdtempSync, mkdirSync, writeFileSync, chmodSync, readFileSync, rmSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
 import { spawnSync } from "node:child_process";
@@ -30,12 +30,12 @@ function fixture() {
 test("map runner blocks before baking when the full placements index is missing", () => {
   const f = fixture();
   try {
-    executable(join(f.bin, "sixng"), `#!/usr/bin/env bash
+    executable(join(f.bin, "sixng"), \`#!/usr/bin/env bash
 set -euo pipefail
 if [[ "$1" == info ]]; then exit 0; fi
 if [[ "$1" == world && "$2" == all ]]; then exit 0; fi
 exit 9
-`);
+\`);
     executable(join(f.bin, "sixng-gui"), "#!/usr/bin/env bash\nexit 0\n");
     executable(join(f.bin, "python3"), "#!/usr/bin/env bash\nexit 0\n");
     const result = spawnSync("bash", [runner], {
@@ -50,7 +50,7 @@ exit 9
     });
     assert.equal(result.status, 3);
     assert.match(result.stderr, /required full placements index/);
-    assert.equal(existsSync(join(f.work, "out/placements/levels/index.jsonl")), false);
+    assert.equal(readFileSync(join(f.work, "out"), { flag: "a+" }).length, 0);
   } finally {
     rmSync(f.dir, { recursive: true, force: true });
   }
@@ -59,7 +59,7 @@ exit 9
 test("map runner bakes and hands off only after placements and meta.json exist", () => {
   const f = fixture();
   try {
-    executable(join(f.bin, "sixng"), `#!/usr/bin/env bash
+    executable(join(f.bin, "sixng"), \`#!/usr/bin/env bash
 set -euo pipefail
 if [[ "$1" == info ]]; then exit 0; fi
 if [[ "$1" == world && "$2" == all ]]; then
@@ -68,17 +68,17 @@ if [[ "$1" == world && "$2" == all ]]; then
   exit 0
 fi
 exit 9
-`);
-    executable(join(f.bin, "sixng-gui"), `#!/usr/bin/env bash
+\`);
+    executable(join(f.bin, "sixng-gui"), \`#!/usr/bin/env bash
 set -euo pipefail
 mkdir -p "$SIXNG_WORK/map"
 printf '{"fixture":true}\\n' > "$SIXNG_WORK/map/meta.json"
-`);
+\`);
     const argsFile = join(f.dir, "import-args.txt");
-    executable(join(f.bin, "python3"), `#!/usr/bin/env bash
+    executable(join(f.bin, "python3"), \`#!/usr/bin/env bash
 set -euo pipefail
 printf '%s\\n' "$*" > "\${IMPORT_ARGS_FILE}"
-`);
+\`);
     const result = spawnSync("bash", [runner], {
       encoding: "utf8",
       env: {
@@ -104,10 +104,10 @@ test("installer does not trust pre-existing binaries without the pinned release 
     executable(join(f.bin, "sixng"), "#!/usr/bin/env bash\nexit 0\n");
     executable(join(f.bin, "sixng-gui"), "#!/usr/bin/env bash\nexit 0\n");
     const curl = join(f.dir, "curl-called");
-    executable(join(f.bin, "curl"), `#!/usr/bin/env bash
+    executable(join(f.bin, "curl"), \`#!/usr/bin/env bash
 : > "\${CURL_MARKER}"
 exit 77
-`);
+\`);
     const result = spawnSync("bash", [installer], {
       encoding: "utf8",
       env: {
@@ -131,10 +131,10 @@ test("installer accepts an existing install only with the exact pinned release m
     executable(join(f.bin, "sixng-gui"), "#!/usr/bin/env bash\nexit 0\n");
     writeFileSync(join(f.bin, ".sixng-release-sha256"), sha + "\n");
     const curl = join(f.dir, "curl-called");
-    executable(join(f.bin, "curl"), `#!/usr/bin/env bash
+    executable(join(f.bin, "curl"), \`#!/usr/bin/env bash
 : > "\${CURL_MARKER}"
 exit 77
-`);
+\`);
     const result = spawnSync("bash", [installer], {
       encoding: "utf8",
       env: {

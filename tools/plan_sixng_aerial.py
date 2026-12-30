@@ -43,6 +43,7 @@ def main():
     parser.add_argument("--mpp",type=float,action="append",default=None,help="Native aerial resolution in m/px; default: 1.0 and 0.5")
     parser.add_argument("--size",type=int,default=4096); parser.add_argument("--overlap",type=float,default=0.10)
     parser.add_argument("--fov-deg",type=float,default=55.0); parser.add_argument("--pitch-deg",type=float,default=88.8)
-    parser.add_argument("--sixng-gui",default=os.environ.get("SIXNG_GUI","$HOME/src/SixNG/target/release/sixng-gui"))
+    default_bin=Path(os.environ.get("SIXNG_BIN_DIR",str(Path.home()/".local/opt/SixNG-v0.58.1")))
+    parser.add_argument("--sixng-gui",default=os.environ.get("SIXNG_GUI",str(default_bin/"sixng-gui")))
     args=parser.parse_args(); make_plan(args.manifest,args.output,args.mpp or [1.0,0.5],args.size,args.overlap,args.fov_deg,args.pitch_deg,args.sixng_gui)
 if __name__=="__main__": main()
