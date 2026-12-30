@@ -132,3 +132,17 @@ test("Dalton March 1982 sky alignment remains a hypothesis with explicit validat
   assert.equal(lead.status, "UNVERIFIED_COMMUNITY_HYPOTHESIS");
   assert.ok(lead.openQuestions.length >= 4);
 });
+
+
+test("POI sprite resolution uses only an exact catalog mapping and has no generic fallback", async () => {
+  const { resolvePoiSprite } = await import("../map-core.js");
+  const catalog = [{
+    id: "gas-station",
+    blip: "blip_ambient_store_gas_station",
+    spriteUrl: "https://sixstarmods.com/assets/img/blips/blip_ambient_store_gas_station.webp"
+  }];
+  assert.equal(resolvePoiSprite({ iconId: "gas-station" }, catalog), catalog[0].spriteUrl);
+  assert.equal(resolvePoiSprite({ blip: "blip_ambient_store_gas_station" }, catalog), catalog[0].spriteUrl);
+  assert.equal(resolvePoiSprite({ iconId: "unknown" }, catalog), null);
+  assert.equal(resolvePoiSprite({ category: "unknown" }, catalog), null);
+});
