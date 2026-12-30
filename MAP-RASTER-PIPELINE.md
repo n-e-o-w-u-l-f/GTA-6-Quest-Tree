@@ -9,7 +9,7 @@
 - Fehlende Originaldaten führen zu "Kartenquelle fehlt", nicht zu einem fremden Fallback oder einem künstlichen Platzhalter.
 
 ## Originalmaterial importieren
-Benötigt wird eine eigene hochauflösende Rasterdatei aus dem Spiel, beispielsweise eine aus Original-Spielmaterial rekonstruierte Gesamtkarte. Die Datei wird nicht von einem fremden Kachelserver geladen.
+Benötigt wird eine eigene hochauflösende Rasterdatei aus dem Spiel, beispielsweise eine aus Original-Spielmaterial rekonstruierte Gesamtkarte. Die Datei wird nicht von einem fremden Kachelserver geladen. Sie muss bereits eine echte, aus Original-Spielmaterial rekonstruierte Satelliten-/Luftbilddarstellung enthalten; der Generator erzeugt keine erfundene Satellitenoptik aus einer schematischen Posterkarte.
 
 Installation: python -m pip install Pillow
 

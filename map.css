@@ -32,7 +32,6 @@
 .leaflet-popup-content{font:10px/1.5 var(--body)}
 .leaflet-popup-content strong,.leaflet-popup-content div,.leaflet-popup-content small{display:block;margin-bottom:4px}
 .leaflet-popup-content small{color:var(--cyan);font:8px var(--mono)}
-.gtadb-tile-empty{background:transparent}
 @media(max-width:850px){.zoom-panel{max-height:calc(100% - 24px);overflow-y:auto}.ultra-stops button{font-size:6px}.zoom-range-labels{font-size:6px}.layer-row input[type=checkbox]{width:12px;height:12px}}
 @media(max-width:560px){.zoom-panel{width:178px}.ultra-stops{grid-template-columns:repeat(3,1fr)}.ultra-stops button{font-size:6px;padding:5px 1px}.zoom-range-labels{font-size:5px}.zoom-quality{font-size:6px;padding:5px}.feature-counts{font-size:7px}}
 
