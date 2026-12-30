@@ -25,7 +25,7 @@ function render(){
    const info=document.createElement("div");const name=document.createElement("div");name.className="mission-name";name.textContent=mission.name;const meta=document.createElement("div");meta.className="mission-meta";meta.textContent=mission.character+" · "+(mission.pointOfNoReturn?"ÜBERGANG / VORHER SPEICHERN":"STORY-MISSION");info.append(name,meta);
    const actions=document.createElement("div");actions.className="mission-actions";
    const quest=document.createElement("a");quest.href="./quest-tree.html?mission="+encodeURIComponent(mission.id);quest.dataset.viewLink="";quest.textContent="IM QUEST-TREE ↗";
-   const map=document.createElement("a");map.href="./map.html?mission="+encodeURIComponent(mission.id);map.dataset.viewLink="";map.textContent="KARTE ↗";
+   const map=document.createElement("a");map.href="./map.html";map.dataset.viewLink="";map.textContent="KARTE ↗";
    actions.append(quest,map);li.append(number,info,actions);list.append(li);
   }
   section.append(head,list);root.append(section);
