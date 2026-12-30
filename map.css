@@ -83,3 +83,66 @@
 .map-source-empty{position:absolute;z-index:390;inset:0;display:grid;place-items:center;padding:24px;text-align:center;pointer-events:none;color:#f5f0f3;background:radial-gradient(ellipse at center,#171b35e8,#090a1bf2);font:700 clamp(13px,2vw,22px) var(--mono);letter-spacing:.14em}
 .map-source-empty[hidden]{display:none}
 #leonida-map{background:#090a1b}
+
+/* Unified GTA VI cinematic dark theme — no cyberpunk neon or Matrix styling. */
+:root{color-scheme:dark;--night:#111310;--panel:#1b1e19;--line:#41483c;--paper:#eee9dc;--muted:#aaa797;--pink:#c66b4b;--cyan:#a5aa86;--violet:#7f886a;--gold:#c4a16a}
+.topbar{background:#171a15ed;border-bottom:1px solid var(--line);box-shadow:0 8px 26px #0007}
+.brand-mark{border:0;background:var(--pink);color:#fff;transform:none;box-shadow:none}
+.brand small{color:var(--muted)}
+.topbar nav a{color:#d0cbbb;border-color:transparent;font-family:var(--body);letter-spacing:.04em}
+.topbar nav a:hover,.topbar nav a.active{color:#fff;border-color:var(--pink);background:#c66b4b22}
+.live-dot{background:var(--cyan);box-shadow:none}
+.map-stage{background:#111310}
+#leonida-map{background:#171a15}
+.leaflet-container{background:#171a15}
+.leaflet-tile{filter:none}
+.map-vignette{background:linear-gradient(180deg,#080a071c,transparent 30%,transparent 70%,#080a0730);box-shadow:inset 0 0 100px #080a0744}
+.map-card,.zoom-panel,.reference-button,.map-status{background:#191c17ed;border-color:#41483c;box-shadow:0 12px 36px #0008;backdrop-filter:blur(14px)}
+.overview-card,.zoom-panel{border-top:2px solid var(--pink)}
+.card-kicker,.card-heading,.zoom-head,.reference-head small{color:var(--cyan)}
+.overview-card h1 em{color:var(--pink)}
+.overview-card p,.layer-note{color:#c7c1b2}
+.overview-meta,.card-heading,.layer-row{border-color:#41483c}
+.text-link{color:#d98a70}
+.layer-state{color:var(--gold)}
+.layer-row b{color:var(--paper)}
+.layer-row small,.zoom-stage small,.reference-button small{color:var(--muted)}
+.layer-symbol{box-shadow:none}
+.zoom-head strong{color:var(--pink)}
+#zoom-range{accent-color:var(--pink)}
+.zoom-stops button,.reference-presets button{border-color:#59604d;background:#242820;color:#d0cbbb}
+.zoom-stops button[aria-pressed=true],.zoom-stops button:hover,.reference-presets button[aria-pressed=true]{border-color:var(--pink);color:#fff;background:#c66b4b26}
+.zoom-actions button{border-color:#59604d;background:#242820;color:#d0cbbb}
+.zoom-actions button:hover{border-color:var(--pink);background:#c66b4b20}
+.reference-button{border-color:#59604d}
+.reference-button:hover{border-color:var(--pink)}
+.reference-icon,.reference-arrow{color:#d98a70}
+.map-status{color:#c7c1b2}
+.map-status span:first-child,.map-status a{color:var(--cyan)}
+.reference-panel{background:#191c17f5;border-color:#59604d}
+.reference-head button{border-color:#59604d;background:#242820;color:var(--paper)}
+.reference-panel>p,.reference-credit{color:#c7c1b2}
+.reference-caption{color:var(--cyan)}
+.zoom-quality{border-color:#59604d;background:#a5aa8612;color:var(--cyan)}
+.zoom-quality.is-upscaled{border-color:#c4a16a77;background:#c4a16a12;color:var(--gold)}
+.feature-counts{color:var(--cyan)}
+.leaflet-popup-content-wrapper,.leaflet-popup-tip{background:#191c17;color:var(--paper);border-color:#59604d}
+.leaflet-popup-content small{color:var(--cyan)}
+.map-source-empty{color:var(--paper);background:radial-gradient(ellipse at center,#252a20ed,#111310f5);font-family:var(--body);letter-spacing:.08em}
+.evidence-status,.evidence-logic{color:var(--gold)}
+.evidence-location{color:var(--cyan)}
+.evidence-condition{border-color:#41483c}
+.evidence-condition strong{color:var(--paper)}
+.evidence-condition p,.evidence-summary{color:#c7c1b2}
+.evidence-body>a,.evidence-jump{border-color:#59604d;background:#242820;color:#d0cbbb}
+#evidence-close{border-color:var(--pink);color:#e5a087}
+.nav-tool{border-color:#59604d;background:#242820;color:#d0cbbb}
+.time-sky-summary,.time-evidence-item{border-color:#41483c}
+.time-sky-summary strong,.time-evidence-item small{color:var(--gold)}
+.time-sky-summary p,.time-evidence-item p,.time-evidence-item li{color:#c7c1b2}
+.time-evidence-item a,.daylight-model>a{color:#d0cbbb}
+.daylight-model{border-color:#59604d;background:#a5aa860d}
+.daylight-model>strong,.daylight-model td:nth-child(2),.daylight-model td:nth-child(3){color:var(--cyan)}
+.daylight-model th{color:var(--gold)}
+.daylight-model th,.daylight-model td{border-color:#41483c}
+.daylight-model small{color:var(--gold)}
