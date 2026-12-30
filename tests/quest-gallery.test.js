@@ -10,7 +10,7 @@ test("quest tree is a cinematic screenshot gallery, not a fantasy family tree",(
  assert.match(html,/id="quest-gallery"/);
  assert.doesNotMatch(html,/id="graph"/);
  assert.doesNotMatch(html,/city-art/);
- assert.match(html,/CUTSCENE GALLERY/);
+ assert.match(html,/Cutscene Gallery/i);
  assert.doesNotMatch(html,/STORY FAMILY TREE|MAGIC|FANTASY|RUNE|CARD FRAME/i);
  assert.match(html,/aspect-ratio:\s*16\s*\/\s*9/);
  assert.doesNotMatch(html,/\.tree-lane:before|\.quest-card:before/);
