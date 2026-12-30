@@ -9,6 +9,7 @@ import { fileURLToPath } from "node:url";
 const root = resolve(fileURLToPath(new URL("..", import.meta.url)));
 const runner = join(root, "tools/run_sixng_map_bake.sh");
 const installer = join(root, "tools/build_sixng_omarchy.sh");
+const planner = join(root, "tools/plan_sixng_aerial.py");
 const sha = "9e559a6c09fb6162d47a2f7368bc610582073c5f7cf067f4ce18f4a658e4bad4";
 
 function executable(path, source) {
@@ -147,6 +148,37 @@ exit 77
     assert.equal(result.status, 0, result.stderr);
     assert.match(result.stdout, /release marker verified/);
     assert.throws(() => readFileSync(curl));
+  } finally {
+    rmSync(f.dir, { recursive: true, force: true });
+  }
+});
+
+
+test("aerial capture planner uses the pinned GUI binary and hides interface overlays", () => {
+  const f = fixture();
+  try {
+    const manifest = {
+      status: "ready",
+      source: { tool: "SixNG" },
+      maxZoom: 6,
+      world: { x0: -10240, y1: 10496, widthMeters: 15872, heightMeters: 19200 }
+    };
+    const manifestPath = join(f.dir, "manifest.json");
+    const planPath = join(f.dir, "aerial-plan.json");
+    const pinnedBin = join(f.dir, "pinned-sixng");
+    mkdirSync(pinnedBin);
+    writeFileSync(manifestPath, JSON.stringify(manifest));
+    const result = spawnSync("python3", [
+      planner, "--manifest", manifestPath, "--output", planPath, "--mpp", "1.0", "--size", "1024"
+    ], {
+      encoding: "utf8",
+      env: { ...process.env, SIXNG_BIN_DIR: pinnedBin }
+    });
+    assert.equal(result.status, 0, result.stderr);
+    const plan = JSON.parse(readFileSync(planPath, "utf8"));
+    assert.equal(plan.captures[0].command[0], join(pinnedBin, "sixng-gui"));
+    assert.ok(plan.captures[0].command.includes("--no-windows"));
+    assert.equal(plan.status, "planned_not_calibrated");
   } finally {
     rmSync(f.dir, { recursive: true, force: true });
   }
