@@ -1,0 +1,180 @@
+{
+  "schemaVersion": 1,
+  "source": {
+    "title": "GTA VI Explorer — Game Map Data",
+    "url": "https://six.mics.dev/map/game",
+    "gameBuild": "1.0.2.1 (Xbox Series)",
+    "notes": "blip names and filter icon names are reported as exact game-file identifiers; category pairings are the Explorer authors' interpretation."
+  },
+  "artworkStatus": "identifier-only; original texture files not yet imported",
+  "entries": [
+    {
+      "id": "gas-station",
+      "label": "Tankstellen",
+      "blip": "blip_ambient_store_gas_station",
+      "filter": "filter_vehicle_gas",
+      "sourceConfidence": "community-paired"
+    },
+    {
+      "id": "atm",
+      "label": "Geldautomaten",
+      "blip": "blip_ambient_atm",
+      "filter": "filter_shop_atm",
+      "sourceConfidence": "community-paired"
+    },
+    {
+      "id": "bank",
+      "label": "Banken",
+      "blip": "blip_ambient_location_bank",
+      "filter": "filter_shop_bank",
+      "sourceConfidence": "community-paired"
+    },
+    {
+      "id": "restaurant",
+      "label": "Restaurants & Fast Food",
+      "blip": "blip_ambient_store_food",
+      "filter": "filter_shop_food",
+      "sourceConfidence": "community-paired"
+    },
+    {
+      "id": "cafe",
+      "label": "Cafés",
+      "blip": "blip_ambient_coffee_machine",
+      "filter": "filter_shop_food",
+      "sourceConfidence": "community-paired"
+    },
+    {
+      "id": "convenience",
+      "label": "Lebensmittel & 24/7",
+      "blip": "blip_ambient_store_convenience",
+      "filter": "filter_shop_groceries",
+      "sourceConfidence": "community-paired"
+    },
+    {
+      "id": "liquor-store",
+      "label": "Spirituosenläden",
+      "blip": "blip_ambient_store_liquor",
+      "filter": "filter_shop_groceries",
+      "sourceConfidence": "community-paired"
+    },
+    {
+      "id": "clothing",
+      "label": "Bekleidung",
+      "blip": "blip_ambient_store_clothes",
+      "filter": "filter_shop_clothing",
+      "sourceConfidence": "community-paired"
+    },
+    {
+      "id": "barber-salon-tattoo",
+      "label": "Friseur, Salon & Tattoo",
+      "blip": "blip_ambient_store_barber",
+      "filter": "filter_shop_hair",
+      "sourceConfidence": "community-paired"
+    },
+    {
+      "id": "pawn-jewelry-tech-vape",
+      "label": "Pfand, Schmuck, Technik & Vape",
+      "blip": "blip_ambient_store_pawn",
+      "filter": "filter_shop_pawn",
+      "sourceConfidence": "community-paired"
+    },
+    {
+      "id": "pharmacy",
+      "label": "Apotheken",
+      "blip": "blip_health",
+      "filter": "filter_shop",
+      "sourceConfidence": "community-paired"
+    },
+    {
+      "id": "gun-store",
+      "label": "Waffenläden",
+      "blip": "blip_ambient_store_gun",
+      "filter": "filter_shop_weapons",
+      "sourceConfidence": "community-paired"
+    },
+    {
+      "id": "hotel",
+      "label": "Hotels",
+      "blip": "blip_location_hotel",
+      "filter": "filter_exploration",
+      "sourceConfidence": "community-paired"
+    },
+    {
+      "id": "hospital",
+      "label": "Krankenhäuser",
+      "blip": "blip_health",
+      "filter": "filter_exploration",
+      "sourceConfidence": "community-paired"
+    },
+    {
+      "id": "police",
+      "label": "Polizeistationen",
+      "blip": "blip_location_police_station",
+      "filter": "filter_exploration",
+      "sourceConfidence": "community-paired"
+    },
+    {
+      "id": "car-wash",
+      "label": "Autowäsche",
+      "blip": "blip_ambient_store_car_wash",
+      "filter": "filter_vehicle_car_wash",
+      "sourceConfidence": "community-paired"
+    },
+    {
+      "id": "bus-stop",
+      "label": "Bushaltestellen",
+      "blip": "blip_ambient_bus_stop",
+      "filter": "filter_transport",
+      "sourceConfidence": "community-paired"
+    },
+    {
+      "id": "helipad",
+      "label": "Helipads",
+      "blip": "blip_location_helipad",
+      "filter": "filter_transport",
+      "sourceConfidence": "community-paired"
+    },
+    {
+      "id": "landmark",
+      "label": "Sehenswürdigkeiten",
+      "blip": "blip_ambient_landmark",
+      "filter": "filter_exploration_landmark",
+      "sourceConfidence": "community-paired"
+    },
+    {
+      "id": "vending-machine",
+      "label": "Verkaufsautomaten",
+      "blip": "blip_ambient_snack",
+      "filter": "filter_shop",
+      "sourceConfidence": "community-paired"
+    },
+    {
+      "id": "pay-n-spray",
+      "label": "Pay 'n' Spray & Mod Shops",
+      "blip": "blip_ambient_store_paynspray",
+      "filter": "filter_vehicle_paynspray",
+      "sourceConfidence": "community-paired"
+    },
+    {
+      "id": "gym",
+      "label": "Fitnessstudios",
+      "blip": "blip_ambient_activity_gym",
+      "filter": "filter_activities_fitness",
+      "sourceConfidence": "community-paired"
+    },
+    {
+      "id": "bar",
+      "label": "Bars",
+      "blip": "blip_ambient_bar",
+      "filter": "filter_activities_nightlife",
+      "sourceConfidence": "community-paired"
+    },
+    {
+      "id": "impound",
+      "label": "Abschlepphöfe",
+      "blip": "blip_impounded",
+      "filter": "filter_vehicle_impound",
+      "sourceConfidence": "community-paired"
+    }
+  ]
+}
