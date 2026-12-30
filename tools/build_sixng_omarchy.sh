@@ -61,7 +61,7 @@ fi
 chmod u+x "$staging/sixng" "$staging/sixng-gui"
 mkdir -p "$SIXNG_BIN_DIR"
 cp -a "$staging/." "$SIXNG_BIN_DIR/"
-printf '%s\\n' "$SIXNG_SHA256" > "$marker"
+printf '%s\n' "$SIXNG_SHA256" > "$marker"
 
 test -x "$SIXNG_BIN_DIR/sixng"
 test -x "$SIXNG_BIN_DIR/sixng-gui"
