@@ -20,7 +20,7 @@ function card(q){
  copy.append(make("h4","",q.name));
  const bullets=make("ul","");
  const tasks=objectivesFor(q);
- if(tasks.length){for(const task of tasks.slice(0,5))bullets.append(make("li","",task))}
+ if(tasks.length){for(const task of tasks.slice(0,5)){const li=make("li","");const link=document.createElement("a");link.href="./walkthrough.html?mission="+encodeURIComponent(q.id);link.dataset.viewLink="";link.textContent=task;link.style.color="inherit";link.style.textDecoration="none";li.append(link);bullets.append(li)}}
  else bullets.append(make("li","objective-pending","Einzelaufgaben noch nicht aus den Missionszielen importiert."));
  copy.append(bullets);
  const actions=make("div","quest-actions");const go=document.createElement("a");go.href="./walkthrough.html?mission="+encodeURIComponent(q.id);go.dataset.viewLink="";go.textContent="AUFGABEN / WALKTHROUGH ↗";actions.append(go);
