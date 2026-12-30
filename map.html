@@ -11,6 +11,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800;900&family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">
   <link rel="stylesheet" href="./map.css">
+  <link rel="stylesheet" href="./view-navigation.css">
 </head>
 <body>
   <header class="topbar">
@@ -19,8 +20,9 @@
       <span><small>LEONIDA FIELD INTELLIGENCE</small><strong>WORLD MAP</strong></span>
     </a>
     <nav aria-label="Hauptnavigation">
-      <a class="active" href="./map.html">Weltkarte</a>
-      <a href="./quest-tree.html">Quest Intelligence</a>
+      <a class="active" href="./map.html" data-view-link aria-current="page">Weltkarte</a>
+      <a href="./quest-tree.html" data-view-link>Quest-Tree</a>
+      <a href="./walkthrough.html" data-view-link>Walkthrough</a>
       <a href="./glyph-atlas.html">Glyph Atlas</a>
       <button id="time-sky-toggle" class="nav-tool" type="button" aria-expanded="false">TIME / SKY</button>
     </nav>
@@ -37,7 +39,8 @@
       <h1>One state.<br><em>Endless stories.</em></h1>
       <p>Hochformatige Weltkarte mit ausschließlich lokalen, eigenständig erzeugten Rasterkacheln. Jede freigegebene Zoomstufe besitzt eigene Bilddaten.</p>
       <div class="overview-meta"><span>PORTRAIT WORLD VIEW</span><span>LOCAL RASTER ONLY</span></div>
-      <a class="text-link" href="./quest-tree.html">Quest-Netzwerk öffnen ↗</a>
+      <a class="text-link" href="./quest-tree.html" data-view-link>Quest-Netzwerk öffnen ↗</a>
+      <a class="text-link" href="./walkthrough.html" data-view-link>Story-Walkthrough öffnen ↗</a>
     </section>
 
     <section class="map-card layer-card" aria-label="Kartenebenen">
@@ -88,6 +91,7 @@
 
   </main>
   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+  <script src="./view-transition.js"></script>
   <script type="module" src="./map.js"></script>
   <script type="module" src="./daylight-model.js"></script>
 </body>
