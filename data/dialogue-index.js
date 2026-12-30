@@ -172,4 +172,151 @@ export const dialogueEvidence = [
   branchImpact:"unknown",
   sourceNote:"Player-supplied research hypothesis; requires coordinate, script and in-game validation."
  }
+
+ ,
+ {
+  id:"rita-tuesday-graveyard-lead",kind:"npc-schedule-dialogue",
+  title:"Rita — Tuesday-night cemetery statement",
+  missionName:"Rita fortune teller — Tuesday cemetery lead",
+  relatedQuestNames:["Rita the Psychic","Grayson cemetery / Celerica mystery"],
+  sourceUrl:"https://www.reddit.com/r/GTA/comments/1ykdbom/manifesting_in_the_graveyard/",
+  evidenceStatus:"PLAYER_OBSERVATION",
+  availability:{status:"reported-weekday-window",npc:"Rita",location:"Grayson cemetery",timeOfDay:"night",weekday:"Tuesday",waitingTime:{status:"unknown"}},
+  conditions:[
+   {type:"npc-state",status:"reported",value:"Rita delivers a reactive line about manifesting in the graveyard on Tuesday night."},
+   {type:"calendar-date",status:"reported",value:"Tuesday night — candidate weekly event window; exact in-game weekday cycle is not independently verified."},
+   {type:"location",status:"reported",value:"Grayson cemetery; possible reference to Terrence and the Celerica / manifestick lead."},
+   {type:"time-of-day",status:"reported",value:"Night; exact hour window not established."}
+  ],
+  conditionGroups:[{operator:"all",conditions:["weekday:Tuesday (reported)","time-of-day:night","location:Grayson cemetery"]}],
+  summary:"Community-reported reactive dialogue from Rita points to a Tuesday-night cemetery event. Test Tuesday night against other weekdays in the same save, record exact clock time and character, and separately test the Celerica/manifestick interpretation. This is not a confirmed event trigger.",
+  branchImpact:"unknown"
+ },
+ {
+  id:"dalton-virgo-room-investigation",kind:"celestial-mystery",
+  title:"Dalton Island — Virgo constellation room and locked-door lead",
+  missionName:"Dalton Island constellation room investigation",
+  relatedQuestNames:["Dalton Island / Virgo / Big Entrance mystery"],
+  sourceUrl:"https://www.reddit.com/r/GTAVIMystery/comments/1yd7eps/removed/",
+  evidenceStatus:"COMMUNITY_OBSERVATION",
+  availability:{status:"exploration",location:"Dalton Island underground constellation room",timeOfDay:"unknown",weekday:"unknown",calendarDate:"unknown"},
+  conditions:[
+   {type:"location",status:"reported",value:"Dalton Island underground light room; ceiling star-pattern and orange floor circle."},
+   {type:"celestial",status:"reported",value:"Community identifies the ceiling pattern as Virgo, with disputed extra points."},
+   {type:"world-state",status:"reported",value:"Light sequence reportedly dims to two points and later returns."},
+   {type:"calendar-date",status:"unknown",value:"No verified date, weekday, season or lunar trigger."},
+   {type:"player-action",status:"unknown",value:"Potential player-position, timing, light-sequence or item interaction remains unconfirmed."}
+  ],
+  conditionGroups:[{operator:"unknown",conditions:["location:Dalton Island","celestial:Virgo-like pattern","world-state:light sequence","calendar-date:unknown","player-action:unknown"]}],
+  summary:"The room, its star-like ceiling lights and floor activation are reported observations. A Virgo identification and connection to the Snapmatic horoscope or locked door remain hypotheses. Record exact light order and timing before testing one variable at a time.",
+  branchImpact:"unknown"
+ },
+ {
+  id:"tenebrae-lux-october-calendar",kind:"minigame-calendar-puzzle",
+  title:"Tenebrae Lux — six-date bunker calendar",
+  missionName:"Tenebrae Lux calendar and phone puzzle",
+  relatedQuestNames:["Tenebrae Lux","JoySystem bunker phone puzzle"],
+  sourceUrl:"https://gta.guide/gta-6/guides/tenebrae-lux-phone-puzzle",
+  evidenceStatus:"GUIDE_DOCUMENTED_IN_GAME_PUZZLE",
+  availability:{status:"minigame",location:"Jason's house JoySystem console; bunker room",calendarDates:["October 11","October 14","October 20","October 23","October 27","October 30"]},
+  conditions:[
+   {type:"calendar-date",status:"documented",value:"Six puzzle dates: October 11, 14, 20, 23, 27 and 30."},
+   {type:"player-action",status:"documented",value:"Record the room anomaly for each date and order the six digits by calendar date, not discovery order."},
+   {type:"world-state",status:"documented",value:"One room object differs per date; anomaly selection may vary by save."}
+  ],
+  conditionGroups:[{operator:"all",conditions:["calendar-date:October 11, 14, 20, 23, 27, 30","player-action:record anomaly per date","player-action:sort digits chronologically"]}],
+  summary:"The wall calendar belongs to the Tenebrae Lux minigame's internal puzzle. It is not evidence of the main open world's current date or weekday.",
+  branchImpact:"minigame-only"
+ }
+
+
+ ,
+ {
+  id:"ghost-ship-night-season-gate",kind:"time-weather-hidden-event",
+  title:"St. Lucia Lighthouse — ghost ship night and season gate",
+  missionName:"St. Lucia Lighthouse ghosts and the ghost ship",
+  relatedQuestNames:["Ghost ship","St. Lucia Lighthouse ghosts and the ghost ship"],
+  sourceUrl:"https://www.leonidapedia.wiki/systems/conditions?kind=time",
+  evidenceStatus:"EXTRACTED_CODE_REPORT",
+  availability:{status:"script-condition",location:"St. Lucia Lighthouse",timeOfDay:{start:"20:00",end:"05:00"},season:"storm profile selected by current season"},
+  conditions:[
+   {type:"time-of-day",status:"extracted-code-report",value:"The script reportedly runs between 20:00 and 05:00."},
+   {type:"weather",status:"extracted-code-report",value:"If a thunderstorm is not active, the script triggers one."},
+   {type:"celestial",status:"unknown",value:"No verified lunar or constellation condition is listed."},
+   {type:"world-state",status:"extracted-code-report",value:"Storm type is selected using the current season; lightning and a seen-story flag follow."}
+  ],
+  conditionGroups:[{operator:"all",conditions:["time-of-day:20:00–05:00","weather:thunderstorm absent or event-controlled","season:storm variant selected"]}],
+  summary:"An externally reported extracted script combines a strict night window with season-dependent storm selection. This is a useful controlled test for the seasonal clock; the exact code should still be independently inspected before classifying it as our own CODE_CONFIRMED result.",
+  branchImpact:"hidden-event-time-weather-gate"
+ },
+ {
+  id:"jose-bermudez-russo-time-rain-gate",kind:"time-weather-dialogue",
+  title:"José Bermúdez — post-Russo bar conversation expires",
+  missionName:"After the Russo bunkers — José Bermúdez bar scene",
+  relatedQuestNames:["After the Russo bunkers","José Bermúdez"],
+  sourceUrl:"https://www.leonidapedia.wiki/systems/conditions?kind=time",
+  evidenceStatus:"EXTRACTED_CODE_REPORT",
+  availability:{status:"limited-window",location:"José Bermúdez's bar",timeOfDay:{end:"23:00"},weather:"dry / rain below threshold"},
+  conditions:[
+   {type:"time-of-day",status:"extracted-code-report",value:"José leaves from 23:00 onward."},
+   {type:"weather",status:"extracted-code-report",value:"The scene also ends when rain intensity passes the reported threshold."}
+  ],
+  conditionGroups:[{operator:"any",conditions:["time-of-day:23:00 or later","weather:rain threshold exceeded"]}],
+  summary:"A reported script-level time/weather gate can end an optional conversation. Record this as an expiring dialogue opportunity, not a simple opening-hours rule.",
+  branchImpact:"dialogue-window"
+ },
+ {
+  id:"vicki-public-show-same-day-window",kind:"same-day-performance",
+  title:"Vicki — Delights Cabaret public show",
+  missionName:"Vicki public performance at Delights Cabaret",
+  relatedQuestNames:["Girls' Trip","Delights Cabaret","Vicki"],
+  sourceUrl:"https://games.gg/grand-theft-auto-vi/guides/nude-scenes-gta-6/",
+  evidenceStatus:"GUIDE_DOCUMENTED",
+  availability:{status:"same-day-window",afterMission:"Girls' Trip",location:"Delights Cabaret, Port Gellhorn",timeOfDay:{start:"15:00",end:"18:00"},deadline:"same in-game day"},
+  conditions:[
+   {type:"mission-complete",status:"guide-documented",value:"Girls' Trip completed on the current in-game day."},
+   {type:"time-of-day",status:"guide-documented",value:"Visit between 15:00 and 18:00."},
+   {type:"calendar-date",status:"guide-documented",value:"The opportunity is limited to the same in-game day as Girls' Trip."}
+  ],
+  conditionGroups:[{operator:"all",conditions:["mission-complete:Girls' Trip today","time-of-day:15:00–18:00","calendar-date:same in-game day"]}],
+  summary:"A concrete example of a same-day performance window. It is a useful test case for the map's hourglass/deadline classification and for distinguishing same-day deadlines from recurring time-of-day schedules.",
+  branchImpact:"same-day-deadline"
+ }
+
+
+ ,
+ {
+  id:"andy-time-weather-greeting-windows",kind:"npc-dialogue-schedule",
+  title:"Andy — time- and weather-dependent greetings",
+  missionName:"If the Clothes Fit",
+  relatedQuestNames:["If the Clothes Fit","Andy"],
+  sourceUrl:"https://www.leonidapedia.wiki/systems/conditions?kind=time",
+  evidenceStatus:"EXTRACTED_CODE_REPORT",
+  availability:{status:"reactive-dialogue-windows",npc:"Andy",location:"Andy scene trigger",timeWindows:[{start:"21:00",end:"04:00"},{start:"04:00",end:"09:00"}],weather:"rain check has priority"},
+  conditions:[
+   {type:"weather",status:"extracted-code-report",value:"Rain dialogue is checked before the time-specific greeting."},
+   {type:"time-of-day",status:"extracted-code-report",value:"Late greeting window 21:00–04:00."},
+   {type:"time-of-day",status:"extracted-code-report",value:"Early greeting window 04:00–09:00."}
+  ],
+  conditionGroups:[{operator:"priority",conditions:["weather:rain line overrides","time-of-day:21:00–04:00","time-of-day:04:00–09:00"]}],
+  summary:"A script-level example of NPC dialogue changing by clock time, with weather taking precedence. Useful to test that the world clock affects NPC interaction even where no weekly calendar is shown.",
+  branchImpact:"npc-dialogue-variant"
+ },
+ {
+  id:"phone-message-clock-windows",kind:"phone-notification-schedule",
+  title:"Phone messages and calls — hour-window delivery",
+  missionName:"Time-gated phone messages and calls",
+  relatedQuestNames:[],
+  sourceUrl:"https://www.leonidapedia.wiki/systems/conditions?kind=time",
+  evidenceStatus:"EXTRACTED_CODE_REPORT",
+  availability:{status:"clock-window-queue",timeWindows:["03:00–06:00","06:00–20:00","07:00–23:00","23:00–03:00","23:00–07:00"]},
+  conditions:[
+   {type:"time-of-day",status:"extracted-code-report",value:"The story/phone flow graph contains multiple message and call delivery windows."},
+   {type:"world-state",status:"unknown",value:"The exact message IDs, character, chapter and prerequisite flags must be matched to the flow graph."}
+  ],
+  conditionGroups:[{operator:"unknown",conditions:["time-of-day:message-specific delivery window","world-state:message prerequisite flags"]}],
+  summary:"A queued message may be waiting for its permitted clock window rather than being missing. Capture sender, character, chapter and time before advancing the clock.",
+  branchImpact:"phone-notification-window"
+ }
+
 ];

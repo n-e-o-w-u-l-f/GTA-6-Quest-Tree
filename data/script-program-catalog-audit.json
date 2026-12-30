@@ -1,0 +1,562 @@
+{
+  "source": "https://leonidapedia.wiki/code/programs/",
+  "build": "GTA VI Xbox/PS5 1.0.2.1",
+  "reportedPrograms": 746,
+  "retrievedPrograms": 746,
+  "metrics": {
+    "functions": 582740,
+    "pseudoCodeLines": 15102712,
+    "instructions": 0,
+    "programsWithInstructions": 0
+  },
+  "categories": {
+    "Other": 193,
+    "Shared library": 25,
+    "Side mission or contact": 141,
+    "Story mission": 153,
+    "World event": 158,
+    "Minigame": 10,
+    "Discovery or secret": 12,
+    "Activity": 42,
+    "Story flow": 12
+  },
+  "systemTagOccurrences": {
+    "missions": 598,
+    "time": 24,
+    "player": 486,
+    "misc": 22,
+    "ui": 18,
+    "audio": 63,
+    "world": 5,
+    "vehicles": 4,
+    "weather": 1,
+    "peds": 3,
+    "economy": 2,
+    "stats": 1,
+    "weapons": 7,
+    "wanted": 3
+  },
+  "fieldCompleteness": {
+    "name": {
+      "present": 746,
+      "missing": 0
+    },
+    "category": {
+      "present": 746,
+      "missing": 0
+    },
+    "functions": {
+      "present": 746,
+      "missing": 0
+    },
+    "pseudoCodeLines": {
+      "present": 746,
+      "missing": 0
+    },
+    "instructions": {
+      "present": 0,
+      "missing": 746
+    },
+    "systems": {
+      "present": 746,
+      "missing": 0
+    },
+    "programKey": {
+      "present": 745,
+      "missing": 1
+    },
+    "startCondition": {
+      "present": 667,
+      "missing": 79
+    }
+  },
+  "programsMissingStartCondition": [
+    {
+      "index": 4,
+      "name": "Activity Point",
+      "programKey": "activitypoint",
+      "url": "https://leonidapedia.wiki/code/app?p=activitypoint"
+    },
+    {
+      "index": 14,
+      "name": "Ambient Golf",
+      "programKey": "ambientgolf",
+      "url": "https://leonidapedia.wiki/code/app?p=ambientgolf"
+    },
+    {
+      "index": 32,
+      "name": "Bangs on Window",
+      "programKey": "bangsonwindow",
+      "url": "https://leonidapedia.wiki/code/programs/bangsonwindow"
+    },
+    {
+      "index": 34,
+      "name": "Bank Robbery Getaway",
+      "programKey": "bankrobberygetaway",
+      "url": "https://leonidapedia.wiki/code/programs/bankrobberygetaway"
+    },
+    {
+      "index": 41,
+      "name": "Billboards Puzzle",
+      "programKey": "billboardspuzzle",
+      "url": "https://leonidapedia.wiki/code/app?p=billboardspuzzle"
+    },
+    {
+      "index": 72,
+      "name": "Car Crash",
+      "programKey": "carcrash",
+      "url": "https://leonidapedia.wiki/code/programs/carcrash"
+    },
+    {
+      "index": 112,
+      "name": "Compound Criminal Car Theft Ring",
+      "programKey": "compoundcriminalcartheftring",
+      "url": "https://leonidapedia.wiki/code/programs/compoundcriminalcartheftring"
+    },
+    {
+      "index": 122,
+      "name": "Compound Finalchapter Clubhouse",
+      "programKey": "compoundfinalchapterclubhouse",
+      "url": "https://leonidapedia.wiki/code/programs/compoundfinalchapterclubhouse"
+    },
+    {
+      "index": 131,
+      "name": "Compound Kolt Abandoned Hotel",
+      "programKey": "compoundkoltabandonedhotel",
+      "url": "https://leonidapedia.wiki/code/programs/compoundkoltabandonedhotel"
+    },
+    {
+      "index": 134,
+      "name": "Compound Kolt Work Van Garage",
+      "programKey": "compoundkoltworkvangarage",
+      "url": "https://leonidapedia.wiki/code/programs/compoundkoltworkvangarage"
+    },
+    {
+      "index": 137,
+      "name": "Compound M7 Junkyard",
+      "programKey": "compoundm7junkyard",
+      "url": "https://leonidapedia.wiki/code/programs/compoundm7junkyard"
+    },
+    {
+      "index": 138,
+      "name": "Compound M7 Weed Grow",
+      "programKey": "compoundm7weedgrow",
+      "url": "https://leonidapedia.wiki/code/programs/compoundm7weedgrow"
+    },
+    {
+      "index": 143,
+      "name": "Compound San4san Import Garage",
+      "programKey": "compoundsan4sanimportgarage",
+      "url": "https://leonidapedia.wiki/code/programs/compoundsan4sanimportgarage"
+    },
+    {
+      "index": 144,
+      "name": "Compound San4san Recording Studio",
+      "programKey": "compoundsan4sanrecordingstudio",
+      "url": "https://leonidapedia.wiki/code/programs/compoundsan4sanrecordingstudio"
+    },
+    {
+      "index": 149,
+      "name": "Cop Scatter",
+      "programKey": "copscatter",
+      "url": "https://leonidapedia.wiki/code/programs/copscatter"
+    },
+    {
+      "index": 158,
+      "name": "Cuban Contact",
+      "programKey": "cubancontact",
+      "url": "https://leonidapedia.wiki/code/programs/cubancontact"
+    },
+    {
+      "index": 160,
+      "name": "Cuban Vault Robbery",
+      "programKey": "cubanvaultrobbery",
+      "url": "https://leonidapedia.wiki/code/programs/cubanvaultrobbery"
+    },
+    {
+      "index": 162,
+      "name": "Dealer Contact",
+      "programKey": "dealercontact",
+      "url": "https://leonidapedia.wiki/code/programs/dealercontact"
+    },
+    {
+      "index": 166,
+      "name": "Default Game Mode",
+      "programKey": "defaultgamemode",
+      "url": "https://leonidapedia.wiki/code/programs/defaultgamemode"
+    },
+    {
+      "index": 180,
+      "name": "Drive by Player",
+      "programKey": "drivebyplayer",
+      "url": "https://leonidapedia.wiki/code/programs/drivebyplayer"
+    },
+    {
+      "index": 219,
+      "name": "Gear Up",
+      "programKey": "hash_5b908217d52280d3",
+      "url": "https://leonidapedia.wiki/code/programs/gear-up"
+    },
+    {
+      "index": 221,
+      "name": "Get Tattoo",
+      "programKey": "gettattoo",
+      "url": "https://leonidapedia.wiki/code/app?p=gettattoo"
+    },
+    {
+      "index": 227,
+      "name": "Gym",
+      "programKey": "gym",
+      "url": "https://leonidapedia.wiki/code/programs/gym"
+    },
+    {
+      "index": 228,
+      "name": "Haunted Freeway",
+      "programKey": "hauntedfreeway",
+      "url": "https://leonidapedia.wiki/code/programs/hauntedfreeway"
+    },
+    {
+      "index": 235,
+      "name": "Header Data",
+      "programKey": "headerdata",
+      "url": "https://leonidapedia.wiki/code/programs/headerdata"
+    },
+    {
+      "index": 280,
+      "name": "Mansion Thrax",
+      "programKey": "hash_eecabcfe27ef0913",
+      "url": "https://leonidapedia.wiki/code/programs/mansion-thrax"
+    },
+    {
+      "index": 284,
+      "name": "Mechanic Contact",
+      "programKey": "mechaniccontact",
+      "url": "https://leonidapedia.wiki/code/programs/mechaniccontact"
+    },
+    {
+      "index": 285,
+      "name": "Mechanic Intro",
+      "programKey": "mechanicintro",
+      "url": "https://leonidapedia.wiki/code/programs/mechanicintro"
+    },
+    {
+      "index": 288,
+      "name": "Mistaken Valet",
+      "programKey": "mistakenvalet",
+      "url": "https://leonidapedia.wiki/code/programs/mistakenvalet"
+    },
+    {
+      "index": 304,
+      "name": "Motel Tasks",
+      "programKey": "moteltasks",
+      "url": "https://leonidapedia.wiki/code/app?p=moteltasks"
+    },
+    {
+      "index": 308,
+      "name": "Native",
+      "programKey": "native",
+      "url": "https://leonidapedia.wiki/code/programs/native"
+    },
+    {
+      "index": 324,
+      "name": "Photo Mode",
+      "programKey": "photomode",
+      "url": "https://leonidapedia.wiki/code/programs/photomode"
+    },
+    {
+      "index": 328,
+      "name": "Plane Smuggling",
+      "programKey": "planesmuggling",
+      "url": "https://leonidapedia.wiki/code/programs/planesmuggling"
+    },
+    {
+      "index": 332,
+      "name": "Pool",
+      "programKey": "pool",
+      "url": "https://leonidapedia.wiki/code/programs/pool"
+    },
+    {
+      "index": 346,
+      "name": "Realestate",
+      "programKey": "realestate",
+      "url": "https://leonidapedia.wiki/code/programs/realestate"
+    },
+    {
+      "index": 359,
+      "name": "Script Base",
+      "programKey": "scriptbase",
+      "url": "https://leonidapedia.wiki/code/programs/scriptbase"
+    },
+    {
+      "index": 385,
+      "name": "Script for an untitled scene group “Get up! I'm not done!”",
+      "programKey": "hash_7b0360a29b857541",
+      "url": "https://leonidapedia.wiki/code/programs/script-for-an-untitled-scene-group-get-up-i-m-not-done"
+    },
+    {
+      "index": 391,
+      "name": "Script for an untitled scene group “Hello?”",
+      "programKey": "hash_f3a7d3e23a9d193e",
+      "url": "https://leonidapedia.wiki/code/programs/script-for-an-untitled-scene-group-hello"
+    },
+    {
+      "index": 400,
+      "name": "Script for an untitled scene group “Hey, get a camera on these bitches!”",
+      "programKey": "hash_9a4de1046187adb9",
+      "url": "https://leonidapedia.wiki/code/programs/script-for-an-untitled-scene-group-hey-get-a-camera-on-these"
+    },
+    {
+      "index": 439,
+      "name": "Script for an untitled scene group “Oh, Dunk's place. Okay.”",
+      "programKey": "hash_6e7119d7f1831018",
+      "url": "https://leonidapedia.wiki/code/programs/script-for-an-untitled-scene-group-oh-dunk-s-place-okay"
+    },
+    {
+      "index": 465,
+      "name": "Script for an untitled scene group “Sure, here.”",
+      "programKey": "hash_6b1584a5c786a494",
+      "url": "https://leonidapedia.wiki/code/programs/script-for-an-untitled-scene-group-sure-here"
+    },
+    {
+      "index": 520,
+      "name": "Shared",
+      "programKey": "shared",
+      "url": "https://leonidapedia.wiki/code/programs/shared"
+    },
+    {
+      "index": 524,
+      "name": "Shared mission script (Elimination Races, Oval Track Races, Dirt Track Races + 5 more)",
+      "programKey": "hash_cb466d0841607aec",
+      "url": "https://leonidapedia.wiki/code/programs/shared-mission-script-elimination-races-oval-track-races-dir-607aec"
+    },
+    {
+      "index": 533,
+      "name": "Shared mission script (untitled scene group “Hey, Marv.”, untitled scene group “Sup, Jaylah?”, untitled scene group “Hey.” + 6 more)",
+      "programKey": "hash_f9e130f2d18e7328",
+      "url": "https://leonidapedia.wiki/code/programs/shared-mission-script-untitled-scene-group-hey-marv-untitled"
+    },
+    {
+      "index": 538,
+      "name": "Showroom Contact",
+      "programKey": "showroomcontact",
+      "url": "https://leonidapedia.wiki/code/programs/showroomcontact"
+    },
+    {
+      "index": 539,
+      "name": "Showroom Reward",
+      "programKey": "showroomreward",
+      "url": "https://leonidapedia.wiki/code/programs/showroomreward"
+    },
+    {
+      "index": 547,
+      "name": "Slam Dunk (script 2)",
+      "programKey": "hash_38675991245db9ea",
+      "url": "https://leonidapedia.wiki/code/programs/slam-dunk-script-2"
+    },
+    {
+      "index": 551,
+      "name": "Smuggler Rival Operation",
+      "programKey": "smugglerrivaloperation",
+      "url": "https://leonidapedia.wiki/code/app?p=smugglerrivaloperation"
+    },
+    {
+      "index": 553,
+      "name": "Spin on This",
+      "programKey": "hash_98bb36f278c460dc",
+      "url": "https://leonidapedia.wiki/code/programs/spin-on-this"
+    },
+    {
+      "index": 556,
+      "name": "Store Page",
+      "programKey": "storepage",
+      "url": "https://leonidapedia.wiki/code/app?p=storepage"
+    },
+    {
+      "index": 557,
+      "name": "story000",
+      "programKey": null,
+      "url": "https://leonidapedia.wiki/code/programs/story000"
+    },
+    {
+      "index": 564,
+      "name": "Swat Raid",
+      "programKey": "swatraid",
+      "url": "https://leonidapedia.wiki/code/programs/swatraid"
+    },
+    {
+      "index": 579,
+      "name": "The Last Mile: Passing the Torch",
+      "programKey": "hash_cb28aaf9cc7ab009",
+      "url": "https://leonidapedia.wiki/code/programs/the-last-mile-passing-the-torch"
+    },
+    {
+      "index": 604,
+      "name": "Van Load Robbery",
+      "programKey": "vanloadrobbery",
+      "url": "https://leonidapedia.wiki/code/programs/vanloadrobbery"
+    },
+    {
+      "index": 612,
+      "name": "Vehicle Racing",
+      "programKey": "vehicleracing",
+      "url": "https://leonidapedia.wiki/code/programs/vehicleracing"
+    },
+    {
+      "index": 619,
+      "name": "World Events",
+      "programKey": "worldevents",
+      "url": "https://leonidapedia.wiki/code/programs/worldevents"
+    },
+    {
+      "index": 620,
+      "name": "World Shops",
+      "programKey": "worldshops",
+      "url": "https://leonidapedia.wiki/code/app?p=worldshops"
+    },
+    {
+      "index": 621,
+      "name": "Yard Sale",
+      "programKey": "yardsale",
+      "url": "https://leonidapedia.wiki/code/programs/yardsale"
+    },
+    {
+      "index": 622,
+      "name": "Unnamed script (1,012 instructions)",
+      "programKey": "hash_472cc04bde4ce1b9",
+      "url": "https://leonidapedia.wiki/code/programs/unnamed-script-1-012-instructions"
+    },
+    {
+      "index": 624,
+      "name": "Unnamed script (1,134 instructions)",
+      "programKey": "hash_b01b31971951f8f2",
+      "url": "https://leonidapedia.wiki/code/programs/unnamed-script-1-134-instructions"
+    },
+    {
+      "index": 634,
+      "name": "Unnamed script (107,570 instructions)",
+      "programKey": "hash_03a7bc8409368b54",
+      "url": "https://leonidapedia.wiki/code/programs/unnamed-script-107-570-instructions"
+    },
+    {
+      "index": 635,
+      "name": "Unnamed script (119,477 instructions)",
+      "programKey": "hash_0c597bfd19cbe05e",
+      "url": "https://leonidapedia.wiki/code/programs/unnamed-script-119-477-instructions"
+    },
+    {
+      "index": 639,
+      "name": "Unnamed script (136,060 instructions)",
+      "programKey": "hash_e817e2cad0b05368",
+      "url": "https://leonidapedia.wiki/code/programs/unnamed-script-136-060-instructions"
+    },
+    {
+      "index": 641,
+      "name": "Unnamed script (16,818 instructions)",
+      "programKey": "hash_4761187ea0d92558",
+      "url": "https://leonidapedia.wiki/code/programs/unnamed-script-16-818-instructions"
+    },
+    {
+      "index": 643,
+      "name": "Unnamed script (17,968 instructions)",
+      "programKey": "hash_cb3b78f9a60f19df",
+      "url": "https://leonidapedia.wiki/code/programs/unnamed-script-17-968-instructions"
+    },
+    {
+      "index": 654,
+      "name": "Unnamed script (2,445 instructions)",
+      "programKey": "hash_5c8a9af076ff87ba",
+      "url": "https://leonidapedia.wiki/code/programs/unnamed-script-2-445-instructions"
+    },
+    {
+      "index": 662,
+      "name": "Unnamed script (203,968 instructions)",
+      "programKey": "hash_23eb42804f0887fa",
+      "url": "https://leonidapedia.wiki/code/programs/unnamed-script-203-968-instructions"
+    },
+    {
+      "index": 665,
+      "name": "Unnamed script (225,229 instructions)",
+      "programKey": "hash_a7817a59108476f1",
+      "url": "https://leonidapedia.wiki/code/programs/unnamed-script-225-229-instructions"
+    },
+    {
+      "index": 666,
+      "name": "Unnamed script (233,756 instructions)",
+      "programKey": "hash_ed6778b1ca538829",
+      "url": "https://leonidapedia.wiki/code/programs/unnamed-script-233-756-instructions"
+    },
+    {
+      "index": 681,
+      "name": "Unnamed script (3,953 instructions)",
+      "programKey": "hash_f54105be7cd4013d",
+      "url": "https://leonidapedia.wiki/code/programs/unnamed-script-3-953-instructions"
+    },
+    {
+      "index": 684,
+      "name": "Unnamed script (355 instructions)",
+      "programKey": "hash_17c6f245a0d0d1f9",
+      "url": "https://leonidapedia.wiki/code/programs/unnamed-script-355-instructions"
+    },
+    {
+      "index": 689,
+      "name": "Unnamed script (4,098 instructions)",
+      "programKey": "hash_b383c2ccc20b00f2",
+      "url": "https://leonidapedia.wiki/code/programs/unnamed-script-4-098-instructions"
+    },
+    {
+      "index": 697,
+      "name": "Unnamed script (4,630 instructions)",
+      "programKey": "hash_51fd4ecfa5082be9",
+      "url": "https://leonidapedia.wiki/code/programs/unnamed-script-4-630-instructions"
+    },
+    {
+      "index": 699,
+      "name": "Unnamed script (4,648 instructions) (script 2)",
+      "programKey": "hash_6c029d7214abdf3d",
+      "url": "https://leonidapedia.wiki/code/programs/unnamed-script-4-648-instructions-script-2"
+    },
+    {
+      "index": 701,
+      "name": "Unnamed script (4,695 instructions)",
+      "programKey": "hash_732073f303c0fa15",
+      "url": "https://leonidapedia.wiki/code/programs/unnamed-script-4-695-instructions"
+    },
+    {
+      "index": 708,
+      "name": "Unnamed script (47,246 instructions)",
+      "programKey": "hash_5f337c2429ba8714",
+      "url": "https://leonidapedia.wiki/code/programs/unnamed-script-47-246-instructions"
+    },
+    {
+      "index": 711,
+      "name": "Unnamed script (5,074 instructions)",
+      "programKey": "hash_c4c7bf8e7a0bc1a6",
+      "url": "https://leonidapedia.wiki/code/programs/unnamed-script-5-074-instructions"
+    },
+    {
+      "index": 721,
+      "name": "Unnamed script (6,114 instructions)",
+      "programKey": "hash_0c0a2e6d56fe3ad3",
+      "url": "https://leonidapedia.wiki/code/programs/unnamed-script-6-114-instructions"
+    },
+    {
+      "index": 727,
+      "name": "Unnamed script (619 instructions)",
+      "programKey": "hash_ddb06a0b1c6813cf",
+      "url": "https://leonidapedia.wiki/code/programs/unnamed-script-619-instructions"
+    }
+  ],
+  "programsMissingProgramKey": [
+    {
+      "index": 557,
+      "name": "story000",
+      "url": "https://leonidapedia.wiki/code/programs/story000"
+    }
+  ],
+  "method": "Counts computed from the 746 rows in script-program-catalog.json. System counts are tag occurrences, not mutually exclusive program totals. Null fields remain unknown; they are not inferred.",
+  "limitations": [
+    "This catalog is metadata, not the raw 746 decompiled program bodies.",
+    "Some pages expose only a viewer URL and no program-level details.",
+    "Archive-level inventory reports 745 executable script programs while the explorer lists 746; the discrepancy remains unresolved."
+  ]
+}

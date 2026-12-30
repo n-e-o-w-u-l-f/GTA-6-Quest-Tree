@@ -1,0 +1,252 @@
+{
+  "schemaVersion": 1,
+  "source": {
+    "title": "GTA VI Explorer — Game Map Data",
+    "url": "https://six.mics.dev/map/game",
+    "gameBuild": "1.0.2.1 (Xbox Series)",
+    "notes": "blip names and filter icon names are reported as exact game-file identifiers; category pairings are the Explorer authors' interpretation.",
+    "spriteGallery": {
+      "title": "SixStarMods — GTA VI blips",
+      "url": "https://sixstarmods.com/wiki/blips/",
+      "reportedCount": 1195,
+      "note": "Gallery displays named game blip images. Direct image URLs were resolved by opening the gallery image links. Re-hosting/licensing status is not established; keep these as external preview URLs until rights/attribution are reviewed."
+    }
+  },
+  "artworkStatus": "22 remote sprite image URLs verified; repository-local sprite files not imported",
+  "entries": [
+    {
+      "id": "gas-station",
+      "label": "Tankstellen",
+      "blip": "blip_ambient_store_gas_station",
+      "filter": "filter_vehicle_gas",
+      "sourceConfidence": "community-paired",
+      "spriteUrl": "https://sixstarmods.com/assets/img/blips/blip_ambient_store_gas_station.webp?v=0c2455cb",
+      "spriteSource": "SixStarMods GTA VI blip image gallery",
+      "spriteStatus": "remote-image-verified"
+    },
+    {
+      "id": "atm",
+      "label": "Geldautomaten",
+      "blip": "blip_ambient_atm",
+      "filter": "filter_shop_atm",
+      "sourceConfidence": "community-paired",
+      "spriteUrl": "https://sixstarmods.com/assets/img/blips/blip_ambient_atm.webp?v=776b7c20",
+      "spriteSource": "SixStarMods GTA VI blip image gallery",
+      "spriteStatus": "remote-image-verified"
+    },
+    {
+      "id": "bank",
+      "label": "Banken",
+      "blip": "blip_ambient_location_bank",
+      "filter": "filter_shop_bank",
+      "sourceConfidence": "community-paired",
+      "spriteUrl": "https://sixstarmods.com/assets/img/blips/blip_ambient_location_bank.webp?v=6ef258c8",
+      "spriteSource": "SixStarMods GTA VI blip image gallery",
+      "spriteStatus": "remote-image-verified"
+    },
+    {
+      "id": "restaurant",
+      "label": "Restaurants & Fast Food",
+      "blip": "blip_ambient_store_food",
+      "filter": "filter_shop_food",
+      "sourceConfidence": "community-paired",
+      "spriteUrl": "https://sixstarmods.com/assets/img/blips/blip_ambient_store_food.webp?v=53e99d08",
+      "spriteSource": "SixStarMods GTA VI blip image gallery",
+      "spriteStatus": "remote-image-verified"
+    },
+    {
+      "id": "cafe",
+      "label": "Cafés",
+      "blip": "blip_ambient_coffee_machine",
+      "filter": "filter_shop_food",
+      "sourceConfidence": "community-paired",
+      "spriteUrl": "https://sixstarmods.com/assets/img/blips/blip_ambient_coffee_machine.webp?v=73255948",
+      "spriteSource": "SixStarMods GTA VI blip image gallery",
+      "spriteStatus": "remote-image-verified"
+    },
+    {
+      "id": "convenience",
+      "label": "Lebensmittel & 24/7",
+      "blip": "blip_ambient_store_convenience",
+      "filter": "filter_shop_groceries",
+      "sourceConfidence": "community-paired",
+      "spriteUrl": "https://sixstarmods.com/assets/img/blips/blip_ambient_store_convenience.webp?v=d74167f3",
+      "spriteSource": "SixStarMods GTA VI blip image gallery",
+      "spriteStatus": "remote-image-verified"
+    },
+    {
+      "id": "liquor-store",
+      "label": "Spirituosenläden",
+      "blip": "blip_ambient_store_liquor",
+      "filter": "filter_shop_groceries",
+      "sourceConfidence": "community-paired",
+      "spriteUrl": "https://sixstarmods.com/assets/img/blips/blip_ambient_store_liquor.webp?v=3528e9ea",
+      "spriteSource": "SixStarMods GTA VI blip image gallery",
+      "spriteStatus": "remote-image-verified"
+    },
+    {
+      "id": "clothing",
+      "label": "Bekleidung",
+      "blip": "blip_ambient_store_clothes",
+      "filter": "filter_shop_clothing",
+      "sourceConfidence": "community-paired",
+      "spriteUrl": "https://sixstarmods.com/assets/img/blips/blip_ambient_store_clothes.webp?v=98b29bd0",
+      "spriteSource": "SixStarMods GTA VI blip image gallery",
+      "spriteStatus": "remote-image-verified"
+    },
+    {
+      "id": "barber-salon-tattoo",
+      "label": "Friseur, Salon & Tattoo",
+      "blip": "blip_ambient_store_barber",
+      "filter": "filter_shop_hair",
+      "sourceConfidence": "community-paired",
+      "spriteUrl": "https://sixstarmods.com/assets/img/blips/blip_ambient_store_barber.webp?v=85541557",
+      "spriteSource": "SixStarMods GTA VI blip image gallery",
+      "spriteStatus": "remote-image-verified"
+    },
+    {
+      "id": "pawn-jewelry-tech-vape",
+      "label": "Pfand, Schmuck, Technik & Vape",
+      "blip": "blip_ambient_store_pawn",
+      "filter": "filter_shop_pawn",
+      "sourceConfidence": "community-paired",
+      "spriteUrl": "https://sixstarmods.com/assets/img/blips/blip_ambient_store_pawn.webp?v=264e0edd",
+      "spriteSource": "SixStarMods GTA VI blip image gallery",
+      "spriteStatus": "remote-image-verified"
+    },
+    {
+      "id": "pharmacy",
+      "label": "Apotheken",
+      "blip": "blip_health",
+      "filter": "filter_shop",
+      "sourceConfidence": "community-paired",
+      "spriteUrl": "https://sixstarmods.com/assets/img/blips/blip_health.webp?v=90efb705",
+      "spriteSource": "SixStarMods GTA VI blip image gallery",
+      "spriteStatus": "remote-image-verified"
+    },
+    {
+      "id": "gun-store",
+      "label": "Waffenläden",
+      "blip": "blip_ambient_store_gun",
+      "filter": "filter_shop_weapons",
+      "sourceConfidence": "community-paired",
+      "spriteUrl": "https://sixstarmods.com/assets/img/blips/blip_ambient_store_gun.webp?v=f4d1baad",
+      "spriteSource": "SixStarMods GTA VI blip image gallery",
+      "spriteStatus": "remote-image-verified"
+    },
+    {
+      "id": "hotel",
+      "label": "Hotels",
+      "blip": "blip_location_hotel",
+      "filter": "filter_exploration",
+      "sourceConfidence": "community-paired",
+      "spriteUrl": "https://sixstarmods.com/assets/img/blips/blip_location_hotel.webp?v=12decc08",
+      "spriteSource": "SixStarMods GTA VI blip image gallery",
+      "spriteStatus": "remote-image-verified"
+    },
+    {
+      "id": "hospital",
+      "label": "Krankenhäuser",
+      "blip": "blip_health",
+      "filter": "filter_exploration",
+      "sourceConfidence": "community-paired"
+    },
+    {
+      "id": "police",
+      "label": "Polizeistationen",
+      "blip": "blip_location_police_station",
+      "filter": "filter_exploration",
+      "sourceConfidence": "community-paired",
+      "spriteUrl": "https://sixstarmods.com/assets/img/blips/blip_location_police_station.webp?v=68273c7e",
+      "spriteSource": "SixStarMods GTA VI blip image gallery",
+      "spriteStatus": "remote-image-verified"
+    },
+    {
+      "id": "car-wash",
+      "label": "Autowäsche",
+      "blip": "blip_ambient_store_car_wash",
+      "filter": "filter_vehicle_car_wash",
+      "sourceConfidence": "community-paired",
+      "spriteUrl": "https://sixstarmods.com/assets/img/blips/blip_ambient_store_car_wash.webp?v=5a6f5b00",
+      "spriteSource": "SixStarMods GTA VI blip image gallery",
+      "spriteStatus": "remote-image-verified"
+    },
+    {
+      "id": "bus-stop",
+      "label": "Bushaltestellen",
+      "blip": "blip_ambient_bus_stop",
+      "filter": "filter_transport",
+      "sourceConfidence": "community-paired",
+      "spriteUrl": "https://sixstarmods.com/assets/img/blips/blip_ambient_bus_stop.webp?v=0b29f0fd",
+      "spriteSource": "SixStarMods GTA VI blip image gallery",
+      "spriteStatus": "remote-image-verified"
+    },
+    {
+      "id": "helipad",
+      "label": "Helipads",
+      "blip": "blip_location_helipad",
+      "filter": "filter_transport",
+      "sourceConfidence": "community-paired",
+      "spriteUrl": "https://sixstarmods.com/assets/img/blips/blip_location_helipad.webp?v=686041c0",
+      "spriteSource": "SixStarMods GTA VI blip image gallery",
+      "spriteStatus": "remote-image-verified"
+    },
+    {
+      "id": "landmark",
+      "label": "Sehenswürdigkeiten",
+      "blip": "blip_ambient_landmark",
+      "filter": "filter_exploration_landmark",
+      "sourceConfidence": "community-paired",
+      "spriteUrl": "https://sixstarmods.com/assets/img/blips/blip_ambient_landmark.webp?v=4569cfab",
+      "spriteSource": "SixStarMods GTA VI blip image gallery",
+      "spriteStatus": "remote-image-verified"
+    },
+    {
+      "id": "vending-machine",
+      "label": "Verkaufsautomaten",
+      "blip": "blip_ambient_snack",
+      "filter": "filter_shop",
+      "sourceConfidence": "community-paired",
+      "spriteUrl": "https://sixstarmods.com/assets/img/blips/blip_ambient_snack.webp?v=d73def6c",
+      "spriteSource": "SixStarMods GTA VI blip image gallery",
+      "spriteStatus": "remote-image-verified"
+    },
+    {
+      "id": "pay-n-spray",
+      "label": "Pay 'n' Spray & Mod Shops",
+      "blip": "blip_ambient_store_paynspray",
+      "filter": "filter_vehicle_paynspray",
+      "sourceConfidence": "community-paired",
+      "spriteUrl": "https://sixstarmods.com/assets/img/blips/blip_ambient_store_paynspray.webp?v=2b2e8143",
+      "spriteSource": "SixStarMods GTA VI blip image gallery",
+      "spriteStatus": "remote-image-verified"
+    },
+    {
+      "id": "gym",
+      "label": "Fitnessstudios",
+      "blip": "blip_ambient_activity_gym",
+      "filter": "filter_activities_fitness",
+      "sourceConfidence": "community-paired",
+      "spriteUrl": "https://sixstarmods.com/assets/img/blips/blip_ambient_activity_gym.webp?v=197621da",
+      "spriteSource": "SixStarMods GTA VI blip image gallery",
+      "spriteStatus": "remote-image-verified"
+    },
+    {
+      "id": "bar",
+      "label": "Bars",
+      "blip": "blip_ambient_bar",
+      "filter": "filter_activities_nightlife",
+      "sourceConfidence": "community-paired",
+      "spriteUrl": "https://sixstarmods.com/assets/img/blips/blip_ambient_bar.webp?v=768e9954",
+      "spriteSource": "SixStarMods GTA VI blip image gallery",
+      "spriteStatus": "remote-image-verified"
+    },
+    {
+      "id": "impound",
+      "label": "Abschlepphöfe",
+      "blip": "blip_impounded",
+      "filter": "filter_vehicle_impound",
+      "sourceConfidence": "community-paired"
+    }
+  ]
+}

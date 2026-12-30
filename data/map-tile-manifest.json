@@ -1,0 +1,13 @@
+{
+  "schemaVersion": 2,
+  "status": "awaiting_source",
+  "source": null,
+  "width": null,
+  "height": null,
+  "maxZoom": null,
+  "tileSize": 256,
+  "tileBaseUrl": "./work/gta6-map/tiles",
+  "world": null,
+  "layers": [],
+  "levels": []
+}

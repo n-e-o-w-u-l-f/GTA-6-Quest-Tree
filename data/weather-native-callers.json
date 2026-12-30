@@ -1,0 +1,1159 @@
+{
+  "source": "https://leonidapedia.wiki/code/app?natives=1&sys=weather",
+  "build": "GTA VI Xbox/PS5 1.0.2.1",
+  "nativeCount": 18,
+  "totalCalls": 394,
+  "note": "Weather native caller inventory. Caller list completeness is marked per native; totals are from the native index.",
+  "natives": [
+    {
+      "name": "SET_WEATHER_TYPE",
+      "rva": "0x03E920D0",
+      "totalCalls": 89,
+      "programCount": 38,
+      "callers": [
+        {
+          "program": "Discoverables",
+          "url": "https://leonidapedia.wiki/code/app?p=discoverables",
+          "calls": 10
+        },
+        {
+          "program": "Breaking and Entering Vol II",
+          "url": "https://leonidapedia.wiki/code/app?p=hash_306b23fb6fe986fd",
+          "calls": 5
+        },
+        {
+          "program": "Script for an untitled scene group “Follow me. In these cars, we'll get there in no t…”",
+          "url": "https://leonidapedia.wiki/code/app?p=hash_9f7085da9691ec18",
+          "calls": 5
+        },
+        {
+          "program": "By Invitation Only",
+          "url": "https://leonidapedia.wiki/code/app?p=hash_29a31a002356d6bc",
+          "calls": 4
+        },
+        {
+          "program": "Unnamed script (95,472 instructions)",
+          "url": "https://leonidapedia.wiki/code/app?p=hash_af5ab3b55709f291",
+          "calls": 4
+        },
+        {
+          "program": "Skunk Apeology 101",
+          "url": "https://leonidapedia.wiki/code/app?p=hash_831e516ee7b5d081",
+          "calls": 4
+        },
+        {
+          "program": "Shared mission script (Lawyer Up, Pool Day)",
+          "url": "https://leonidapedia.wiki/code/app?p=hash_cc1f3003b3fa7796",
+          "calls": 4
+        },
+        {
+          "program": "Hidden Charges (script 2)",
+          "url": "https://leonidapedia.wiki/code/app?p=hash_b99f5731e401e7f7",
+          "calls": 4
+        },
+        {
+          "program": "Game Modes",
+          "url": "https://leonidapedia.wiki/code/app?p=gamemodes",
+          "calls": 3
+        },
+        {
+          "program": "Spin on This",
+          "url": "https://leonidapedia.wiki/code/app?p=hash_98bb36f278c460dc",
+          "calls": 3
+        },
+        {
+          "program": "Smuggler Delivery Mission",
+          "url": "https://leonidapedia.wiki/code/app?p=smugglerdeliverymission",
+          "calls": 3
+        },
+        {
+          "program": "Murder Island",
+          "url": "https://leonidapedia.wiki/code/app?p=murderisland",
+          "calls": 3
+        },
+        {
+          "program": "Unnamed script (9,883 instructions)",
+          "url": "https://leonidapedia.wiki/code/app?p=hash_15642da03cfece9e",
+          "calls": 3
+        },
+        {
+          "program": "Police Chopper Hunt",
+          "url": "https://leonidapedia.wiki/code/app?p=policechopperhunt",
+          "calls": 2
+        },
+        {
+          "program": "Vehicle Racing",
+          "url": "https://leonidapedia.wiki/code/app?p=vehicleracing",
+          "calls": 2
+        },
+        {
+          "program": "Hometown Heroes",
+          "url": "https://leonidapedia.wiki/code/app?p=hash_df32746142309304",
+          "calls": 2
+        },
+        {
+          "program": "Cuban Intro",
+          "url": "https://leonidapedia.wiki/code/app?p=cubanintro",
+          "calls": 2
+        },
+        {
+          "program": "Unnamed script (35,986 instructions)",
+          "url": "https://leonidapedia.wiki/code/app?p=hash_528470cc1687dd0d",
+          "calls": 2
+        },
+        {
+          "program": "Bumper to Bumper",
+          "url": "https://leonidapedia.wiki/code/app?p=hash_85b4fb72b8e627ff",
+          "calls": 2
+        },
+        {
+          "program": "PEACH!",
+          "url": "https://leonidapedia.wiki/code/app?p=hash_bfc271f179e8c016",
+          "calls": 2
+        },
+        {
+          "program": "Mechanic Intro",
+          "url": "https://leonidapedia.wiki/code/app?p=mechanicintro",
+          "calls": 2
+        },
+        {
+          "program": "Doggie Bag (script 2)",
+          "url": "https://leonidapedia.wiki/code/app?p=hash_3c6308ffba0d762f",
+          "calls": 2
+        },
+        {
+          "program": "Shared",
+          "url": "https://leonidapedia.wiki/code/app?p=shared",
+          "calls": 1
+        },
+        {
+          "program": "Unnamed script (225,229 instructions)",
+          "url": "https://leonidapedia.wiki/code/app?p=hash_a7817a59108476f1",
+          "calls": 1
+        },
+        {
+          "program": "Shared mission script (Elimination Races, Oval Track Races, Dirt Track Races + 5 more)",
+          "url": "https://leonidapedia.wiki/code/app?p=hash_cb466d0841607aec",
+          "calls": 1
+        },
+        {
+          "program": "Robber Get Vehicle",
+          "url": "https://leonidapedia.wiki/code/app?p=robbergetvehicle",
+          "calls": 1
+        },
+        {
+          "program": "Company Property",
+          "url": "https://leonidapedia.wiki/code/app?p=hash_c3f59af90984ae73",
+          "calls": 1
+        },
+        {
+          "program": "Slam Dunk",
+          "url": "https://leonidapedia.wiki/code/app?p=hash_cec98e1e77b8db5e",
+          "calls": 1
+        },
+        {
+          "program": "Shared mission script (Lucia Tutorial Meditation, Lucia Tutorial Meditation 02)",
+          "url": "https://leonidapedia.wiki/code/app?p=hash_94fed3c4262ce8cb",
+          "calls": 1
+        },
+        {
+          "program": "Old Friend Clothes",
+          "url": "https://leonidapedia.wiki/code/app?p=oldfriendclothes",
+          "calls": 1
+        },
+        {
+          "program": "Friend Chat",
+          "url": "https://leonidapedia.wiki/code/app?p=friendchat",
+          "calls": 1
+        },
+        {
+          "program": "Friend Drink Bar",
+          "url": "https://leonidapedia.wiki/code/app?p=frienddrinkbar",
+          "calls": 1
+        },
+        {
+          "program": "Script for an untitled scene group “Oh you're Cuban? Wow. I did not know that.”",
+          "url": "https://leonidapedia.wiki/code/app?p=hash_bc694e64adcdcf65",
+          "calls": 1
+        },
+        {
+          "program": "VC Oceanarium",
+          "url": "https://leonidapedia.wiki/code/app?p=hash_0f12796ac86689a0",
+          "calls": 1
+        },
+        {
+          "program": "Motel Manager Cops",
+          "url": "https://leonidapedia.wiki/code/app?p=motelmanagercops",
+          "calls": 1
+        },
+        {
+          "program": "Voice in Field",
+          "url": "https://leonidapedia.wiki/code/app?p=voiceinfield",
+          "calls": 1
+        },
+        {
+          "program": "Unnamed script (3,776 instructions)",
+          "url": "https://leonidapedia.wiki/code/app?p=hash_cf7403c03b8c1451",
+          "calls": 1
+        },
+        {
+          "program": "PEACH! (script 2)",
+          "url": "https://leonidapedia.wiki/code/app?p=hash_7507d83d3903ad9d",
+          "calls": 1
+        }
+      ],
+      "callerListComplete": true,
+      "source": "https://leonidapedia.wiki/code/app?n=0x03E920D0"
+    },
+    {
+      "name": "GET_RAIN_LEVEL",
+      "rva": "0x03E87050",
+      "totalCalls": 72,
+      "programCount": 43,
+      "callers": [
+        {
+          "program": "Shared mission script (Cash Injections, Amateur Hour, Fully Catered + 85 more)",
+          "url": "https://leonidapedia.wiki/code/app?p=hash_d2601e252151e04b",
+          "calls": 9
+        },
+        {
+          "program": "Shared mission script (untitled scene group “I need a dancer to main stage! A dancer to that t…”, untitled scene group “Ay! What's goin' on? You know who it is... DJ Tip…”, untitled scene group “Mr. Walker, you need a car today?” + 1 more)",
+          "url": "https://leonidapedia.wiki/code/app?p=hash_ed879e82b50285aa",
+          "calls": 6
+        },
+        {
+          "program": "Script for an untitled scene group “Shirley, I got you covered.”",
+          "url": "https://leonidapedia.wiki/code/app?p=hash_3a47c492212ad7ff",
+          "calls": 3
+        },
+        {
+          "program": "Old Friend Clothes",
+          "url": "https://leonidapedia.wiki/code/app?p=oldfriendclothes",
+          "calls": 3
+        },
+        {
+          "program": "Shared mission script (Elimination Races, Oval Track Races, Dirt Track Races + 3 more)",
+          "url": "https://leonidapedia.wiki/code/app?p=hash_7ccf416188a4bc1f",
+          "calls": 2
+        },
+        {
+          "program": "Synthetics Lab",
+          "url": "https://leonidapedia.wiki/code/app?p=syntheticslab",
+          "calls": 2
+        },
+        {
+          "program": "This is a Free Call From...",
+          "url": "https://leonidapedia.wiki/code/app?p=hash_050f4d5fbfef077a",
+          "calls": 2
+        },
+        {
+          "program": "Script for an untitled scene group “The fuck are you doing in my car?”",
+          "url": "https://leonidapedia.wiki/code/app?p=hash_56339e59c25df506",
+          "calls": 2
+        },
+        {
+          "program": "Cuban Intro",
+          "url": "https://leonidapedia.wiki/code/app?p=cubanintro",
+          "calls": 2
+        },
+        {
+          "program": "Script for an untitled scene group “Y'all need to chill out. We all friends here, we…”",
+          "url": "https://leonidapedia.wiki/code/app?p=hash_1eb5e28bff3beee2",
+          "calls": 2
+        },
+        {
+          "program": "Stuck Vehicle",
+          "url": "https://leonidapedia.wiki/code/app?p=stuckvehicle",
+          "calls": 2
+        },
+        {
+          "program": "Script for an untitled scene group “Y'all need to chill out. We all friends here, we…” (script 2)",
+          "url": "https://leonidapedia.wiki/code/app?p=hash_91ab4ee807ccceb4",
+          "calls": 2
+        },
+        {
+          "program": "Script for an untitled scene group “Ma'am, I need you to focus. Are you aware you cou…” (script 3)",
+          "url": "https://leonidapedia.wiki/code/app?p=hash_d96c68e313923f7f",
+          "calls": 2
+        },
+        {
+          "program": "Fight Challenge",
+          "url": "https://leonidapedia.wiki/code/app?p=fightchallenge",
+          "calls": 2
+        },
+        {
+          "program": "Compound Guardia Brothers Boatyard",
+          "url": "https://leonidapedia.wiki/code/app?p=compoundguardiabrothersboatyard",
+          "calls": 2
+        },
+        {
+          "program": "Script for an untitled scene group “I did it! José... Bermúdez... That's me! Russo...…”",
+          "url": "https://leonidapedia.wiki/code/app?p=hash_57d3895dd521f4bb",
+          "calls": 2
+        },
+        {
+          "program": "Shared",
+          "url": "https://leonidapedia.wiki/code/app?p=shared",
+          "calls": 1
+        },
+        {
+          "program": "Script for an untitled scene group “What... you scared? Ha ha, look at you! Tremblin'…”",
+          "url": "https://leonidapedia.wiki/code/app?p=hash_84d5d0204f74f52a",
+          "calls": 1
+        },
+        {
+          "program": "Beach Influencer",
+          "url": "https://leonidapedia.wiki/code/app?p=beachinfluencer",
+          "calls": 1
+        },
+        {
+          "program": "UFO Seeker",
+          "url": "https://leonidapedia.wiki/code/app?p=ufoseeker",
+          "calls": 1
+        },
+        {
+          "program": "Sahara Delivery",
+          "url": "https://leonidapedia.wiki/code/app?p=saharadelivery",
+          "calls": 1
+        },
+        {
+          "program": "Tourist Photo",
+          "url": "https://leonidapedia.wiki/code/app?p=touristphoto",
+          "calls": 1
+        },
+        {
+          "program": "Swat Raid",
+          "url": "https://leonidapedia.wiki/code/app?p=swatraid",
+          "calls": 1
+        },
+        {
+          "program": "Freeway Challenge",
+          "url": "https://leonidapedia.wiki/code/app?p=freewaychallenge",
+          "calls": 1
+        },
+        {
+          "program": "Script for an untitled scene group “Hell nah! We out here! The universe loves us for…”",
+          "url": "https://leonidapedia.wiki/code/app?p=hash_863b33e10ed6d91b",
+          "calls": 1
+        },
+        {
+          "program": "Script for an untitled scene group “Ma'am, I need you to focus. Are you aware you cou…”",
+          "url": "https://leonidapedia.wiki/code/app?p=hash_1c73f8fe478a63ea",
+          "calls": 1
+        },
+        {
+          "program": "Script for an untitled scene group “Can you believe this shit? They can just roll in…”",
+          "url": "https://leonidapedia.wiki/code/app?p=hash_a7b702148e0a8f03",
+          "calls": 1
+        },
+        {
+          "program": "Plane Smuggling",
+          "url": "https://leonidapedia.wiki/code/app?p=planesmuggling",
+          "calls": 1
+        },
+        {
+          "program": "High Tech Fishing",
+          "url": "https://leonidapedia.wiki/code/app?p=hightechfishing",
+          "calls": 1
+        },
+        {
+          "program": "Plane Smuggling (script 2)",
+          "url": "https://leonidapedia.wiki/code/app?p=hash_d489f75634a6b57f",
+          "calls": 1
+        },
+        {
+          "program": "Script for an untitled scene group “Shh... quiet! Quiet car!”",
+          "url": "https://leonidapedia.wiki/code/app?p=hash_3b7325855ca6c41d",
+          "calls": 1
+        },
+        {
+          "program": "Script for an untitled scene group “Hey! Hey! Who the fuck is that?”",
+          "url": "https://leonidapedia.wiki/code/app?p=hash_e392840b0b991053",
+          "calls": 1
+        },
+        {
+          "program": "Emergency Landing",
+          "url": "https://leonidapedia.wiki/code/app?p=hash_7ac842efc916aa11",
+          "calls": 1
+        },
+        {
+          "program": "Script for an untitled scene group “Hey! I'm filming a video here! This is a top-tier…”",
+          "url": "https://leonidapedia.wiki/code/app?p=hash_0b23394617ccec9c",
+          "calls": 1
+        },
+        {
+          "program": "Nighttime Unloading",
+          "url": "https://leonidapedia.wiki/code/app?p=nighttimeunloading",
+          "calls": 1
+        },
+        {
+          "program": "Script for an untitled scene group “Hey... Hey, buddy!”",
+          "url": "https://leonidapedia.wiki/code/app?p=hash_6701977342b02a90",
+          "calls": 1
+        },
+        {
+          "program": "Stalked Hiker",
+          "url": "https://leonidapedia.wiki/code/app?p=stalkedhiker",
+          "calls": 1
+        },
+        {
+          "program": "Clock Out",
+          "url": "https://leonidapedia.wiki/code/app?p=hash_dad91f42781f7bde",
+          "calls": 1
+        },
+        {
+          "program": "Compound Kolt Abandoned Hotel",
+          "url": "https://leonidapedia.wiki/code/app?p=compoundkoltabandonedhotel",
+          "calls": 1
+        },
+        {
+          "program": "Script for an untitled scene group “Oh you're Cuban? Wow. I did not know that.”",
+          "url": "https://leonidapedia.wiki/code/app?p=hash_bc694e64adcdcf65",
+          "calls": 1
+        },
+        {
+          "program": "Compound San4san Drug House",
+          "url": "https://leonidapedia.wiki/code/app?p=compoundsan4sandrughouse",
+          "calls": 1
+        },
+        {
+          "program": "Script for an untitled scene group “So... You look good.”",
+          "url": "https://leonidapedia.wiki/code/app?p=hash_27d2f6659e2d44c4",
+          "calls": 1
+        },
+        {
+          "program": "Compound Ptt Y House Lockup",
+          "url": "https://leonidapedia.wiki/code/app?p=compoundpttyhouselockup",
+          "calls": 1
+        }
+      ],
+      "callerListComplete": true,
+      "source": "https://leonidapedia.wiki/code/app?n=0x03E87050"
+    },
+    {
+      "name": "_SET_WEATHER_TYPE_NOW",
+      "rva": "0x03E84000",
+      "totalCalls": 48,
+      "programCount": 2,
+      "callers": [
+        {
+          "program": "Doggie Bag (script 2)",
+          "url": "https://leonidapedia.wiki/code/app?p=hash_3c6308ffba0d762f",
+          "calls": 42
+        },
+        {
+          "program": "Money Partyhard",
+          "url": "https://leonidapedia.wiki/code/app?p=moneypartyhard",
+          "calls": 6
+        }
+      ],
+      "callerListComplete": true,
+      "source": "https://leonidapedia.wiki/code/app?n=0x03E84000"
+    },
+    {
+      "name": "CLEAR_WEATHER_TYPE_PERSIST",
+      "rva": "0x03E83470",
+      "totalCalls": 38,
+      "programCount": 23,
+      "callers": [
+        {
+          "program": "Discoverables",
+          "url": "https://leonidapedia.wiki/code/app?p=discoverables",
+          "calls": 6
+        },
+        {
+          "program": "By Invitation Only",
+          "url": "https://leonidapedia.wiki/code/app?p=hash_29a31a002356d6bc",
+          "calls": 4
+        },
+        {
+          "program": "Unnamed script (9,883 instructions)",
+          "url": "https://leonidapedia.wiki/code/app?p=hash_15642da03cfece9e",
+          "calls": 3
+        },
+        {
+          "program": "Police Chopper Hunt",
+          "url": "https://leonidapedia.wiki/code/app?p=policechopperhunt",
+          "calls": 2
+        },
+        {
+          "program": "Shared mission script (Elimination Races, Oval Track Races, Dirt Track Races + 5 more)",
+          "url": "https://leonidapedia.wiki/code/app?p=hash_cb466d0841607aec",
+          "calls": 2
+        },
+        {
+          "program": "Smuggler Delivery Mission",
+          "url": "https://leonidapedia.wiki/code/app?p=smugglerdeliverymission",
+          "calls": 2
+        },
+        {
+          "program": "Murder Island",
+          "url": "https://leonidapedia.wiki/code/app?p=murderisland",
+          "calls": 2
+        },
+        {
+          "program": "Voice in Field",
+          "url": "https://leonidapedia.wiki/code/app?p=voiceinfield",
+          "calls": 2
+        },
+        {
+          "program": "Unnamed script (225,229 instructions)",
+          "url": "https://leonidapedia.wiki/code/app?p=hash_a7817a59108476f1",
+          "calls": 1
+        },
+        {
+          "program": "Arcade Game Survivor",
+          "url": "https://leonidapedia.wiki/code/app?p=arcadegamesurvivor",
+          "calls": 1
+        },
+        {
+          "program": "Money Escort",
+          "url": "https://leonidapedia.wiki/code/app?p=moneyescort",
+          "calls": 1
+        },
+        {
+          "program": "Unnamed script (150,336 instructions)",
+          "url": "https://leonidapedia.wiki/code/app?p=hash_606e4cde42af22b3",
+          "calls": 1
+        },
+        {
+          "program": "The Missing Link",
+          "url": "https://leonidapedia.wiki/code/app?p=hash_0073741bbf863c76",
+          "calls": 1
+        },
+        {
+          "program": "Hometown Heroes",
+          "url": "https://leonidapedia.wiki/code/app?p=hash_df32746142309304",
+          "calls": 1
+        },
+        {
+          "program": "Skunk Apeology 101",
+          "url": "https://leonidapedia.wiki/code/app?p=hash_831e516ee7b5d081",
+          "calls": 1
+        },
+        {
+          "program": "Maritime Disputes",
+          "url": "https://leonidapedia.wiki/code/app?p=hash_5f454671fb674ec9",
+          "calls": 1
+        },
+        {
+          "program": "Spin on This",
+          "url": "https://leonidapedia.wiki/code/app?p=hash_98bb36f278c460dc",
+          "calls": 1
+        },
+        {
+          "program": "Script for an untitled scene group “Follow me. In these cars, we'll get there in no t…”",
+          "url": "https://leonidapedia.wiki/code/app?p=hash_9f7085da9691ec18",
+          "calls": 1
+        },
+        {
+          "program": "Unnamed script (35,986 instructions)",
+          "url": "https://leonidapedia.wiki/code/app?p=hash_528470cc1687dd0d",
+          "calls": 1
+        },
+        {
+          "program": "Bumper to Bumper",
+          "url": "https://leonidapedia.wiki/code/app?p=hash_85b4fb72b8e627ff",
+          "calls": 1
+        },
+        {
+          "program": "Friend Drink Bar",
+          "url": "https://leonidapedia.wiki/code/app?p=frienddrinkbar",
+          "calls": 1
+        },
+        {
+          "program": "Clock Out",
+          "url": "https://leonidapedia.wiki/code/app?p=hash_dad91f42781f7bde",
+          "calls": 1
+        },
+        {
+          "program": "Script for an untitled scene group “Oh you're Cuban? Wow. I did not know that.”",
+          "url": "https://leonidapedia.wiki/code/app?p=hash_bc694e64adcdcf65",
+          "calls": 1
+        }
+      ],
+      "callerListComplete": true,
+      "source": "https://leonidapedia.wiki/code/app?n=0x03E83470"
+    },
+    {
+      "name": "GET_CURR_WEATHER_STATE",
+      "rva": "0x03E889D0",
+      "totalCalls": 38,
+      "programCount": 26,
+      "callers": [
+        {
+          "program": "Script for an untitled scene group “Double or quits, bro! I'll give you more cash if…”",
+          "url": "https://leonidapedia.wiki/code/app?p=hash_545e34e1e724b5ca",
+          "calls": 6
+        },
+        {
+          "program": "Game Modes",
+          "url": "https://leonidapedia.wiki/code/app?p=gamemodes",
+          "calls": 5
+        },
+        {
+          "program": "Girls' Trip",
+          "url": "https://leonidapedia.wiki/code/app?p=hash_993e7006afb1864e",
+          "calls": 3
+        },
+        {
+          "program": "Separated Couple",
+          "url": "https://leonidapedia.wiki/code/app?p=separatedcouple",
+          "calls": 2
+        },
+        {
+          "program": "Shared mission script (Cash Injections, Amateur Hour, Fully Catered + 85 more)",
+          "url": "https://leonidapedia.wiki/code/app?p=hash_d2601e252151e04b",
+          "calls": 1
+        },
+        {
+          "program": "Native",
+          "url": "https://leonidapedia.wiki/code/app?p=native",
+          "calls": 1
+        },
+        {
+          "program": "UFO Seeker",
+          "url": "https://leonidapedia.wiki/code/app?p=ufoseeker",
+          "calls": 1
+        },
+        {
+          "program": "Sahara Delivery",
+          "url": "https://leonidapedia.wiki/code/app?p=saharadelivery",
+          "calls": 1
+        },
+        {
+          "program": "Script for an untitled scene group “Oh shit, the truck!”",
+          "url": "https://leonidapedia.wiki/code/app?p=hash_365c8c032f81cf0e",
+          "calls": 1
+        },
+        {
+          "program": "Script for an untitled scene group “You guys having fun?”",
+          "url": "https://leonidapedia.wiki/code/app?p=hash_51ca77bcd6e6e6b6",
+          "calls": 1
+        },
+        {
+          "program": "Script for an untitled scene group “Yeah, well, next time I see you, it's on sight, b…”",
+          "url": "https://leonidapedia.wiki/code/app?p=hash_241f59a792961dbf",
+          "calls": 1
+        },
+        {
+          "program": "Runaway Cow",
+          "url": "https://leonidapedia.wiki/code/app?p=runawaycow",
+          "calls": 1
+        },
+        {
+          "program": "Couch Loader",
+          "url": "https://leonidapedia.wiki/code/app?p=couchloader",
+          "calls": 1
+        },
+        {
+          "program": "Unnamed script (35,986 instructions)",
+          "url": "https://leonidapedia.wiki/code/app?p=hash_528470cc1687dd0d",
+          "calls": 1
+        },
+        {
+          "program": "Script for an untitled scene group “Sure, here.”",
+          "url": "https://leonidapedia.wiki/code/app?p=hash_6b1584a5c786a494",
+          "calls": 1
+        },
+        {
+          "program": "Script for an untitled scene group “He wasn't really a stripper, idiot... and no, we…”",
+          "url": "https://leonidapedia.wiki/code/app?p=hash_09cb62f14869b8a4",
+          "calls": 1
+        },
+        {
+          "program": "Cashier Quits",
+          "url": "https://leonidapedia.wiki/code/app?p=cashierquits",
+          "calls": 1
+        },
+        {
+          "program": "Climbing the Cellerichain (script 3)",
+          "url": "https://leonidapedia.wiki/code/app?p=hash_39705c648c9767b3",
+          "calls": 1
+        },
+        {
+          "program": "Script for an untitled scene group “Hey, yo. Wake up.”",
+          "url": "https://leonidapedia.wiki/code/app?p=hash_8ac45a3a9199631c",
+          "calls": 1
+        },
+        {
+          "program": "Compound Kolt Abandoned Hotel",
+          "url": "https://leonidapedia.wiki/code/app?p=compoundkoltabandonedhotel",
+          "calls": 1
+        },
+        {
+          "program": "Script for an untitled scene group “Psst... Hey! You wanna see something cool?”",
+          "url": "https://leonidapedia.wiki/code/app?p=hash_19d561647c0ec6a2",
+          "calls": 1
+        },
+        {
+          "program": "Script for an untitled scene group “Hey, you.”",
+          "url": "https://leonidapedia.wiki/code/app?p=hash_2bd0687ae7793361",
+          "calls": 1
+        },
+        {
+          "program": "Hotel Rager",
+          "url": "https://leonidapedia.wiki/code/app?p=hash_715f5a562b1840cd",
+          "calls": 1
+        },
+        {
+          "program": "Compound San4san Drug House",
+          "url": "https://leonidapedia.wiki/code/app?p=compoundsan4sandrughouse",
+          "calls": 1
+        },
+        {
+          "program": "Compound Ptt Y House Lockup",
+          "url": "https://leonidapedia.wiki/code/app?p=compoundpttyhouselockup",
+          "calls": 1
+        },
+        {
+          "program": "Doggie Bag (script 2)",
+          "url": "https://leonidapedia.wiki/code/app?p=hash_3c6308ffba0d762f",
+          "calls": 1
+        }
+      ],
+      "callerListComplete": true,
+      "source": "https://leonidapedia.wiki/code/app?n=0x03E889D0"
+    },
+    {
+      "name": "_SET_WEATHER_TYPE_FROZEN",
+      "rva": "0x03E91FC0",
+      "totalCalls": 23,
+      "programCount": 10,
+      "callers": [
+        {
+          "program": "Skunk Apeology 101",
+          "url": "https://leonidapedia.wiki/code/app?p=hash_831e516ee7b5d081",
+          "calls": 5
+        },
+        {
+          "program": "Murder Island",
+          "url": "https://leonidapedia.wiki/code/app?p=murderisland",
+          "calls": 4
+        },
+        {
+          "program": "Clear Skies",
+          "url": "https://leonidapedia.wiki/code/app?p=hash_9e7702f9e3951b6c",
+          "calls": 3
+        },
+        {
+          "program": "Advanced Skunk Apeonomics",
+          "url": "https://leonidapedia.wiki/code/app?p=hash_46fdb3ad0e99943b",
+          "calls": 3
+        },
+        {
+          "program": "Money Partyhard",
+          "url": "https://leonidapedia.wiki/code/app?p=moneypartyhard",
+          "calls": 2
+        },
+        {
+          "program": "Doggie Bag (script 2)",
+          "url": "https://leonidapedia.wiki/code/app?p=hash_3c6308ffba0d762f",
+          "calls": 2
+        },
+        {
+          "program": "Money Escort",
+          "url": "https://leonidapedia.wiki/code/app?p=moneyescort",
+          "calls": 1
+        },
+        {
+          "program": "Club Tower Block",
+          "url": "https://leonidapedia.wiki/code/app?p=clubtowerblock",
+          "calls": 1
+        },
+        {
+          "program": "Maritime Disputes",
+          "url": "https://leonidapedia.wiki/code/app?p=hash_5f454671fb674ec9",
+          "calls": 1
+        },
+        {
+          "program": "Shared mission script (Lawyer Up, Pool Day)",
+          "url": "https://leonidapedia.wiki/code/app?p=hash_cc1f3003b3fa7796",
+          "calls": 1
+        }
+      ],
+      "callerListComplete": true,
+      "source": "https://leonidapedia.wiki/code/app?n=0x03E91FC0"
+    },
+    {
+      "name": "SET_WIND_SPEED",
+      "rva": "0x03E921A0",
+      "totalCalls": 22,
+      "programCount": 7,
+      "callers": [
+        {
+          "program": "Unnamed script (150,336 instructions)",
+          "url": "https://leonidapedia.wiki/code/app?p=hash_606e4cde42af22b3",
+          "calls": 6
+        },
+        {
+          "program": "Script for an untitled scene group “Shirley, I got you covered.”",
+          "url": "https://leonidapedia.wiki/code/app?p=hash_3a47c492212ad7ff",
+          "calls": 6
+        },
+        {
+          "program": "Clear Skies",
+          "url": "https://leonidapedia.wiki/code/app?p=hash_9e7702f9e3951b6c",
+          "calls": 3
+        },
+        {
+          "program": "Skunk Apeology 101",
+          "url": "https://leonidapedia.wiki/code/app?p=hash_831e516ee7b5d081",
+          "calls": 3
+        },
+        {
+          "program": "Murder Island",
+          "url": "https://leonidapedia.wiki/code/app?p=murderisland",
+          "calls": 2
+        },
+        {
+          "program": "Unnamed script (225,229 instructions)",
+          "url": "https://leonidapedia.wiki/code/app?p=hash_a7817a59108476f1",
+          "calls": 1
+        },
+        {
+          "program": "Arcade Game Survivor",
+          "url": "https://leonidapedia.wiki/code/app?p=arcadegamesurvivor",
+          "calls": 1
+        }
+      ],
+      "callerListComplete": true,
+      "source": "https://leonidapedia.wiki/code/app?n=0x03E921A0"
+    },
+    {
+      "name": "CLEAR_OVERRIDE_WEATHER",
+      "rva": "0x03E830B0",
+      "totalCalls": 18,
+      "programCount": 16,
+      "callers": [
+        {
+          "program": "Discoverables",
+          "url": "https://leonidapedia.wiki/code/app?p=discoverables",
+          "calls": 2
+        },
+        {
+          "program": "Murder Island",
+          "url": "https://leonidapedia.wiki/code/app?p=murderisland",
+          "calls": 2
+        },
+        {
+          "program": "Unnamed script (225,229 instructions)",
+          "url": "https://leonidapedia.wiki/code/app?p=hash_a7817a59108476f1",
+          "calls": 1
+        },
+        {
+          "program": "Arcade Game Survivor",
+          "url": "https://leonidapedia.wiki/code/app?p=arcadegamesurvivor",
+          "calls": 1
+        },
+        {
+          "program": "Money Escort",
+          "url": "https://leonidapedia.wiki/code/app?p=moneyescort",
+          "calls": 1
+        },
+        {
+          "program": "Unnamed script (150,336 instructions)",
+          "url": "https://leonidapedia.wiki/code/app?p=hash_606e4cde42af22b3",
+          "calls": 1
+        },
+        {
+          "program": "Operation Savage Glory",
+          "url": "https://leonidapedia.wiki/code/app?p=hash_e4ad97726932567c",
+          "calls": 1
+        },
+        {
+          "program": "Club Heli",
+          "url": "https://leonidapedia.wiki/code/app?p=clubheli",
+          "calls": 1
+        },
+        {
+          "program": "Vehicle Racing",
+          "url": "https://leonidapedia.wiki/code/app?p=vehicleracing",
+          "calls": 1
+        },
+        {
+          "program": "Maritime Disputes",
+          "url": "https://leonidapedia.wiki/code/app?p=hash_5f454671fb674ec9",
+          "calls": 1
+        },
+        {
+          "program": "Shared mission script (Lawyer Up, Pool Day)",
+          "url": "https://leonidapedia.wiki/code/app?p=hash_cc1f3003b3fa7796",
+          "calls": 1
+        },
+        {
+          "program": "Shared mission script (Lucia Tutorial Meditation, Lucia Tutorial Meditation 02)",
+          "url": "https://leonidapedia.wiki/code/app?p=hash_94fed3c4262ce8cb",
+          "calls": 1
+        },
+        {
+          "program": "Money Hotel Meet",
+          "url": "https://leonidapedia.wiki/code/app?p=moneyhotelmeet",
+          "calls": 1
+        },
+        {
+          "program": "Another Life",
+          "url": "https://leonidapedia.wiki/code/app?p=hash_6ca297878c5bb5ab",
+          "calls": 1
+        },
+        {
+          "program": "Script for an untitled scene group “Oh you're Cuban? Wow. I did not know that.”",
+          "url": "https://leonidapedia.wiki/code/app?p=hash_bc694e64adcdcf65",
+          "calls": 1
+        },
+        {
+          "program": "Doggie Bag (script 2)",
+          "url": "https://leonidapedia.wiki/code/app?p=hash_3c6308ffba0d762f",
+          "calls": 1
+        }
+      ],
+      "callerListComplete": true,
+      "source": "https://leonidapedia.wiki/code/app?n=0x03E830B0"
+    },
+    {
+      "name": "_GET_CURRENT_SEASON",
+      "rva": "0x03E88930",
+      "totalCalls": 12,
+      "programCount": 7,
+      "callers": [
+        {
+          "program": "Unnamed script (9,883 instructions)",
+          "url": "https://leonidapedia.wiki/code/app?p=hash_15642da03cfece9e",
+          "calls": 4
+        },
+        {
+          "program": "Discoverables",
+          "url": "https://leonidapedia.wiki/code/app?p=discoverables",
+          "calls": 2
+        },
+        {
+          "program": "Unnamed script (106,619 instructions)",
+          "url": "https://leonidapedia.wiki/code/app?p=hash_80ee68a0cefb8bee",
+          "calls": 2
+        },
+        {
+          "program": "Game Modes",
+          "url": "https://leonidapedia.wiki/code/app?p=gamemodes",
+          "calls": 1
+        },
+        {
+          "program": "Unnamed script (225,229 instructions)",
+          "url": "https://leonidapedia.wiki/code/app?p=hash_a7817a59108476f1",
+          "calls": 1
+        },
+        {
+          "program": "Arcade Game Survivor",
+          "url": "https://leonidapedia.wiki/code/app?p=arcadegamesurvivor",
+          "calls": 1
+        },
+        {
+          "program": "Unnamed script (150,336 instructions)",
+          "url": "https://leonidapedia.wiki/code/app?p=hash_606e4cde42af22b3",
+          "calls": 1
+        }
+      ],
+      "callerListComplete": true,
+      "source": "https://leonidapedia.wiki/code/app?n=0x03E88930"
+    },
+    {
+      "name": "GET_PREV_WEATHER_TYPE_HASH_NAME",
+      "rva": "0x03E86EC0",
+      "totalCalls": 9,
+      "programCount": 4,
+      "callers": [
+        {
+          "program": "Discoverables",
+          "url": "https://leonidapedia.wiki/code/app?p=discoverables",
+          "calls": 5
+        },
+        {
+          "program": "Shared mission script (Cash Injections, Amateur Hour, Fully Catered + 85 more)",
+          "url": "https://leonidapedia.wiki/code/app?p=hash_d2601e252151e04b",
+          "calls": 2
+        },
+        {
+          "program": "Game Modes",
+          "url": "https://leonidapedia.wiki/code/app?p=gamemodes",
+          "calls": 1
+        },
+        {
+          "program": "Shared mission script (Elimination Races, Oval Track Races, Dirt Track Races + 5 more)",
+          "url": "https://leonidapedia.wiki/code/app?p=hash_cb466d0841607aec",
+          "calls": 1
+        }
+      ],
+      "callerListComplete": true,
+      "source": "https://leonidapedia.wiki/code/app?n=0x03E86EC0"
+    },
+    {
+      "name": "GET_NEXT_WEATHER_TYPE_HASH_NAME",
+      "rva": "0x03E86810",
+      "totalCalls": 8,
+      "programCount": 6,
+      "callers": [
+        {
+          "program": "Unnamed script (150,336 instructions)",
+          "url": "https://leonidapedia.wiki/code/app?p=hash_606e4cde42af22b3",
+          "calls": 2
+        },
+        {
+          "program": "Unnamed script (106,619 instructions)",
+          "url": "https://leonidapedia.wiki/code/app?p=hash_80ee68a0cefb8bee",
+          "calls": 2
+        },
+        {
+          "program": "Unnamed script (225,229 instructions)",
+          "url": "https://leonidapedia.wiki/code/app?p=hash_a7817a59108476f1",
+          "calls": 1
+        },
+        {
+          "program": "Arcade Game Survivor",
+          "url": "https://leonidapedia.wiki/code/app?p=arcadegamesurvivor",
+          "calls": 1
+        },
+        {
+          "program": "Shared mission script (Elimination Races, Oval Track Races, Dirt Track Races + 5 more)",
+          "url": "https://leonidapedia.wiki/code/app?p=hash_cb466d0841607aec",
+          "calls": 1
+        },
+        {
+          "program": "Unnamed script (9,883 instructions)",
+          "url": "https://leonidapedia.wiki/code/app?p=hash_15642da03cfece9e",
+          "calls": 1
+        }
+      ],
+      "callerListComplete": true,
+      "source": "https://leonidapedia.wiki/code/app?n=0x03E86810"
+    },
+    {
+      "name": "SET_RAIN",
+      "rva": "0x03E913F0",
+      "totalCalls": 7,
+      "programCount": 4,
+      "callers": [
+        {
+          "program": "Unnamed script (225,229 instructions)",
+          "url": "https://leonidapedia.wiki/code/app?p=hash_a7817a59108476f1",
+          "calls": 3
+        },
+        {
+          "program": "Shared mission script (untitled scene group “I need a dancer to main stage! A dancer to that t…”, untitled scene group “Ay! What's goin' on? You know who it is... DJ Tip…”, untitled scene group “Mr. Walker, you need a car today?” + 1 more)",
+          "url": "https://leonidapedia.wiki/code/app?p=hash_ed879e82b50285aa",
+          "calls": 2
+        },
+        {
+          "program": "Shared mission script (Cash Injections, Amateur Hour, Fully Catered + 85 more)",
+          "url": "https://leonidapedia.wiki/code/app?p=hash_d2601e252151e04b",
+          "calls": 1
+        },
+        {
+          "program": "Doggie Bag (script 2)",
+          "url": "https://leonidapedia.wiki/code/app?p=hash_3c6308ffba0d762f",
+          "calls": 1
+        }
+      ],
+      "callerListComplete": true,
+      "source": "https://leonidapedia.wiki/code/app?n=0x03E913F0"
+    },
+    {
+      "name": "SET_WIND_DIRECTION",
+      "rva": "0x03E92150",
+      "totalCalls": 3,
+      "programCount": 1,
+      "callers": [
+        {
+          "program": "Unnamed script (225,229 instructions)",
+          "url": "https://leonidapedia.wiki/code/app?p=hash_a7817a59108476f1",
+          "calls": 3
+        }
+      ],
+      "callerListComplete": true,
+      "source": "https://leonidapedia.wiki/code/app?n=0x03E92150"
+    },
+    {
+      "name": "GET_SNOW_LEVEL",
+      "rva": "0x03E87BD0",
+      "totalCalls": 2,
+      "programCount": 2,
+      "callers": [
+        {
+          "program": "Shared mission script (Cash Injections, Amateur Hour, Fully Catered + 85 more)",
+          "url": "https://leonidapedia.wiki/code/app?p=hash_d2601e252151e04b",
+          "calls": 1
+        },
+        {
+          "program": "Swat Raid",
+          "url": "https://leonidapedia.wiki/code/app?p=swatraid",
+          "calls": 1
+        }
+      ],
+      "callerListComplete": true,
+      "source": "https://leonidapedia.wiki/code/app?n=0x03E87BD0"
+    },
+    {
+      "name": "GET_WIND_SPEED",
+      "rva": "0x03E88B10",
+      "totalCalls": 2,
+      "programCount": 2,
+      "callers": [
+        {
+          "program": "Shared mission script (Cash Injections, Amateur Hour, Fully Catered + 85 more)",
+          "url": "https://leonidapedia.wiki/code/app?p=hash_d2601e252151e04b",
+          "calls": 1
+        },
+        {
+          "program": "Swat Raid",
+          "url": "https://leonidapedia.wiki/code/app?p=swatraid",
+          "calls": 1
+        }
+      ],
+      "callerListComplete": true,
+      "source": "https://leonidapedia.wiki/code/app?n=0x03E88B10"
+    },
+    {
+      "name": "_GET_FORCED_WEATHER",
+      "rva": "0x03E88890",
+      "totalCalls": 1,
+      "programCount": 1,
+      "callers": [
+        {
+          "program": "Native",
+          "url": "https://leonidapedia.wiki/code/app?p=native",
+          "calls": 1
+        }
+      ],
+      "callerListComplete": true,
+      "source": "https://leonidapedia.wiki/code/app?n=0x03E88890"
+    },
+    {
+      "name": "SET_RANDOM_WEATHER_TYPE",
+      "rva": "0x03E91440",
+      "totalCalls": 1,
+      "programCount": 1,
+      "callers": [
+        {
+          "program": "Shared",
+          "url": "https://leonidapedia.wiki/code/app?p=shared",
+          "calls": 1
+        }
+      ],
+      "callerListComplete": true,
+      "source": "https://leonidapedia.wiki/code/app?n=0x03E91440"
+    },
+    {
+      "name": "SET_CURR_WEATHER_STATE",
+      "rva": "0x03E92010",
+      "totalCalls": 1,
+      "programCount": 1,
+      "callers": [
+        {
+          "program": "Native",
+          "url": "https://leonidapedia.wiki/code/app?p=native",
+          "calls": 1
+        }
+      ],
+      "callerListComplete": true,
+      "source": "https://leonidapedia.wiki/code/app?n=0x03E92010"
+    }
+  ]
+}

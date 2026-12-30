@@ -1,0 +1,1123 @@
+{
+  "source": "https://leonidapedia.wiki/downloads/scripts-and-code",
+  "dataDocumentation": "https://leonidapedia.wiki/downloads/use-the-data",
+  "gameBuild": "Xbox / PS5 1.0.2.1",
+  "checked": "2026-12-29",
+  "corpora": [
+    {
+      "id": "decompiled-scripts",
+      "name": "All 746 decompiled scripts",
+      "format": "ZIP of readable pseudo-code text files",
+      "files": 751,
+      "sizeMB": 84,
+      "contains": "One text file per program plus opcode table, native-function list and VM write-up.",
+      "availability": "identified-not-ingested",
+      "url": "https://leonidapedia.wiki/media/downloads/code/scripts-decompiled-96e538de27.zip",
+      "analysis": "Only the public program index and selected per-program summaries are represented in this repository; raw bodies have not been read end-to-end.",
+      "manifestId": "scripts-decompiled",
+      "bytes": 84044018,
+      "sha256": "95b07250f2a04de44cc22e373f2f948567fccfa78673dfd902a53c63d63589fe",
+      "manifestRows": null,
+      "manifestFiles": 751
+    },
+    {
+      "id": "script-vm-exports",
+      "name": "Script VM exports",
+      "format": "ZIP of gzipped JSON per program and cross-reference indexes",
+      "files": 756,
+      "sizeMB": 448,
+      "contains": "Function bodies, strings, native references, globals/statics, caller/callee and cross-reference indexes.",
+      "availability": "identified-not-ingested",
+      "url": "https://leonidapedia.wiki/media/downloads/code/scripts-vm-exports-67bdc711ff.zip",
+      "analysis": "Not ingested; this is the primary missing source needed for full program and call-graph analysis.",
+      "manifestId": "scripts-vm-exports",
+      "bytes": 447671685,
+      "sha256": "c583969a88a575a09ba662ffd046c2b53fd3089b478a07a7f1022d41ae7036c8",
+      "manifestRows": null,
+      "manifestFiles": 756
+    },
+    {
+      "id": "native-call-sites",
+      "name": "Native call-site inventory",
+      "format": "ZIP of JSONL + CSV",
+      "rows": 1310990,
+      "sizeMB": 12,
+      "contains": "Every native call site with program, address and native.",
+      "availability": "identified-not-ingested",
+      "url": "https://leonidapedia.wiki/media/downloads/data/script-native-calls-5b73e0db00.zip",
+      "analysis": "Aggregate native caller summaries and selected caller lists are present; complete row-level inventory is not ingested.",
+      "manifestId": "data-script-native-calls",
+      "bytes": 12234468,
+      "sha256": "5b73e0db0047a1e54c37bcc4caa532fcd23e2847ef2e53036d309d8e1c678ea2",
+      "manifestRows": 1310990,
+      "manifestFiles": 2
+    },
+    {
+      "id": "script-vm-data",
+      "name": "Script VM data",
+      "format": "ZIP of JSONL + CSV",
+      "rows": 13128,
+      "sizeMB": 1.8,
+      "contains": "Opcodes, natives, programs, launch graph, cross-references and VM/system write-ups.",
+      "availability": "identified-not-ingested",
+      "url": "https://leonidapedia.wiki/media/downloads/data/script-vm-aaddb1a2c3.zip",
+      "analysis": "Some index-level summaries have been manually normalized into repository data; complete structured source remains absent.",
+      "manifestId": "data-script-vm",
+      "bytes": 1804768,
+      "sha256": "aaddb1a2c3fd3bb5c85a2da7bd7bb33ee072394a996b2e8b36ad84344b5eacd3",
+      "manifestRows": 13128,
+      "manifestFiles": 12
+    },
+    {
+      "id": "multilingual-dialogue-script",
+      "name": "Full dialogue script",
+      "format": "ZIP of JSONL + CSV",
+      "sizeMB": 111,
+      "languages": 13,
+      "reportedLines": 134711,
+      "reportedPlayableLines": 119500,
+      "contains": "Full dialogue script with speakers and language variants.",
+      "availability": "too-large-for-current-fetch",
+      "url": "https://leonidapedia.wiki/media/downloads/data/dialogue-script-edd15b538e.zip",
+      "analysis": "The public fetch returned content_too_large. The Quest Tree currently contains selected metadata/evidence records, not the complete dialogue corpus.",
+      "manifestId": "data-dialogue-script",
+      "bytes": 110635046,
+      "sha256": "edd15b538e5020597de5f3afa0e76d2ddcf5450d92b6a4055b98d0f02c2a27ab",
+      "manifestRows": 1886057,
+      "manifestFiles": 3
+    },
+    {
+      "id": "story-data",
+      "name": "Story mission and objective data",
+      "format": "ZIP of JSONL + CSV",
+      "sizeMB": 2.5,
+      "reportedMainStoryMissions": 92,
+      "chapterMissionCounts": [
+        18,
+        15,
+        24,
+        25,
+        10
+      ],
+      "contains": "Missions, chapters, characters and objectives.",
+      "availability": "identified-not-ingested",
+      "url": "https://leonidapedia.wiki/media/downloads/data/story-3939d3ea81.zip",
+      "analysis": "Quest Tree currently maintains a provisional external-guide-based story list and selected file-backed findings; full structured story export is not ingested.",
+      "manifestId": "data-story",
+      "bytes": 2458409,
+      "sha256": "3939d3ea81fb6394eec142d392daae31b15001ff9adf92af3eb1ef81b594dd30",
+      "manifestRows": 1672,
+      "manifestFiles": 6
+    },
+    {
+      "id": "full-game-data-catalog",
+      "name": "Full extracted game-data catalog",
+      "format": "Catalog / SQLite schema, 716 files, 52 tables",
+      "tables": 52,
+      "catalogFiles": 716,
+      "availability": "documentation-read-only",
+      "url": "https://leonidapedia.wiki/downloads/game-data",
+      "contains": "Large extracted data corpus including dialogue, 7.53m text-table strings, phone messages, readables, police radio, ambient lines, mission metadata, scripts and world data.",
+      "analysis": "Schema and table row counts have been inspected from the documentation, but the SQLite database and 716 source files have not been ingested."
+    },
+    {
+      "id": "full-sqlite-database",
+      "name": "Full extracted game database",
+      "format": "ZIP containing SQLite 3",
+      "tables": 52,
+      "rows": 9876688,
+      "sizeMB": 485,
+      "contains": "Joined data for missions, characters, dialogue, text strings, phone, map layers, police radio, scripts, 3D models and entity graph.",
+      "availability": "identified-not-ingested",
+      "url": "https://leonidapedia.wiki/media/downloads/data/gta6-sqlite-a1639e22c8.zip",
+      "analysis": "The download page and schema documentation are readable; the 485 MB SQLite archive has not been downloaded or queried.",
+      "manifestId": "data-sqlite",
+      "bytes": 485308626,
+      "sha256": "a1639e22c8fd5ca8df579301fc73f2136904a73e5421ece9c096415ed745705b",
+      "manifestRows": 9876688,
+      "manifestFiles": 2
+    },
+    {
+      "id": "world-weather-tuning",
+      "name": "World tuning: weather, cycles and forecasts",
+      "format": "ZIP of JSONL + CSV",
+      "rows": 6156,
+      "sizeMB": 0.664,
+      "contains": "Police dispatch services and rules, blips, loot/drops, explosions, special abilities, weather types, weather cycles, forecasts and interiors.",
+      "availability": "identified-not-ingested",
+      "url": "https://leonidapedia.wiki/media/downloads/data/world-tuning-19bf9a284b.zip",
+      "analysis": "High-priority source for validating whether day/night or seasonal behavior is encoded outside mission scripts; not yet ingested.",
+      "manifestId": "data-world-tuning",
+      "bytes": 663936,
+      "sha256": "19bf9a284b67e5e71d6b7f1f54bd2b1e1fc1314270243b884e42971f14d7e813",
+      "manifestRows": 6156,
+      "manifestFiles": 15
+    },
+    {
+      "id": "game-file-index",
+      "name": "Game archive file index and hash dictionary",
+      "format": "ZIP of JSONL + CSV",
+      "rows": 1933471,
+      "sizeMB": 77,
+      "contains": "Archive, path, hash, name where known, sizes, offsets and encryption status for game files.",
+      "availability": "identified-not-ingested",
+      "url": "https://leonidapedia.wiki/media/downloads/data/game-files-index-5e6e081d1c.zip",
+      "analysis": "High-priority for finding unexamined timecycle, weather, lighting, calendar and script-related game files by path/hash.",
+      "manifestId": "data-game-files-index",
+      "bytes": 77391131,
+      "sha256": "5e6e081d1c62eaff4455a3f94a8161ea49cd09aa60b8b9b3cda79e80e697739b",
+      "manifestRows": 1933471,
+      "manifestFiles": 3
+    },
+    {
+      "id": "full-mission-dialogue-audio",
+      "name": "All mission and side-content dialogue audio with full cue-sheet script",
+      "format": "ZIP of AAC/M4A audio reels and cue sheets",
+      "files": 1186,
+      "sizeBytes": 2905907302,
+      "sizeGB": 2.906,
+      "contains": "One AAC/M4A reel per mission, with cue sheet per mission containing start/end, speaker and line in all 13 languages; includes the whole script in one file.",
+      "availability": "identified-not-ingested",
+      "url": "https://leonidapedia.wiki/media/downloads/story/dialogue-all-59655f3c7d.zip",
+      "manifestId": "dialogue-all",
+      "sha256": "50748661f7e3d3ae98f3464918b1675e469ece99d37ae0df7ab390a5dd4d84ec",
+      "note": "This is the audio-plus-cue-sheet dialogue corpus, distinct from the 111 MB JSONL/CSV multilingual text archive."
+    }
+  ],
+  "keyTextTables": [
+    {
+      "name": "strings",
+      "rows": 7530381,
+      "description": "Every string in every text table across 13 languages."
+    },
+    {
+      "name": "dialogue",
+      "rows": 134618,
+      "description": "Recorded dialogue lines with speaker, mission and 13 language columns."
+    },
+    {
+      "name": "police_radio",
+      "rows": 1067787,
+      "description": "Police radio transcripts."
+    },
+    {
+      "name": "ambient_lines",
+      "rows": 856768,
+      "description": "Ambient voice-line index."
+    },
+    {
+      "name": "phone_messages",
+      "rows": 7498,
+      "description": "Phone text messages in 13 languages, with timing and script references."
+    },
+    {
+      "name": "phone_threads",
+      "rows": 193,
+      "description": "Phone conversation threads and story-point metadata."
+    },
+    {
+      "name": "readables",
+      "rows": 726,
+      "description": "Documents, magazines and emails in 13 languages."
+    },
+    {
+      "name": "radio_transcripts",
+      "rows": 2796,
+      "description": "Radio talk, adverts, news and podcasts."
+    },
+    {
+      "name": "social_posts",
+      "rows": 2176,
+      "description": "Social network posts in 13 languages."
+    },
+    {
+      "name": "news_articles",
+      "rows": 340,
+      "description": "In-game news articles in 13 languages."
+    },
+    {
+      "name": "credits",
+      "rows": 12403,
+      "description": "End credits, in order."
+    },
+    {
+      "name": "script_programs",
+      "rows": 746,
+      "description": "Script program metadata and code reference."
+    },
+    {
+      "name": "program_summaries",
+      "rows": 746,
+      "description": "Per-program summary, launch metadata, location, dialogue/text/native references."
+    }
+  ],
+  "retrievalTest": {
+    "tool": "TinyFish public URL fetch",
+    "date": "2026-12-29",
+    "results": [
+      {
+        "url": "https://leonidapedia.wiki/media/downloads/data/story-3939d3ea81.zip",
+        "result": "target_unreachable"
+      },
+      {
+        "url": "https://www.leonidapedia.wiki/media/downloads/data/dialogue-script-edd15b538e.zip",
+        "result": "content_too_large"
+      },
+      {
+        "url": "https://leonidapedia.wiki/downloads/scripts-and-code",
+        "result": "page-readable"
+      },
+      {
+        "url": "https://leonidapedia.wiki/media/downloads/data/script-vm-aaddb1a2c3.zip",
+        "result": "target_unreachable"
+      },
+      {
+        "url": "https://leonidapedia.wiki/media/downloads/data/world-tuning-19bf9a284b.zip",
+        "result": "browser_url_requested; no saved artifact or completion confirmation exposed; remains not ingested",
+        "filenameFromManifest": "gta6-data-world-tuning.zip",
+        "bytes": 663936,
+        "sha256": "19bf9a284b67e5e71d6b7f1f54bd2b1e1fc1314270243b884e42971f14d7e813"
+      }
+    ],
+    "note": "The current connected fetch path can read the download index page but cannot ingest the binary ZIP archives. Do not claim complete analysis until the archives are available as files in the working environment."
+  },
+  "legalAndIntegrity": "The repository should store analysis, hashes, indices and short evidence extracts rather than republishing large copyrighted dialogue or game script corpora. Preserve source attribution and the source archive checksums when the files become available.",
+  "textArchives": [
+    {
+      "id": "ambient-lines",
+      "rows": 856768,
+      "sizeMB": 41,
+      "file": "gta6-data-ambient-lines.zip",
+      "url": "https://leonidapedia.wiki/media/downloads/data/ambient-lines-5d46be9db3.zip",
+      "status": "not-ingested",
+      "manifestId": "data-ambient-lines",
+      "bytes": 40853002,
+      "sha256": "5d46be9db3aba21a8f4da9f1f87f7926db69da59938ba773ca34a6f5bc4e9b6b",
+      "manifestRows": 856768,
+      "manifestFiles": 2,
+      "contents": [
+        {
+          "csv": true,
+          "fields": 4,
+          "file": "ambient_lines.jsonl",
+          "rows": 856768
+        }
+      ]
+    },
+    {
+      "id": "dialogue-script",
+      "rows": 1886057,
+      "sizeMB": 111,
+      "file": "gta6-data-dialogue-script.zip",
+      "url": "https://leonidapedia.wiki/media/downloads/data/dialogue-script-edd15b538e.zip",
+      "status": "fetch-returned-content_too_large",
+      "note": "1,886,057 rows in the multilingual archive, including 134,711 English-US dialogue lines.",
+      "manifestId": "data-dialogue-script",
+      "bytes": 110635046,
+      "sha256": "edd15b538e5020597de5f3afa0e76d2ddcf5450d92b6a4055b98d0f02c2a27ab",
+      "manifestRows": 1886057,
+      "manifestFiles": 3,
+      "contents": [
+        {
+          "csv": true,
+          "fields": 8,
+          "file": "lines.jsonl",
+          "rows": 1751352
+        },
+        {
+          "csv": true,
+          "fields": 19,
+          "file": "speakers.jsonl",
+          "rows": 134705
+        }
+      ]
+    },
+    {
+      "id": "ingame-news-social",
+      "rows": 5598,
+      "sizeMB": 22,
+      "file": "gta6-data-ingame-news-social.zip",
+      "url": "https://leonidapedia.wiki/media/downloads/data/ingame-news-social-3fff784bd3.zip",
+      "status": "not-ingested",
+      "manifestId": "data-ingame-news-social",
+      "bytes": 21949755,
+      "sha256": "3fff784bd3367c6e6b6841530507befdf30078e726e57d839cbe76fef29e143b",
+      "manifestRows": 5598,
+      "manifestFiles": 7,
+      "contents": [
+        {
+          "csv": false,
+          "fields": 0,
+          "file": "outlets.json",
+          "rows": 16
+        },
+        {
+          "csv": true,
+          "fields": 16,
+          "file": "articles.jsonl",
+          "rows": 340
+        },
+        {
+          "csv": true,
+          "fields": 16,
+          "file": "accounts.jsonl",
+          "rows": 3005
+        },
+        {
+          "csv": true,
+          "fields": 22,
+          "file": "posts.jsonl",
+          "rows": 2176
+        },
+        {
+          "csv": false,
+          "fields": 0,
+          "file": "feed_pools.json",
+          "rows": 10
+        },
+        {
+          "csv": false,
+          "fields": 0,
+          "file": "posts_by_story_point.json",
+          "rows": 51
+        }
+      ]
+    },
+    {
+      "id": "ingame-phone",
+      "rows": 8264,
+      "sizeMB": 6.6,
+      "file": "gta6-data-ingame-phone.zip",
+      "url": "https://leonidapedia.wiki/media/downloads/data/ingame-phone-492af6bf35.zip",
+      "status": "not-ingested",
+      "manifestId": "data-ingame-phone",
+      "bytes": 6593547,
+      "sha256": "492af6bf359ceb6bfe0ff670e01d8da9b74bc5bb17aced178fe1dd61ef73306a",
+      "manifestRows": 8264,
+      "manifestFiles": 6,
+      "contents": [
+        {
+          "csv": true,
+          "fields": 10,
+          "file": "threads.jsonl",
+          "rows": 193
+        },
+        {
+          "csv": true,
+          "fields": 20,
+          "file": "messages.jsonl",
+          "rows": 7498
+        },
+        {
+          "csv": true,
+          "fields": 9,
+          "file": "contacts.jsonl",
+          "rows": 145
+        },
+        {
+          "csv": true,
+          "fields": 13,
+          "file": "calls.jsonl",
+          "rows": 410
+        },
+        {
+          "csv": true,
+          "fields": 6,
+          "file": "apps.jsonl",
+          "rows": 18
+        }
+      ]
+    },
+    {
+      "id": "ingame-readables",
+      "rows": 3419,
+      "sizeMB": 8.7,
+      "file": "gta6-data-ingame-readables.zip",
+      "url": "https://leonidapedia.wiki/media/downloads/data/ingame-readables-610cdd9ea2.zip",
+      "status": "not-ingested",
+      "manifestId": "data-ingame-readables",
+      "bytes": 8737267,
+      "sha256": "610cdd9ea28fc1b568586c5de4abaddcd53e2d3afacb0f30a3b17fdcd26fb306",
+      "manifestRows": 3419,
+      "manifestFiles": 12,
+      "contents": [
+        {
+          "csv": true,
+          "fields": 5,
+          "file": "readables.jsonl",
+          "rows": 726
+        },
+        {
+          "csv": true,
+          "fields": 4,
+          "file": "tutorials.jsonl",
+          "rows": 509
+        },
+        {
+          "csv": true,
+          "fields": 4,
+          "file": "settings.jsonl",
+          "rows": 823
+        },
+        {
+          "csv": true,
+          "fields": 4,
+          "file": "livestream_chat.jsonl",
+          "rows": 1236
+        },
+        {
+          "csv": true,
+          "fields": 4,
+          "file": "social_unused.jsonl",
+          "rows": 38
+        },
+        {
+          "csv": false,
+          "fields": 0,
+          "file": "help_menu.json",
+          "rows": 8
+        },
+        {
+          "csv": false,
+          "fields": 0,
+          "file": "minigame_bang-for-your-buck.json",
+          "rows": 19
+        },
+        {
+          "csv": false,
+          "fields": 0,
+          "file": "minigame_shared.json",
+          "rows": 3
+        },
+        {
+          "csv": false,
+          "fields": 0,
+          "file": "minigame_street-trash-3-dezombifier.json",
+          "rows": 19
+        },
+        {
+          "csv": false,
+          "fields": 0,
+          "file": "minigame_tenebrae-lux.json",
+          "rows": 19
+        },
+        {
+          "csv": false,
+          "fields": 0,
+          "file": "minigame_time-jackers-rewind.json",
+          "rows": 19
+        }
+      ]
+    },
+    {
+      "id": "police-radio",
+      "rows": 1156480,
+      "sizeMB": 120,
+      "file": "gta6-data-police-radio.zip",
+      "url": "https://leonidapedia.wiki/media/downloads/data/police-radio-6c9acba1bb.zip",
+      "status": "not-ingested",
+      "manifestId": "data-police-radio",
+      "bytes": 120382144,
+      "sha256": "6c9acba1bb4bc99327bfba405b8315b581f010efe8a67d5f412cd389737f6f45",
+      "manifestRows": 1156480,
+      "manifestFiles": 3,
+      "contents": [
+        {
+          "csv": true,
+          "fields": 16,
+          "file": "transcripts.jsonl",
+          "rows": 1067787
+        },
+        {
+          "csv": true,
+          "fields": 6,
+          "file": "vocabulary.jsonl",
+          "rows": 88693
+        }
+      ]
+    },
+    {
+      "id": "radio",
+      "rows": 5034,
+      "sizeMB": 7.4,
+      "file": "gta6-data-radio.zip",
+      "url": "https://leonidapedia.wiki/media/downloads/data/radio-e303155aac.zip",
+      "status": "not-ingested",
+      "manifestId": "data-radio",
+      "bytes": 7353861,
+      "sha256": "e303155aac32ecb2ac12528418592ef8ca6d87a32b6719ea61b8f157a412240a",
+      "manifestRows": 5034,
+      "manifestFiles": 8,
+      "contents": [
+        {
+          "csv": false,
+          "fields": 0,
+          "file": "playlists.json",
+          "rows": 5
+        },
+        {
+          "csv": true,
+          "fields": 14,
+          "file": "transcripts.jsonl",
+          "rows": 2796
+        },
+        {
+          "csv": true,
+          "fields": 5,
+          "file": "transcripts_english.jsonl",
+          "rows": 109
+        },
+        {
+          "csv": true,
+          "fields": 7,
+          "file": "speech_titles.jsonl",
+          "rows": 1989
+        },
+        {
+          "csv": false,
+          "fields": 0,
+          "file": "podcasts.json",
+          "rows": 3
+        },
+        {
+          "csv": false,
+          "fields": 0,
+          "file": "talk_shows.json",
+          "rows": 2
+        },
+        {
+          "csv": true,
+          "fields": 15,
+          "file": "news_bulletins.jsonl",
+          "rows": 130
+        }
+      ]
+    },
+    {
+      "id": "story",
+      "rows": 1672,
+      "sizeMB": 2.5,
+      "file": "gta6-data-story.zip",
+      "url": "https://leonidapedia.wiki/media/downloads/data/story-3939d3ea81.zip",
+      "status": "not-ingested",
+      "manifestId": "data-story",
+      "bytes": 2458409,
+      "sha256": "3939d3ea81fb6394eec142d392daae31b15001ff9adf92af3eb1ef81b594dd30",
+      "manifestRows": 1672,
+      "manifestFiles": 6,
+      "contents": [
+        {
+          "csv": true,
+          "fields": 20,
+          "file": "missions.jsonl",
+          "rows": 622
+        },
+        {
+          "csv": true,
+          "fields": 12,
+          "file": "cutscenes.jsonl",
+          "rows": 461
+        },
+        {
+          "csv": true,
+          "fields": 20,
+          "file": "characters.jsonl",
+          "rows": 268
+        },
+        {
+          "csv": true,
+          "fields": 4,
+          "file": "objectives.jsonl",
+          "rows": 211
+        },
+        {
+          "csv": true,
+          "fields": 6,
+          "file": "mission_text_ingame.jsonl",
+          "rows": 110
+        }
+      ]
+    },
+    {
+      "id": "tv-and-video",
+      "rows": 1265,
+      "sizeMB": 0.474,
+      "file": "gta6-data-tv-and-video.zip",
+      "url": "https://leonidapedia.wiki/media/downloads/data/tv-and-video-30333851bd.zip",
+      "status": "not-ingested",
+      "manifestId": "data-tv-and-video",
+      "bytes": 474307,
+      "sha256": "30333851bdce344afe872ba79789b64d92a0e1c0361620035784f1f9c0f14845",
+      "manifestRows": 1265,
+      "manifestFiles": 6,
+      "contents": [
+        {
+          "csv": true,
+          "fields": 33,
+          "file": "videos.jsonl",
+          "rows": 515
+        },
+        {
+          "csv": true,
+          "fields": 11,
+          "file": "titles.jsonl",
+          "rows": 515
+        },
+        {
+          "csv": true,
+          "fields": 13,
+          "file": "captions.jsonl",
+          "rows": 213
+        },
+        {
+          "csv": true,
+          "fields": 8,
+          "file": "captions_english.jsonl",
+          "rows": 22
+        },
+        {
+          "csv": false,
+          "fields": 0,
+          "file": "subtitles/*.vtt",
+          "rows": 194
+        }
+      ]
+    },
+    {
+      "id": "text-de-de",
+      "rows": 713971,
+      "sizeMB": 44,
+      "strings": 579260,
+      "dialogueLines": 134711,
+      "file": "gta6-data-text-de-de.zip",
+      "url": "https://leonidapedia.wiki/media/downloads/data/text-de-de-91f24bf3db.zip",
+      "status": "not-ingested",
+      "manifestId": "data-text-de-de",
+      "bytes": 43880218,
+      "sha256": "91f24bf3dbaa4cbad3ac6c463d3ce19c043b1a9346f7f639505dbebcb3b782a5",
+      "manifestRows": 713971,
+      "manifestFiles": 3,
+      "contents": [
+        {
+          "csv": true,
+          "fields": 5,
+          "file": "strings.jsonl",
+          "rows": 579260
+        },
+        {
+          "csv": true,
+          "fields": 6,
+          "file": "dialogue.jsonl",
+          "rows": 134711
+        }
+      ]
+    },
+    {
+      "id": "text-en-us",
+      "rows": 714206,
+      "sizeMB": 42,
+      "strings": 579495,
+      "dialogueLines": 134711,
+      "file": "gta6-data-text-en-us.zip",
+      "url": "https://leonidapedia.wiki/media/downloads/data/text-en-us-5c7df93fa1.zip",
+      "status": "not-ingested",
+      "manifestId": "data-text-en-us",
+      "bytes": 42135280,
+      "sha256": "5c7df93fa176a9f31b52636d02af84424d52a7b95c53ab40a03d803c7516dd2f",
+      "manifestRows": 714206,
+      "manifestFiles": 3,
+      "contents": [
+        {
+          "csv": true,
+          "fields": 5,
+          "file": "strings.jsonl",
+          "rows": 579495
+        },
+        {
+          "csv": true,
+          "fields": 6,
+          "file": "dialogue.jsonl",
+          "rows": 134711
+        }
+      ]
+    },
+    {
+      "id": "text-es-es",
+      "rows": 714029,
+      "sizeMB": 44,
+      "strings": 579318,
+      "dialogueLines": 134711,
+      "file": "gta6-data-text-es-es.zip",
+      "url": "https://leonidapedia.wiki/media/downloads/data/text-es-es-5bbfb6e47a.zip",
+      "status": "not-ingested",
+      "manifestId": "data-text-es-es",
+      "bytes": 44114554,
+      "sha256": "5bbfb6e47a86c16d99c7eb10dd0809cb8f2ccbf56f374d2bbe1afd92bfe5e258",
+      "manifestRows": 714029,
+      "manifestFiles": 3,
+      "contents": [
+        {
+          "csv": true,
+          "fields": 5,
+          "file": "strings.jsonl",
+          "rows": 579318
+        },
+        {
+          "csv": true,
+          "fields": 6,
+          "file": "dialogue.jsonl",
+          "rows": 134711
+        }
+      ]
+    },
+    {
+      "id": "text-es-mx",
+      "rows": 714090,
+      "sizeMB": 43,
+      "strings": 579379,
+      "dialogueLines": 134711,
+      "file": "gta6-data-text-es-mx.zip",
+      "url": "https://leonidapedia.wiki/media/downloads/data/text-es-mx-14fa063ccf.zip",
+      "status": "not-ingested",
+      "manifestId": "data-text-es-mx",
+      "bytes": 42566179,
+      "sha256": "14fa063ccf20272e4b91ec134c92d0701dd64686baf8cec99509ef755b7db7d7",
+      "manifestRows": 714090,
+      "manifestFiles": 3,
+      "contents": [
+        {
+          "csv": true,
+          "fields": 5,
+          "file": "strings.jsonl",
+          "rows": 579379
+        },
+        {
+          "csv": true,
+          "fields": 6,
+          "file": "dialogue.jsonl",
+          "rows": 134711
+        }
+      ]
+    },
+    {
+      "id": "text-fr-fr",
+      "rows": 713834,
+      "sizeMB": 43,
+      "strings": 579123,
+      "dialogueLines": 134711,
+      "file": "gta6-data-text-fr-fr.zip",
+      "url": "https://leonidapedia.wiki/media/downloads/data/text-fr-fr-92d8a96937.zip",
+      "status": "not-ingested",
+      "manifestId": "data-text-fr-fr",
+      "bytes": 42771876,
+      "sha256": "92d8a9693756c32dc46d6b0e61edabaa7ad7e584e242f49fda9a2294696b18f1",
+      "manifestRows": 713834,
+      "manifestFiles": 3,
+      "contents": [
+        {
+          "csv": true,
+          "fields": 5,
+          "file": "strings.jsonl",
+          "rows": 579123
+        },
+        {
+          "csv": true,
+          "fields": 6,
+          "file": "dialogue.jsonl",
+          "rows": 134711
+        }
+      ]
+    },
+    {
+      "id": "text-it-it",
+      "rows": 713485,
+      "sizeMB": 42,
+      "strings": 578774,
+      "dialogueLines": 134711,
+      "file": "gta6-data-text-it-it.zip",
+      "url": "https://leonidapedia.wiki/media/downloads/data/text-it-it-0d88af5f6b.zip",
+      "status": "not-ingested",
+      "manifestId": "data-text-it-it",
+      "bytes": 41776032,
+      "sha256": "0d88af5f6bf5cde4d51c04d4b3d026946ac4a4193563ecac37a7ab686e16aa19",
+      "manifestRows": 713485,
+      "manifestFiles": 3,
+      "contents": [
+        {
+          "csv": true,
+          "fields": 5,
+          "file": "strings.jsonl",
+          "rows": 578774
+        },
+        {
+          "csv": true,
+          "fields": 6,
+          "file": "dialogue.jsonl",
+          "rows": 134711
+        }
+      ]
+    },
+    {
+      "id": "text-ja-jp",
+      "rows": 714147,
+      "sizeMB": 40,
+      "strings": 579436,
+      "dialogueLines": 134711,
+      "file": "gta6-data-text-ja-jp.zip",
+      "url": "https://leonidapedia.wiki/media/downloads/data/text-ja-jp-e0b995eab6.zip",
+      "status": "not-ingested",
+      "manifestId": "data-text-ja-jp",
+      "bytes": 40237781,
+      "sha256": "e0b995eab64cdedd73b42d827ee37381894d137bb3fc9cfed09290633a303e53",
+      "manifestRows": 714147,
+      "manifestFiles": 3,
+      "contents": [
+        {
+          "csv": true,
+          "fields": 5,
+          "file": "strings.jsonl",
+          "rows": 579436
+        },
+        {
+          "csv": true,
+          "fields": 6,
+          "file": "dialogue.jsonl",
+          "rows": 134711
+        }
+      ]
+    },
+    {
+      "id": "text-ko-kr",
+      "rows": 714082,
+      "sizeMB": 45,
+      "strings": 579371,
+      "dialogueLines": 134711,
+      "file": "gta6-data-text-ko-kr.zip",
+      "url": "https://leonidapedia.wiki/media/downloads/data/text-ko-kr-c3d703a879.zip",
+      "status": "not-ingested",
+      "manifestId": "data-text-ko-kr",
+      "bytes": 44914352,
+      "sha256": "c3d703a8797581f440793357054c445df987af8e005ff558345d4f86669ff7e3",
+      "manifestRows": 714082,
+      "manifestFiles": 3,
+      "contents": [
+        {
+          "csv": true,
+          "fields": 5,
+          "file": "strings.jsonl",
+          "rows": 579371
+        },
+        {
+          "csv": true,
+          "fields": 6,
+          "file": "dialogue.jsonl",
+          "rows": 134711
+        }
+      ]
+    },
+    {
+      "id": "text-pl-pl",
+      "rows": 713975,
+      "sizeMB": 44,
+      "strings": 579264,
+      "dialogueLines": 134711,
+      "file": "gta6-data-text-pl-pl.zip",
+      "url": "https://leonidapedia.wiki/media/downloads/data/text-pl-pl-3a8b46ad00.zip",
+      "status": "not-ingested",
+      "manifestId": "data-text-pl-pl",
+      "bytes": 43767399,
+      "sha256": "3a8b46ad0064f503260a0e0b88e3adfee3e0a8af1340677dec71151126b5e6b2",
+      "manifestRows": 713975,
+      "manifestFiles": 3,
+      "contents": [
+        {
+          "csv": true,
+          "fields": 5,
+          "file": "strings.jsonl",
+          "rows": 579264
+        },
+        {
+          "csv": true,
+          "fields": 6,
+          "file": "dialogue.jsonl",
+          "rows": 134711
+        }
+      ]
+    },
+    {
+      "id": "text-pt-br",
+      "rows": 714142,
+      "sizeMB": 43,
+      "strings": 579435,
+      "dialogueLines": 134707,
+      "file": "gta6-data-text-pt-br.zip",
+      "url": "https://leonidapedia.wiki/media/downloads/data/text-pt-br-c1db4dbac4.zip",
+      "status": "not-ingested",
+      "manifestId": "data-text-pt-br",
+      "bytes": 43261675,
+      "sha256": "c1db4dbac4e6ab2898daf8ef5958c55c163d40e17f545cfec598df1912180428",
+      "manifestRows": 714142,
+      "manifestFiles": 3,
+      "contents": [
+        {
+          "csv": true,
+          "fields": 5,
+          "file": "strings.jsonl",
+          "rows": 579435
+        },
+        {
+          "csv": true,
+          "fields": 6,
+          "file": "dialogue.jsonl",
+          "rows": 134707
+        }
+      ]
+    },
+    {
+      "id": "text-ru-ru",
+      "rows": 713517,
+      "sizeMB": 49,
+      "strings": 578806,
+      "dialogueLines": 134711,
+      "file": "gta6-data-text-ru-ru.zip",
+      "url": "https://leonidapedia.wiki/media/downloads/data/text-ru-ru-79a522abc4.zip",
+      "status": "not-ingested",
+      "manifestId": "data-text-ru-ru",
+      "bytes": 48782014,
+      "sha256": "79a522abc438fad9ee86003d13f9c8300c2958963ae6eabe8da8917d63af2225",
+      "manifestRows": 713517,
+      "manifestFiles": 3,
+      "contents": [
+        {
+          "csv": true,
+          "fields": 5,
+          "file": "strings.jsonl",
+          "rows": 578806
+        },
+        {
+          "csv": true,
+          "fields": 6,
+          "file": "dialogue.jsonl",
+          "rows": 134711
+        }
+      ]
+    },
+    {
+      "id": "text-zh-hans",
+      "rows": 714207,
+      "sizeMB": 45,
+      "strings": 579496,
+      "dialogueLines": 134711,
+      "file": "gta6-data-text-zh-hans.zip",
+      "url": "https://leonidapedia.wiki/media/downloads/data/text-zh-hans-39d7943af0.zip",
+      "status": "not-ingested",
+      "manifestId": "data-text-zh-hans",
+      "bytes": 44641568,
+      "sha256": "39d7943af0e0b4a4bacb3192f77b879d2a83d9f0264f09e1da7c2d9ada1b9446",
+      "manifestRows": 714207,
+      "manifestFiles": 3,
+      "contents": [
+        {
+          "csv": true,
+          "fields": 5,
+          "file": "strings.jsonl",
+          "rows": 579496
+        },
+        {
+          "csv": true,
+          "fields": 6,
+          "file": "dialogue.jsonl",
+          "rows": 134711
+        }
+      ]
+    },
+    {
+      "id": "text-zh-hant",
+      "rows": 579224,
+      "sizeMB": 37,
+      "strings": 579224,
+      "dialogueLines": 0,
+      "file": "gta6-data-text-zh-hant.zip",
+      "url": "https://leonidapedia.wiki/media/downloads/data/text-zh-hant-56f0950698.zip",
+      "status": "not-ingested",
+      "note": "The source reports zero dialogue subtitle lines for Traditional Chinese.",
+      "manifestId": "data-text-zh-hant",
+      "bytes": 36507609,
+      "sha256": "56f09506988269ec07fd69c5e5026beaaecae3d5d1ffdfd7512ff3f07b8380d1",
+      "manifestRows": 579224,
+      "manifestFiles": 3,
+      "contents": [
+        {
+          "csv": true,
+          "fields": 5,
+          "file": "strings.jsonl",
+          "rows": 579224
+        },
+        {
+          "csv": false,
+          "fields": 0,
+          "file": "dialogue.jsonl",
+          "rows": 0
+        }
+      ]
+    },
+    {
+      "id": "text-tables-index",
+      "rows": 203556,
+      "sizeMB": 16,
+      "file": "gta6-data-text-tables-index.zip",
+      "url": "https://leonidapedia.wiki/media/downloads/data/text-tables-index-f068704769.zip",
+      "status": "not-ingested",
+      "manifestId": "data-text-tables-index",
+      "bytes": 16372124,
+      "sha256": "f068704769398d3a1522d516ec58cb49d602870e7277ff8c82519c59dfbc558c",
+      "manifestRows": 203556,
+      "manifestFiles": 4,
+      "contents": [
+        {
+          "csv": true,
+          "fields": 5,
+          "file": "text_tables.jsonl",
+          "rows": 30511
+        },
+        {
+          "csv": false,
+          "fields": 0,
+          "file": "table_languages.tsv",
+          "rows": 30511
+        },
+        {
+          "csv": true,
+          "fields": 11,
+          "file": "label_names.jsonl",
+          "rows": 142534
+        }
+      ]
+    }
+  ],
+  "textCorpusSummary": {
+    "downloadPage": "https://leonidapedia.wiki/downloads/transcripts-and-text",
+    "reportedFiles": 23,
+    "totalSizeMB": 895,
+    "languageCount": 13,
+    "build": "Xbox/PS5 1.0.2.1",
+    "updated": "2026-12-04",
+    "note": "Counts and sizes are publisher-reported on the download index, not independently re-counted from ZIP contents."
+  },
+  "gameDataSummary": {
+    "downloadPage": "https://leonidapedia.wiki/downloads/game-data",
+    "reportedFiles": 17,
+    "totalSizeMB": 681,
+    "sqliteRows": 9876688,
+    "sqliteTables": 52,
+    "sqliteSizeMB": 485
+  },
+  "sourceManifest": {
+    "url": "https://leonidapedia.wiki/downloads/index.json",
+    "generated": "2026-12-05",
+    "build": "1.0.2.1",
+    "totalFiles": 716,
+    "totalBytes": 72920375007,
+    "note": "The official source catalog lists 716 downloadable files and SHA-256 checksums. Selected archive checksums below were copied from this manifest; they have not been independently re-hashed because the ZIP bytes are not ingested."
+  }
+}

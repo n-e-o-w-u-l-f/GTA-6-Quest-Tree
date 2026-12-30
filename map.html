@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#090a1b">
+  <meta name="description" content="Interaktive Leonida-Weltkarte mit eigener hochauflösender lokaler Rasterkarte und Quest-Verknüpfungen.">
+  <title>GTA 6 QUEST INTELLIGENCE // MAP</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800;900&family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">
+  <link rel="stylesheet" href="./map.css">
+  <link rel="stylesheet" href="./view-navigation.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="./map.html" aria-label="GTA 6 Quest Intelligence – Map">
+      <span class="brand-mark">VI</span>
+      <span><small>GTA 6 QUEST INTELLIGENCE</small><strong>MAP</strong></span>
+    </a>
+    <nav aria-label="Hauptnavigation">
+      <a class="active" href="./map.html" data-view-link aria-current="page">Map</a>
+      <a href="./quest-tree.html" data-view-link>Quest Intelligence</a>
+      <a href="./walkthrough.html" data-view-link>Mission Guide</a>
+      <button id="time-sky-toggle" class="nav-tool" type="button" aria-expanded="false">TIME / SKY</button>
+    </nav>
+    <div class="top-meta"><span class="live-dot"></span> MAP SYSTEM / 01</div>
+  </header>
+
+  <main class="map-stage">
+    <div id="leonida-map" role="application" aria-label="Interaktive Karte des Bundesstaats Leonida"></div>
+    <div id="map-source-empty" class="map-source-empty" role="status">SIXNG-WELTDATEN AUS EIGENER SPIELINSTALLATION NOCH NICHT IMPORTIERT</div>
+    <div class="map-vignette" aria-hidden="true"></div>
+
+    <section class="map-card overview-card" aria-label="Kartenübersicht">
+      <div class="card-kicker">01 / THE GREAT STATE OF LEONIDA</div>
+      <h1>One state.<br><em>Endless stories.</em></h1>
+      <p>Hochformatige Weltkarte mit ausschließlich lokalen, eigenständig erzeugten Rasterkacheln. Jede freigegebene Zoomstufe besitzt eigene Bilddaten.</p>
+      <div class="overview-meta"><span>PORTRAIT WORLD VIEW</span><span>LOCAL RASTER ONLY</span></div>
+      <a class="text-link" href="./quest-tree.html" data-view-link>Quest Intelligence öffnen ↗</a>
+      <a class="text-link" href="./walkthrough.html" data-view-link>Mission Guide öffnen ↗</a>
+    </section>
+
+    <section class="map-card layer-card" aria-label="Kartenebenen">
+      <div class="card-heading"><span>MAP LAYERS</span><span class="layer-state">EVIDENCE BASED</span></div>
+      <div class="layer-row"><span class="layer-symbol story"></span><span><b>Gelände · Basiskarte</b><small>SixNG Top-Collision / Hillshade · immer aktiv</small></span><strong>BASE</strong></div>
+      <label class="layer-row"><span class="layer-symbol story"></span><span><b>Satellitenansicht · Luftbild</b><small>Eigene Map3D-Render-Crops · eigene native Zoomstufen</small></span><input type="checkbox" data-raster-layer="aerial" checked></label>
+      <label class="layer-row"><span class="layer-symbol activity"></span><span><b>Gebäude</b><small>Aus Spielplatzierungen gerenderte Footprints</small></span><input type="checkbox" data-raster-layer="buildings"></label>
+      <label class="layer-row"><span class="layer-symbol activity"></span><span><b>Wasser</b><small>Wasser- und No-Collision-Flächen</small></span><input type="checkbox" data-raster-layer="water"></label>
+      <label class="layer-row"><span class="layer-symbol activity"></span><span><b>Oberflächen</b><small>Kollisions- und Bodenmaterialklassen</small></span><input type="checkbox" data-raster-layer="surfaces"></label>
+      <label class="layer-row"><span class="layer-symbol activity"></span><span><b>Straßen / Navmesh</b><small>Straßenpolygone und Navigationsflächen</small></span><input type="checkbox" data-raster-layer="navmesh"></label>
+      <label class="layer-row"><span class="layer-symbol activity"></span><span><b>Vegetation & Props</b><small>Instanzdichte aus Spielplatzierungen</small></span><input type="checkbox" data-raster-layer="density"></label>
+      <label class="layer-row"><span class="layer-symbol secrets"></span><span><b>LOD-Bereiche</b><small>Detailstufen der Weltobjekte</small></span><input type="checkbox" data-raster-layer="lod"></label>
+      <label class="layer-row"><span class="layer-symbol secrets"></span><span><b>Textur-Lücken</b><small>Qualitätsdiagnose der extrahierten Materialien</small></span><input type="checkbox" data-raster-layer="gaps"></label>
+      <label class="layer-row"><span class="layer-symbol story"></span><span><b>POIs & Missionen</b><small>Nur belegte Kartenpositionen</small></span><input type="checkbox" data-layer-toggle="pois"></label>
+      <label class="layer-row"><span class="layer-symbol side"></span><span><b>NPC-Laufwege</b><small>Geordnete Wegpunkte und Patrouillen</small></span><input type="checkbox" data-layer-toggle="routes"></label>
+      <label class="layer-row"><span class="layer-symbol activity"></span><span><b>NPC-Aufenthaltsbereiche</b><small>Plätze, Zonen und Aufenthaltsräume</small></span><input type="checkbox" data-layer-toggle="zones"></label>
+      <label class="layer-row"><span class="layer-symbol secrets"></span><span><b>Dialoge & Freischaltbedingungen</b><small>Quest-Flags, NPC-Zustände, Zeit, Ort und Aktionen</small></span><input type="checkbox" data-layer-toggle="evidence"></label>
+      <div class="layer-row"><span class="layer-symbol secrets"></span><span><b>Geheimnisse & Wildlife</b><small>Eigene POI-Kategorien folgen</small></span><strong>—</strong></div>
+      <p id="feature-counts" class="feature-counts">0 POIs · 0 NPC-ROUTEN · 0 BEREICHE</p>
+      <p id="evidence-counts" class="feature-counts">DIALOG-/TRIGGERBEDINGUNGEN WERDEN GELADEN</p><p class="layer-note">Keine erfundenen Pins oder NPC-Pfade. Jeder Eintrag braucht Koordinaten und eine nachvollziehbare Quelle.</p>
+    </section>
+
+    <section class="zoom-panel" aria-label="Zoomsteuerung">
+      <div class="zoom-head"><span>NATIVE DETAIL LEVEL</span><strong id="zoom-value">0</strong></div>
+      <div class="zoom-stage"><b id="zoom-stage">Leonida gesamt</b><small id="zoom-detail">Gesamter Bundesstaat · Küsten und Inseln</small></div>
+      <input id="zoom-range" type="range" min="0" max="0" step="1" value="0" aria-label="Native Raster-Zoomstufe"><div class="zoom-range-labels"><span>WORLD</span><span>MAXIMALER NATIVER QUELLZOOM</span></div><div id="zoom-quality" class="zoom-quality">NATIVE TILE-DATEN</div>
+      <div class="zoom-stops">
+        <button data-zoom="0" aria-pressed="true">WORLD</button><button data-zoom="1" aria-pressed="false">REGION</button><button data-zoom="2" aria-pressed="false">TOWNS</button><button data-zoom="3" aria-pressed="false">DISTRICT</button><button data-zoom="4" aria-pressed="false">STREETS</button><button data-zoom="5" aria-pressed="false">CLOSE</button><button data-zoom="6" aria-pressed="false">Z6</button><button data-zoom="7" aria-pressed="false">Z7</button><button data-zoom="8" aria-pressed="false">Z8</button>
+      </div>
+
+      <div class="zoom-actions"><button id="zoom-out" aria-label="Verkleinern">−</button><button id="zoom-home" aria-label="Gesamte Leonida anzeigen">⌂</button><button id="zoom-in" aria-label="Vergrößern">+</button></div>
+    </section>
+
+    <aside id="time-sky-panel" class="map-card time-sky-panel" hidden aria-label="Zeit-, Kalender- und Sternbildforschung">
+      <div class="card-heading"><span>WORLD TIME / CELESTIAL RESEARCH</span><button id="time-sky-close" type="button" aria-label="Schließen">×</button></div>
+      <div class="time-sky-summary"><strong>UHRZEIT</strong><p>Handy-Startbildschirm und Pausemenü-Karte zeigen die aktuelle Spielzeit. Die Wetter-App ergänzt Stundenprognose und Sonnenuntergang.</p><strong>ZEITFAKTOR</strong><p>Die Uhr läuft nicht in jedem Script-Kontext gleich schnell: Basiswert laut Engine-Audit 5.000 ms pro Spielminute; Buck Me setzt 6.000 ms, Quit Your Job vor 12:00 zeitweise 2.000 ms. Arcade Game Survivor und eine Shared Scene verwenden dynamische Werte. Die 144-Minuten-Messung kann daher aus einem Missionskontext stammen.</p><strong>ZEITFENSTER / SCRIPT-PRÜFUNG</strong><p>Alle 106 Programme, die GET_CLOCK_HOURS aufrufen, wurden anhand ihrer öffentlichen Script-Zusammenfassungen geprüft. Daraus entstand ein Katalog mit 37 Zeit-, Datums- und Wetterfenstern. <a href="./data/clock-hour-gates.json" target="_blank" rel="noopener">37 Zeit-/Wetter-Gates öffnen</a> · <a href="./data/clock-hour-program-audit.json" target="_blank" rel="noopener">106 Programmprüfungen öffnen</a></p><strong>WOCHENTAG / KALENDER</strong><p>Kein allgemeiner Kalender im Handy bestätigt. Die Engine besitzt GET_CLOCK_DAY_OF_WEEK (14 Aufrufe in fünf Programmen). Game Modes::func_E6159 berechnet den nächsten gespeicherten Wochentag und setzt dafür das Spieldatum; func_15C3D6 kann einen Tag weiterschalten. Die fünf Programme sind Game Modes, Vehicle Tip, Vehicle Racing und zwei Shared-Mission-Bibliotheken. Keiner der fünf Aufrufer ist ein benanntes Rita-Script. Tenebrae Lux hat zusätzlich einen eigenen Rätselkalender.</p><strong>JAHRESZEITEN</strong><p>Die Engine kennt vier Jahreszeiten. Ein Missionsscript ordnet ihnen eigene Wetter-Hashes zu; Discoverables wählt für Sommer und Herbst eigene Gewitter, für Frühling und Winter einen Standardsturm. Monatsgrenzen und aktueller Saisonstand bleiben offen. <a href="./data/time-weather-script-audit.json" target="_blank" rel="noopener">Saison- und Wetteranalyse öffnen</a></p><strong>TAGESFRAKTION / SONNENSTAND</strong><p>_GET_HOUR_AS_DAY_FRACTION wandelt die Uhrzeit in einen Wert von 0 bis 1 um. Das ist keine Sonnenstands- oder Sonnenaufgangsberechnung. Die Script-Daten belegen bisher keine jahreszeitlich veränderliche Tageslänge. Der 23.-Dezember-Anker 12 h / 12 h bleibt daher ein einstellbares Modell.</p><div id="daylight-model" class="daylight-model"></div><strong>STERNBILDER</strong><p>Dalton Island: Virgo-Muster, wechselnde Lichtsequenz und orangefarbener Spieler-Kreis. Ein Zusammenhang mit Snapmatic-Horoskop, verschlossener Tür oder Leonida-Kartenpunkten ist noch Hypothese.</p><strong>SCRIPT- UND TEXTDATENBANK</strong><p>746 Script-Metadatensätze, 729 Story-Flag-Zeilen und 174 IE_-Weltereignis-Programme sind katalogisiert. Die Roharchive mit 746 Pseudocode-Dateien, 756 VM-Exporten und 23 Text-/Dialogarchiven sind identifiziert, aber noch nicht vollständig eingelesen. <a href="./data/script-program-catalog.json" target="_blank" rel="noopener">746 Programme</a> · <a href="./data/story-flag-catalog.json" target="_blank" rel="noopener">729 Story Flags</a> · <a href="./data/script-architecture-audit.json" target="_blank" rel="noopener">Architektur-Audit</a> · <a href="./data/source-corpus-inventory.json" target="_blank" rel="noopener">Alle Rohdatenarchive / Importstatus</a> · <a href="./data/script-program-catalog-audit.json" target="_blank" rel="noopener">Metadaten-Vollständigkeit</a></p></div>
+      <div id="time-evidence-list" class="time-evidence-list"></div>
+      <div id="celestial-evidence-list" class="time-evidence-list"></div>
+    </aside>
+
+    <aside id="evidence-card" class="map-card evidence-card" hidden aria-live="polite" aria-label="Dialog- und Freischaltbedingungen">
+      <div class="card-heading"><span id="evidence-heading">QUEST / DIALOG INTELLIGENCE</span><button id="evidence-close" type="button" aria-label="Schließen">×</button></div>
+      <div id="evidence-body" class="evidence-body"></div>
+      <a id="evidence-quest-link" class="text-link" href="./quest-tree.html">Zur Quest Intelligence ↗</a>
+    </aside>
+
+    <div class="map-status"><span id="tile-status">SIXNG-KARTENQUELLE FEHLT</span><span id="map-coords">RAGE WORLD · NICHT VERFÜGBAR</span><span>LOCAL LEONIDA RASTER</span></div>
+
+  </main>
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+  <script src="./view-transition.js"></script>
+  <script type="module" src="./map.js"></script>
+  <script type="module" src="./daylight-model.js"></script>
+</body>
+</html>

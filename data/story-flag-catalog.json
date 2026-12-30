@@ -1,0 +1,7306 @@
+{
+  "source": "https://leonidapedia.wiki/code/flags",
+  "build": "GTA VI Xbox/PS5 1.0.2.1",
+  "reportedFlags": 729,
+  "retrievedFlags": 729,
+  "namedFlags": 53,
+  "totals": {
+    "tested": 3711,
+    "set": 860,
+    "cleared": 440
+  },
+  "note": "The public index reports 729 flag rows and 53 named flags. One row is an unknown/aggregate bucket ('?') rather than a resolvable key; it is retained as a separate aggregate record and not treated as a literal flag identifier. Per-flag test/set/clear counts and program counts are from the public index. This index does not establish chronological mission order by itself; each flag detail page is needed for program-level call sites.",
+  "flags": [
+    {
+      "name": "flowchapter3",
+      "key": "0x35C1167E",
+      "known": true,
+      "tested": 160,
+      "set": 0,
+      "cleared": 0,
+      "programs": 46,
+      "url": "https://leonidapedia.wiki/code/app?flag=0x35C1167E"
+    },
+    {
+      "name": "flowchapter5",
+      "key": "0x98175B29",
+      "known": true,
+      "tested": 160,
+      "set": 0,
+      "cleared": 0,
+      "programs": 47,
+      "url": "https://leonidapedia.wiki/code/app?flag=0x98175B29"
+    },
+    {
+      "name": "flowchapter4",
+      "key": "0x47B03A5C",
+      "known": true,
+      "tested": 158,
+      "set": 0,
+      "cleared": 0,
+      "programs": 46,
+      "url": "https://leonidapedia.wiki/code/app?flag=0x47B03A5C"
+    },
+    {
+      "name": "FlowAirportHeistTrainingMontageComplete",
+      "key": "0x92F23978",
+      "known": true,
+      "tested": 44,
+      "set": 0,
+      "cleared": 0,
+      "programs": 8,
+      "url": "https://leonidapedia.wiki/code/app?flag=0x92F23978"
+    },
+    {
+      "name": "FlowBankHeistFinaleComplete",
+      "key": "0xBD58C8D0",
+      "known": true,
+      "tested": 37,
+      "set": 0,
+      "cleared": 0,
+      "programs": 3,
+      "url": "https://leonidapedia.wiki/code/app?flag=0xBD58C8D0"
+    },
+    {
+      "name": "FlowIntroAirBoatComplete",
+      "key": "0x5F86DCDF",
+      "known": true,
+      "tested": 36,
+      "set": 0,
+      "cleared": 0,
+      "programs": 3,
+      "url": "https://leonidapedia.wiki/code/app?flag=0x5F86DCDF"
+    },
+    {
+      "name": "flowchapter1complete",
+      "key": "0xB09393B7",
+      "known": true,
+      "tested": 14,
+      "set": 0,
+      "cleared": 0,
+      "programs": 3,
+      "url": "https://leonidapedia.wiki/code/app?flag=0xB09393B7"
+    },
+    {
+      "name": "FlowRobberGetVehicleComplete",
+      "key": "0xA8D3757D",
+      "known": true,
+      "tested": 13,
+      "set": 0,
+      "cleared": 0,
+      "programs": 2,
+      "url": "https://leonidapedia.wiki/code/app?flag=0xA8D3757D"
+    },
+    {
+      "name": "FlowBillionairePreGnAntComplete",
+      "key": "0x7638BFCB",
+      "known": true,
+      "tested": 12,
+      "set": 0,
+      "cleared": 0,
+      "programs": 1,
+      "url": "https://leonidapedia.wiki/code/app?flag=0x7638BFCB"
+    },
+    {
+      "name": "FlowModShopTutorialCompleted",
+      "key": "0x2E8E0A97",
+      "known": true,
+      "tested": 10,
+      "set": 0,
+      "cleared": 0,
+      "programs": 3,
+      "url": "https://leonidapedia.wiki/code/app?flag=0x2E8E0A97"
+    },
+    {
+      "name": "FlowRobberDeathAmbushComplete",
+      "key": "0xF200B035",
+      "known": true,
+      "tested": 9,
+      "set": 0,
+      "cleared": 0,
+      "programs": 2,
+      "url": "https://leonidapedia.wiki/code/app?flag=0xF200B035"
+    },
+    {
+      "name": "FlowClubTowerBlockComplete",
+      "key": "0xF435C853",
+      "known": true,
+      "tested": 8,
+      "set": 0,
+      "cleared": 0,
+      "programs": 6,
+      "url": "https://leonidapedia.wiki/code/app?flag=0xF435C853"
+    },
+    {
+      "name": "ambientconveniencestoregatorseen",
+      "key": "0x4E5F9D9E",
+      "known": true,
+      "tested": 6,
+      "set": 0,
+      "cleared": 0,
+      "programs": 1,
+      "url": "https://leonidapedia.wiki/code/app?flag=0x4E5F9D9E"
+    },
+    {
+      "name": "FlowBillionairePickUpComplete",
+      "key": "0xF09324E6",
+      "known": true,
+      "tested": 6,
+      "set": 0,
+      "cleared": 0,
+      "programs": 4,
+      "url": "https://leonidapedia.wiki/code/app?flag=0xF09324E6"
+    },
+    {
+      "name": "FlowAirportHeistArmouredTruckComplete",
+      "key": "0xF2CDCAB5",
+      "known": true,
+      "tested": 6,
+      "set": 0,
+      "cleared": 0,
+      "programs": 3,
+      "url": "https://leonidapedia.wiki/code/app?flag=0xF2CDCAB5"
+    },
+    {
+      "name": "FlowRobberGetawayDriverComplete",
+      "key": "0x822B884A",
+      "known": true,
+      "tested": 4,
+      "set": 0,
+      "cleared": 0,
+      "programs": 4,
+      "url": "https://leonidapedia.wiki/code/app?flag=0x822B884A"
+    },
+    {
+      "name": "FlowSafehouseKeys",
+      "key": "0xB580BE59",
+      "known": true,
+      "tested": 3,
+      "set": 0,
+      "cleared": 1,
+      "programs": 2,
+      "url": "https://leonidapedia.wiki/code/app?flag=0xB580BE59"
+    },
+    {
+      "name": "FlowSafehousePenthouse",
+      "key": "0x00E20442",
+      "known": true,
+      "tested": 3,
+      "set": 0,
+      "cleared": 0,
+      "programs": 1,
+      "url": "https://leonidapedia.wiki/code/app?flag=0x00E20442"
+    },
+    {
+      "name": "FlowSafehouseHotel",
+      "key": "0x0A60B3B1",
+      "known": true,
+      "tested": 3,
+      "set": 0,
+      "cleared": 0,
+      "programs": 1,
+      "url": "https://leonidapedia.wiki/code/app?flag=0x0A60B3B1"
+    },
+    {
+      "name": "ExconCirclesOfHellHouseUnlocked",
+      "key": "0x1171A8C1",
+      "known": true,
+      "tested": 2,
+      "set": 0,
+      "cleared": 1,
+      "programs": 2,
+      "url": "https://leonidapedia.wiki/code/app?flag=0x1171A8C1"
+    },
+    {
+      "name": "FlowClubDealComplete",
+      "key": "0xAD3E3F7C",
+      "known": true,
+      "tested": 3,
+      "set": 0,
+      "cleared": 0,
+      "programs": 2,
+      "url": "https://leonidapedia.wiki/code/app?flag=0xAD3E3F7C"
+    },
+    {
+      "name": "FlowSafehouseMotel",
+      "key": "0xF5ED0A5F",
+      "known": true,
+      "tested": 3,
+      "set": 0,
+      "cleared": 0,
+      "programs": 1,
+      "url": "https://leonidapedia.wiki/code/app?flag=0xF5ED0A5F"
+    },
+    {
+      "name": "FlowRobberGetawayDriverPrepCompleted",
+      "key": "0x12BA2163",
+      "known": true,
+      "tested": 2,
+      "set": 0,
+      "cleared": 0,
+      "programs": 1,
+      "url": "https://leonidapedia.wiki/code/app?flag=0x12BA2163"
+    },
+    {
+      "name": "FlowCubanIntroComplete",
+      "key": "0x2009CAF1",
+      "known": true,
+      "tested": 2,
+      "set": 0,
+      "cleared": 0,
+      "programs": 2,
+      "url": "https://leonidapedia.wiki/code/app?flag=0x2009CAF1"
+    },
+    {
+      "name": "ambientpolicechopperhuntseen",
+      "key": "0x289F15B1",
+      "known": true,
+      "tested": 2,
+      "set": 0,
+      "cleared": 0,
+      "programs": 2,
+      "url": "https://leonidapedia.wiki/code/app?flag=0x289F15B1"
+    },
+    {
+      "name": "FlowBillionaireMotelShootoutCompleted",
+      "key": "0x4AB0CC3B",
+      "known": true,
+      "tested": 2,
+      "set": 0,
+      "cleared": 0,
+      "programs": 1,
+      "url": "https://leonidapedia.wiki/code/app?flag=0x4AB0CC3B"
+    },
+    {
+      "name": "FlowUfoSeekerHomeConversation",
+      "key": "0x5B393EDC",
+      "known": true,
+      "tested": 2,
+      "set": 0,
+      "cleared": 0,
+      "programs": 1,
+      "url": "https://leonidapedia.wiki/code/app?flag=0x5B393EDC"
+    },
+    {
+      "name": "ExconBillboardsPuzzleCompleted",
+      "key": "0x5D8AE308",
+      "known": true,
+      "tested": 2,
+      "set": 0,
+      "cleared": 0,
+      "programs": 1,
+      "url": "https://leonidapedia.wiki/code/app?flag=0x5D8AE308"
+    },
+    {
+      "name": "FlowMlmWarehouseComplete",
+      "key": "0x62EA4A5A",
+      "known": true,
+      "tested": 2,
+      "set": 0,
+      "cleared": 0,
+      "programs": 2,
+      "url": "https://leonidapedia.wiki/code/app?flag=0x62EA4A5A"
+    },
+    {
+      "name": "FlowStuntPromoterLaunchPartyComplete",
+      "key": "0x6ABE9895",
+      "known": true,
+      "tested": 2,
+      "set": 0,
+      "cleared": 0,
+      "programs": 2,
+      "url": "https://leonidapedia.wiki/code/app?flag=0x6ABE9895"
+    },
+    {
+      "name": "FlowMotelCheckComplete",
+      "key": "0xA55312B1",
+      "known": true,
+      "tested": 2,
+      "set": 0,
+      "cleared": 0,
+      "programs": 1,
+      "url": "https://leonidapedia.wiki/code/app?flag=0xA55312B1"
+    },
+    {
+      "name": "FlowEcoGroupFinaleComplete",
+      "key": "0xAA95495F",
+      "known": true,
+      "tested": 2,
+      "set": 0,
+      "cleared": 0,
+      "programs": 2,
+      "url": "https://leonidapedia.wiki/code/app?flag=0xAA95495F"
+    },
+    {
+      "name": "FlowAntiqueSearchComplete",
+      "key": "0xB20FEA48",
+      "known": true,
+      "tested": 2,
+      "set": 0,
+      "cleared": 0,
+      "programs": 2,
+      "url": "https://leonidapedia.wiki/code/app?flag=0xB20FEA48"
+    },
+    {
+      "name": "FlowMechanicIntroCompleted",
+      "key": "0xE1C9CA2E",
+      "known": true,
+      "tested": 2,
+      "set": 0,
+      "cleared": 0,
+      "programs": 1,
+      "url": "https://leonidapedia.wiki/code/app?flag=0xE1C9CA2E"
+    },
+    {
+      "name": "FlowDealerIntroComplete",
+      "key": "0x0406217F",
+      "known": true,
+      "tested": 1,
+      "set": 0,
+      "cleared": 0,
+      "programs": 1,
+      "url": "https://leonidapedia.wiki/code/app?flag=0x0406217F"
+    },
+    {
+      "name": "FlowAntiqueIntroComplete",
+      "key": "0x1AE45D93",
+      "known": true,
+      "tested": 1,
+      "set": 0,
+      "cleared": 0,
+      "programs": 1,
+      "url": "https://leonidapedia.wiki/code/app?flag=0x1AE45D93"
+    },
+    {
+      "name": "FlowRobberBoatChaseComplete",
+      "key": "0x2B367DF3",
+      "known": true,
+      "tested": 1,
+      "set": 0,
+      "cleared": 0,
+      "programs": 1,
+      "url": "https://leonidapedia.wiki/code/app?flag=0x2B367DF3"
+    },
+    {
+      "name": "FlowAntiqueChaseComplete",
+      "key": "0x2CE32795",
+      "known": true,
+      "tested": 1,
+      "set": 0,
+      "cleared": 0,
+      "programs": 1,
+      "url": "https://leonidapedia.wiki/code/app?flag=0x2CE32795"
+    },
+    {
+      "name": "FlowRobberBankJobStart",
+      "key": "0x2F963833",
+      "known": true,
+      "tested": 1,
+      "set": 0,
+      "cleared": 0,
+      "programs": 1,
+      "url": "https://leonidapedia.wiki/code/app?flag=0x2F963833"
+    },
+    {
+      "name": "FlowBankHeistSetupComplete",
+      "key": "0x3D382B4F",
+      "known": true,
+      "tested": 1,
+      "set": 0,
+      "cleared": 0,
+      "programs": 1,
+      "url": "https://leonidapedia.wiki/code/app?flag=0x3D382B4F"
+    },
+    {
+      "name": "FlowMotelMudClubCompleted",
+      "key": "0x412D4A54",
+      "known": true,
+      "tested": 1,
+      "set": 0,
+      "cleared": 0,
+      "programs": 1,
+      "url": "https://leonidapedia.wiki/code/app?flag=0x412D4A54"
+    },
+    {
+      "name": "FlowMotelAmbulanceComplete",
+      "key": "0x4955D40C",
+      "known": true,
+      "tested": 1,
+      "set": 0,
+      "cleared": 0,
+      "programs": 1,
+      "url": "https://leonidapedia.wiki/code/app?flag=0x4955D40C"
+    },
+    {
+      "name": "flowgotosleepactive",
+      "key": "0x7F1A6608",
+      "known": true,
+      "tested": 1,
+      "set": 0,
+      "cleared": 0,
+      "programs": 1,
+      "url": "https://leonidapedia.wiki/code/app?flag=0x7F1A6608"
+    },
+    {
+      "name": "FlowAirportHeistDroneComplete",
+      "key": "0x80880698",
+      "known": true,
+      "tested": 1,
+      "set": 0,
+      "cleared": 0,
+      "programs": 1,
+      "url": "https://leonidapedia.wiki/code/app?flag=0x80880698"
+    },
+    {
+      "name": "FlowBrianCleAnUpComplete",
+      "key": "0x8C5F9FC8",
+      "known": true,
+      "tested": 1,
+      "set": 0,
+      "cleared": 0,
+      "programs": 1,
+      "url": "https://leonidapedia.wiki/code/app?flag=0x8C5F9FC8"
+    },
+    {
+      "name": "FlowPartnerJewelryComplete",
+      "key": "0x93F15254",
+      "known": true,
+      "tested": 1,
+      "set": 0,
+      "cleared": 0,
+      "programs": 1,
+      "url": "https://leonidapedia.wiki/code/app?flag=0x93F15254"
+    },
+    {
+      "name": "FlowClubLaunchPartyComplete",
+      "key": "0xBB3263C7",
+      "known": true,
+      "tested": 1,
+      "set": 0,
+      "cleared": 0,
+      "programs": 1,
+      "url": "https://leonidapedia.wiki/code/app?flag=0xBB3263C7"
+    },
+    {
+      "name": "FlowBillionaireMotelComplete",
+      "key": "0xBC300CE4",
+      "known": true,
+      "tested": 1,
+      "set": 0,
+      "cleared": 0,
+      "programs": 1,
+      "url": "https://leonidapedia.wiki/code/app?flag=0xBC300CE4"
+    },
+    {
+      "name": "FlowAirportHeistScopeComplete",
+      "key": "0xDC0FD12C",
+      "known": true,
+      "tested": 1,
+      "set": 0,
+      "cleared": 0,
+      "programs": 1,
+      "url": "https://leonidapedia.wiki/code/app?flag=0xDC0FD12C"
+    },
+    {
+      "name": "FlowKentonTreasureHunterCompleted",
+      "key": "0xDC170B51",
+      "known": true,
+      "tested": 1,
+      "set": 0,
+      "cleared": 0,
+      "programs": 1,
+      "url": "https://leonidapedia.wiki/code/app?flag=0xDC170B51"
+    },
+    {
+      "name": "FlowDealerSyntheticsCookComplete",
+      "key": "0xF43A1FDB",
+      "known": true,
+      "tested": 1,
+      "set": 0,
+      "cleared": 0,
+      "programs": 1,
+      "url": "https://leonidapedia.wiki/code/app?flag=0xF43A1FDB"
+    },
+    {
+      "name": "FlowAirportHeistDataHackComplete",
+      "key": "0xFD0B12AB",
+      "known": true,
+      "tested": 1,
+      "set": 0,
+      "cleared": 0,
+      "programs": 1,
+      "url": "https://leonidapedia.wiki/code/app?flag=0xFD0B12AB"
+    },
+    {
+      "name": "FlowCubanVaultRobberyCompleted",
+      "key": "0xFFA7A802",
+      "known": true,
+      "tested": 1,
+      "set": 0,
+      "cleared": 0,
+      "programs": 1,
+      "url": "https://leonidapedia.wiki/code/app?flag=0xFFA7A802"
+    },
+    {
+      "name": "Unknown/aggregate flag bucket",
+      "key": null,
+      "known": false,
+      "tested": 172,
+      "set": 860,
+      "cleared": 40,
+      "programs": 176,
+      "url": "https://leonidapedia.wiki/code/flags",
+      "aggregate": true
+    },
+    {
+      "name": "FlowChapter2",
+      "key": "FlowChapter2",
+      "known": false,
+      "tested": 164,
+      "set": 0,
+      "cleared": 0,
+      "programs": 46,
+      "url": "https://leonidapedia.wiki/code/app?flag=FlowChapter2"
+    },
+    {
+      "name": "FlowChapter1",
+      "key": "FlowChapter1",
+      "known": false,
+      "tested": 125,
+      "set": 0,
+      "cleared": 0,
+      "programs": 44,
+      "url": "https://leonidapedia.wiki/code/app?flag=FlowChapter1"
+    },
+    {
+      "name": "0xBE4952EE",
+      "key": "0xBE4952EE",
+      "known": false,
+      "tested": 89,
+      "set": 0,
+      "cleared": 5,
+      "programs": 1,
+      "url": "https://leonidapedia.wiki/code/app?flag=0xBE4952EE"
+    },
+    {
+      "name": "0xCC6F553C",
+      "key": "0xCC6F553C",
+      "known": false,
+      "tested": 89,
+      "set": 0,
+      "cleared": 5,
+      "programs": 1,
+      "url": "https://leonidapedia.wiki/code/app?flag=0xCC6F553C"
+    },
+    {
+      "name": "0xCEA1CB63",
+      "key": "0xCEA1CB63",
+      "known": false,
+      "tested": 89,
+      "set": 0,
+      "cleared": 5,
+      "programs": 1,
+      "url": "https://leonidapedia.wiki/code/app?flag=0xCEA1CB63"
+    },
+    {
+      "name": "0xFF4A5D47",
+      "key": "0xFF4A5D47",
+      "known": false,
+      "tested": 89,
+      "set": 0,
+      "cleared": 5,
+      "programs": 1,
+      "url": "https://leonidapedia.wiki/code/app?flag=0xFF4A5D47"
+    },
+    {
+      "name": "FlowMotelRobberyMontageComplete",
+      "key": "FlowMotelRobberyMontageComplete",
+      "known": false,
+      "tested": 80,
+      "set": 0,
+      "cleared": 0,
+      "programs": 9,
+      "url": "https://leonidapedia.wiki/code/app?flag=FlowMotelRobberyMontageComplete"
+    },
+    {
+      "name": "FlowCoastguardRaidComplete",
+      "key": "FlowCoastguardRaidComplete",
+      "known": false,
+      "tested": 53,
+      "set": 0,
+      "cleared": 0,
+      "programs": 5,
+      "url": "https://leonidapedia.wiki/code/app?flag=FlowCoastguardRaidComplete"
+    },
+    {
+      "name": "FlowAirportHeistFinaleComplete",
+      "key": "FlowAirportHeistFinaleComplete",
+      "known": false,
+      "tested": 52,
+      "set": 0,
+      "cleared": 0,
+      "programs": 9,
+      "url": "https://leonidapedia.wiki/code/app?flag=FlowAirportHeistFinaleComplete"
+    },
+    {
+      "name": "FlowClubMeetComplete",
+      "key": "FlowClubMeetComplete",
+      "known": false,
+      "tested": 45,
+      "set": 0,
+      "cleared": 0,
+      "programs": 2,
+      "url": "https://leonidapedia.wiki/code/app?flag=FlowClubMeetComplete"
+    },
+    {
+      "name": "FlowChapter2Complete",
+      "key": "FlowChapter2Complete",
+      "known": false,
+      "tested": 44,
+      "set": 0,
+      "cleared": 0,
+      "programs": 11,
+      "url": "https://leonidapedia.wiki/code/app?flag=FlowChapter2Complete"
+    },
+    {
+      "name": "FlowMoneyHotelMeetComplete",
+      "key": "FlowMoneyHotelMeetComplete",
+      "known": false,
+      "tested": 42,
+      "set": 0,
+      "cleared": 0,
+      "programs": 2,
+      "url": "https://leonidapedia.wiki/code/app?flag=FlowMoneyHotelMeetComplete"
+    },
+    {
+      "name": "0xD993FB87",
+      "key": "0xD993FB87",
+      "known": false,
+      "tested": 14,
+      "set": 0,
+      "cleared": 17,
+      "programs": 11,
+      "url": "https://leonidapedia.wiki/code/app?flag=0xD993FB87"
+    },
+    {
+      "name": "0x42EE1DA9",
+      "key": "0x42EE1DA9",
+      "known": false,
+      "tested": 3,
+      "set": 0,
+      "cleared": 25,
+      "programs": 3,
+      "url": "https://leonidapedia.wiki/code/app?flag=0x42EE1DA9"
+    },
+    {
+      "name": "0x67E2E89D",
+      "key": "0x67E2E89D",
+      "known": false,
+      "tested": 8,
+      "set": 0,
+      "cleared": 20,
+      "programs": 1,
+      "url": "https://leonidapedia.wiki/code/app?flag=0x67E2E89D"
+    },
+    {
+      "name": "0x45BF8FC9",
+      "key": "0x45BF8FC9",
+      "known": false,
+      "tested": 14,
+      "set": 0,
+      "cleared": 11,
+      "programs": 2,
+      "url": "https://leonidapedia.wiki/code/app?flag=0x45BF8FC9"
+    },
+    {
+      "name": "0xB73B54FC",
+      "key": "0xB73B54FC",
+      "known": false,
+      "tested": 25,
+      "set": 0,
+      "cleared": 0,
+      "programs": 1,
+      "url": "https://leonidapedia.wiki/code/app?flag=0xB73B54FC"
+    },
+    {
+      "name": "0x84BE0827",
+      "key": "0x84BE0827",
+      "known": false,
+      "tested": 20,
+      "set": 0,
+      "cleared": 2,
+      "programs": 7,
+      "url": "https://leonidapedia.wiki/code/app?flag=0x84BE0827"
+    },
+    {
+      "name": "0xF9C4B114",
+      "key": "0xF9C4B114",
+      "known": false,
+      "tested": 22,
+      "set": 0,
+      "cleared": 0,
+      "programs": 1,
+      "url": "https://leonidapedia.wiki/code/app?flag=0xF9C4B114"
+    },
+    {
+      "name": "FlowCoastguardSnifferDogComplete",
+      "key": "FlowCoastguardSnifferDogComplete",
+      "known": false,
+      "tested": 21,
+      "set": 0,
+      "cleared": 0,
+      "programs": 2,
+      "url": "https://leonidapedia.wiki/code/app?flag=FlowCoastguardSnifferDogComplete"
+    },
+    {
+      "name": "0x24A8BA6E",
+      "key": "0x24A8BA6E",
+      "known": false,
+      "tested": 16,
+      "set": 0,
+      "cleared": 4,
+      "programs": 3,
+      "url": "https://leonidapedia.wiki/code/app?flag=0x24A8BA6E"
+    },
+    {
+      "name": "0x00E2DF9C",
+      "key": "0x00E2DF9C",
+      "known": false,
+      "tested": 19,
+      "set": 0,
+      "cleared": 0,
+      "programs": 7,
+      "url": "https://leonidapedia.wiki/code/app?flag=0x00E2DF9C"
+    },
+    {
+      "name": "0x7423E262",
+      "key": "0x7423E262",
+      "known": false,
+      "tested": 10,
+      "set": 0,
+      "cleared": 7,
+      "programs": 3,
+      "url": "https://leonidapedia.wiki/code/app?flag=0x7423E262"
+    },
+    {
+      "name": "0xDECAED72",
+      "key": "0xDECAED72",
+      "known": false,
+      "tested": 15,
+      "set": 0,
+      "cleared": 1,
+      "programs": 2,
+      "url": "https://leonidapedia.wiki/code/app?flag=0xDECAED72"
+    },
+    {
+      "name": "0xB952D4FA",
+      "key": "0xB952D4FA",
+      "known": false,
+      "tested": 14,
+      "set": 0,
+      "cleared": 1,
+      "programs": 2,
+      "url": "https://leonidapedia.wiki/code/app?flag=0xB952D4FA"
+    },
+    {
+      "name": "0xDE0E0916",
+      "key": "0xDE0E0916",
+      "known": false,
+      "tested": 15,
+      "set": 0,
+      "cleared": 0,
+      "programs": 5,
+      "url": "https://leonidapedia.wiki/code/app?flag=0xDE0E0916"
+    },
+    {
+      "name": "0xFA2EF8F0",
+      "key": "0xFA2EF8F0",
+      "known": false,
+      "tested": 15,
+      "set": 0,
+      "cleared": 0,
+      "programs": 2,
+      "url": "https://leonidapedia.wiki/code/app?flag=0xFA2EF8F0"
+    },
+    {
+      "name": "0xA91B3EC7",
+      "key": "0xA91B3EC7",
+      "known": false,
+      "tested": 11,
+      "set": 0,
+      "cleared": 3,
+      "programs": 3,
+      "url": "https://leonidapedia.wiki/code/app?flag=0xA91B3EC7"
+    },
+    {
+      "name": "FlowIntroPrisonReleaseComplete",
+      "key": "FlowIntroPrisonReleaseComplete",
+      "known": false,
+      "tested": 14,
+      "set": 0,
+      "cleared": 0,
+      "programs": 4,
+      "url": "https://leonidapedia.wiki/code/app?flag=FlowIntroPrisonReleaseComplete"
+    },
+    {
+      "name": "0x9686DC06",
+      "key": "0x9686DC06",
+      "known": false,
+      "tested": 13,
+      "set": 0,
+      "cleared": 0,
+      "programs": 2,
+      "url": "https://leonidapedia.wiki/code/app?flag=0x9686DC06"
+    },
+    {
+      "name": "0xA552585C",
+      "key": "0xA552585C",
+      "known": false,
+      "tested": 9,
+      "set": 0,
+      "cleared": 4,
+      "programs": 2,
+      "url": "https://leonidapedia.wiki/code/app?flag=0xA552585C"
+    },
+    {
+      "name": "0xF664A65A",
+      "key": "0xF664A65A",
+      "known": false,
+      "tested": 7,
+      "set": 0,
+      "cleared": 6,
+      "programs": 3,
+      "url": "https://leonidapedia.wiki/code/app?flag=0xF664A65A"
+    },
+    {
+      "name": "0x0D1DF03A",
+      "key": "0x0D1DF03A",
+      "known": false,
+      "tested": 11,
+      "set": 0,
+      "cleared": 1,
+      "programs": 2,
+      "url": "https://leonidapedia.wiki/code/app?flag=0x0D1DF03A"
+    },
+    {
+      "name": "0x23D523F3",
+      "key": "0x23D523F3",
+      "known": false,
+      "tested": 11,
+      "set": 0,
+      "cleared": 1,
+      "programs": 2,
+      "url": "https://leonidapedia.wiki/code/app?flag=0x23D523F3"
+    },
+    {
+      "name": "0x273DF3BC",
+      "key": "0x273DF3BC",
+      "known": false,
+      "tested": 6,
+      "set": 0,
+      "cleared": 6,
+      "programs": 1,
+      "url": "https://leonidapedia.wiki/code/app?flag=0x273DF3BC"
+    },
+    {
+      "name": "0xC9964084",
+      "key": "0xC9964084",
+      "known": false,
+      "tested": 8,
+      "set": 0,
+      "cleared": 4,
+      "programs": 1,
+      "url": "https://leonidapedia.wiki/code/app?flag=0xC9964084"
+    },
+    {
+      "name": "FlowBillionaireVisitLawyerComplete",
+      "key": "FlowBillionaireVisitLawyerComplete",
+      "known": false,
+      "tested": 12,
+      "set": 0,
+      "cleared": 0,
+      "programs": 3,
+      "url": "https://leonidapedia.wiki/code/app?flag=FlowBillionaireVisitLawyerComplete"
+    },
+    {
+      "name": "FlowCh5FullHouseArrest",
+      "key": "FlowCh5FullHouseArrest",
+      "known": false,
+      "tested": 12,
+      "set": 0,
+      "cleared": 0,
+      "programs": 4,
+      "url": "https://leonidapedia.wiki/code/app?flag=FlowCh5FullHouseArrest"
+    },
+    {
+      "name": "PlayerContextSafehousePartnerSleeping",
+      "key": "PlayerContextSafehousePartnerSleeping",
+      "known": false,
+      "tested": 11,
+      "set": 0,
+      "cleared": 1,
+      "programs": 3,
+      "url": "https://leonidapedia.wiki/code/app?flag=PlayerContextSafehousePartnerSleeping"
+    },
+    {
+      "name": "0x1A37D5D8",
+      "key": "0x1A37D5D8",
+      "known": false,
+      "tested": 11,
+      "set": 0,
+      "cleared": 0,
+      "programs": 2,
+      "url": "https://leonidapedia.wiki/code/app?flag=0x1A37D5D8"
+    },
+    {
+      "name": "0xEFB5903D",
+      "key": "0xEFB5903D",
+      "known": false,
+      "tested": 7,
+      "set": 0,
+      "cleared": 4,
+      "programs": 1,
+      "url": "https://leonidapedia.wiki/code/app?flag=0xEFB5903D"
+    },
+    {
+      "name": "FlowIntroBankAccountComplete",
+      "key": "FlowIntroBankAccountComplete",
+      "known": false,
+      "tested": 11,
+      "set": 0,
+      "cleared": 0,
+      "programs": 6,
+      "url": "https://leonidapedia.wiki/code/app?flag=FlowIntroBankAccountComplete"
+    },
+    {
+      "name": "0x1E086EDC",
+      "key": "0x1E086EDC",
+      "known": false,
+      "tested": 6,
+      "set": 0,
+      "cleared": 4,
+      "programs": 1,
+      "url": "https://leonidapedia.wiki/code/app?flag=0x1E086EDC"
+    },
+    {
+      "name": "0x6238899D",
+      "key": "0x6238899D",
+      "known": false,
+      "tested": 10,
+      "set": 0,
+      "cleared": 0,
+      "programs": 3,
+      "url": "https://leonidapedia.wiki/code/app?flag=0x6238899D"
+    },
+    {
+      "name": "0x9F71BCB0",
+      "key": "0x9F71BCB0",
+      "known": false,
+      "tested": 6,
+      "set": 0,
+      "cleared": 4,
+      "programs": 1,
+      "url": "https://leonidapedia.wiki/code/app?flag=0x9F71BCB0"
+    },
+    {
+      "name": "0xD1F224E4",
+      "key": "0xD1F224E4",
+      "known": false,
+      "tested": 8,
+      "set": 0,
+      "cleared": 2,
+      "programs": 3,
+      "url": "https://leonidapedia.wiki/code/app?flag=0xD1F224E4"
+    },
+    {
+      "name": "0x051FB6D1",
+      "key": "0x051FB6D1",
+      "known": false,
+      "tested": 9,
+      "set": 0,
+      "cleared": 0,
+      "programs": 1,
+      "url": "https://leonidapedia.wiki/code/app?flag=0x051FB6D1"
+    },
+    {
+      "name": "0x1E600143",
+      "key": "0x1E600143",
+      "known": false,
+      "tested": 9,
+      "set": 0,
+      "cleared": 0,
+      "programs": 2,
+      "url": "https://leonidapedia.wiki/code/app?flag=0x1E600143"
+    },
+    {
+      "name": "0x3157F2D2",
+      "key": "0x3157F2D2",
+      "known": false,
+      "tested": 9,
+      "set": 0,
+      "cleared": 0,
+      "programs": 2,
+      "url": "https://leonidapedia.wiki/code/app?flag=0x3157F2D2"
+    },
+    {
+      "name": "0x3B6FF5A5",
+      "key": "0x3B6FF5A5",
+      "known": false,
+      "tested": 9,
+      "set": 0,
+      "cleared": 0,
+      "programs": 1,
+      "url": "https://leonidapedia.wiki/code/app?flag=0x3B6FF5A5"
+    },
+    {
+      "name": "0x839259DB",
+      "key": "0x839259DB",
+      "known": false,
+      "tested": 9,
+      "set": 0,
+      "cleared": 0,
+      "programs": 3,
+      "url": "https://leonidapedia.wiki/code/app?flag=0x839259DB"
+    },
+    {
+      "name": "0x9232CF23",
+      "key": "0x9232CF23",
+      "known": false,
+      "tested": 4,
+      "set": 0,
+      "cleared": 5,
+      "programs": 2,
+      "url": "https://leonidapedia.wiki/code/app?flag=0x9232CF23"
+    },
+    {
+      "name": "0xC514773C",
+      "key": "0xC514773C",
+      "known": false,
+      "tested": 9,
+      "set": 0,
+      "cleared": 0,
+      "programs": 1,
+      "url": "https://leonidapedia.wiki/code/app?flag=0xC514773C"
+    },
+    {
+      "name": "0xFF54B139",
+      "key": "0xFF54B139",
+      "known": false,
+      "tested": 9,
+      "set": 0,
+      "cleared": 0,
+      "programs": 1,
+      "url": "https://leonidapedia.wiki/code/app?flag=0xFF54B139"
+    },
+    {
+      "name": "FlowMotelGetPainkillersComplete",
+      "key": "FlowMotelGetPainkillersComplete",
+      "known": false,
+      "tested": 9,
+      "set": 0,
+      "cleared": 0,
+      "programs": 6,
+      "url": "https://leonidapedia.wiki/code/app?flag=FlowMotelGetPainkillersComplete"
+    },
+    {
+      "name": "0x00578241",
+      "key": "0x00578241",
+      "known": false,
+      "tested": 6,
+      "set": 0,
+      "cleared": 2,
+      "programs": 3,
+      "url": "https://leonidapedia.wiki/code/app?flag=0x00578241"
+    },
+    {
+      "name": "0x070D18A9",
+      "key": "0x070D18A9",
+      "known": false,
+      "tested": 8,
+      "set": 0,
+      "cleared": 0,
+      "programs": 3,
+      "url": "https://leonidapedia.wiki/code/app?flag=0x070D18A9"
+    },
+    {
+      "name": "0x115D926B",
+      "key": "0x115D926B",
+      "known": false,
+      "tested": 8,
+      "set": 0,
+      "cleared": 0,
+      "programs": 1,
+      "url": "https://leonidapedia.wiki/code/app?flag=0x115D926B"
+    },
+    {
+      "name": "0x197619B4",
+      "key": "0x197619B4",
+      "known": false,
+      "tested": 8,
+      "set": 0,
+      "cleared": 0,
+      "programs": 1,
+      "url": "https://leonidapedia.wiki/code/app?flag=0x197619B4"
+    },
+    {
+      "name": "0x2C40D45A",
+      "key": "0x2C40D45A",
+      "known": false,
+      "tested": 2,
+      "set": 0,
+      "cleared": 6,
+      "programs": 3,
+      "url": "https://leonidapedia.wiki/code/app?flag=0x2C40D45A"
+    },
+    {
+      "name": "0x48CB011D",
+      "key": "0x48CB011D",
+      "known": false,
+      "tested": 8,
+      "set": 0,
+      "cleared": 0,
+      "programs": 1,
+      "url": "https://leonidapedia.wiki/code/app?flag=0x48CB011D"
+    },
+    {
+      "name": "0x623A5515",
+      "key": "0x623A5515",
+      "known": false,
+      "tested": 8,
+      "set": 0,
+      "cleared": 0,
+      "programs": 4,
+      "url": "https://leonidapedia.wiki/code/app?flag=0x623A5515"
+    },
+    {
+      "name": "0x78B270F7",
+      "key": "0x78B270F7",
+      "known": false,
+      "tested": 8,
+      "set": 0,
+      "cleared": 0,
+      "programs": 1,
+      "url": "https://leonidapedia.wiki/code/app?flag=0x78B270F7"
+    },
+    {
+      "name": "0x9B47FAF8",
+      "key": "0x9B47FAF8",
+      "known": false,
+      "tested": 5,
+      "set": 0,
+      "cleared": 3,
+      "programs": 1,
+      "url": "https://leonidapedia.wiki/code/app?flag=0x9B47FAF8"
+    },
+    {
+      "name": "0xAFAB4B85",
+      "key": "0xAFAB4B85",
+      "known": false,
+      "tested": 2,
+      "set": 0,
+      "cleared": 6,
+      "programs": 2,
+      "url": "https://leonidapedia.wiki/code/app?flag=0xAFAB4B85"
+    },
+    {
+      "name": "0xB7184914",
+      "key": "0xB7184914",
+      "known": false,
+      "tested": 8,
+      "set": 0,
+      "cleared": 0,
+      "programs": 5,
+      "url": "https://leonidapedia.wiki/code/app?flag=0xB7184914"
+    },
+    {
+      "name": "0xE13F744E",
+      "key": "0xE13F744E",
+      "known": false,
+      "tested": 8,
+      "set": 0,
+      "cleared": 0,
+      "programs": 5,
+      "url": "https://leonidapedia.wiki/code/app?flag=0xE13F744E"
+    },
+    {
+      "name": "0xE705D0E7",
+      "key": "0xE705D0E7",
+      "known": false,
+      "tested": 7,
+      "set": 0,
+      "cleared": 1,
+      "programs": 3,
+      "url": "https://leonidapedia.wiki/code/app?flag=0xE705D0E7"
+    },
+    {
+      "name": "0xF7A260E5",
+      "key": "0xF7A260E5",
+      "known": false,
+      "tested": 8,
+      "set": 0,
+      "cleared": 0,
+      "programs": 1,
+      "url": "https://leonidapedia.wiki/code/app?flag=0xF7A260E5"
+    },
+    {
+      "name": "FlowCh5HouseArrest",
+      "key": "FlowCh5HouseArrest",
+      "known": false,
+      "tested": 7,
+      "set": 0,
+      "cleared": 1,
+      "programs": 2,
+      "url": "https://leonidapedia.wiki/code/app?flag=FlowCh5HouseArrest"
+    },
+    {
+      "name": "JasonKeysDryWallFixed",
+      "key": "JasonKeysDryWallFixed",
+      "known": false,
+      "tested": 8,
+      "set": 0,
+      "cleared": 0,
+      "programs": 2,
+      "url": "https://leonidapedia.wiki/code/app?flag=JasonKeysDryWallFixed"
+    },
+    {
+      "name": "JasonKeysRoofFixed",
+      "key": "JasonKeysRoofFixed",
+      "known": false,
+      "tested": 8,
+      "set": 0,
+      "cleared": 0,
+      "programs": 2,
+      "url": "https://leonidapedia.wiki/code/app?flag=JasonKeysRoofFixed"
+    },
+    {
+      "name": "JasonKeysStepFixed",
+      "key": "JasonKeysStepFixed",
+      "known": false,
+      "tested": 8,
+      "set": 0,
+      "cleared": 0,
+      "programs": 2,
+      "url": "https://leonidapedia.wiki/code/app?flag=JasonKeysStepFixed"
+    },
+    {
+      "name": "PLAYER_LUCIA",
+      "key": "PLAYER_LUCIA",
+      "known": false,
+      "tested": 8,
+      "set": 0,
+      "cleared": 0,
+      "programs": 1,
+      "url": "https://leonidapedia.wiki/code/app?flag=PLAYER_LUCIA"
+    },
+    {
+      "name": "0x0BCCCBA7",
+      "key": "0x0BCCCBA7",
+      "known": false,
+      "tested": 6,
+      "set": 0,
+      "cleared": 1,
+      "programs": 2,
+      "url": "https://leonidapedia.wiki/code/app?flag=0x0BCCCBA7"
+    },
+    {
+      "name": "0x1827915E",
+      "key": "0x1827915E",
+      "known": false,
+      "tested": 7,
+      "set": 0,
+      "cleared": 0,
+      "programs": 2,
+      "url": "https://leonidapedia.wiki/code/app?flag=0x1827915E"
+    },
+    {
+      "name": "0x3B74E515",
+      "key": "0x3B74E515",
+      "known": false,
+      "tested": 2,
+      "set": 0,
+      "cleared": 5,
+      "programs": 1,
+      "url": "https://leonidapedia.wiki/code/app?flag=0x3B74E515"
+    },
+    {
+      "name": "0x57640DF2",
+      "key": "0x57640DF2",
+      "known": false,
+      "tested": 2,
+      "set": 0,
+      "cleared": 5,
+      "programs": 1,
+      "url": "https://leonidapedia.wiki/code/app?flag=0x57640DF2"
+    },
+    {
+      "name": "0x6808C284",
+      "key": "0x6808C284",
+      "known": false,
+      "tested": 7,
+      "set": 0,
+      "cleared": 0,
+      "programs": 2,
+      "url": "https://leonidapedia.wiki/code/app?flag=0x6808C284"
+    },
+    {
+      "name": "0xC4FCF37D",
+      "key": "0xC4FCF37D",
+      "known": false,
+      "tested": 7,
+      "set": 0,
+      "cleared": 0,
+      "programs": 2,
+      "url": "https://leonidapedia.wiki/code/app?flag=0xC4FCF37D"
+    },
+    {
+      "name": "0xD93496CA",
+      "key": "0xD93496CA",
+      "known": false,
+      "tested": 7,
+      "set": 0,
+      "cleared": 0,
+      "programs": 3,
+      "url": "https://leonidapedia.wiki/code/app?flag=0xD93496CA"
+    },
+    {
+      "name": "0xDC64EF45",
+      "key": "0xDC64EF45",
+      "known": false,
+      "tested": 5,
+      "set": 0,
+      "cleared": 2,
+      "programs": 1,
+      "url": "https://leonidapedia.wiki/code/app?flag=0xDC64EF45"
+    },
+    {
+      "name": "0xDD85A247",
+      "key": "0xDD85A247",
+      "known": false,
+      "tested": 7,
+      "set": 0,
+      "cleared": 0,
+      "programs": 3,
+      "url": "https://leonidapedia.wiki/code/app?flag=0xDD85A247"
+    },
+    {
+      "name": "JasonKeysRailFixed",
+      "key": "JasonKeysRailFixed",
+      "known": false,
+      "tested": 7,
+      "set": 0,
+      "cleared": 0,
+      "programs": 1,
+      "url": "https://leonidapedia.wiki/code/app?flag=JasonKeysRailFixed"
+    },
+    {
+      "name": "0x0531F8F5",
+      "key": "0x0531F8F5",
+      "known": false,
+      "tested": 6,
+      "set": 0,
+      "cleared": 0,
+      "programs": 1,
+      "url": "https://leonidapedia.wiki/code/app?flag=0x0531F8F5"
+    },
+    {
+      "name": "0x08BF977A",
+      "key": "0x08BF977A",
+      "known": false,
+      "tested": 3,
+      "set": 0,
+      "cleared": 3,
+      "programs": 1,
+      "url": "https://leonidapedia.wiki/code/app?flag=0x08BF977A"
+    },
+    {
+      "name": "0x19F5E52F",
+      "key": "0x19F5E52F",
+      "known": false,
+      "tested": 4,
+      "set": 0,
+      "cleared": 2,
+      "programs": 1,
+      "url": "https://leonidapedia.wiki/code/app?flag=0x19F5E52F"
+    },
+    {
+      "name": "0x1F4CF98B",
+      "key": "0x1F4CF98B",
+      "known": false,
+      "tested": 4,
+      "set": 0,
+      "cleared": 2,
+      "programs": 1,
+      "url": "https://leonidapedia.wiki/code/app?flag=0x1F4CF98B"
+    },
+    {
+      "name": "0x2EC8312D",
+      "key": "0x2EC8312D",
+      "known": false,
+      "tested": 5,
+      "set": 0,
+      "cleared": 1,
+      "programs": 1,
+      "url": "https://leonidapedia.wiki/code/app?flag=0x2EC8312D"
+    },
+    {
+      "name": "0x3161C592",
+      "key": "0x3161C592",
+      "known": false,
+      "tested": 4,
+      "set": 0,
+      "cleared": 2,
+      "programs": 1,
+      "url": "https://leonidapedia.wiki/code/app?flag=0x3161C592"
+    },
+    {
+      "name": "0x573670B6",
+      "key": "0x573670B6",
+      "known": false,
+      "tested": 5,
+      "set": 0,
+      "cleared": 1,
+      "programs": 1,
+      "url": "https://leonidapedia.wiki/code/app?flag=0x573670B6"
+    },
+    {
+      "name": "0x6B666DDB",
+      "key": "0x6B666DDB",
+      "known": false,
+      "tested": 6,
+      "set": 0,
+      "cleared": 0,
+      "programs": 1,
+      "url": "https://leonidapedia.wiki/code/app?flag=0x6B666DDB"
+    },
+    {
+      "name": "0x6B9DA657",
+      "key": "0x6B9DA657",
+      "known": false,
+      "tested": 4,
+      "set": 0,
+      "cleared": 2,
+      "programs": 2,
+      "url": "https://leonidapedia.wiki/code/app?flag=0x6B9DA657"
+    },
+    {
+      "name": "0x70D37934",
+      "key": "0x70D37934",
+      "known": false,
+      "tested": 4,
+      "set": 0,
+      "cleared": 2,
+      "programs": 1,
+      "url": "https://leonidapedia.wiki/code/app?flag=0x70D37934"
+    },
+    {
+      "name": "0x769CD6D3",
+      "key": "0x769CD6D3",
+      "known": false,
+      "tested": 5,
+      "set": 0,
+      "cleared": 1,
+      "programs": 2,
+      "url": "https://leonidapedia.wiki/code/app?flag=0x769CD6D3"
+    },
+    {
+      "name": "0x76D75E70",
+      "key": "0x76D75E70",
+      "known": false,
+      "tested": 5,
+      "set": 0,
+      "cleared": 1,
+      "programs": 1,
+      "url": "https://leonidapedia.wiki/code/app?flag=0x76D75E70"
+    },
+    {
+      "name": "0x86E11E29",
+      "key": "0x86E11E29",
+      "known": false,
+      "tested": 6,
+      "set": 0,
+      "cleared": 0,
+      "programs": 2,
+      "url": "https://leonidapedia.wiki/code/app?flag=0x86E11E29"
+    },
+    {
+      "name": "0x9C60BE76",
+      "key": "0x9C60BE76",
+      "known": false,
+      "tested": 1,
+      "set": 0,
+      "cleared": 5,
+      "programs": 1,
+      "url": "https://leonidapedia.wiki/code/app?flag=0x9C60BE76"
+    },
+    {
+      "name": "0xA32083B8",
+      "key": "0xA32083B8",
+      "known": false,
+      "tested": 6,
+      "set": 0,
+      "cleared": 0,
+      "programs": 1,
+      "url": "https://leonidapedia.wiki/code/app?flag=0xA32083B8"
+    },
+    {
+      "name": "0xABC62986",
+      "key": "0xABC62986",
+      "known": false,
+      "tested": 6,
+      "set": 0,
+      "cleared": 0,
+      "programs": 6,
+      "url": "https://leonidapedia.wiki/code/app?flag=0xABC62986"
+    },
+    {
+      "name": "0xAE6D32E1",
+      "key": "0xAE6D32E1",
+      "known": false,
+      "tested": 3,
+      "set": 0,
+      "cleared": 3,
+      "programs": 3,
+      "url": "https://leonidapedia.wiki/code/app?flag=0xAE6D32E1"
+    },
+    {
+      "name": "0xAEC4A556",
+      "key": "0xAEC4A556",
+      "known": false,
+      "tested": 5,
+      "set": 0,
+      "cleared": 1,
+      "programs": 1,
+      "url": "https://leonidapedia.wiki/code/app?flag=0xAEC4A556"
+    },
+    {
+      "name": "0xB5DEB501",
+      "key": "0xB5DEB501",
+      "known": false,
+      "tested": 4,
+      "set": 0,
+      "cleared": 2,
+      "programs": 1,
+      "url": "https://leonidapedia.wiki/code/app?flag=0xB5DEB501"
+    },
+    {
+      "name": "0xB7412FAC",
+      "key": "0xB7412FAC",
+      "known": false,
+      "tested": 6,
+      "set": 0,
+      "cleared": 0,
+      "programs": 1,
+      "url": "https://leonidapedia.wiki/code/app?flag=0xB7412FAC"
+    },
+    {
+      "name": "0xBEE1238C",
+      "key": "0xBEE1238C",
+      "known": false,
+      "tested": 6,
+      "set": 0,
+      "cleared": 0,
+      "programs": 2,
+      "url": "https://leonidapedia.wiki/code/app?flag=0xBEE1238C"
+    },
+    {
+      "name": "0xC77270F8",
+      "key": "0xC77270F8",
+      "known": false,
+      "tested": 2,
+      "set": 0,
+      "cleared": 4,
+      "programs": 2,
+      "url": "https://leonidapedia.wiki/code/app?flag=0xC77270F8"
+    },
+    {
+      "name": "0xCAA0C03D",
+      "key": "0xCAA0C03D",
+      "known": false,
+      "tested": 6,
+      "set": 0,
+      "cleared": 0,
+      "programs": 6,
+      "url": "https://leonidapedia.wiki/code/app?flag=0xCAA0C03D"
+    },
+    {
+      "name": "0xCC842C1E",
+      "key": "0xCC842C1E",
+      "known": false,
+      "tested": 3,
+      "set": 0,
+      "cleared": 3,
+      "programs": 2,
+      "url": "https://leonidapedia.wiki/code/app?flag=0xCC842C1E"
+    },
+    {
+      "name": "0xD30BABC4",
+      "key": "0xD30BABC4",
+      "known": false,
+      "tested": 4,
+      "set": 0,
+      "cleared": 2,
+      "programs": 1,
+      "url": "https://leonidapedia.wiki/code/app?flag=0xD30BABC4"
+    },
+    {
+      "name": "0xD7AA82F8",
+      "key": "0xD7AA82F8",
+      "known": false,
+      "tested": 4,
+      "set": 0,
+      "cleared": 2,
+      "programs": 1,
+      "url": "https://leonidapedia.wiki/code/app?flag=0xD7AA82F8"
+    },
+    {
+      "name": "0xE83EF1BB",
+      "key": "0xE83EF1BB",
+      "known": false,
+      "tested": 1,
+      "set": 0,
+      "cleared": 5,
+      "programs": 1,
+      "url": "https://leonidapedia.wiki/code/app?flag=0xE83EF1BB"
+    },
+    {
+      "name": "0xF4F6F9E2",
+      "key": "0xF4F6F9E2",
+      "known": false,
+      "tested": 4,
+      "set": 0,
+      "cleared": 2,
+      "programs": 1,
+      "url": "https://leonidapedia.wiki/code/app?flag=0xF4F6F9E2"
+    },
+    {
+      "name": "0xF6C9EAD0",
+      "key": "0xF6C9EAD0",
+      "known": false,
+      "tested": 4,
+      "set": 0,
+      "cleared": 2,
+      "programs": 3,
+      "url": "https://leonidapedia.wiki/code/app?flag=0xF6C9EAD0"
+    },
+    {
+      "name": "0xFA118C2A",
+      "key": "0xFA118C2A",
+      "known": false,
+      "tested": 6,
+      "set": 0,
+      "cleared": 0,
+      "programs": 4,
+      "url": "https://leonidapedia.wiki/code/app?flag=0xFA118C2A"
+    },
+    {
+      "name": "0xFCCE8CAB",
+      "key": "0xFCCE8CAB",
+      "known": false,
+      "tested": 4,
+      "set": 0,
+      "cleared": 2,
+      "programs": 1,
+      "url": "https://leonidapedia.wiki/code/app?flag=0xFCCE8CAB"
+    },
+    {
+      "name": "FlowCubanWinchVehicleUnlocked",
+      "key": "FlowCubanWinchVehicleUnlocked",
+      "known": false,
+      "tested": 6,
+      "set": 0,
+      "cleared": 0,
+      "programs": 1,
+      "url": "https://leonidapedia.wiki/code/app?flag=FlowCubanWinchVehicleUnlocked"
+    },
+    {
+      "name": "FlowRobberBankJobComplete",
+      "key": "FlowRobberBankJobComplete",
+      "known": false,
+      "tested": 6,
+      "set": 0,
+      "cleared": 0,
+      "programs": 4,
+      "url": "https://leonidapedia.wiki/code/app?flag=FlowRobberBankJobComplete"
+    },
+    {
+      "name": "0x0B89435E",
+      "key": "0x0B89435E",
+      "known": false,
+      "tested": 3,
+      "set": 0,
+      "cleared": 2,
+      "programs": 2,
+      "url": "https://leonidapedia.wiki/code/app?flag=0x0B89435E"
+    },
+    {
+      "name": "0x22D9B36F",
+      "key": "0x22D9B36F",
+      "known": false,
+      "tested": 5,
+      "set": 0,
+      "cleared": 0,
+      "programs": 2,
+      "url": "https://leonidapedia.wiki/code/app?flag=0x22D9B36F"
+    },
+    {
+      "name": "0x2FDCEE7F",
+      "key": "0x2FDCEE7F",
+      "known": false,
+      "tested": 5,
+      "set": 0,
+      "cleared": 0,
+      "programs": 2,
+      "url": "https://leonidapedia.wiki/code/app?flag=0x2FDCEE7F"
+    },
+    {
+      "name": "0x346128BC",
+      "key": "0x346128BC",
+      "known": false,
+      "tested": 5,
+      "set": 0,
+      "cleared": 0,
+      "programs": 2,
+      "url": "https://leonidapedia.wiki/code/app?flag=0x346128BC"
+    },
+    {
+      "name": "0x38A2487A",
+      "key": "0x38A2487A",
+      "known": false,
+      "tested": 5,
+      "set": 0,
+      "cleared": 0,
+      "programs": 1,
+      "url": "https://leonidapedia.wiki/code/app?flag=0x38A2487A"
+    },
+    {
+      "name": "0x3A5773B2",
+      "key": "0x3A5773B2",
+      "known": false,
+      "tested": 3,
+      "set": 0,
+      "cleared": 2,
+      "programs": 2,
+      "url": "https://leonidapedia.wiki/code/app?flag=0x3A5773B2"
+    },
+    {
+      "name": "0x3D4131DD",
+      "key": "0x3D4131DD",
+      "known": false,
+      "tested": 4,
+      "set": 0,
+      "cleared": 1,
+      "programs": 2,
+      "url": "https://leonidapedia.wiki/code/app?flag=0x3D4131DD"
+    },
+    {
+      "name": "0x41AFD0EF",
+      "key": "0x41AFD0EF",
+      "known": false,
+      "tested": 3,
+      "set": 0,
+      "cleared": 2,
+      "programs": 2,
+      "url": "https://leonidapedia.wiki/code/app?flag=0x41AFD0EF"
+    },
+    {
+      "name": "0x4263D3EC",
+      "key": "0x4263D3EC",
+      "known": false,
+      "tested": 4,
+      "set": 0,
+      "cleared": 1,
+      "programs": 2,
+      "url": "https://leonidapedia.wiki/code/app?flag=0x4263D3EC"
+    },
+    {
+      "name": "0x48028AE7",
+      "key": "0x48028AE7",
+      "known": false,
+      "tested": 4,
+      "set": 0,
+      "cleared": 1,
+      "programs": 1,
+      "url": "https://leonidapedia.wiki/code/app?flag=0x48028AE7"
+    },
+    {
+      "name": "0x6BE88A49",
+      "key": "0x6BE88A49",
+      "known": false,
+      "tested": 5,
+      "set": 0,
+      "cleared": 0,
+      "programs": 2,
+      "url": "https://leonidapedia.wiki/code/app?flag=0x6BE88A49"
+    },
+    {
+      "name": "0x76D3346D",
+      "key": "0x76D3346D",
+      "known": false,
+      "tested": 4,
+      "set": 0,
+      "cleared": 1,
+      "programs": 1,
+      "url": "https://leonidapedia.wiki/code/app?flag=0x76D3346D"
+    },
+    {
+      "name": "0x7F4E9999",
+      "key": "0x7F4E9999",
+      "known": false,
+      "tested": 5,
+      "set": 0,
+      "cleared": 0,
+      "programs": 1,
+      "url": "https://leonidapedia.wiki/code/app?flag=0x7F4E9999"
+    },
+    {
+      "name": "0x8B87B39A",
+      "key": "0x8B87B39A",
+      "known": false,
+      "tested": 4,
+      "set": 0,
+      "cleared": 1,
+      "programs": 1,
+      "url": "https://leonidapedia.wiki/code/app?flag=0x8B87B39A"
+    },
+    {
+      "name": "0x92259698",
+      "key": "0x92259698",
+      "known": false,
+      "tested": 5,
+      "set": 0,
+      "cleared": 0,
+      "programs": 1,
+      "url": "https://leonidapedia.wiki/code/app?flag=0x92259698"
+    },
+    {
+      "name": "0x965D1521",
+      "key": "0x965D1521",
+      "known": false,
+      "tested": 5,
+      "set": 0,
+      "cleared": 0,
+      "programs": 2,
+      "url": "https://leonidapedia.wiki/code/app?flag=0x965D1521"
+    },
+    {
+      "name": "0x972C55EB",
+      "key": "0x972C55EB",
+      "known": false,
+      "tested": 5,
+      "set": 0,
+      "cleared": 0,
+      "programs": 1,
+      "url": "https://leonidapedia.wiki/code/app?flag=0x972C55EB"
+    },
+    {
+      "name": "0xA1B9C1D3",
+      "key": "0xA1B9C1D3",
+      "known": false,
+      "tested": 5,
+      "set": 0,
+      "cleared": 0,
+      "programs": 1,
+      "url": "https://leonidapedia.wiki/code/app?flag=0xA1B9C1D3"
+    },
+    {
+      "name": "0xA94A2E3E",
+      "key": "0xA94A2E3E",
+      "known": false,
+      "tested": 5,
+      "set": 0,
+      "cleared": 0,
+      "programs": 2,
+      "url": "https://leonidapedia.wiki/code/app?flag=0xA94A2E3E"
+    },
+    {
+      "name": "0xAE844C97",
+      "key": "0xAE844C97",
+      "known": false,
+      "tested": 3,
+      "set": 0,
+      "cleared": 2,
+      "programs": 2,
+      "url": "https://leonidapedia.wiki/code/app?flag=0xAE844C97"
+    },
+    {
+      "name": "0xBA6403FF",
+      "key": "0xBA6403FF",
+      "known": false,
+      "tested": 5,
+      "set": 0,
+      "cleared": 0,
+      "programs": 2,
+      "url": "https://leonidapedia.wiki/code/app?flag=0xBA6403FF"
+    },
+    {
+      "name": "0xD600A474",
+      "key": "0xD600A474",
+      "known": false,
+      "tested": 3,
+      "set": 0,
+      "cleared": 2,
+      "programs": 1,
+      "url": "https://leonidapedia.wiki/code/app?flag=0xD600A474"
+    },
+    {
+      "name": "0xD7CFB3B7",
+      "key": "0xD7CFB3B7",
+      "known": false,
+      "tested": 5,
+      "set": 0,
+      "cleared": 0,
+      "programs": 2,
+      "url": "https://leonidapedia.wiki/code/app?flag=0xD7CFB3B7"
+    },
+    {
+      "name": "0xD8A50E2A",
+      "key": "0xD8A50E2A",
+      "known": false,
+      "tested": 5,
+      "set": 0,
+      "cleared": 0,
+      "programs": 1,
+      "url": "https://leonidapedia.wiki/code/app?flag=0xD8A50E2A"
+    },
+    {
+      "name": "0xD9FF2154",
+      "key": "0xD9FF2154",
+      "known": false,
+      "tested": 3,
+      "set": 0,
+      "cleared": 2,
+      "programs": 2,
+      "url": "https://leonidapedia.wiki/code/app?flag=0xD9FF2154"
+    },
+    {
+      "name": "0xDA6E8EAC",
+      "key": "0xDA6E8EAC",
+      "known": false,
+      "tested": 4,
+      "set": 0,
+      "cleared": 1,
+      "programs": 2,
+      "url": "https://leonidapedia.wiki/code/app?flag=0xDA6E8EAC"
+    },
+    {
+      "name": "0xDCBE57FC",
+      "key": "0xDCBE57FC",
+      "known": false,
+      "tested": 4,
+      "set": 0,
+      "cleared": 1,
+      "programs": 3,
+      "url": "https://leonidapedia.wiki/code/app?flag=0xDCBE57FC"
+    },
+    {
+      "name": "0xF1811479",
+      "key": "0xF1811479",
+      "known": false,
+      "tested": 3,
+      "set": 0,
+      "cleared": 2,
+      "programs": 1,
+      "url": "https://leonidapedia.wiki/code/app?flag=0xF1811479"
+    },
+    {
+      "name": "0xF2E0C313",
+      "key": "0xF2E0C313",
+      "known": false,
+      "tested": 5,
+      "set": 0,
+      "cleared": 0,
+      "programs": 2,
+      "url": "https://leonidapedia.wiki/code/app?flag=0xF2E0C313"
+    },
+    {
+      "name": "0xF4D1798F",
+      "key": "0xF4D1798F",
+      "known": false,
+      "tested": 5,
+      "set": 0,
+      "cleared": 0,
+      "programs": 2,
+      "url": "https://leonidapedia.wiki/code/app?flag=0xF4D1798F"
+    },
+    {
+      "name": "0xFA0A4C58",
+      "key": "0xFA0A4C58",
+      "known": false,
+      "tested": 5,
+      "set": 0,
+      "cleared": 0,
+      "programs": 1,
+      "url": "https://leonidapedia.wiki/code/app?flag=0xFA0A4C58"
+    },
+    {
+      "name": "FlowChapter3Complete",
+      "key": "FlowChapter3Complete",
+      "known": false,
+      "tested": 5,
+      "set": 0,
+      "cleared": 0,
+      "programs": 4,
+      "url": "https://leonidapedia.wiki/code/app?flag=FlowChapter3Complete"
+    },
+    {
+      "name": "FlowDealerSummonUnlocked",
+      "key": "FlowDealerSummonUnlocked",
+      "known": false,
+      "tested": 5,
+      "set": 0,
+      "cleared": 0,
+      "programs": 3,
+      "url": "https://leonidapedia.wiki/code/app?flag=FlowDealerSummonUnlocked"
+    },
+    {
+      "name": "FlowKentonTreasureHunterDrugPlaneCompleted",
+      "key": "FlowKentonTreasureHunterDrugPlaneCompleted",
+      "known": false,
+      "tested": 5,
+      "set": 0,
+      "cleared": 0,
+      "programs": 1,
+      "url": "https://leonidapedia.wiki/code/app?flag=FlowKentonTreasureHunterDrugPlaneCompleted"
+    },
+    {
+      "name": "0x0052670E",
+      "key": "0x0052670E",
+      "known": false,
+      "tested": 4,
+      "set": 0,
+      "cleared": 0,
+      "programs": 1,
+      "url": "https://leonidapedia.wiki/code/app?flag=0x0052670E"
+    },
+    {
+      "name": "0x0613D3E5",
+      "key": "0x0613D3E5",
+      "known": false,
+      "tested": 4,
+      "set": 0,
+      "cleared": 0,
+      "programs": 1,
+      "url": "https://leonidapedia.wiki/code/app?flag=0x0613D3E5"
+    },
+    {
+      "name": "0x093CEFF4",
+      "key": "0x093CEFF4",
+      "known": false,
+      "tested": 4,
+      "set": 0,
+      "cleared": 0,
+      "programs": 1,
+      "url": "https://leonidapedia.wiki/code/app?flag=0x093CEFF4"
+    },
+    {
+      "name": "0x0C785527",
+      "key": "0x0C785527",
+      "known": false,
+      "tested": 0,
+      "set": 0,
+      "cleared": 4,
+      "programs": 1,
+      "url": "https://leonidapedia.wiki/code/app?flag=0x0C785527"
+    },
+    {
+      "name": "0x12B084B0",
+      "key": "0x12B084B0",
+      "known": false,
+      "tested": 4,
+      "set": 0,
+      "cleared": 0,
+      "programs": 1,
+      "url": "https://leonidapedia.wiki/code/app?flag=0x12B084B0"
+    },
+    {
+      "name": "0x13E4B3F5",
+      "key": "0x13E4B3F5",
+      "known": false,
+      "tested": 4,
+      "set": 0,
+      "cleared": 0,
+      "programs": 1,
+      "url": "https://leonidapedia.wiki/code/app?flag=0x13E4B3F5"
+    },
+    {
+      "name": "0x14BD6D5B",
+      "key": "0x14BD6D5B",
+      "known": false,
+      "tested": 4,
+      "set": 0,
+      "cleared": 0,
+      "programs": 1,
+      "url": "https://leonidapedia.wiki/code/app?flag=0x14BD6D5B"
+    },
+    {
+      "name": "0x1CA6EA1A",
+      "key": "0x1CA6EA1A",
+      "known": false,
+      "tested": 4,
+      "set": 0,
+      "cleared": 0,
+      "programs": 2,
+      "url": "https://leonidapedia.wiki/code/app?flag=0x1CA6EA1A"
+    },
+    {
+      "name": "0x2659FE11",
+      "key": "0x2659FE11",
+      "known": false,
+      "tested": 3,
+      "set": 0,
+      "cleared": 1,
+      "programs": 2,
+      "url": "https://leonidapedia.wiki/code/app?flag=0x2659FE11"
+    },
+    {
+      "name": "0x36F22DAF",
+      "key": "0x36F22DAF",
+      "known": false,
+      "tested": 3,
+      "set": 0,
+      "cleared": 1,
+      "programs": 2,
+      "url": "https://leonidapedia.wiki/code/app?flag=0x36F22DAF"
+    },
+    {
+      "name": "0x3DDBA210",
+      "key": "0x3DDBA210",
+      "known": false,
+      "tested": 3,
+      "set": 0,
+      "cleared": 1,
+      "programs": 3,
+      "url": "https://leonidapedia.wiki/code/app?flag=0x3DDBA210"
+    },
+    {
+      "name": "0x4A5183BD",
+      "key": "0x4A5183BD",
+      "known": false,
+      "tested": 4,
+      "set": 0,
+      "cleared": 0,
+      "programs": 1,
+      "url": "https://leonidapedia.wiki/code/app?flag=0x4A5183BD"
+    },
+    {
+      "name": "0x4CCF4D62",
+      "key": "0x4CCF4D62",
+      "known": false,
+      "tested": 3,
+      "set": 0,
+      "cleared": 1,
+      "programs": 1,
+      "url": "https://leonidapedia.wiki/code/app?flag=0x4CCF4D62"
+    },
+    {
+      "name": "0x4E35F6DC",
+      "key": "0x4E35F6DC",
+      "known": false,
+      "tested": 2,
+      "set": 0,
+      "cleared": 2,
+      "programs": 1,
+      "url": "https://leonidapedia.wiki/code/app?flag=0x4E35F6DC"
+    },
+    {
+      "name": "0x50A58F9F",
+      "key": "0x50A58F9F",
+      "known": false,
+      "tested": 3,
+      "set": 0,
+      "cleared": 1,
+      "programs": 1,
+      "url": "https://leonidapedia.wiki/code/app?flag=0x50A58F9F"
+    },
+    {
+      "name": "0x540657CF",
+      "key": "0x540657CF",
+      "known": false,
+      "tested": 4,
+      "set": 0,
+      "cleared": 0,
+      "programs": 1,
+      "url": "https://leonidapedia.wiki/code/app?flag=0x540657CF"
+    },
+    {
+      "name": "0x56018C90",
+      "key": "0x56018C90",
+      "known": false,
+      "tested": 4,
+      "set": 0,
+      "cleared": 0,
+      "programs": 1,
+      "url": "https://leonidapedia.wiki/code/app?flag=0x56018C90"
+    },
+    {
+      "name": "0x57D4EE5F",
+      "key": "0x57D4EE5F",
+      "known": false,
+      "tested": 3,
+      "set": 0,
+      "cleared": 1,
+      "programs": 1,
+      "url": "https://leonidapedia.wiki/code/app?flag=0x57D4EE5F"
+    },
+    {
+      "name": "0x57E9649D",
+      "key": "0x57E9649D",
+      "known": false,
+      "tested": 3,
+      "set": 0,
+      "cleared": 1,
+      "programs": 2,
+      "url": "https://leonidapedia.wiki/code/app?flag=0x57E9649D"
+    },
+    {
+      "name": "0x5D863E77",
+      "key": "0x5D863E77",
+      "known": false,
+      "tested": 4,
+      "set": 0,
+      "cleared": 0,
+      "programs": 2,
+      "url": "https://leonidapedia.wiki/code/app?flag=0x5D863E77"
+    },
+    {
+      "name": "0x5DDC2745",
+      "key": "0x5DDC2745",
+      "known": false,
+      "tested": 3,
+      "set": 0,
+      "cleared": 1,
+      "programs": 2,
+      "url": "https://leonidapedia.wiki/code/app?flag=0x5DDC2745"
+    },
+    {
+      "name": "0x6BE4D4FB",
+      "key": "0x6BE4D4FB",
+      "known": false,
+      "tested": 4,
+      "set": 0,
+      "cleared": 0,
+      "programs": 1,
+      "url": "https://leonidapedia.wiki/code/app?flag=0x6BE4D4FB"
+    },
+    {
+      "name": "0x6EF54EE9",
+      "key": "0x6EF54EE9",
+      "known": false,
+      "tested": 4,
+      "set": 0,
+      "cleared": 0,
+      "programs": 3,
+      "url": "https://leonidapedia.wiki/code/app?flag=0x6EF54EE9"
+    },
+    {
+      "name": "0x70AB8806",
+      "key": "0x70AB8806",
+      "known": false,
+      "tested": 3,
+      "set": 0,
+      "cleared": 1,
+      "programs": 2,
+      "url": "https://leonidapedia.wiki/code/app?flag=0x70AB8806"
+    },
+    {
+      "name": "0x710BCFE7",
+      "key": "0x710BCFE7",
+      "known": false,
+      "tested": 4,
+      "set": 0,
+      "cleared": 0,
+      "programs": 1,
+      "url": "https://leonidapedia.wiki/code/app?flag=0x710BCFE7"
+    },
+    {
+      "name": "0x73499668",
+      "key": "0x73499668",
+      "known": false,
+      "tested": 2,
+      "set": 0,
+      "cleared": 2,
+      "programs": 1,
+      "url": "https://leonidapedia.wiki/code/app?flag=0x73499668"
+    },
+    {
+      "name": "0x778AA491",
+      "key": "0x778AA491",
+      "known": false,
+      "tested": 4,
+      "set": 0,
+      "cleared": 0,
+      "programs": 2,
+      "url": "https://leonidapedia.wiki/code/app?flag=0x778AA491"
+    },
+    {
+      "name": "0x82CECECB",
+      "key": "0x82CECECB",
+      "known": false,
+      "tested": 4,
+      "set": 0,
+      "cleared": 0,
+      "programs": 2,
+      "url": "https://leonidapedia.wiki/code/app?flag=0x82CECECB"
+    },
+    {
+      "name": "0x860D7A94",
+      "key": "0x860D7A94",
+      "known": false,
+      "tested": 4,
+      "set": 0,
+      "cleared": 0,
+      "programs": 2,
+      "url": "https://leonidapedia.wiki/code/app?flag=0x860D7A94"
+    },
+    {
+      "name": "0x874DBB41",
+      "key": "0x874DBB41",
+      "known": false,
+      "tested": 4,
+      "set": 0,
+      "cleared": 0,
+      "programs": 2,
+      "url": "https://leonidapedia.wiki/code/app?flag=0x874DBB41"
+    },
+    {
+      "name": "0x8D0B2C23",
+      "key": "0x8D0B2C23",
+      "known": false,
+      "tested": 1,
+      "set": 0,
+      "cleared": 3,
+      "programs": 3,
+      "url": "https://leonidapedia.wiki/code/app?flag=0x8D0B2C23"
+    },
+    {
+      "name": "0x954F931D",
+      "key": "0x954F931D",
+      "known": false,
+      "tested": 4,
+      "set": 0,
+      "cleared": 0,
+      "programs": 1,
+      "url": "https://leonidapedia.wiki/code/app?flag=0x954F931D"
+    },
+    {
+      "name": "0xA62F8AB8",
+      "key": "0xA62F8AB8",
+      "known": false,
+      "tested": 2,
+      "set": 0,
+      "cleared": 2,
+      "programs": 2,
+      "url": "https://leonidapedia.wiki/code/app?flag=0xA62F8AB8"
+    },
+    {
+      "name": "0xA85FBCEB",
+      "key": "0xA85FBCEB",
+      "known": false,
+      "tested": 3,
+      "set": 0,
+      "cleared": 1,
+      "programs": 1,
+      "url": "https://leonidapedia.wiki/code/app?flag=0xA85FBCEB"
+    },
+    {
+      "name": "0xABB38228",
+      "key": "0xABB38228",
+      "known": false,
+      "tested": 3,
+      "set": 0,
+      "cleared": 1,
+      "programs": 1,
+      "url": "https://leonidapedia.wiki/code/app?flag=0xABB38228"
+    },
+    {
+      "name": "0xB435316A",
+      "key": "0xB435316A",
+      "known": false,
+      "tested": 4,
+      "set": 0,
+      "cleared": 0,
+      "programs": 1,
+      "url": "https://leonidapedia.wiki/code/app?flag=0xB435316A"
+    },
+    {
+      "name": "0xBE3E1EC0",
+      "key": "0xBE3E1EC0",
+      "known": false,
+      "tested": 3,
+      "set": 0,
+      "cleared": 1,
+      "programs": 2,
+      "url": "https://leonidapedia.wiki/code/app?flag=0xBE3E1EC0"
+    },
+    {
+      "name": "0xBFAA10BF",
+      "key": "0xBFAA10BF",
+      "known": false,
+      "tested": 4,
+      "set": 0,
+      "cleared": 0,
+      "programs": 1,
+      "url": "https://leonidapedia.wiki/code/app?flag=0xBFAA10BF"
+    },
+    {
+      "name": "0xBFCCE84C",
+      "key": "0xBFCCE84C",
+      "known": false,
+      "tested": 1,
+      "set": 0,
+      "cleared": 3,
+      "programs": 2,
+      "url": "https://leonidapedia.wiki/code/app?flag=0xBFCCE84C"
+    },
+    {
+      "name": "0xC57556B6",
+      "key": "0xC57556B6",
+      "known": false,
+      "tested": 2,
+      "set": 0,
+      "cleared": 2,
+      "programs": 1,
+      "url": "https://leonidapedia.wiki/code/app?flag=0xC57556B6"
+    },
+    {
+      "name": "0xC6CFC644",
+      "key": "0xC6CFC644",
+      "known": false,
+      "tested": 3,
+      "set": 0,
+      "cleared": 1,
+      "programs": 2,
+      "url": "https://leonidapedia.wiki/code/app?flag=0xC6CFC644"
+    },
+    {
+      "name": "0xD0C46F4F",
+      "key": "0xD0C46F4F",
+      "known": false,
+      "tested": 3,
+      "set": 0,
+      "cleared": 1,
+      "programs": 1,
+      "url": "https://leonidapedia.wiki/code/app?flag=0xD0C46F4F"
+    },
+    {
+      "name": "0xD4EF3B7F",
+      "key": "0xD4EF3B7F",
+      "known": false,
+      "tested": 3,
+      "set": 0,
+      "cleared": 1,
+      "programs": 2,
+      "url": "https://leonidapedia.wiki/code/app?flag=0xD4EF3B7F"
+    },
+    {
+      "name": "0xD853BD20",
+      "key": "0xD853BD20",
+      "known": false,
+      "tested": 4,
+      "set": 0,
+      "cleared": 0,
+      "programs": 2,
+      "url": "https://leonidapedia.wiki/code/app?flag=0xD853BD20"
+    },
+    {
+      "name": "0xD9119E78",
+      "key": "0xD9119E78",
+      "known": false,
+      "tested": 4,
+      "set": 0,
+      "cleared": 0,
+      "programs": 1,
+      "url": "https://leonidapedia.wiki/code/app?flag=0xD9119E78"
+    },
+    {
+      "name": "0xDA77A4B2",
+      "key": "0xDA77A4B2",
+      "known": false,
+      "tested": 2,
+      "set": 0,
+      "cleared": 2,
+      "programs": 2,
+      "url": "https://leonidapedia.wiki/code/app?flag=0xDA77A4B2"
+    },
+    {
+      "name": "0xDFE68CE1",
+      "key": "0xDFE68CE1",
+      "known": false,
+      "tested": 4,
+      "set": 0,
+      "cleared": 0,
+      "programs": 3,
+      "url": "https://leonidapedia.wiki/code/app?flag=0xDFE68CE1"
+    },
+    {
+      "name": "0xE0043479",
+      "key": "0xE0043479",
+      "known": false,
+      "tested": 4,
+      "set": 0,
+      "cleared": 0,
+      "programs": 2,
+      "url": "https://leonidapedia.wiki/code/app?flag=0xE0043479"
+    },
+    {
+      "name": "0xE57C48C1",
+      "key": "0xE57C48C1",
+      "known": false,
+      "tested": 4,
+      "set": 0,
+      "cleared": 0,
+      "programs": 2,
+      "url": "https://leonidapedia.wiki/code/app?flag=0xE57C48C1"
+    },
+    {
+      "name": "0xE972EB87",
+      "key": "0xE972EB87",
+      "known": false,
+      "tested": 4,
+      "set": 0,
+      "cleared": 0,
+      "programs": 2,
+      "url": "https://leonidapedia.wiki/code/app?flag=0xE972EB87"
+    },
+    {
+      "name": "0xF34887B4",
+      "key": "0xF34887B4",
+      "known": false,
+      "tested": 4,
+      "set": 0,
+      "cleared": 0,
+      "programs": 1,
+      "url": "https://leonidapedia.wiki/code/app?flag=0xF34887B4"
+    },
+    {
+      "name": "FlowBillionaireConfrontComplete",
+      "key": "FlowBillionaireConfrontComplete",
+      "known": false,
+      "tested": 4,
+      "set": 0,
+      "cleared": 0,
+      "programs": 3,
+      "url": "https://leonidapedia.wiki/code/app?flag=FlowBillionaireConfrontComplete"
+    },
+    {
+      "name": "FlowCubanSummonUnlocked",
+      "key": "FlowCubanSummonUnlocked",
+      "known": false,
+      "tested": 4,
+      "set": 0,
+      "cleared": 0,
+      "programs": 3,
+      "url": "https://leonidapedia.wiki/code/app?flag=FlowCubanSummonUnlocked"
+    },
+    {
+      "name": "FlowIntroBoatChaseComplete",
+      "key": "FlowIntroBoatChaseComplete",
+      "known": false,
+      "tested": 4,
+      "set": 0,
+      "cleared": 0,
+      "programs": 4,
+      "url": "https://leonidapedia.wiki/code/app?flag=FlowIntroBoatChaseComplete"
+    },
+    {
+      "name": "FlowMotelDinerRobberyCompleted",
+      "key": "FlowMotelDinerRobberyCompleted",
+      "known": false,
+      "tested": 4,
+      "set": 0,
+      "cleared": 0,
+      "programs": 2,
+      "url": "https://leonidapedia.wiki/code/app?flag=FlowMotelDinerRobberyCompleted"
+    },
+    {
+      "name": "FlowMotelWakeUpComplete",
+      "key": "FlowMotelWakeUpComplete",
+      "known": false,
+      "tested": 4,
+      "set": 0,
+      "cleared": 0,
+      "programs": 3,
+      "url": "https://leonidapedia.wiki/code/app?flag=FlowMotelWakeUpComplete"
+    },
+    {
+      "name": "0x015F03D0",
+      "key": "0x015F03D0",
+      "known": false,
+      "tested": 3,
+      "set": 0,
+      "cleared": 0,
+      "programs": 1,
+      "url": "https://leonidapedia.wiki/code/app?flag=0x015F03D0"
+    },
+    {
+      "name": "0x0166B209",
+      "key": "0x0166B209",
+      "known": false,
+      "tested": 3,
+      "set": 0,
+      "cleared": 0,
+      "programs": 1,
+      "url": "https://leonidapedia.wiki/code/app?flag=0x0166B209"
+    },
+    {
+      "name": "0x01FE4AEC",
+      "key": "0x01FE4AEC",
+      "known": false,
+      "tested": 3,
+      "set": 0,
+      "cleared": 0,
+      "programs": 3,
+      "url": "https://leonidapedia.wiki/code/app?flag=0x01FE4AEC"
+    },
+    {
+      "name": "0x070F5620",
+      "key": "0x070F5620",
+      "known": false,
+      "tested": 2,
+      "set": 0,
+      "cleared": 1,
+      "programs": 1,
+      "url": "https://leonidapedia.wiki/code/app?flag=0x070F5620"
+    },
+    {
+      "name": "0x0C285E07",
+      "key": "0x0C285E07",
+      "known": false,
+      "tested": 1,
+      "set": 0,
+      "cleared": 2,
+      "programs": 1,
+      "url": "https://leonidapedia.wiki/code/app?flag=0x0C285E07"
+    },
+    {
+      "name": "0x0CB3DEC8",
+      "key": "0x0CB3DEC8",
+      "known": false,
+      "tested": 3,
+      "set": 0,
+      "cleared": 0,
+      "programs": 1,
+      "url": "https://leonidapedia.wiki/code/app?flag=0x0CB3DEC8"
+    },
+    {
+      "name": "0x0DDBB4F5",
+      "key": "0x0DDBB4F5",
+      "known": false,
+      "tested": 2,
+      "set": 0,
+      "cleared": 1,
+      "programs": 2,
+      "url": "https://leonidapedia.wiki/code/app?flag=0x0DDBB4F5"
+    },
+    {
+      "name": "0x10192056",
+      "key": "0x10192056",
+      "known": false,
+      "tested": 3,
+      "set": 0,
+      "cleared": 0,
+      "programs": 2,
+      "url": "https://leonidapedia.wiki/code/app?flag=0x10192056"
+    },
+    {
+      "name": "0x11263888",
+      "key": "0x11263888",
+      "known": false,
+      "tested": 0,
+      "set": 0,
+      "cleared": 3,
+      "programs": 2,
+      "url": "https://leonidapedia.wiki/code/app?flag=0x11263888"
+    },
+    {
+      "name": "0x1260571B",
+      "key": "0x1260571B",
+      "known": false,
+      "tested": 3,
+      "set": 0,
+      "cleared": 0,
+      "programs": 1,
+      "url": "https://leonidapedia.wiki/code/app?flag=0x1260571B"
+    },
+    {
+      "name": "0x12612B83",
+      "key": "0x12612B83",
+      "known": false,
+      "tested": 1,
+      "set": 0,
+      "cleared": 2,
+      "programs": 1,
+      "url": "https://leonidapedia.wiki/code/app?flag=0x12612B83"
+    },
+    {
+      "name": "0x151B60FB",
+      "key": "0x151B60FB",
+      "known": false,
+      "tested": 3,
+      "set": 0,
+      "cleared": 0,
+      "programs": 1,
+      "url": "https://leonidapedia.wiki/code/app?flag=0x151B60FB"
+    },
+    {
+      "name": "0x18FBF3A0",
+      "key": "0x18FBF3A0",
+      "known": false,
+      "tested": 2,
+      "set": 0,
+      "cleared": 1,
+      "programs": 1,
+      "url": "https://leonidapedia.wiki/code/app?flag=0x18FBF3A0"
+    },
+    {
+      "name": "0x1DE9727A",
+      "key": "0x1DE9727A",
+      "known": false,
+      "tested": 1,
+      "set": 0,
+      "cleared": 2,
+      "programs": 1,
+      "url": "https://leonidapedia.wiki/code/app?flag=0x1DE9727A"
+    },
+    {
+      "name": "0x2178D57B",
+      "key": "0x2178D57B",
+      "known": false,
+      "tested": 3,
+      "set": 0,
+      "cleared": 0,
+      "programs": 2,
+      "url": "https://leonidapedia.wiki/code/app?flag=0x2178D57B"
+    },
+    {
+      "name": "0x2606DD48",
+      "key": "0x2606DD48",
+      "known": false,
+      "tested": 3,
+      "set": 0,
+      "cleared": 0,
+      "programs": 1,
+      "url": "https://leonidapedia.wiki/code/app?flag=0x2606DD48"
+    },
+    {
+      "name": "0x2CAC1150",
+      "key": "0x2CAC1150",
+      "known": false,
+      "tested": 3,
+      "set": 0,
+      "cleared": 0,
+      "programs": 1,
+      "url": "https://leonidapedia.wiki/code/app?flag=0x2CAC1150"
+    },
+    {
+      "name": "0x3AA9D384",
+      "key": "0x3AA9D384",
+      "known": false,
+      "tested": 3,
+      "set": 0,
+      "cleared": 0,
+      "programs": 2,
+      "url": "https://leonidapedia.wiki/code/app?flag=0x3AA9D384"
+    },
+    {
+      "name": "0x3D950DFE",
+      "key": "0x3D950DFE",
+      "known": false,
+      "tested": 2,
+      "set": 0,
+      "cleared": 1,
+      "programs": 2,
+      "url": "https://leonidapedia.wiki/code/app?flag=0x3D950DFE"
+    },
+    {
+      "name": "0x3DBCABAB",
+      "key": "0x3DBCABAB",
+      "known": false,
+      "tested": 0,
+      "set": 0,
+      "cleared": 3,
+      "programs": 3,
+      "url": "https://leonidapedia.wiki/code/app?flag=0x3DBCABAB"
+    },
+    {
+      "name": "0x3EA0BCF4",
+      "key": "0x3EA0BCF4",
+      "known": false,
+      "tested": 3,
+      "set": 0,
+      "cleared": 0,
+      "programs": 1,
+      "url": "https://leonidapedia.wiki/code/app?flag=0x3EA0BCF4"
+    },
+    {
+      "name": "0x3F1DC31D",
+      "key": "0x3F1DC31D",
+      "known": false,
+      "tested": 3,
+      "set": 0,
+      "cleared": 0,
+      "programs": 2,
+      "url": "https://leonidapedia.wiki/code/app?flag=0x3F1DC31D"
+    },
+    {
+      "name": "0x45E14473",
+      "key": "0x45E14473",
+      "known": false,
+      "tested": 2,
+      "set": 0,
+      "cleared": 1,
+      "programs": 2,
+      "url": "https://leonidapedia.wiki/code/app?flag=0x45E14473"
+    },
+    {
+      "name": "0x4C9F474D",
+      "key": "0x4C9F474D",
+      "known": false,
+      "tested": 3,
+      "set": 0,
+      "cleared": 0,
+      "programs": 1,
+      "url": "https://leonidapedia.wiki/code/app?flag=0x4C9F474D"
+    },
+    {
+      "name": "0x4F3544F3",
+      "key": "0x4F3544F3",
+      "known": false,
+      "tested": 3,
+      "set": 0,
+      "cleared": 0,
+      "programs": 2,
+      "url": "https://leonidapedia.wiki/code/app?flag=0x4F3544F3"
+    },
+    {
+      "name": "0x540C011D",
+      "key": "0x540C011D",
+      "known": false,
+      "tested": 2,
+      "set": 0,
+      "cleared": 1,
+      "programs": 1,
+      "url": "https://leonidapedia.wiki/code/app?flag=0x540C011D"
+    },
+    {
+      "name": "0x55592B87",
+      "key": "0x55592B87",
+      "known": false,
+      "tested": 3,
+      "set": 0,
+      "cleared": 0,
+      "programs": 2,
+      "url": "https://leonidapedia.wiki/code/app?flag=0x55592B87"
+    },
+    {
+      "name": "0x5DC38DAC",
+      "key": "0x5DC38DAC",
+      "known": false,
+      "tested": 3,
+      "set": 0,
+      "cleared": 0,
+      "programs": 2,
+      "url": "https://leonidapedia.wiki/code/app?flag=0x5DC38DAC"
+    },
+    {
+      "name": "0x5DF85415",
+      "key": "0x5DF85415",
+      "known": false,
+      "tested": 3,
+      "set": 0,
+      "cleared": 0,
+      "programs": 1,
+      "url": "https://leonidapedia.wiki/code/app?flag=0x5DF85415"
+    },
+    {
+      "name": "0x5E7A2D9A",
+      "key": "0x5E7A2D9A",
+      "known": false,
+      "tested": 3,
+      "set": 0,
+      "cleared": 0,
+      "programs": 1,
+      "url": "https://leonidapedia.wiki/code/app?flag=0x5E7A2D9A"
+    },
+    {
+      "name": "0x6064CAD4",
+      "key": "0x6064CAD4",
+      "known": false,
+      "tested": 1,
+      "set": 0,
+      "cleared": 2,
+      "programs": 1,
+      "url": "https://leonidapedia.wiki/code/app?flag=0x6064CAD4"
+    },
+    {
+      "name": "0x61D307CA",
+      "key": "0x61D307CA",
+      "known": false,
+      "tested": 3,
+      "set": 0,
+      "cleared": 0,
+      "programs": 2,
+      "url": "https://leonidapedia.wiki/code/app?flag=0x61D307CA"
+    },
+    {
+      "name": "0x640C8CC1",
+      "key": "0x640C8CC1",
+      "known": false,
+      "tested": 1,
+      "set": 0,
+      "cleared": 2,
+      "programs": 1,
+      "url": "https://leonidapedia.wiki/code/app?flag=0x640C8CC1"
+    },
+    {
+      "name": "0x6770BE6A",
+      "key": "0x6770BE6A",
+      "known": false,
+      "tested": 3,
+      "set": 0,
+      "cleared": 0,
+      "programs": 1,
+      "url": "https://leonidapedia.wiki/code/app?flag=0x6770BE6A"
+    },
+    {
+      "name": "0x70EBC318",
+      "key": "0x70EBC318",
+      "known": false,
+      "tested": 3,
+      "set": 0,
+      "cleared": 0,
+      "programs": 1,
+      "url": "https://leonidapedia.wiki/code/app?flag=0x70EBC318"
+    },
+    {
+      "name": "0x728C4501",
+      "key": "0x728C4501",
+      "known": false,
+      "tested": 3,
+      "set": 0,
+      "cleared": 0,
+      "programs": 1,
+      "url": "https://leonidapedia.wiki/code/app?flag=0x728C4501"
+    },
+    {
+      "name": "0x73D7E763",
+      "key": "0x73D7E763",
+      "known": false,
+      "tested": 3,
+      "set": 0,
+      "cleared": 0,
+      "programs": 1,
+      "url": "https://leonidapedia.wiki/code/app?flag=0x73D7E763"
+    },
+    {
+      "name": "0x7B6E24CE",
+      "key": "0x7B6E24CE",
+      "known": false,
+      "tested": 3,
+      "set": 0,
+      "cleared": 0,
+      "programs": 1,
+      "url": "https://leonidapedia.wiki/code/app?flag=0x7B6E24CE"
+    },
+    {
+      "name": "0x7BC51F15",
+      "key": "0x7BC51F15",
+      "known": false,
+      "tested": 3,
+      "set": 0,
+      "cleared": 0,
+      "programs": 1,
+      "url": "https://leonidapedia.wiki/code/app?flag=0x7BC51F15"
+    },
+    {
+      "name": "0x7D41ED55",
+      "key": "0x7D41ED55",
+      "known": false,
+      "tested": 2,
+      "set": 0,
+      "cleared": 1,
+      "programs": 1,
+      "url": "https://leonidapedia.wiki/code/app?flag=0x7D41ED55"
+    },
+    {
+      "name": "0x7E429E56",
+      "key": "0x7E429E56",
+      "known": false,
+      "tested": 1,
+      "set": 0,
+      "cleared": 2,
+      "programs": 2,
+      "url": "https://leonidapedia.wiki/code/app?flag=0x7E429E56"
+    },
+    {
+      "name": "0x7FC31F7F",
+      "key": "0x7FC31F7F",
+      "known": false,
+      "tested": 3,
+      "set": 0,
+      "cleared": 0,
+      "programs": 3,
+      "url": "https://leonidapedia.wiki/code/app?flag=0x7FC31F7F"
+    },
+    {
+      "name": "0x82582CA8",
+      "key": "0x82582CA8",
+      "known": false,
+      "tested": 3,
+      "set": 0,
+      "cleared": 0,
+      "programs": 2,
+      "url": "https://leonidapedia.wiki/code/app?flag=0x82582CA8"
+    },
+    {
+      "name": "0x85EC7643",
+      "key": "0x85EC7643",
+      "known": false,
+      "tested": 2,
+      "set": 0,
+      "cleared": 1,
+      "programs": 1,
+      "url": "https://leonidapedia.wiki/code/app?flag=0x85EC7643"
+    },
+    {
+      "name": "0x86F70B80",
+      "key": "0x86F70B80",
+      "known": false,
+      "tested": 3,
+      "set": 0,
+      "cleared": 0,
+      "programs": 1,
+      "url": "https://leonidapedia.wiki/code/app?flag=0x86F70B80"
+    },
+    {
+      "name": "0x87EC3B0E",
+      "key": "0x87EC3B0E",
+      "known": false,
+      "tested": 3,
+      "set": 0,
+      "cleared": 0,
+      "programs": 2,
+      "url": "https://leonidapedia.wiki/code/app?flag=0x87EC3B0E"
+    },
+    {
+      "name": "0x8949E2AA",
+      "key": "0x8949E2AA",
+      "known": false,
+      "tested": 3,
+      "set": 0,
+      "cleared": 0,
+      "programs": 1,
+      "url": "https://leonidapedia.wiki/code/app?flag=0x8949E2AA"
+    },
+    {
+      "name": "0x8B7E71B9",
+      "key": "0x8B7E71B9",
+      "known": false,
+      "tested": 3,
+      "set": 0,
+      "cleared": 0,
+      "programs": 1,
+      "url": "https://leonidapedia.wiki/code/app?flag=0x8B7E71B9"
+    },
+    {
+      "name": "0x8DE18343",
+      "key": "0x8DE18343",
+      "known": false,
+      "tested": 3,
+      "set": 0,
+      "cleared": 0,
+      "programs": 2,
+      "url": "https://leonidapedia.wiki/code/app?flag=0x8DE18343"
+    },
+    {
+      "name": "0x97D5D442",
+      "key": "0x97D5D442",
+      "known": false,
+      "tested": 3,
+      "set": 0,
+      "cleared": 0,
+      "programs": 2,
+      "url": "https://leonidapedia.wiki/code/app?flag=0x97D5D442"
+    },
+    {
+      "name": "0x9A2407B3",
+      "key": "0x9A2407B3",
+      "known": false,
+      "tested": 2,
+      "set": 0,
+      "cleared": 1,
+      "programs": 1,
+      "url": "https://leonidapedia.wiki/code/app?flag=0x9A2407B3"
+    },
+    {
+      "name": "0x9ACAB951",
+      "key": "0x9ACAB951",
+      "known": false,
+      "tested": 1,
+      "set": 0,
+      "cleared": 2,
+      "programs": 1,
+      "url": "https://leonidapedia.wiki/code/app?flag=0x9ACAB951"
+    },
+    {
+      "name": "0x9CF4E88A",
+      "key": "0x9CF4E88A",
+      "known": false,
+      "tested": 3,
+      "set": 0,
+      "cleared": 0,
+      "programs": 1,
+      "url": "https://leonidapedia.wiki/code/app?flag=0x9CF4E88A"
+    },
+    {
+      "name": "0xA03D0A12",
+      "key": "0xA03D0A12",
+      "known": false,
+      "tested": 2,
+      "set": 0,
+      "cleared": 1,
+      "programs": 1,
+      "url": "https://leonidapedia.wiki/code/app?flag=0xA03D0A12"
+    },
+    {
+      "name": "0xA088550E",
+      "key": "0xA088550E",
+      "known": false,
+      "tested": 2,
+      "set": 0,
+      "cleared": 1,
+      "programs": 1,
+      "url": "https://leonidapedia.wiki/code/app?flag=0xA088550E"
+    },
+    {
+      "name": "0xA091A735",
+      "key": "0xA091A735",
+      "known": false,
+      "tested": 3,
+      "set": 0,
+      "cleared": 0,
+      "programs": 2,
+      "url": "https://leonidapedia.wiki/code/app?flag=0xA091A735"
+    },
+    {
+      "name": "0xA34CDFC8",
+      "key": "0xA34CDFC8",
+      "known": false,
+      "tested": 2,
+      "set": 0,
+      "cleared": 1,
+      "programs": 1,
+      "url": "https://leonidapedia.wiki/code/app?flag=0xA34CDFC8"
+    },
+    {
+      "name": "0xAAD495B4",
+      "key": "0xAAD495B4",
+      "known": false,
+      "tested": 2,
+      "set": 0,
+      "cleared": 1,
+      "programs": 1,
+      "url": "https://leonidapedia.wiki/code/app?flag=0xAAD495B4"
+    },
+    {
+      "name": "0xAC6D0508",
+      "key": "0xAC6D0508",
+      "known": false,
+      "tested": 2,
+      "set": 0,
+      "cleared": 1,
+      "programs": 1,
+      "url": "https://leonidapedia.wiki/code/app?flag=0xAC6D0508"
+    },
+    {
+      "name": "0xAFC55557",
+      "key": "0xAFC55557",
+      "known": false,
+      "tested": 3,
+      "set": 0,
+      "cleared": 0,
+      "programs": 2,
+      "url": "https://leonidapedia.wiki/code/app?flag=0xAFC55557"
+    },
+    {
+      "name": "0xB4645145",
+      "key": "0xB4645145",
+      "known": false,
+      "tested": 3,
+      "set": 0,
+      "cleared": 0,
+      "programs": 1,
+      "url": "https://leonidapedia.wiki/code/app?flag=0xB4645145"
+    },
+    {
+      "name": "0xB55C6D49",
+      "key": "0xB55C6D49",
+      "known": false,
+      "tested": 3,
+      "set": 0,
+      "cleared": 0,
+      "programs": 2,
+      "url": "https://leonidapedia.wiki/code/app?flag=0xB55C6D49"
+    },
+    {
+      "name": "0xBA0436AD",
+      "key": "0xBA0436AD",
+      "known": false,
+      "tested": 0,
+      "set": 0,
+      "cleared": 3,
+      "programs": 1,
+      "url": "https://leonidapedia.wiki/code/app?flag=0xBA0436AD"
+    },
+    {
+      "name": "0xBF9B9E8C",
+      "key": "0xBF9B9E8C",
+      "known": false,
+      "tested": 3,
+      "set": 0,
+      "cleared": 0,
+      "programs": 3,
+      "url": "https://leonidapedia.wiki/code/app?flag=0xBF9B9E8C"
+    },
+    {
+      "name": "0xC2A7B20C",
+      "key": "0xC2A7B20C",
+      "known": false,
+      "tested": 3,
+      "set": 0,
+      "cleared": 0,
+      "programs": 3,
+      "url": "https://leonidapedia.wiki/code/app?flag=0xC2A7B20C"
+    },
+    {
+      "name": "0xC5C085CA",
+      "key": "0xC5C085CA",
+      "known": false,
+      "tested": 3,
+      "set": 0,
+      "cleared": 0,
+      "programs": 2,
+      "url": "https://leonidapedia.wiki/code/app?flag=0xC5C085CA"
+    },
+    {
+      "name": "0xC682496A",
+      "key": "0xC682496A",
+      "known": false,
+      "tested": 3,
+      "set": 0,
+      "cleared": 0,
+      "programs": 1,
+      "url": "https://leonidapedia.wiki/code/app?flag=0xC682496A"
+    },
+    {
+      "name": "0xC6C87A5E",
+      "key": "0xC6C87A5E",
+      "known": false,
+      "tested": 3,
+      "set": 0,
+      "cleared": 0,
+      "programs": 2,
+      "url": "https://leonidapedia.wiki/code/app?flag=0xC6C87A5E"
+    },
+    {
+      "name": "0xCBB2CDC6",
+      "key": "0xCBB2CDC6",
+      "known": false,
+      "tested": 3,
+      "set": 0,
+      "cleared": 0,
+      "programs": 1,
+      "url": "https://leonidapedia.wiki/code/app?flag=0xCBB2CDC6"
+    },
+    {
+      "name": "0xCC21C9EC",
+      "key": "0xCC21C9EC",
+      "known": false,
+      "tested": 2,
+      "set": 0,
+      "cleared": 1,
+      "programs": 1,
+      "url": "https://leonidapedia.wiki/code/app?flag=0xCC21C9EC"
+    },
+    {
+      "name": "0xD80EA615",
+      "key": "0xD80EA615",
+      "known": false,
+      "tested": 1,
+      "set": 0,
+      "cleared": 2,
+      "programs": 1,
+      "url": "https://leonidapedia.wiki/code/app?flag=0xD80EA615"
+    },
+    {
+      "name": "0xDBCA3B1F",
+      "key": "0xDBCA3B1F",
+      "known": false,
+      "tested": 2,
+      "set": 0,
+      "cleared": 1,
+      "programs": 1,
+      "url": "https://leonidapedia.wiki/code/app?flag=0xDBCA3B1F"
+    },
+    {
+      "name": "0xDF27250C",
+      "key": "0xDF27250C",
+      "known": false,
+      "tested": 2,
+      "set": 0,
+      "cleared": 1,
+      "programs": 1,
+      "url": "https://leonidapedia.wiki/code/app?flag=0xDF27250C"
+    },
+    {
+      "name": "0xE740D589",
+      "key": "0xE740D589",
+      "known": false,
+      "tested": 3,
+      "set": 0,
+      "cleared": 0,
+      "programs": 1,
+      "url": "https://leonidapedia.wiki/code/app?flag=0xE740D589"
+    },
+    {
+      "name": "0xEB8B660F",
+      "key": "0xEB8B660F",
+      "known": false,
+      "tested": 3,
+      "set": 0,
+      "cleared": 0,
+      "programs": 2,
+      "url": "https://leonidapedia.wiki/code/app?flag=0xEB8B660F"
+    },
+    {
+      "name": "0xF5E93497",
+      "key": "0xF5E93497",
+      "known": false,
+      "tested": 3,
+      "set": 0,
+      "cleared": 0,
+      "programs": 1,
+      "url": "https://leonidapedia.wiki/code/app?flag=0xF5E93497"
+    },
+    {
+      "name": "0xF79851A6",
+      "key": "0xF79851A6",
+      "known": false,
+      "tested": 3,
+      "set": 0,
+      "cleared": 0,
+      "programs": 2,
+      "url": "https://leonidapedia.wiki/code/app?flag=0xF79851A6"
+    },
+    {
+      "name": "0xFF45FABD",
+      "key": "0xFF45FABD",
+      "known": false,
+      "tested": 3,
+      "set": 0,
+      "cleared": 0,
+      "programs": 1,
+      "url": "https://leonidapedia.wiki/code/app?flag=0xFF45FABD"
+    },
+    {
+      "name": "FlowChapter4Complete",
+      "key": "FlowChapter4Complete",
+      "known": false,
+      "tested": 3,
+      "set": 0,
+      "cleared": 0,
+      "programs": 3,
+      "url": "https://leonidapedia.wiki/code/app?flag=FlowChapter4Complete"
+    },
+    {
+      "name": "FlowJasonRecovered",
+      "key": "FlowJasonRecovered",
+      "known": false,
+      "tested": 3,
+      "set": 0,
+      "cleared": 0,
+      "programs": 2,
+      "url": "https://leonidapedia.wiki/code/app?flag=FlowJasonRecovered"
+    },
+    {
+      "name": "0x03ED73B2",
+      "key": "0x03ED73B2",
+      "known": false,
+      "tested": 2,
+      "set": 0,
+      "cleared": 0,
+      "programs": 2,
+      "url": "https://leonidapedia.wiki/code/app?flag=0x03ED73B2"
+    },
+    {
+      "name": "0x072E5D23",
+      "key": "0x072E5D23",
+      "known": false,
+      "tested": 2,
+      "set": 0,
+      "cleared": 0,
+      "programs": 1,
+      "url": "https://leonidapedia.wiki/code/app?flag=0x072E5D23"
+    },
+    {
+      "name": "0x0A70CF08",
+      "key": "0x0A70CF08",
+      "known": false,
+      "tested": 1,
+      "set": 0,
+      "cleared": 1,
+      "programs": 1,
+      "url": "https://leonidapedia.wiki/code/app?flag=0x0A70CF08"
+    },
+    {
+      "name": "0x0C7DA2C0",
+      "key": "0x0C7DA2C0",
+      "known": false,
+      "tested": 2,
+      "set": 0,
+      "cleared": 0,
+      "programs": 1,
+      "url": "https://leonidapedia.wiki/code/app?flag=0x0C7DA2C0"
+    },
+    {
+      "name": "0x0F079D3E",
+      "key": "0x0F079D3E",
+      "known": false,
+      "tested": 2,
+      "set": 0,
+      "cleared": 0,
+      "programs": 1,
+      "url": "https://leonidapedia.wiki/code/app?flag=0x0F079D3E"
+    },
+    {
+      "name": "0x10A5BAF3",
+      "key": "0x10A5BAF3",
+      "known": false,
+      "tested": 2,
+      "set": 0,
+      "cleared": 0,
+      "programs": 1,
+      "url": "https://leonidapedia.wiki/code/app?flag=0x10A5BAF3"
+    },
+    {
+      "name": "0x114A3A58",
+      "key": "0x114A3A58",
+      "known": false,
+      "tested": 2,
+      "set": 0,
+      "cleared": 0,
+      "programs": 1,
+      "url": "https://leonidapedia.wiki/code/app?flag=0x114A3A58"
+    },
+    {
+      "name": "0x1318DDC9",
+      "key": "0x1318DDC9",
+      "known": false,
+      "tested": 2,
+      "set": 0,
+      "cleared": 0,
+      "programs": 1,
+      "url": "https://leonidapedia.wiki/code/app?flag=0x1318DDC9"
+    },
+    {
+      "name": "0x14C13EA1",
+      "key": "0x14C13EA1",
+      "known": false,
+      "tested": 2,
+      "set": 0,
+      "cleared": 0,
+      "programs": 2,
+      "url": "https://leonidapedia.wiki/code/app?flag=0x14C13EA1"
+    },
+    {
+      "name": "0x18343833",
+      "key": "0x18343833",
+      "known": false,
+      "tested": 2,
+      "set": 0,
+      "cleared": 0,
+      "programs": 1,
+      "url": "https://leonidapedia.wiki/code/app?flag=0x18343833"
+    },
+    {
+      "name": "0x1D2E2023",
+      "key": "0x1D2E2023",
+      "known": false,
+      "tested": 0,
+      "set": 0,
+      "cleared": 2,
+      "programs": 1,
+      "url": "https://leonidapedia.wiki/code/app?flag=0x1D2E2023"
+    },
+    {
+      "name": "0x1E719335",
+      "key": "0x1E719335",
+      "known": false,
+      "tested": 2,
+      "set": 0,
+      "cleared": 0,
+      "programs": 1,
+      "url": "https://leonidapedia.wiki/code/app?flag=0x1E719335"
+    },
+    {
+      "name": "0x1EF87D70",
+      "key": "0x1EF87D70",
+      "known": false,
+      "tested": 2,
+      "set": 0,
+      "cleared": 0,
+      "programs": 1,
+      "url": "https://leonidapedia.wiki/code/app?flag=0x1EF87D70"
+    },
+    {
+      "name": "0x1F1A9795",
+      "key": "0x1F1A9795",
+      "known": false,
+      "tested": 2,
+      "set": 0,
+      "cleared": 0,
+      "programs": 1,
+      "url": "https://leonidapedia.wiki/code/app?flag=0x1F1A9795"
+    },
+    {
+      "name": "0x1FC599E4",
+      "key": "0x1FC599E4",
+      "known": false,
+      "tested": 2,
+      "set": 0,
+      "cleared": 0,
+      "programs": 1,
+      "url": "https://leonidapedia.wiki/code/app?flag=0x1FC599E4"
+    },
+    {
+      "name": "0x217C799D",
+      "key": "0x217C799D",
+      "known": false,
+      "tested": 1,
+      "set": 0,
+      "cleared": 1,
+      "programs": 1,
+      "url": "https://leonidapedia.wiki/code/app?flag=0x217C799D"
+    },
+    {
+      "name": "0x22198067",
+      "key": "0x22198067",
+      "known": false,
+      "tested": 2,
+      "set": 0,
+      "cleared": 0,
+      "programs": 1,
+      "url": "https://leonidapedia.wiki/code/app?flag=0x22198067"
+    },
+    {
+      "name": "0x232FA3EF",
+      "key": "0x232FA3EF",
+      "known": false,
+      "tested": 2,
+      "set": 0,
+      "cleared": 0,
+      "programs": 1,
+      "url": "https://leonidapedia.wiki/code/app?flag=0x232FA3EF"
+    },
+    {
+      "name": "0x23855700",
+      "key": "0x23855700",
+      "known": false,
+      "tested": 1,
+      "set": 0,
+      "cleared": 1,
+      "programs": 1,
+      "url": "https://leonidapedia.wiki/code/app?flag=0x23855700"
+    },
+    {
+      "name": "0x241E04F7",
+      "key": "0x241E04F7",
+      "known": false,
+      "tested": 2,
+      "set": 0,
+      "cleared": 0,
+      "programs": 1,
+      "url": "https://leonidapedia.wiki/code/app?flag=0x241E04F7"
+    },
+    {
+      "name": "0x25FDD505",
+      "key": "0x25FDD505",
+      "known": false,
+      "tested": 1,
+      "set": 0,
+      "cleared": 1,
+      "programs": 1,
+      "url": "https://leonidapedia.wiki/code/app?flag=0x25FDD505"
+    },
+    {
+      "name": "0x2B3A7A71",
+      "key": "0x2B3A7A71",
+      "known": false,
+      "tested": 2,
+      "set": 0,
+      "cleared": 0,
+      "programs": 2,
+      "url": "https://leonidapedia.wiki/code/app?flag=0x2B3A7A71"
+    },
+    {
+      "name": "0x304FBE1D",
+      "key": "0x304FBE1D",
+      "known": false,
+      "tested": 2,
+      "set": 0,
+      "cleared": 0,
+      "programs": 1,
+      "url": "https://leonidapedia.wiki/code/app?flag=0x304FBE1D"
+    },
+    {
+      "name": "0x30888602",
+      "key": "0x30888602",
+      "known": false,
+      "tested": 1,
+      "set": 0,
+      "cleared": 1,
+      "programs": 1,
+      "url": "https://leonidapedia.wiki/code/app?flag=0x30888602"
+    },
+    {
+      "name": "0x319050CB",
+      "key": "0x319050CB",
+      "known": false,
+      "tested": 1,
+      "set": 0,
+      "cleared": 1,
+      "programs": 1,
+      "url": "https://leonidapedia.wiki/code/app?flag=0x319050CB"
+    },
+    {
+      "name": "0x32C6AF0F",
+      "key": "0x32C6AF0F",
+      "known": false,
+      "tested": 1,
+      "set": 0,
+      "cleared": 1,
+      "programs": 2,
+      "url": "https://leonidapedia.wiki/code/app?flag=0x32C6AF0F"
+    },
+    {
+      "name": "0x32EAD651",
+      "key": "0x32EAD651",
+      "known": false,
+      "tested": 2,
+      "set": 0,
+      "cleared": 0,
+      "programs": 1,
+      "url": "https://leonidapedia.wiki/code/app?flag=0x32EAD651"
+    },
+    {
+      "name": "0x3447E153",
+      "key": "0x3447E153",
+      "known": false,
+      "tested": 2,
+      "set": 0,
+      "cleared": 0,
+      "programs": 1,
+      "url": "https://leonidapedia.wiki/code/app?flag=0x3447E153"
+    },
+    {
+      "name": "0x3452789A",
+      "key": "0x3452789A",
+      "known": false,
+      "tested": 1,
+      "set": 0,
+      "cleared": 1,
+      "programs": 1,
+      "url": "https://leonidapedia.wiki/code/app?flag=0x3452789A"
+    },
+    {
+      "name": "0x3882E6D2",
+      "key": "0x3882E6D2",
+      "known": false,
+      "tested": 2,
+      "set": 0,
+      "cleared": 0,
+      "programs": 1,
+      "url": "https://leonidapedia.wiki/code/app?flag=0x3882E6D2"
+    },
+    {
+      "name": "0x3A948805",
+      "key": "0x3A948805",
+      "known": false,
+      "tested": 2,
+      "set": 0,
+      "cleared": 0,
+      "programs": 1,
+      "url": "https://leonidapedia.wiki/code/app?flag=0x3A948805"
+    },
+    {
+      "name": "0x3DEA584A",
+      "key": "0x3DEA584A",
+      "known": false,
+      "tested": 1,
+      "set": 0,
+      "cleared": 1,
+      "programs": 1,
+      "url": "https://leonidapedia.wiki/code/app?flag=0x3DEA584A"
+    },
+    {
+      "name": "0x3F57DC46",
+      "key": "0x3F57DC46",
+      "known": false,
+      "tested": 2,
+      "set": 0,
+      "cleared": 0,
+      "programs": 1,
+      "url": "https://leonidapedia.wiki/code/app?flag=0x3F57DC46"
+    },
+    {
+      "name": "0x41052E0C",
+      "key": "0x41052E0C",
+      "known": false,
+      "tested": 2,
+      "set": 0,
+      "cleared": 0,
+      "programs": 1,
+      "url": "https://leonidapedia.wiki/code/app?flag=0x41052E0C"
+    },
+    {
+      "name": "0x449D9747",
+      "key": "0x449D9747",
+      "known": false,
+      "tested": 1,
+      "set": 0,
+      "cleared": 1,
+      "programs": 1,
+      "url": "https://leonidapedia.wiki/code/app?flag=0x449D9747"
+    },
+    {
+      "name": "0x4C9C4435",
+      "key": "0x4C9C4435",
+      "known": false,
+      "tested": 1,
+      "set": 0,
+      "cleared": 1,
+      "programs": 1,
+      "url": "https://leonidapedia.wiki/code/app?flag=0x4C9C4435"
+    },
+    {
+      "name": "0x4DD01471",
+      "key": "0x4DD01471",
+      "known": false,
+      "tested": 2,
+      "set": 0,
+      "cleared": 0,
+      "programs": 1,
+      "url": "https://leonidapedia.wiki/code/app?flag=0x4DD01471"
+    },
+    {
+      "name": "0x4EA8E399",
+      "key": "0x4EA8E399",
+      "known": false,
+      "tested": 1,
+      "set": 0,
+      "cleared": 1,
+      "programs": 1,
+      "url": "https://leonidapedia.wiki/code/app?flag=0x4EA8E399"
+    },
+    {
+      "name": "0x4EB892F7",
+      "key": "0x4EB892F7",
+      "known": false,
+      "tested": 2,
+      "set": 0,
+      "cleared": 0,
+      "programs": 1,
+      "url": "https://leonidapedia.wiki/code/app?flag=0x4EB892F7"
+    },
+    {
+      "name": "0x4F1D04DA",
+      "key": "0x4F1D04DA",
+      "known": false,
+      "tested": 2,
+      "set": 0,
+      "cleared": 0,
+      "programs": 2,
+      "url": "https://leonidapedia.wiki/code/app?flag=0x4F1D04DA"
+    },
+    {
+      "name": "0x4F4DF8B3",
+      "key": "0x4F4DF8B3",
+      "known": false,
+      "tested": 0,
+      "set": 0,
+      "cleared": 2,
+      "programs": 1,
+      "url": "https://leonidapedia.wiki/code/app?flag=0x4F4DF8B3"
+    },
+    {
+      "name": "0x4FF329D8",
+      "key": "0x4FF329D8",
+      "known": false,
+      "tested": 2,
+      "set": 0,
+      "cleared": 0,
+      "programs": 2,
+      "url": "https://leonidapedia.wiki/code/app?flag=0x4FF329D8"
+    },
+    {
+      "name": "0x5174BBF4",
+      "key": "0x5174BBF4",
+      "known": false,
+      "tested": 2,
+      "set": 0,
+      "cleared": 0,
+      "programs": 1,
+      "url": "https://leonidapedia.wiki/code/app?flag=0x5174BBF4"
+    },
+    {
+      "name": "0x5627F1A2",
+      "key": "0x5627F1A2",
+      "known": false,
+      "tested": 2,
+      "set": 0,
+      "cleared": 0,
+      "programs": 2,
+      "url": "https://leonidapedia.wiki/code/app?flag=0x5627F1A2"
+    },
+    {
+      "name": "0x57402E46",
+      "key": "0x57402E46",
+      "known": false,
+      "tested": 2,
+      "set": 0,
+      "cleared": 0,
+      "programs": 1,
+      "url": "https://leonidapedia.wiki/code/app?flag=0x57402E46"
+    },
+    {
+      "name": "0x596CD8C1",
+      "key": "0x596CD8C1",
+      "known": false,
+      "tested": 2,
+      "set": 0,
+      "cleared": 0,
+      "programs": 1,
+      "url": "https://leonidapedia.wiki/code/app?flag=0x596CD8C1"
+    },
+    {
+      "name": "0x598568A8",
+      "key": "0x598568A8",
+      "known": false,
+      "tested": 2,
+      "set": 0,
+      "cleared": 0,
+      "programs": 2,
+      "url": "https://leonidapedia.wiki/code/app?flag=0x598568A8"
+    },
+    {
+      "name": "0x5A8F8BC9",
+      "key": "0x5A8F8BC9",
+      "known": false,
+      "tested": 2,
+      "set": 0,
+      "cleared": 0,
+      "programs": 2,
+      "url": "https://leonidapedia.wiki/code/app?flag=0x5A8F8BC9"
+    },
+    {
+      "name": "0x5BC6D720",
+      "key": "0x5BC6D720",
+      "known": false,
+      "tested": 2,
+      "set": 0,
+      "cleared": 0,
+      "programs": 1,
+      "url": "https://leonidapedia.wiki/code/app?flag=0x5BC6D720"
+    },
+    {
+      "name": "0x5D1A52EB",
+      "key": "0x5D1A52EB",
+      "known": false,
+      "tested": 2,
+      "set": 0,
+      "cleared": 0,
+      "programs": 1,
+      "url": "https://leonidapedia.wiki/code/app?flag=0x5D1A52EB"
+    },
+    {
+      "name": "0x5D823CBC",
+      "key": "0x5D823CBC",
+      "known": false,
+      "tested": 2,
+      "set": 0,
+      "cleared": 0,
+      "programs": 2,
+      "url": "https://leonidapedia.wiki/code/app?flag=0x5D823CBC"
+    },
+    {
+      "name": "0x5D932C20",
+      "key": "0x5D932C20",
+      "known": false,
+      "tested": 2,
+      "set": 0,
+      "cleared": 0,
+      "programs": 2,
+      "url": "https://leonidapedia.wiki/code/app?flag=0x5D932C20"
+    },
+    {
+      "name": "0x5DA6F710",
+      "key": "0x5DA6F710",
+      "known": false,
+      "tested": 2,
+      "set": 0,
+      "cleared": 0,
+      "programs": 1,
+      "url": "https://leonidapedia.wiki/code/app?flag=0x5DA6F710"
+    },
+    {
+      "name": "0x5E7467C8",
+      "key": "0x5E7467C8",
+      "known": false,
+      "tested": 2,
+      "set": 0,
+      "cleared": 0,
+      "programs": 1,
+      "url": "https://leonidapedia.wiki/code/app?flag=0x5E7467C8"
+    },
+    {
+      "name": "0x62EE3A70",
+      "key": "0x62EE3A70",
+      "known": false,
+      "tested": 2,
+      "set": 0,
+      "cleared": 0,
+      "programs": 1,
+      "url": "https://leonidapedia.wiki/code/app?flag=0x62EE3A70"
+    },
+    {
+      "name": "0x6326C50A",
+      "key": "0x6326C50A",
+      "known": false,
+      "tested": 2,
+      "set": 0,
+      "cleared": 0,
+      "programs": 1,
+      "url": "https://leonidapedia.wiki/code/app?flag=0x6326C50A"
+    },
+    {
+      "name": "0x6A6342CB",
+      "key": "0x6A6342CB",
+      "known": false,
+      "tested": 1,
+      "set": 0,
+      "cleared": 1,
+      "programs": 1,
+      "url": "https://leonidapedia.wiki/code/app?flag=0x6A6342CB"
+    },
+    {
+      "name": "0x6A810C40",
+      "key": "0x6A810C40",
+      "known": false,
+      "tested": 1,
+      "set": 0,
+      "cleared": 1,
+      "programs": 1,
+      "url": "https://leonidapedia.wiki/code/app?flag=0x6A810C40"
+    },
+    {
+      "name": "0x6B82843B",
+      "key": "0x6B82843B",
+      "known": false,
+      "tested": 1,
+      "set": 0,
+      "cleared": 1,
+      "programs": 1,
+      "url": "https://leonidapedia.wiki/code/app?flag=0x6B82843B"
+    },
+    {
+      "name": "0x6CAA220B",
+      "key": "0x6CAA220B",
+      "known": false,
+      "tested": 2,
+      "set": 0,
+      "cleared": 0,
+      "programs": 1,
+      "url": "https://leonidapedia.wiki/code/app?flag=0x6CAA220B"
+    },
+    {
+      "name": "0x6D580844",
+      "key": "0x6D580844",
+      "known": false,
+      "tested": 2,
+      "set": 0,
+      "cleared": 0,
+      "programs": 2,
+      "url": "https://leonidapedia.wiki/code/app?flag=0x6D580844"
+    },
+    {
+      "name": "0x6DD90EB9",
+      "key": "0x6DD90EB9",
+      "known": false,
+      "tested": 2,
+      "set": 0,
+      "cleared": 0,
+      "programs": 1,
+      "url": "https://leonidapedia.wiki/code/app?flag=0x6DD90EB9"
+    },
+    {
+      "name": "0x6E33FAC4",
+      "key": "0x6E33FAC4",
+      "known": false,
+      "tested": 1,
+      "set": 0,
+      "cleared": 1,
+      "programs": 1,
+      "url": "https://leonidapedia.wiki/code/app?flag=0x6E33FAC4"
+    },
+    {
+      "name": "0x71714534",
+      "key": "0x71714534",
+      "known": false,
+      "tested": 2,
+      "set": 0,
+      "cleared": 0,
+      "programs": 1,
+      "url": "https://leonidapedia.wiki/code/app?flag=0x71714534"
+    },
+    {
+      "name": "0x71CEBB01",
+      "key": "0x71CEBB01",
+      "known": false,
+      "tested": 0,
+      "set": 0,
+      "cleared": 2,
+      "programs": 1,
+      "url": "https://leonidapedia.wiki/code/app?flag=0x71CEBB01"
+    },
+    {
+      "name": "0x71F27D3F",
+      "key": "0x71F27D3F",
+      "known": false,
+      "tested": 2,
+      "set": 0,
+      "cleared": 0,
+      "programs": 1,
+      "url": "https://leonidapedia.wiki/code/app?flag=0x71F27D3F"
+    },
+    {
+      "name": "0x7316E5E5",
+      "key": "0x7316E5E5",
+      "known": false,
+      "tested": 1,
+      "set": 0,
+      "cleared": 1,
+      "programs": 1,
+      "url": "https://leonidapedia.wiki/code/app?flag=0x7316E5E5"
+    },
+    {
+      "name": "0x761CBBEC",
+      "key": "0x761CBBEC",
+      "known": false,
+      "tested": 2,
+      "set": 0,
+      "cleared": 0,
+      "programs": 2,
+      "url": "https://leonidapedia.wiki/code/app?flag=0x761CBBEC"
+    },
+    {
+      "name": "0x77A35274",
+      "key": "0x77A35274",
+      "known": false,
+      "tested": 2,
+      "set": 0,
+      "cleared": 0,
+      "programs": 2,
+      "url": "https://leonidapedia.wiki/code/app?flag=0x77A35274"
+    },
+    {
+      "name": "0x7B172C59",
+      "key": "0x7B172C59",
+      "known": false,
+      "tested": 2,
+      "set": 0,
+      "cleared": 0,
+      "programs": 1,
+      "url": "https://leonidapedia.wiki/code/app?flag=0x7B172C59"
+    },
+    {
+      "name": "0x7D9E5E2F",
+      "key": "0x7D9E5E2F",
+      "known": false,
+      "tested": 2,
+      "set": 0,
+      "cleared": 0,
+      "programs": 2,
+      "url": "https://leonidapedia.wiki/code/app?flag=0x7D9E5E2F"
+    },
+    {
+      "name": "0x7DEBD94F",
+      "key": "0x7DEBD94F",
+      "known": false,
+      "tested": 2,
+      "set": 0,
+      "cleared": 0,
+      "programs": 1,
+      "url": "https://leonidapedia.wiki/code/app?flag=0x7DEBD94F"
+    },
+    {
+      "name": "0x7E372E6C",
+      "key": "0x7E372E6C",
+      "known": false,
+      "tested": 2,
+      "set": 0,
+      "cleared": 0,
+      "programs": 2,
+      "url": "https://leonidapedia.wiki/code/app?flag=0x7E372E6C"
+    },
+    {
+      "name": "0x7E8DA104",
+      "key": "0x7E8DA104",
+      "known": false,
+      "tested": 2,
+      "set": 0,
+      "cleared": 0,
+      "programs": 1,
+      "url": "https://leonidapedia.wiki/code/app?flag=0x7E8DA104"
+    },
+    {
+      "name": "0x808CFC66",
+      "key": "0x808CFC66",
+      "known": false,
+      "tested": 1,
+      "set": 0,
+      "cleared": 1,
+      "programs": 1,
+      "url": "https://leonidapedia.wiki/code/app?flag=0x808CFC66"
+    },
+    {
+      "name": "0x8461FA2C",
+      "key": "0x8461FA2C",
+      "known": false,
+      "tested": 2,
+      "set": 0,
+      "cleared": 0,
+      "programs": 1,
+      "url": "https://leonidapedia.wiki/code/app?flag=0x8461FA2C"
+    },
+    {
+      "name": "0x8BFB46C1",
+      "key": "0x8BFB46C1",
+      "known": false,
+      "tested": 2,
+      "set": 0,
+      "cleared": 0,
+      "programs": 2,
+      "url": "https://leonidapedia.wiki/code/app?flag=0x8BFB46C1"
+    },
+    {
+      "name": "0x8DD0AB99",
+      "key": "0x8DD0AB99",
+      "known": false,
+      "tested": 1,
+      "set": 0,
+      "cleared": 1,
+      "programs": 1,
+      "url": "https://leonidapedia.wiki/code/app?flag=0x8DD0AB99"
+    },
+    {
+      "name": "0x8EA9AC5C",
+      "key": "0x8EA9AC5C",
+      "known": false,
+      "tested": 1,
+      "set": 0,
+      "cleared": 1,
+      "programs": 1,
+      "url": "https://leonidapedia.wiki/code/app?flag=0x8EA9AC5C"
+    },
+    {
+      "name": "0x8F48287F",
+      "key": "0x8F48287F",
+      "known": false,
+      "tested": 1,
+      "set": 0,
+      "cleared": 1,
+      "programs": 1,
+      "url": "https://leonidapedia.wiki/code/app?flag=0x8F48287F"
+    },
+    {
+      "name": "0x902D6D9B",
+      "key": "0x902D6D9B",
+      "known": false,
+      "tested": 2,
+      "set": 0,
+      "cleared": 0,
+      "programs": 2,
+      "url": "https://leonidapedia.wiki/code/app?flag=0x902D6D9B"
+    },
+    {
+      "name": "0x92063CB5",
+      "key": "0x92063CB5",
+      "known": false,
+      "tested": 1,
+      "set": 0,
+      "cleared": 1,
+      "programs": 1,
+      "url": "https://leonidapedia.wiki/code/app?flag=0x92063CB5"
+    },
+    {
+      "name": "0x94444342",
+      "key": "0x94444342",
+      "known": false,
+      "tested": 2,
+      "set": 0,
+      "cleared": 0,
+      "programs": 2,
+      "url": "https://leonidapedia.wiki/code/app?flag=0x94444342"
+    },
+    {
+      "name": "0x986B22BF",
+      "key": "0x986B22BF",
+      "known": false,
+      "tested": 2,
+      "set": 0,
+      "cleared": 0,
+      "programs": 1,
+      "url": "https://leonidapedia.wiki/code/app?flag=0x986B22BF"
+    },
+    {
+      "name": "0x9C417650",
+      "key": "0x9C417650",
+      "known": false,
+      "tested": 2,
+      "set": 0,
+      "cleared": 0,
+      "programs": 1,
+      "url": "https://leonidapedia.wiki/code/app?flag=0x9C417650"
+    },
+    {
+      "name": "0x9C7686F5",
+      "key": "0x9C7686F5",
+      "known": false,
+      "tested": 1,
+      "set": 0,
+      "cleared": 1,
+      "programs": 1,
+      "url": "https://leonidapedia.wiki/code/app?flag=0x9C7686F5"
+    },
+    {
+      "name": "0x9CADD9E8",
+      "key": "0x9CADD9E8",
+      "known": false,
+      "tested": 2,
+      "set": 0,
+      "cleared": 0,
+      "programs": 1,
+      "url": "https://leonidapedia.wiki/code/app?flag=0x9CADD9E8"
+    },
+    {
+      "name": "0x9D06192D",
+      "key": "0x9D06192D",
+      "known": false,
+      "tested": 2,
+      "set": 0,
+      "cleared": 0,
+      "programs": 1,
+      "url": "https://leonidapedia.wiki/code/app?flag=0x9D06192D"
+    },
+    {
+      "name": "0xA5F286DD",
+      "key": "0xA5F286DD",
+      "known": false,
+      "tested": 2,
+      "set": 0,
+      "cleared": 0,
+      "programs": 1,
+      "url": "https://leonidapedia.wiki/code/app?flag=0xA5F286DD"
+    },
+    {
+      "name": "0xA75A2F75",
+      "key": "0xA75A2F75",
+      "known": false,
+      "tested": 2,
+      "set": 0,
+      "cleared": 0,
+      "programs": 1,
+      "url": "https://leonidapedia.wiki/code/app?flag=0xA75A2F75"
+    },
+    {
+      "name": "0xA7D806DD",
+      "key": "0xA7D806DD",
+      "known": false,
+      "tested": 2,
+      "set": 0,
+      "cleared": 0,
+      "programs": 1,
+      "url": "https://leonidapedia.wiki/code/app?flag=0xA7D806DD"
+    },
+    {
+      "name": "0xA80E6329",
+      "key": "0xA80E6329",
+      "known": false,
+      "tested": 2,
+      "set": 0,
+      "cleared": 0,
+      "programs": 2,
+      "url": "https://leonidapedia.wiki/code/app?flag=0xA80E6329"
+    },
+    {
+      "name": "0xAA156CBB",
+      "key": "0xAA156CBB",
+      "known": false,
+      "tested": 2,
+      "set": 0,
+      "cleared": 0,
+      "programs": 2,
+      "url": "https://leonidapedia.wiki/code/app?flag=0xAA156CBB"
+    },
+    {
+      "name": "0xB077A196",
+      "key": "0xB077A196",
+      "known": false,
+      "tested": 2,
+      "set": 0,
+      "cleared": 0,
+      "programs": 2,
+      "url": "https://leonidapedia.wiki/code/app?flag=0xB077A196"
+    },
+    {
+      "name": "0xB48A9D05",
+      "key": "0xB48A9D05",
+      "known": false,
+      "tested": 1,
+      "set": 0,
+      "cleared": 1,
+      "programs": 1,
+      "url": "https://leonidapedia.wiki/code/app?flag=0xB48A9D05"
+    },
+    {
+      "name": "0xB5E18573",
+      "key": "0xB5E18573",
+      "known": false,
+      "tested": 1,
+      "set": 0,
+      "cleared": 1,
+      "programs": 2,
+      "url": "https://leonidapedia.wiki/code/app?flag=0xB5E18573"
+    },
+    {
+      "name": "0xB69E01FF",
+      "key": "0xB69E01FF",
+      "known": false,
+      "tested": 2,
+      "set": 0,
+      "cleared": 0,
+      "programs": 1,
+      "url": "https://leonidapedia.wiki/code/app?flag=0xB69E01FF"
+    },
+    {
+      "name": "0xB8ABCAF9",
+      "key": "0xB8ABCAF9",
+      "known": false,
+      "tested": 2,
+      "set": 0,
+      "cleared": 0,
+      "programs": 1,
+      "url": "https://leonidapedia.wiki/code/app?flag=0xB8ABCAF9"
+    },
+    {
+      "name": "0xBAF1A0FF",
+      "key": "0xBAF1A0FF",
+      "known": false,
+      "tested": 1,
+      "set": 0,
+      "cleared": 1,
+      "programs": 1,
+      "url": "https://leonidapedia.wiki/code/app?flag=0xBAF1A0FF"
+    },
+    {
+      "name": "0xC05F092F",
+      "key": "0xC05F092F",
+      "known": false,
+      "tested": 2,
+      "set": 0,
+      "cleared": 0,
+      "programs": 1,
+      "url": "https://leonidapedia.wiki/code/app?flag=0xC05F092F"
+    },
+    {
+      "name": "0xC0D1FB59",
+      "key": "0xC0D1FB59",
+      "known": false,
+      "tested": 2,
+      "set": 0,
+      "cleared": 0,
+      "programs": 1,
+      "url": "https://leonidapedia.wiki/code/app?flag=0xC0D1FB59"
+    },
+    {
+      "name": "0xC11E35D6",
+      "key": "0xC11E35D6",
+      "known": false,
+      "tested": 2,
+      "set": 0,
+      "cleared": 0,
+      "programs": 1,
+      "url": "https://leonidapedia.wiki/code/app?flag=0xC11E35D6"
+    },
+    {
+      "name": "0xC2157FA0",
+      "key": "0xC2157FA0",
+      "known": false,
+      "tested": 2,
+      "set": 0,
+      "cleared": 0,
+      "programs": 1,
+      "url": "https://leonidapedia.wiki/code/app?flag=0xC2157FA0"
+    },
+    {
+      "name": "0xC50F5C49",
+      "key": "0xC50F5C49",
+      "known": false,
+      "tested": 1,
+      "set": 0,
+      "cleared": 1,
+      "programs": 1,
+      "url": "https://leonidapedia.wiki/code/app?flag=0xC50F5C49"
+    },
+    {
+      "name": "0xC5BE446F",
+      "key": "0xC5BE446F",
+      "known": false,
+      "tested": 2,
+      "set": 0,
+      "cleared": 0,
+      "programs": 1,
+      "url": "https://leonidapedia.wiki/code/app?flag=0xC5BE446F"
+    },
+    {
+      "name": "0xC5DABEB2",
+      "key": "0xC5DABEB2",
+      "known": false,
+      "tested": 2,
+      "set": 0,
+      "cleared": 0,
+      "programs": 1,
+      "url": "https://leonidapedia.wiki/code/app?flag=0xC5DABEB2"
+    },
+    {
+      "name": "0xC615622A",
+      "key": "0xC615622A",
+      "known": false,
+      "tested": 1,
+      "set": 0,
+      "cleared": 1,
+      "programs": 1,
+      "url": "https://leonidapedia.wiki/code/app?flag=0xC615622A"
+    },
+    {
+      "name": "0xC7DABC96",
+      "key": "0xC7DABC96",
+      "known": false,
+      "tested": 2,
+      "set": 0,
+      "cleared": 0,
+      "programs": 1,
+      "url": "https://leonidapedia.wiki/code/app?flag=0xC7DABC96"
+    },
+    {
+      "name": "0xC80E4F67",
+      "key": "0xC80E4F67",
+      "known": false,
+      "tested": 2,
+      "set": 0,
+      "cleared": 0,
+      "programs": 1,
+      "url": "https://leonidapedia.wiki/code/app?flag=0xC80E4F67"
+    },
+    {
+      "name": "0xC841DA51",
+      "key": "0xC841DA51",
+      "known": false,
+      "tested": 2,
+      "set": 0,
+      "cleared": 0,
+      "programs": 1,
+      "url": "https://leonidapedia.wiki/code/app?flag=0xC841DA51"
+    },
+    {
+      "name": "0xC8F21AA8",
+      "key": "0xC8F21AA8",
+      "known": false,
+      "tested": 2,
+      "set": 0,
+      "cleared": 0,
+      "programs": 2,
+      "url": "https://leonidapedia.wiki/code/app?flag=0xC8F21AA8"
+    },
+    {
+      "name": "0xC9147B99",
+      "key": "0xC9147B99",
+      "known": false,
+      "tested": 1,
+      "set": 0,
+      "cleared": 1,
+      "programs": 1,
+      "url": "https://leonidapedia.wiki/code/app?flag=0xC9147B99"
+    },
+    {
+      "name": "0xCAD0F737",
+      "key": "0xCAD0F737",
+      "known": false,
+      "tested": 2,
+      "set": 0,
+      "cleared": 0,
+      "programs": 1,
+      "url": "https://leonidapedia.wiki/code/app?flag=0xCAD0F737"
+    },
+    {
+      "name": "0xCCF7FB95",
+      "key": "0xCCF7FB95",
+      "known": false,
+      "tested": 2,
+      "set": 0,
+      "cleared": 0,
+      "programs": 2,
+      "url": "https://leonidapedia.wiki/code/app?flag=0xCCF7FB95"
+    },
+    {
+      "name": "0xCFBF8A59",
+      "key": "0xCFBF8A59",
+      "known": false,
+      "tested": 1,
+      "set": 0,
+      "cleared": 1,
+      "programs": 1,
+      "url": "https://leonidapedia.wiki/code/app?flag=0xCFBF8A59"
+    },
+    {
+      "name": "0xCFC1C9D9",
+      "key": "0xCFC1C9D9",
+      "known": false,
+      "tested": 0,
+      "set": 0,
+      "cleared": 2,
+      "programs": 1,
+      "url": "https://leonidapedia.wiki/code/app?flag=0xCFC1C9D9"
+    },
+    {
+      "name": "0xD035B6DB",
+      "key": "0xD035B6DB",
+      "known": false,
+      "tested": 2,
+      "set": 0,
+      "cleared": 0,
+      "programs": 1,
+      "url": "https://leonidapedia.wiki/code/app?flag=0xD035B6DB"
+    },
+    {
+      "name": "0xD13974EC",
+      "key": "0xD13974EC",
+      "known": false,
+      "tested": 2,
+      "set": 0,
+      "cleared": 0,
+      "programs": 1,
+      "url": "https://leonidapedia.wiki/code/app?flag=0xD13974EC"
+    },
+    {
+      "name": "0xD1CD114D",
+      "key": "0xD1CD114D",
+      "known": false,
+      "tested": 1,
+      "set": 0,
+      "cleared": 1,
+      "programs": 1,
+      "url": "https://leonidapedia.wiki/code/app?flag=0xD1CD114D"
+    },
+    {
+      "name": "0xD2075FB5",
+      "key": "0xD2075FB5",
+      "known": false,
+      "tested": 2,
+      "set": 0,
+      "cleared": 0,
+      "programs": 1,
+      "url": "https://leonidapedia.wiki/code/app?flag=0xD2075FB5"
+    },
+    {
+      "name": "0xD273898D",
+      "key": "0xD273898D",
+      "known": false,
+      "tested": 2,
+      "set": 0,
+      "cleared": 0,
+      "programs": 1,
+      "url": "https://leonidapedia.wiki/code/app?flag=0xD273898D"
+    },
+    {
+      "name": "0xD294E01F",
+      "key": "0xD294E01F",
+      "known": false,
+      "tested": 2,
+      "set": 0,
+      "cleared": 0,
+      "programs": 2,
+      "url": "https://leonidapedia.wiki/code/app?flag=0xD294E01F"
+    },
+    {
+      "name": "0xD2F19AC3",
+      "key": "0xD2F19AC3",
+      "known": false,
+      "tested": 2,
+      "set": 0,
+      "cleared": 0,
+      "programs": 2,
+      "url": "https://leonidapedia.wiki/code/app?flag=0xD2F19AC3"
+    },
+    {
+      "name": "0xD44FBDD0",
+      "key": "0xD44FBDD0",
+      "known": false,
+      "tested": 2,
+      "set": 0,
+      "cleared": 0,
+      "programs": 1,
+      "url": "https://leonidapedia.wiki/code/app?flag=0xD44FBDD0"
+    },
+    {
+      "name": "0xD4EBFA88",
+      "key": "0xD4EBFA88",
+      "known": false,
+      "tested": 2,
+      "set": 0,
+      "cleared": 0,
+      "programs": 2,
+      "url": "https://leonidapedia.wiki/code/app?flag=0xD4EBFA88"
+    },
+    {
+      "name": "0xDD38574D",
+      "key": "0xDD38574D",
+      "known": false,
+      "tested": 1,
+      "set": 0,
+      "cleared": 1,
+      "programs": 2,
+      "url": "https://leonidapedia.wiki/code/app?flag=0xDD38574D"
+    },
+    {
+      "name": "0xDFA42C3F",
+      "key": "0xDFA42C3F",
+      "known": false,
+      "tested": 2,
+      "set": 0,
+      "cleared": 0,
+      "programs": 1,
+      "url": "https://leonidapedia.wiki/code/app?flag=0xDFA42C3F"
+    },
+    {
+      "name": "0xE2916739",
+      "key": "0xE2916739",
+      "known": false,
+      "tested": 2,
+      "set": 0,
+      "cleared": 0,
+      "programs": 1,
+      "url": "https://leonidapedia.wiki/code/app?flag=0xE2916739"
+    },
+    {
+      "name": "0xE78DE06A",
+      "key": "0xE78DE06A",
+      "known": false,
+      "tested": 1,
+      "set": 0,
+      "cleared": 1,
+      "programs": 1,
+      "url": "https://leonidapedia.wiki/code/app?flag=0xE78DE06A"
+    },
+    {
+      "name": "0xE996D553",
+      "key": "0xE996D553",
+      "known": false,
+      "tested": 0,
+      "set": 0,
+      "cleared": 2,
+      "programs": 2,
+      "url": "https://leonidapedia.wiki/code/app?flag=0xE996D553"
+    },
+    {
+      "name": "0xEBC1CA88",
+      "key": "0xEBC1CA88",
+      "known": false,
+      "tested": 1,
+      "set": 0,
+      "cleared": 1,
+      "programs": 1,
+      "url": "https://leonidapedia.wiki/code/app?flag=0xEBC1CA88"
+    },
+    {
+      "name": "0xEFBBDF79",
+      "key": "0xEFBBDF79",
+      "known": false,
+      "tested": 2,
+      "set": 0,
+      "cleared": 0,
+      "programs": 2,
+      "url": "https://leonidapedia.wiki/code/app?flag=0xEFBBDF79"
+    },
+    {
+      "name": "0xF0467EBA",
+      "key": "0xF0467EBA",
+      "known": false,
+      "tested": 2,
+      "set": 0,
+      "cleared": 0,
+      "programs": 1,
+      "url": "https://leonidapedia.wiki/code/app?flag=0xF0467EBA"
+    },
+    {
+      "name": "0xF277AADC",
+      "key": "0xF277AADC",
+      "known": false,
+      "tested": 2,
+      "set": 0,
+      "cleared": 0,
+      "programs": 1,
+      "url": "https://leonidapedia.wiki/code/app?flag=0xF277AADC"
+    },
+    {
+      "name": "0xF5036F1B",
+      "key": "0xF5036F1B",
+      "known": false,
+      "tested": 1,
+      "set": 0,
+      "cleared": 1,
+      "programs": 1,
+      "url": "https://leonidapedia.wiki/code/app?flag=0xF5036F1B"
+    },
+    {
+      "name": "0xFB64687F",
+      "key": "0xFB64687F",
+      "known": false,
+      "tested": 2,
+      "set": 0,
+      "cleared": 0,
+      "programs": 2,
+      "url": "https://leonidapedia.wiki/code/app?flag=0xFB64687F"
+    },
+    {
+      "name": "0xFB7C1793",
+      "key": "0xFB7C1793",
+      "known": false,
+      "tested": 1,
+      "set": 0,
+      "cleared": 1,
+      "programs": 1,
+      "url": "https://leonidapedia.wiki/code/app?flag=0xFB7C1793"
+    },
+    {
+      "name": "0xFBA946A1",
+      "key": "0xFBA946A1",
+      "known": false,
+      "tested": 2,
+      "set": 0,
+      "cleared": 0,
+      "programs": 2,
+      "url": "https://leonidapedia.wiki/code/app?flag=0xFBA946A1"
+    },
+    {
+      "name": "0xFD0B245F",
+      "key": "0xFD0B245F",
+      "known": false,
+      "tested": 2,
+      "set": 0,
+      "cleared": 0,
+      "programs": 1,
+      "url": "https://leonidapedia.wiki/code/app?flag=0xFD0B245F"
+    },
+    {
+      "name": "0xFDBCA410",
+      "key": "0xFDBCA410",
+      "known": false,
+      "tested": 1,
+      "set": 0,
+      "cleared": 1,
+      "programs": 1,
+      "url": "https://leonidapedia.wiki/code/app?flag=0xFDBCA410"
+    },
+    {
+      "name": "0xFDF05C5C",
+      "key": "0xFDF05C5C",
+      "known": false,
+      "tested": 1,
+      "set": 0,
+      "cleared": 1,
+      "programs": 1,
+      "url": "https://leonidapedia.wiki/code/app?flag=0xFDF05C5C"
+    },
+    {
+      "name": "FlowAntiqueGiveComplete",
+      "key": "FlowAntiqueGiveComplete",
+      "known": false,
+      "tested": 2,
+      "set": 0,
+      "cleared": 0,
+      "programs": 1,
+      "url": "https://leonidapedia.wiki/code/app?flag=FlowAntiqueGiveComplete"
+    },
+    {
+      "name": "FlowEndlessSpring",
+      "key": "FlowEndlessSpring",
+      "known": false,
+      "tested": 2,
+      "set": 0,
+      "cleared": 0,
+      "programs": 2,
+      "url": "https://leonidapedia.wiki/code/app?flag=FlowEndlessSpring"
+    },
+    {
+      "name": "FlowMoneyKidnapComplete",
+      "key": "FlowMoneyKidnapComplete",
+      "known": false,
+      "tested": 2,
+      "set": 0,
+      "cleared": 0,
+      "programs": 2,
+      "url": "https://leonidapedia.wiki/code/app?flag=FlowMoneyKidnapComplete"
+    },
+    {
+      "name": "FlowMoneyPartyHardComplete",
+      "key": "FlowMoneyPartyHardComplete",
+      "known": false,
+      "tested": 2,
+      "set": 0,
+      "cleared": 0,
+      "programs": 2,
+      "url": "https://leonidapedia.wiki/code/app?flag=FlowMoneyPartyHardComplete"
+    },
+    {
+      "name": "FlowPlayerSoldToCuban",
+      "key": "FlowPlayerSoldToCuban",
+      "known": false,
+      "tested": 2,
+      "set": 0,
+      "cleared": 0,
+      "programs": 2,
+      "url": "https://leonidapedia.wiki/code/app?flag=FlowPlayerSoldToCuban"
+    },
+    {
+      "name": "FlowPlayerSoldToDealer",
+      "key": "FlowPlayerSoldToDealer",
+      "known": false,
+      "tested": 2,
+      "set": 0,
+      "cleared": 0,
+      "programs": 2,
+      "url": "https://leonidapedia.wiki/code/app?flag=FlowPlayerSoldToDealer"
+    },
+    {
+      "name": "0x029003F6",
+      "key": "0x029003F6",
+      "known": false,
+      "tested": 1,
+      "set": 0,
+      "cleared": 0,
+      "programs": 1,
+      "url": "https://leonidapedia.wiki/code/app?flag=0x029003F6"
+    },
+    {
+      "name": "0x02A08A0A",
+      "key": "0x02A08A0A",
+      "known": false,
+      "tested": 1,
+      "set": 0,
+      "cleared": 0,
+      "programs": 1,
+      "url": "https://leonidapedia.wiki/code/app?flag=0x02A08A0A"
+    },
+    {
+      "name": "0x0328BE24",
+      "key": "0x0328BE24",
+      "known": false,
+      "tested": 1,
+      "set": 0,
+      "cleared": 0,
+      "programs": 1,
+      "url": "https://leonidapedia.wiki/code/app?flag=0x0328BE24"
+    },
+    {
+      "name": "0x0380417C",
+      "key": "0x0380417C",
+      "known": false,
+      "tested": 1,
+      "set": 0,
+      "cleared": 0,
+      "programs": 1,
+      "url": "https://leonidapedia.wiki/code/app?flag=0x0380417C"
+    },
+    {
+      "name": "0x044E6364",
+      "key": "0x044E6364",
+      "known": false,
+      "tested": 1,
+      "set": 0,
+      "cleared": 0,
+      "programs": 1,
+      "url": "https://leonidapedia.wiki/code/app?flag=0x044E6364"
+    },
+    {
+      "name": "0x049EFE2F",
+      "key": "0x049EFE2F",
+      "known": false,
+      "tested": 1,
+      "set": 0,
+      "cleared": 0,
+      "programs": 1,
+      "url": "https://leonidapedia.wiki/code/app?flag=0x049EFE2F"
+    },
+    {
+      "name": "0x04E77D8D",
+      "key": "0x04E77D8D",
+      "known": false,
+      "tested": 1,
+      "set": 0,
+      "cleared": 0,
+      "programs": 1,
+      "url": "https://leonidapedia.wiki/code/app?flag=0x04E77D8D"
+    },
+    {
+      "name": "0x067A1314",
+      "key": "0x067A1314",
+      "known": false,
+      "tested": 1,
+      "set": 0,
+      "cleared": 0,
+      "programs": 1,
+      "url": "https://leonidapedia.wiki/code/app?flag=0x067A1314"
+    },
+    {
+      "name": "0x08E3A734",
+      "key": "0x08E3A734",
+      "known": false,
+      "tested": 1,
+      "set": 0,
+      "cleared": 0,
+      "programs": 1,
+      "url": "https://leonidapedia.wiki/code/app?flag=0x08E3A734"
+    },
+    {
+      "name": "0x08F551A3",
+      "key": "0x08F551A3",
+      "known": false,
+      "tested": 1,
+      "set": 0,
+      "cleared": 0,
+      "programs": 1,
+      "url": "https://leonidapedia.wiki/code/app?flag=0x08F551A3"
+    },
+    {
+      "name": "0x0AE3717B",
+      "key": "0x0AE3717B",
+      "known": false,
+      "tested": 1,
+      "set": 0,
+      "cleared": 0,
+      "programs": 1,
+      "url": "https://leonidapedia.wiki/code/app?flag=0x0AE3717B"
+    },
+    {
+      "name": "0x0B36CDEE",
+      "key": "0x0B36CDEE",
+      "known": false,
+      "tested": 1,
+      "set": 0,
+      "cleared": 0,
+      "programs": 1,
+      "url": "https://leonidapedia.wiki/code/app?flag=0x0B36CDEE"
+    },
+    {
+      "name": "0x0BBCDDBF",
+      "key": "0x0BBCDDBF",
+      "known": false,
+      "tested": 1,
+      "set": 0,
+      "cleared": 0,
+      "programs": 1,
+      "url": "https://leonidapedia.wiki/code/app?flag=0x0BBCDDBF"
+    },
+    {
+      "name": "0x0BE0C511",
+      "key": "0x0BE0C511",
+      "known": false,
+      "tested": 1,
+      "set": 0,
+      "cleared": 0,
+      "programs": 1,
+      "url": "https://leonidapedia.wiki/code/app?flag=0x0BE0C511"
+    },
+    {
+      "name": "0x0C153834",
+      "key": "0x0C153834",
+      "known": false,
+      "tested": 1,
+      "set": 0,
+      "cleared": 0,
+      "programs": 1,
+      "url": "https://leonidapedia.wiki/code/app?flag=0x0C153834"
+    },
+    {
+      "name": "0x0C3F9FEE",
+      "key": "0x0C3F9FEE",
+      "known": false,
+      "tested": 1,
+      "set": 0,
+      "cleared": 0,
+      "programs": 1,
+      "url": "https://leonidapedia.wiki/code/app?flag=0x0C3F9FEE"
+    },
+    {
+      "name": "0x0CE9073C",
+      "key": "0x0CE9073C",
+      "known": false,
+      "tested": 1,
+      "set": 0,
+      "cleared": 0,
+      "programs": 1,
+      "url": "https://leonidapedia.wiki/code/app?flag=0x0CE9073C"
+    },
+    {
+      "name": "0x0D8536DE",
+      "key": "0x0D8536DE",
+      "known": false,
+      "tested": 1,
+      "set": 0,
+      "cleared": 0,
+      "programs": 1,
+      "url": "https://leonidapedia.wiki/code/app?flag=0x0D8536DE"
+    },
+    {
+      "name": "0x0EA6D88C",
+      "key": "0x0EA6D88C",
+      "known": false,
+      "tested": 1,
+      "set": 0,
+      "cleared": 0,
+      "programs": 1,
+      "url": "https://leonidapedia.wiki/code/app?flag=0x0EA6D88C"
+    },
+    {
+      "name": "0x107E07BA",
+      "key": "0x107E07BA",
+      "known": false,
+      "tested": 1,
+      "set": 0,
+      "cleared": 0,
+      "programs": 1,
+      "url": "https://leonidapedia.wiki/code/app?flag=0x107E07BA"
+    },
+    {
+      "name": "0x12A17247",
+      "key": "0x12A17247",
+      "known": false,
+      "tested": 1,
+      "set": 0,
+      "cleared": 0,
+      "programs": 1,
+      "url": "https://leonidapedia.wiki/code/app?flag=0x12A17247"
+    },
+    {
+      "name": "0x12B3E497",
+      "key": "0x12B3E497",
+      "known": false,
+      "tested": 1,
+      "set": 0,
+      "cleared": 0,
+      "programs": 1,
+      "url": "https://leonidapedia.wiki/code/app?flag=0x12B3E497"
+    },
+    {
+      "name": "0x13E98EE5",
+      "key": "0x13E98EE5",
+      "known": false,
+      "tested": 1,
+      "set": 0,
+      "cleared": 0,
+      "programs": 1,
+      "url": "https://leonidapedia.wiki/code/app?flag=0x13E98EE5"
+    },
+    {
+      "name": "0x14D294D6",
+      "key": "0x14D294D6",
+      "known": false,
+      "tested": 1,
+      "set": 0,
+      "cleared": 0,
+      "programs": 1,
+      "url": "https://leonidapedia.wiki/code/app?flag=0x14D294D6"
+    },
+    {
+      "name": "0x14D86442",
+      "key": "0x14D86442",
+      "known": false,
+      "tested": 1,
+      "set": 0,
+      "cleared": 0,
+      "programs": 1,
+      "url": "https://leonidapedia.wiki/code/app?flag=0x14D86442"
+    },
+    {
+      "name": "0x151F149E",
+      "key": "0x151F149E",
+      "known": false,
+      "tested": 1,
+      "set": 0,
+      "cleared": 0,
+      "programs": 1,
+      "url": "https://leonidapedia.wiki/code/app?flag=0x151F149E"
+    },
+    {
+      "name": "0x16394B32",
+      "key": "0x16394B32",
+      "known": false,
+      "tested": 1,
+      "set": 0,
+      "cleared": 0,
+      "programs": 1,
+      "url": "https://leonidapedia.wiki/code/app?flag=0x16394B32"
+    },
+    {
+      "name": "0x167DCD52",
+      "key": "0x167DCD52",
+      "known": false,
+      "tested": 1,
+      "set": 0,
+      "cleared": 0,
+      "programs": 1,
+      "url": "https://leonidapedia.wiki/code/app?flag=0x167DCD52"
+    },
+    {
+      "name": "0x16F41458",
+      "key": "0x16F41458",
+      "known": false,
+      "tested": 1,
+      "set": 0,
+      "cleared": 0,
+      "programs": 1,
+      "url": "https://leonidapedia.wiki/code/app?flag=0x16F41458"
+    },
+    {
+      "name": "0x17E96038",
+      "key": "0x17E96038",
+      "known": false,
+      "tested": 1,
+      "set": 0,
+      "cleared": 0,
+      "programs": 1,
+      "url": "https://leonidapedia.wiki/code/app?flag=0x17E96038"
+    },
+    {
+      "name": "0x187CFDC7",
+      "key": "0x187CFDC7",
+      "known": false,
+      "tested": 1,
+      "set": 0,
+      "cleared": 0,
+      "programs": 1,
+      "url": "https://leonidapedia.wiki/code/app?flag=0x187CFDC7"
+    },
+    {
+      "name": "0x196CAF8E",
+      "key": "0x196CAF8E",
+      "known": false,
+      "tested": 1,
+      "set": 0,
+      "cleared": 0,
+      "programs": 1,
+      "url": "https://leonidapedia.wiki/code/app?flag=0x196CAF8E"
+    },
+    {
+      "name": "0x1ACB540B",
+      "key": "0x1ACB540B",
+      "known": false,
+      "tested": 1,
+      "set": 0,
+      "cleared": 0,
+      "programs": 1,
+      "url": "https://leonidapedia.wiki/code/app?flag=0x1ACB540B"
+    },
+    {
+      "name": "0x1C70F420",
+      "key": "0x1C70F420",
+      "known": false,
+      "tested": 1,
+      "set": 0,
+      "cleared": 0,
+      "programs": 1,
+      "url": "https://leonidapedia.wiki/code/app?flag=0x1C70F420"
+    },
+    {
+      "name": "0x1D50CC78",
+      "key": "0x1D50CC78",
+      "known": false,
+      "tested": 1,
+      "set": 0,
+      "cleared": 0,
+      "programs": 1,
+      "url": "https://leonidapedia.wiki/code/app?flag=0x1D50CC78"
+    },
+    {
+      "name": "0x1EBB8E28",
+      "key": "0x1EBB8E28",
+      "known": false,
+      "tested": 1,
+      "set": 0,
+      "cleared": 0,
+      "programs": 1,
+      "url": "https://leonidapedia.wiki/code/app?flag=0x1EBB8E28"
+    },
+    {
+      "name": "0x1EF17F6D",
+      "key": "0x1EF17F6D",
+      "known": false,
+      "tested": 1,
+      "set": 0,
+      "cleared": 0,
+      "programs": 1,
+      "url": "https://leonidapedia.wiki/code/app?flag=0x1EF17F6D"
+    },
+    {
+      "name": "0x214A91AD",
+      "key": "0x214A91AD",
+      "known": false,
+      "tested": 1,
+      "set": 0,
+      "cleared": 0,
+      "programs": 1,
+      "url": "https://leonidapedia.wiki/code/app?flag=0x214A91AD"
+    },
+    {
+      "name": "0x21FC4B1C",
+      "key": "0x21FC4B1C",
+      "known": false,
+      "tested": 0,
+      "set": 0,
+      "cleared": 1,
+      "programs": 1,
+      "url": "https://leonidapedia.wiki/code/app?flag=0x21FC4B1C"
+    },
+    {
+      "name": "0x237B8034",
+      "key": "0x237B8034",
+      "known": false,
+      "tested": 1,
+      "set": 0,
+      "cleared": 0,
+      "programs": 1,
+      "url": "https://leonidapedia.wiki/code/app?flag=0x237B8034"
+    },
+    {
+      "name": "0x23EF5CDB",
+      "key": "0x23EF5CDB",
+      "known": false,
+      "tested": 1,
+      "set": 0,
+      "cleared": 0,
+      "programs": 1,
+      "url": "https://leonidapedia.wiki/code/app?flag=0x23EF5CDB"
+    },
+    {
+      "name": "0x242CED76",
+      "key": "0x242CED76",
+      "known": false,
+      "tested": 1,
+      "set": 0,
+      "cleared": 0,
+      "programs": 1,
+      "url": "https://leonidapedia.wiki/code/app?flag=0x242CED76"
+    },
+    {
+      "name": "0x24C66840",
+      "key": "0x24C66840",
+      "known": false,
+      "tested": 1,
+      "set": 0,
+      "cleared": 0,
+      "programs": 1,
+      "url": "https://leonidapedia.wiki/code/app?flag=0x24C66840"
+    },
+    {
+      "name": "0x25DE06FA",
+      "key": "0x25DE06FA",
+      "known": false,
+      "tested": 1,
+      "set": 0,
+      "cleared": 0,
+      "programs": 1,
+      "url": "https://leonidapedia.wiki/code/app?flag=0x25DE06FA"
+    },
+    {
+      "name": "0x261F71AF",
+      "key": "0x261F71AF",
+      "known": false,
+      "tested": 1,
+      "set": 0,
+      "cleared": 0,
+      "programs": 1,
+      "url": "https://leonidapedia.wiki/code/app?flag=0x261F71AF"
+    },
+    {
+      "name": "0x27EEEC81",
+      "key": "0x27EEEC81",
+      "known": false,
+      "tested": 0,
+      "set": 0,
+      "cleared": 1,
+      "programs": 1,
+      "url": "https://leonidapedia.wiki/code/app?flag=0x27EEEC81"
+    },
+    {
+      "name": "0x28D9D595",
+      "key": "0x28D9D595",
+      "known": false,
+      "tested": 1,
+      "set": 0,
+      "cleared": 0,
+      "programs": 1,
+      "url": "https://leonidapedia.wiki/code/app?flag=0x28D9D595"
+    },
+    {
+      "name": "0x28E6D95F",
+      "key": "0x28E6D95F",
+      "known": false,
+      "tested": 1,
+      "set": 0,
+      "cleared": 0,
+      "programs": 1,
+      "url": "https://leonidapedia.wiki/code/app?flag=0x28E6D95F"
+    },
+    {
+      "name": "0x2A9473BB",
+      "key": "0x2A9473BB",
+      "known": false,
+      "tested": 1,
+      "set": 0,
+      "cleared": 0,
+      "programs": 1,
+      "url": "https://leonidapedia.wiki/code/app?flag=0x2A9473BB"
+    },
+    {
+      "name": "0x2A962079",
+      "key": "0x2A962079",
+      "known": false,
+      "tested": 1,
+      "set": 0,
+      "cleared": 0,
+      "programs": 1,
+      "url": "https://leonidapedia.wiki/code/app?flag=0x2A962079"
+    },
+    {
+      "name": "0x2B56B8B9",
+      "key": "0x2B56B8B9",
+      "known": false,
+      "tested": 1,
+      "set": 0,
+      "cleared": 0,
+      "programs": 1,
+      "url": "https://leonidapedia.wiki/code/app?flag=0x2B56B8B9"
+    },
+    {
+      "name": "0x2BECF8BC",
+      "key": "0x2BECF8BC",
+      "known": false,
+      "tested": 1,
+      "set": 0,
+      "cleared": 0,
+      "programs": 1,
+      "url": "https://leonidapedia.wiki/code/app?flag=0x2BECF8BC"
+    },
+    {
+      "name": "0x305BDD4D",
+      "key": "0x305BDD4D",
+      "known": false,
+      "tested": 1,
+      "set": 0,
+      "cleared": 0,
+      "programs": 1,
+      "url": "https://leonidapedia.wiki/code/app?flag=0x305BDD4D"
+    },
+    {
+      "name": "0x3316E435",
+      "key": "0x3316E435",
+      "known": false,
+      "tested": 1,
+      "set": 0,
+      "cleared": 0,
+      "programs": 1,
+      "url": "https://leonidapedia.wiki/code/app?flag=0x3316E435"
+    },
+    {
+      "name": "0x3461A401",
+      "key": "0x3461A401",
+      "known": false,
+      "tested": 1,
+      "set": 0,
+      "cleared": 0,
+      "programs": 1,
+      "url": "https://leonidapedia.wiki/code/app?flag=0x3461A401"
+    },
+    {
+      "name": "0x357D9DB6",
+      "key": "0x357D9DB6",
+      "known": false,
+      "tested": 1,
+      "set": 0,
+      "cleared": 0,
+      "programs": 1,
+      "url": "https://leonidapedia.wiki/code/app?flag=0x357D9DB6"
+    },
+    {
+      "name": "0x35D0EBAF",
+      "key": "0x35D0EBAF",
+      "known": false,
+      "tested": 0,
+      "set": 0,
+      "cleared": 1,
+      "programs": 1,
+      "url": "https://leonidapedia.wiki/code/app?flag=0x35D0EBAF"
+    },
+    {
+      "name": "0x375B8237",
+      "key": "0x375B8237",
+      "known": false,
+      "tested": 1,
+      "set": 0,
+      "cleared": 0,
+      "programs": 1,
+      "url": "https://leonidapedia.wiki/code/app?flag=0x375B8237"
+    },
+    {
+      "name": "0x38A366D5",
+      "key": "0x38A366D5",
+      "known": false,
+      "tested": 1,
+      "set": 0,
+      "cleared": 0,
+      "programs": 1,
+      "url": "https://leonidapedia.wiki/code/app?flag=0x38A366D5"
+    },
+    {
+      "name": "0x38F0C63B",
+      "key": "0x38F0C63B",
+      "known": false,
+      "tested": 1,
+      "set": 0,
+      "cleared": 0,
+      "programs": 1,
+      "url": "https://leonidapedia.wiki/code/app?flag=0x38F0C63B"
+    },
+    {
+      "name": "0x39A73A37",
+      "key": "0x39A73A37",
+      "known": false,
+      "tested": 1,
+      "set": 0,
+      "cleared": 0,
+      "programs": 1,
+      "url": "https://leonidapedia.wiki/code/app?flag=0x39A73A37"
+    },
+    {
+      "name": "0x3C7897B0",
+      "key": "0x3C7897B0",
+      "known": false,
+      "tested": 1,
+      "set": 0,
+      "cleared": 0,
+      "programs": 1,
+      "url": "https://leonidapedia.wiki/code/app?flag=0x3C7897B0"
+    },
+    {
+      "name": "0x3DDA234F",
+      "key": "0x3DDA234F",
+      "known": false,
+      "tested": 0,
+      "set": 0,
+      "cleared": 1,
+      "programs": 1,
+      "url": "https://leonidapedia.wiki/code/app?flag=0x3DDA234F"
+    },
+    {
+      "name": "0x3F5C3C7A",
+      "key": "0x3F5C3C7A",
+      "known": false,
+      "tested": 1,
+      "set": 0,
+      "cleared": 0,
+      "programs": 1,
+      "url": "https://leonidapedia.wiki/code/app?flag=0x3F5C3C7A"
+    },
+    {
+      "name": "0x3FD8F089",
+      "key": "0x3FD8F089",
+      "known": false,
+      "tested": 1,
+      "set": 0,
+      "cleared": 0,
+      "programs": 1,
+      "url": "https://leonidapedia.wiki/code/app?flag=0x3FD8F089"
+    },
+    {
+      "name": "0x40A588F4",
+      "key": "0x40A588F4",
+      "known": false,
+      "tested": 1,
+      "set": 0,
+      "cleared": 0,
+      "programs": 1,
+      "url": "https://leonidapedia.wiki/code/app?flag=0x40A588F4"
+    },
+    {
+      "name": "0x42FE8B42",
+      "key": "0x42FE8B42",
+      "known": false,
+      "tested": 1,
+      "set": 0,
+      "cleared": 0,
+      "programs": 1,
+      "url": "https://leonidapedia.wiki/code/app?flag=0x42FE8B42"
+    },
+    {
+      "name": "0x4350B1C8",
+      "key": "0x4350B1C8",
+      "known": false,
+      "tested": 1,
+      "set": 0,
+      "cleared": 0,
+      "programs": 1,
+      "url": "https://leonidapedia.wiki/code/app?flag=0x4350B1C8"
+    },
+    {
+      "name": "0x44D522FC",
+      "key": "0x44D522FC",
+      "known": false,
+      "tested": 1,
+      "set": 0,
+      "cleared": 0,
+      "programs": 1,
+      "url": "https://leonidapedia.wiki/code/app?flag=0x44D522FC"
+    },
+    {
+      "name": "0x46CE2D9D",
+      "key": "0x46CE2D9D",
+      "known": false,
+      "tested": 1,
+      "set": 0,
+      "cleared": 0,
+      "programs": 1,
+      "url": "https://leonidapedia.wiki/code/app?flag=0x46CE2D9D"
+    },
+    {
+      "name": "0x48B622EF",
+      "key": "0x48B622EF",
+      "known": false,
+      "tested": 1,
+      "set": 0,
+      "cleared": 0,
+      "programs": 1,
+      "url": "https://leonidapedia.wiki/code/app?flag=0x48B622EF"
+    },
+    {
+      "name": "0x48EDF9CB",
+      "key": "0x48EDF9CB",
+      "known": false,
+      "tested": 1,
+      "set": 0,
+      "cleared": 0,
+      "programs": 1,
+      "url": "https://leonidapedia.wiki/code/app?flag=0x48EDF9CB"
+    },
+    {
+      "name": "0x49029730",
+      "key": "0x49029730",
+      "known": false,
+      "tested": 1,
+      "set": 0,
+      "cleared": 0,
+      "programs": 1,
+      "url": "https://leonidapedia.wiki/code/app?flag=0x49029730"
+    },
+    {
+      "name": "0x4A3DCFB9",
+      "key": "0x4A3DCFB9",
+      "known": false,
+      "tested": 1,
+      "set": 0,
+      "cleared": 0,
+      "programs": 1,
+      "url": "https://leonidapedia.wiki/code/app?flag=0x4A3DCFB9"
+    },
+    {
+      "name": "0x4A470F6A",
+      "key": "0x4A470F6A",
+      "known": false,
+      "tested": 1,
+      "set": 0,
+      "cleared": 0,
+      "programs": 1,
+      "url": "https://leonidapedia.wiki/code/app?flag=0x4A470F6A"
+    },
+    {
+      "name": "0x4B093614",
+      "key": "0x4B093614",
+      "known": false,
+      "tested": 1,
+      "set": 0,
+      "cleared": 0,
+      "programs": 1,
+      "url": "https://leonidapedia.wiki/code/app?flag=0x4B093614"
+    },
+    {
+      "name": "0x4B77B5A2",
+      "key": "0x4B77B5A2",
+      "known": false,
+      "tested": 1,
+      "set": 0,
+      "cleared": 0,
+      "programs": 1,
+      "url": "https://leonidapedia.wiki/code/app?flag=0x4B77B5A2"
+    },
+    {
+      "name": "0x4BF14A4B",
+      "key": "0x4BF14A4B",
+      "known": false,
+      "tested": 1,
+      "set": 0,
+      "cleared": 0,
+      "programs": 1,
+      "url": "https://leonidapedia.wiki/code/app?flag=0x4BF14A4B"
+    },
+    {
+      "name": "0x4C20863B",
+      "key": "0x4C20863B",
+      "known": false,
+      "tested": 1,
+      "set": 0,
+      "cleared": 0,
+      "programs": 1,
+      "url": "https://leonidapedia.wiki/code/app?flag=0x4C20863B"
+    },
+    {
+      "name": "0x51097105",
+      "key": "0x51097105",
+      "known": false,
+      "tested": 1,
+      "set": 0,
+      "cleared": 0,
+      "programs": 1,
+      "url": "https://leonidapedia.wiki/code/app?flag=0x51097105"
+    },
+    {
+      "name": "0x517B96DF",
+      "key": "0x517B96DF",
+      "known": false,
+      "tested": 1,
+      "set": 0,
+      "cleared": 0,
+      "programs": 1,
+      "url": "https://leonidapedia.wiki/code/app?flag=0x517B96DF"
+    },
+    {
+      "name": "0x51BA6760",
+      "key": "0x51BA6760",
+      "known": false,
+      "tested": 1,
+      "set": 0,
+      "cleared": 0,
+      "programs": 1,
+      "url": "https://leonidapedia.wiki/code/app?flag=0x51BA6760"
+    },
+    {
+      "name": "0x524E77A8",
+      "key": "0x524E77A8",
+      "known": false,
+      "tested": 1,
+      "set": 0,
+      "cleared": 0,
+      "programs": 1,
+      "url": "https://leonidapedia.wiki/code/app?flag=0x524E77A8"
+    },
+    {
+      "name": "0x525D702F",
+      "key": "0x525D702F",
+      "known": false,
+      "tested": 1,
+      "set": 0,
+      "cleared": 0,
+      "programs": 1,
+      "url": "https://leonidapedia.wiki/code/app?flag=0x525D702F"
+    },
+    {
+      "name": "0x53D2DDE4",
+      "key": "0x53D2DDE4",
+      "known": false,
+      "tested": 1,
+      "set": 0,
+      "cleared": 0,
+      "programs": 1,
+      "url": "https://leonidapedia.wiki/code/app?flag=0x53D2DDE4"
+    },
+    {
+      "name": "0x541FFCA3",
+      "key": "0x541FFCA3",
+      "known": false,
+      "tested": 1,
+      "set": 0,
+      "cleared": 0,
+      "programs": 1,
+      "url": "https://leonidapedia.wiki/code/app?flag=0x541FFCA3"
+    },
+    {
+      "name": "0x543E347C",
+      "key": "0x543E347C",
+      "known": false,
+      "tested": 1,
+      "set": 0,
+      "cleared": 0,
+      "programs": 1,
+      "url": "https://leonidapedia.wiki/code/app?flag=0x543E347C"
+    },
+    {
+      "name": "0x56AA1B93",
+      "key": "0x56AA1B93",
+      "known": false,
+      "tested": 1,
+      "set": 0,
+      "cleared": 0,
+      "programs": 1,
+      "url": "https://leonidapedia.wiki/code/app?flag=0x56AA1B93"
+    },
+    {
+      "name": "0x56D300DE",
+      "key": "0x56D300DE",
+      "known": false,
+      "tested": 1,
+      "set": 0,
+      "cleared": 0,
+      "programs": 1,
+      "url": "https://leonidapedia.wiki/code/app?flag=0x56D300DE"
+    },
+    {
+      "name": "0x58A95234",
+      "key": "0x58A95234",
+      "known": false,
+      "tested": 1,
+      "set": 0,
+      "cleared": 0,
+      "programs": 1,
+      "url": "https://leonidapedia.wiki/code/app?flag=0x58A95234"
+    },
+    {
+      "name": "0x58F06D1E",
+      "key": "0x58F06D1E",
+      "known": false,
+      "tested": 1,
+      "set": 0,
+      "cleared": 0,
+      "programs": 1,
+      "url": "https://leonidapedia.wiki/code/app?flag=0x58F06D1E"
+    },
+    {
+      "name": "0x591C47CA",
+      "key": "0x591C47CA",
+      "known": false,
+      "tested": 1,
+      "set": 0,
+      "cleared": 0,
+      "programs": 1,
+      "url": "https://leonidapedia.wiki/code/app?flag=0x591C47CA"
+    },
+    {
+      "name": "0x5942D8D7",
+      "key": "0x5942D8D7",
+      "known": false,
+      "tested": 1,
+      "set": 0,
+      "cleared": 0,
+      "programs": 1,
+      "url": "https://leonidapedia.wiki/code/app?flag=0x5942D8D7"
+    },
+    {
+      "name": "0x59AC6653",
+      "key": "0x59AC6653",
+      "known": false,
+      "tested": 1,
+      "set": 0,
+      "cleared": 0,
+      "programs": 1,
+      "url": "https://leonidapedia.wiki/code/app?flag=0x59AC6653"
+    },
+    {
+      "name": "0x5AEDE574",
+      "key": "0x5AEDE574",
+      "known": false,
+      "tested": 1,
+      "set": 0,
+      "cleared": 0,
+      "programs": 1,
+      "url": "https://leonidapedia.wiki/code/app?flag=0x5AEDE574"
+    },
+    {
+      "name": "0x5BDFF4D3",
+      "key": "0x5BDFF4D3",
+      "known": false,
+      "tested": 1,
+      "set": 0,
+      "cleared": 0,
+      "programs": 1,
+      "url": "https://leonidapedia.wiki/code/app?flag=0x5BDFF4D3"
+    },
+    {
+      "name": "0x5E6901CC",
+      "key": "0x5E6901CC",
+      "known": false,
+      "tested": 1,
+      "set": 0,
+      "cleared": 0,
+      "programs": 1,
+      "url": "https://leonidapedia.wiki/code/app?flag=0x5E6901CC"
+    },
+    {
+      "name": "0x5EA104BC",
+      "key": "0x5EA104BC",
+      "known": false,
+      "tested": 1,
+      "set": 0,
+      "cleared": 0,
+      "programs": 1,
+      "url": "https://leonidapedia.wiki/code/app?flag=0x5EA104BC"
+    },
+    {
+      "name": "0x607E2BD8",
+      "key": "0x607E2BD8",
+      "known": false,
+      "tested": 1,
+      "set": 0,
+      "cleared": 0,
+      "programs": 1,
+      "url": "https://leonidapedia.wiki/code/app?flag=0x607E2BD8"
+    },
+    {
+      "name": "0x624B3CC0",
+      "key": "0x624B3CC0",
+      "known": false,
+      "tested": 1,
+      "set": 0,
+      "cleared": 0,
+      "programs": 1,
+      "url": "https://leonidapedia.wiki/code/app?flag=0x624B3CC0"
+    },
+    {
+      "name": "0x6371ABC0",
+      "key": "0x6371ABC0",
+      "known": false,
+      "tested": 1,
+      "set": 0,
+      "cleared": 0,
+      "programs": 1,
+      "url": "https://leonidapedia.wiki/code/app?flag=0x6371ABC0"
+    },
+    {
+      "name": "0x66568447",
+      "key": "0x66568447",
+      "known": false,
+      "tested": 1,
+      "set": 0,
+      "cleared": 0,
+      "programs": 1,
+      "url": "https://leonidapedia.wiki/code/app?flag=0x66568447"
+    },
+    {
+      "name": "0x67762E46",
+      "key": "0x67762E46",
+      "known": false,
+      "tested": 0,
+      "set": 0,
+      "cleared": 1,
+      "programs": 1,
+      "url": "https://leonidapedia.wiki/code/app?flag=0x67762E46"
+    },
+    {
+      "name": "0x67F9A968",
+      "key": "0x67F9A968",
+      "known": false,
+      "tested": 1,
+      "set": 0,
+      "cleared": 0,
+      "programs": 1,
+      "url": "https://leonidapedia.wiki/code/app?flag=0x67F9A968"
+    },
+    {
+      "name": "0x680BC7D8",
+      "key": "0x680BC7D8",
+      "known": false,
+      "tested": 1,
+      "set": 0,
+      "cleared": 0,
+      "programs": 1,
+      "url": "https://leonidapedia.wiki/code/app?flag=0x680BC7D8"
+    },
+    {
+      "name": "0x6A29D107",
+      "key": "0x6A29D107",
+      "known": false,
+      "tested": 0,
+      "set": 0,
+      "cleared": 1,
+      "programs": 1,
+      "url": "https://leonidapedia.wiki/code/app?flag=0x6A29D107"
+    },
+    {
+      "name": "0x6B3E71C5",
+      "key": "0x6B3E71C5",
+      "known": false,
+      "tested": 1,
+      "set": 0,
+      "cleared": 0,
+      "programs": 1,
+      "url": "https://leonidapedia.wiki/code/app?flag=0x6B3E71C5"
+    },
+    {
+      "name": "0x6D6DD0ED",
+      "key": "0x6D6DD0ED",
+      "known": false,
+      "tested": 1,
+      "set": 0,
+      "cleared": 0,
+      "programs": 1,
+      "url": "https://leonidapedia.wiki/code/app?flag=0x6D6DD0ED"
+    },
+    {
+      "name": "0x6DF956BD",
+      "key": "0x6DF956BD",
+      "known": false,
+      "tested": 1,
+      "set": 0,
+      "cleared": 0,
+      "programs": 1,
+      "url": "https://leonidapedia.wiki/code/app?flag=0x6DF956BD"
+    },
+    {
+      "name": "0x6EBF0C24",
+      "key": "0x6EBF0C24",
+      "known": false,
+      "tested": 1,
+      "set": 0,
+      "cleared": 0,
+      "programs": 1,
+      "url": "https://leonidapedia.wiki/code/app?flag=0x6EBF0C24"
+    },
+    {
+      "name": "0x715E26C0",
+      "key": "0x715E26C0",
+      "known": false,
+      "tested": 1,
+      "set": 0,
+      "cleared": 0,
+      "programs": 1,
+      "url": "https://leonidapedia.wiki/code/app?flag=0x715E26C0"
+    },
+    {
+      "name": "0x724B2B39",
+      "key": "0x724B2B39",
+      "known": false,
+      "tested": 1,
+      "set": 0,
+      "cleared": 0,
+      "programs": 1,
+      "url": "https://leonidapedia.wiki/code/app?flag=0x724B2B39"
+    },
+    {
+      "name": "0x7403D904",
+      "key": "0x7403D904",
+      "known": false,
+      "tested": 1,
+      "set": 0,
+      "cleared": 0,
+      "programs": 1,
+      "url": "https://leonidapedia.wiki/code/app?flag=0x7403D904"
+    },
+    {
+      "name": "0x751BA39C",
+      "key": "0x751BA39C",
+      "known": false,
+      "tested": 1,
+      "set": 0,
+      "cleared": 0,
+      "programs": 1,
+      "url": "https://leonidapedia.wiki/code/app?flag=0x751BA39C"
+    },
+    {
+      "name": "0x757094D5",
+      "key": "0x757094D5",
+      "known": false,
+      "tested": 1,
+      "set": 0,
+      "cleared": 0,
+      "programs": 1,
+      "url": "https://leonidapedia.wiki/code/app?flag=0x757094D5"
+    },
+    {
+      "name": "0x76A1CBBC",
+      "key": "0x76A1CBBC",
+      "known": false,
+      "tested": 1,
+      "set": 0,
+      "cleared": 0,
+      "programs": 1,
+      "url": "https://leonidapedia.wiki/code/app?flag=0x76A1CBBC"
+    },
+    {
+      "name": "0x76EA8EB6",
+      "key": "0x76EA8EB6",
+      "known": false,
+      "tested": 1,
+      "set": 0,
+      "cleared": 0,
+      "programs": 1,
+      "url": "https://leonidapedia.wiki/code/app?flag=0x76EA8EB6"
+    },
+    {
+      "name": "0x7999A307",
+      "key": "0x7999A307",
+      "known": false,
+      "tested": 1,
+      "set": 0,
+      "cleared": 0,
+      "programs": 1,
+      "url": "https://leonidapedia.wiki/code/app?flag=0x7999A307"
+    },
+    {
+      "name": "0x79C455DC",
+      "key": "0x79C455DC",
+      "known": false,
+      "tested": 1,
+      "set": 0,
+      "cleared": 0,
+      "programs": 1,
+      "url": "https://leonidapedia.wiki/code/app?flag=0x79C455DC"
+    },
+    {
+      "name": "0x7A86167F",
+      "key": "0x7A86167F",
+      "known": false,
+      "tested": 1,
+      "set": 0,
+      "cleared": 0,
+      "programs": 1,
+      "url": "https://leonidapedia.wiki/code/app?flag=0x7A86167F"
+    },
+    {
+      "name": "0x7AF0995F",
+      "key": "0x7AF0995F",
+      "known": false,
+      "tested": 1,
+      "set": 0,
+      "cleared": 0,
+      "programs": 1,
+      "url": "https://leonidapedia.wiki/code/app?flag=0x7AF0995F"
+    },
+    {
+      "name": "0x7B4F6DB1",
+      "key": "0x7B4F6DB1",
+      "known": false,
+      "tested": 1,
+      "set": 0,
+      "cleared": 0,
+      "programs": 1,
+      "url": "https://leonidapedia.wiki/code/app?flag=0x7B4F6DB1"
+    },
+    {
+      "name": "0x7BD4C6D7",
+      "key": "0x7BD4C6D7",
+      "known": false,
+      "tested": 1,
+      "set": 0,
+      "cleared": 0,
+      "programs": 1,
+      "url": "https://leonidapedia.wiki/code/app?flag=0x7BD4C6D7"
+    },
+    {
+      "name": "0x7D3156CA",
+      "key": "0x7D3156CA",
+      "known": false,
+      "tested": 1,
+      "set": 0,
+      "cleared": 0,
+      "programs": 1,
+      "url": "https://leonidapedia.wiki/code/app?flag=0x7D3156CA"
+    },
+    {
+      "name": "0x7D63763C",
+      "key": "0x7D63763C",
+      "known": false,
+      "tested": 1,
+      "set": 0,
+      "cleared": 0,
+      "programs": 1,
+      "url": "https://leonidapedia.wiki/code/app?flag=0x7D63763C"
+    },
+    {
+      "name": "0x7D8A47F5",
+      "key": "0x7D8A47F5",
+      "known": false,
+      "tested": 1,
+      "set": 0,
+      "cleared": 0,
+      "programs": 1,
+      "url": "https://leonidapedia.wiki/code/app?flag=0x7D8A47F5"
+    },
+    {
+      "name": "0x7F3BE692",
+      "key": "0x7F3BE692",
+      "known": false,
+      "tested": 1,
+      "set": 0,
+      "cleared": 0,
+      "programs": 1,
+      "url": "https://leonidapedia.wiki/code/app?flag=0x7F3BE692"
+    },
+    {
+      "name": "0x80653960",
+      "key": "0x80653960",
+      "known": false,
+      "tested": 1,
+      "set": 0,
+      "cleared": 0,
+      "programs": 1,
+      "url": "https://leonidapedia.wiki/code/app?flag=0x80653960"
+    },
+    {
+      "name": "0x81339040",
+      "key": "0x81339040",
+      "known": false,
+      "tested": 0,
+      "set": 0,
+      "cleared": 1,
+      "programs": 1,
+      "url": "https://leonidapedia.wiki/code/app?flag=0x81339040"
+    },
+    {
+      "name": "0x813B7494",
+      "key": "0x813B7494",
+      "known": false,
+      "tested": 1,
+      "set": 0,
+      "cleared": 0,
+      "programs": 1,
+      "url": "https://leonidapedia.wiki/code/app?flag=0x813B7494"
+    },
+    {
+      "name": "0x827E616C",
+      "key": "0x827E616C",
+      "known": false,
+      "tested": 1,
+      "set": 0,
+      "cleared": 0,
+      "programs": 1,
+      "url": "https://leonidapedia.wiki/code/app?flag=0x827E616C"
+    },
+    {
+      "name": "0x835BC1F4",
+      "key": "0x835BC1F4",
+      "known": false,
+      "tested": 1,
+      "set": 0,
+      "cleared": 0,
+      "programs": 1,
+      "url": "https://leonidapedia.wiki/code/app?flag=0x835BC1F4"
+    },
+    {
+      "name": "0x83647E0D",
+      "key": "0x83647E0D",
+      "known": false,
+      "tested": 1,
+      "set": 0,
+      "cleared": 0,
+      "programs": 1,
+      "url": "https://leonidapedia.wiki/code/app?flag=0x83647E0D"
+    },
+    {
+      "name": "0x836A8AFD",
+      "key": "0x836A8AFD",
+      "known": false,
+      "tested": 1,
+      "set": 0,
+      "cleared": 0,
+      "programs": 1,
+      "url": "https://leonidapedia.wiki/code/app?flag=0x836A8AFD"
+    },
+    {
+      "name": "0x83FA55BA",
+      "key": "0x83FA55BA",
+      "known": false,
+      "tested": 1,
+      "set": 0,
+      "cleared": 0,
+      "programs": 1,
+      "url": "https://leonidapedia.wiki/code/app?flag=0x83FA55BA"
+    },
+    {
+      "name": "0x84D7867A",
+      "key": "0x84D7867A",
+      "known": false,
+      "tested": 1,
+      "set": 0,
+      "cleared": 0,
+      "programs": 1,
+      "url": "https://leonidapedia.wiki/code/app?flag=0x84D7867A"
+    },
+    {
+      "name": "0x8524DE0C",
+      "key": "0x8524DE0C",
+      "known": false,
+      "tested": 1,
+      "set": 0,
+      "cleared": 0,
+      "programs": 1,
+      "url": "https://leonidapedia.wiki/code/app?flag=0x8524DE0C"
+    },
+    {
+      "name": "0x852E2B3D",
+      "key": "0x852E2B3D",
+      "known": false,
+      "tested": 1,
+      "set": 0,
+      "cleared": 0,
+      "programs": 1,
+      "url": "https://leonidapedia.wiki/code/app?flag=0x852E2B3D"
+    },
+    {
+      "name": "0x855C25AC",
+      "key": "0x855C25AC",
+      "known": false,
+      "tested": 1,
+      "set": 0,
+      "cleared": 0,
+      "programs": 1,
+      "url": "https://leonidapedia.wiki/code/app?flag=0x855C25AC"
+    },
+    {
+      "name": "0x869C84A2",
+      "key": "0x869C84A2",
+      "known": false,
+      "tested": 1,
+      "set": 0,
+      "cleared": 0,
+      "programs": 1,
+      "url": "https://leonidapedia.wiki/code/app?flag=0x869C84A2"
+    },
+    {
+      "name": "0x88120AAB",
+      "key": "0x88120AAB",
+      "known": false,
+      "tested": 1,
+      "set": 0,
+      "cleared": 0,
+      "programs": 1,
+      "url": "https://leonidapedia.wiki/code/app?flag=0x88120AAB"
+    },
+    {
+      "name": "0x898E40C6",
+      "key": "0x898E40C6",
+      "known": false,
+      "tested": 1,
+      "set": 0,
+      "cleared": 0,
+      "programs": 1,
+      "url": "https://leonidapedia.wiki/code/app?flag=0x898E40C6"
+    },
+    {
+      "name": "0x8EBFA702",
+      "key": "0x8EBFA702",
+      "known": false,
+      "tested": 1,
+      "set": 0,
+      "cleared": 0,
+      "programs": 1,
+      "url": "https://leonidapedia.wiki/code/app?flag=0x8EBFA702"
+    },
+    {
+      "name": "0x8EE165EB",
+      "key": "0x8EE165EB",
+      "known": false,
+      "tested": 1,
+      "set": 0,
+      "cleared": 0,
+      "programs": 1,
+      "url": "https://leonidapedia.wiki/code/app?flag=0x8EE165EB"
+    },
+    {
+      "name": "0x8EEA5213",
+      "key": "0x8EEA5213",
+      "known": false,
+      "tested": 1,
+      "set": 0,
+      "cleared": 0,
+      "programs": 1,
+      "url": "https://leonidapedia.wiki/code/app?flag=0x8EEA5213"
+    },
+    {
+      "name": "0x9178B56A",
+      "key": "0x9178B56A",
+      "known": false,
+      "tested": 1,
+      "set": 0,
+      "cleared": 0,
+      "programs": 1,
+      "url": "https://leonidapedia.wiki/code/app?flag=0x9178B56A"
+    },
+    {
+      "name": "0x92986AF4",
+      "key": "0x92986AF4",
+      "known": false,
+      "tested": 1,
+      "set": 0,
+      "cleared": 0,
+      "programs": 1,
+      "url": "https://leonidapedia.wiki/code/app?flag=0x92986AF4"
+    },
+    {
+      "name": "0x92B44649",
+      "key": "0x92B44649",
+      "known": false,
+      "tested": 1,
+      "set": 0,
+      "cleared": 0,
+      "programs": 1,
+      "url": "https://leonidapedia.wiki/code/app?flag=0x92B44649"
+    },
+    {
+      "name": "0x9326E5B5",
+      "key": "0x9326E5B5",
+      "known": false,
+      "tested": 1,
+      "set": 0,
+      "cleared": 0,
+      "programs": 1,
+      "url": "https://leonidapedia.wiki/code/app?flag=0x9326E5B5"
+    },
+    {
+      "name": "0x961EF62C",
+      "key": "0x961EF62C",
+      "known": false,
+      "tested": 1,
+      "set": 0,
+      "cleared": 0,
+      "programs": 1,
+      "url": "https://leonidapedia.wiki/code/app?flag=0x961EF62C"
+    },
+    {
+      "name": "0x967AD41E",
+      "key": "0x967AD41E",
+      "known": false,
+      "tested": 1,
+      "set": 0,
+      "cleared": 0,
+      "programs": 1,
+      "url": "https://leonidapedia.wiki/code/app?flag=0x967AD41E"
+    },
+    {
+      "name": "0x97A43CB3",
+      "key": "0x97A43CB3",
+      "known": false,
+      "tested": 0,
+      "set": 0,
+      "cleared": 1,
+      "programs": 1,
+      "url": "https://leonidapedia.wiki/code/app?flag=0x97A43CB3"
+    },
+    {
+      "name": "0x97A5F8A1",
+      "key": "0x97A5F8A1",
+      "known": false,
+      "tested": 1,
+      "set": 0,
+      "cleared": 0,
+      "programs": 1,
+      "url": "https://leonidapedia.wiki/code/app?flag=0x97A5F8A1"
+    },
+    {
+      "name": "0x98D15780",
+      "key": "0x98D15780",
+      "known": false,
+      "tested": 1,
+      "set": 0,
+      "cleared": 0,
+      "programs": 1,
+      "url": "https://leonidapedia.wiki/code/app?flag=0x98D15780"
+    },
+    {
+      "name": "0x990576B0",
+      "key": "0x990576B0",
+      "known": false,
+      "tested": 1,
+      "set": 0,
+      "cleared": 0,
+      "programs": 1,
+      "url": "https://leonidapedia.wiki/code/app?flag=0x990576B0"
+    },
+    {
+      "name": "0x9C300777",
+      "key": "0x9C300777",
+      "known": false,
+      "tested": 1,
+      "set": 0,
+      "cleared": 0,
+      "programs": 1,
+      "url": "https://leonidapedia.wiki/code/app?flag=0x9C300777"
+    },
+    {
+      "name": "0x9C6CF8A8",
+      "key": "0x9C6CF8A8",
+      "known": false,
+      "tested": 1,
+      "set": 0,
+      "cleared": 0,
+      "programs": 1,
+      "url": "https://leonidapedia.wiki/code/app?flag=0x9C6CF8A8"
+    },
+    {
+      "name": "0x9CB68399",
+      "key": "0x9CB68399",
+      "known": false,
+      "tested": 1,
+      "set": 0,
+      "cleared": 0,
+      "programs": 1,
+      "url": "https://leonidapedia.wiki/code/app?flag=0x9CB68399"
+    },
+    {
+      "name": "0x9CDBE70C",
+      "key": "0x9CDBE70C",
+      "known": false,
+      "tested": 1,
+      "set": 0,
+      "cleared": 0,
+      "programs": 1,
+      "url": "https://leonidapedia.wiki/code/app?flag=0x9CDBE70C"
+    },
+    {
+      "name": "0x9E57C0B3",
+      "key": "0x9E57C0B3",
+      "known": false,
+      "tested": 1,
+      "set": 0,
+      "cleared": 0,
+      "programs": 1,
+      "url": "https://leonidapedia.wiki/code/app?flag=0x9E57C0B3"
+    },
+    {
+      "name": "0x9F4E99EC",
+      "key": "0x9F4E99EC",
+      "known": false,
+      "tested": 1,
+      "set": 0,
+      "cleared": 0,
+      "programs": 1,
+      "url": "https://leonidapedia.wiki/code/app?flag=0x9F4E99EC"
+    },
+    {
+      "name": "0xA021868C",
+      "key": "0xA021868C",
+      "known": false,
+      "tested": 1,
+      "set": 0,
+      "cleared": 0,
+      "programs": 1,
+      "url": "https://leonidapedia.wiki/code/app?flag=0xA021868C"
+    },
+    {
+      "name": "0xA150106E",
+      "key": "0xA150106E",
+      "known": false,
+      "tested": 1,
+      "set": 0,
+      "cleared": 0,
+      "programs": 1,
+      "url": "https://leonidapedia.wiki/code/app?flag=0xA150106E"
+    },
+    {
+      "name": "0xA336E74E",
+      "key": "0xA336E74E",
+      "known": false,
+      "tested": 1,
+      "set": 0,
+      "cleared": 0,
+      "programs": 1,
+      "url": "https://leonidapedia.wiki/code/app?flag=0xA336E74E"
+    },
+    {
+      "name": "0xA4090B8A",
+      "key": "0xA4090B8A",
+      "known": false,
+      "tested": 1,
+      "set": 0,
+      "cleared": 0,
+      "programs": 1,
+      "url": "https://leonidapedia.wiki/code/app?flag=0xA4090B8A"
+    },
+    {
+      "name": "0xA5BF7BDD",
+      "key": "0xA5BF7BDD",
+      "known": false,
+      "tested": 0,
+      "set": 0,
+      "cleared": 1,
+      "programs": 1,
+      "url": "https://leonidapedia.wiki/code/app?flag=0xA5BF7BDD"
+    },
+    {
+      "name": "0xA6A6364A",
+      "key": "0xA6A6364A",
+      "known": false,
+      "tested": 1,
+      "set": 0,
+      "cleared": 0,
+      "programs": 1,
+      "url": "https://leonidapedia.wiki/code/app?flag=0xA6A6364A"
+    },
+    {
+      "name": "0xA76C312B",
+      "key": "0xA76C312B",
+      "known": false,
+      "tested": 1,
+      "set": 0,
+      "cleared": 0,
+      "programs": 1,
+      "url": "https://leonidapedia.wiki/code/app?flag=0xA76C312B"
+    },
+    {
+      "name": "0xA80659E3",
+      "key": "0xA80659E3",
+      "known": false,
+      "tested": 0,
+      "set": 0,
+      "cleared": 1,
+      "programs": 1,
+      "url": "https://leonidapedia.wiki/code/app?flag=0xA80659E3"
+    },
+    {
+      "name": "0xA892FBD8",
+      "key": "0xA892FBD8",
+      "known": false,
+      "tested": 1,
+      "set": 0,
+      "cleared": 0,
+      "programs": 1,
+      "url": "https://leonidapedia.wiki/code/app?flag=0xA892FBD8"
+    },
+    {
+      "name": "0xA9A04EA6",
+      "key": "0xA9A04EA6",
+      "known": false,
+      "tested": 1,
+      "set": 0,
+      "cleared": 0,
+      "programs": 1,
+      "url": "https://leonidapedia.wiki/code/app?flag=0xA9A04EA6"
+    },
+    {
+      "name": "0xAB056270",
+      "key": "0xAB056270",
+      "known": false,
+      "tested": 1,
+      "set": 0,
+      "cleared": 0,
+      "programs": 1,
+      "url": "https://leonidapedia.wiki/code/app?flag=0xAB056270"
+    },
+    {
+      "name": "0xACB18CB5",
+      "key": "0xACB18CB5",
+      "known": false,
+      "tested": 1,
+      "set": 0,
+      "cleared": 0,
+      "programs": 1,
+      "url": "https://leonidapedia.wiki/code/app?flag=0xACB18CB5"
+    },
+    {
+      "name": "0xACD0191E",
+      "key": "0xACD0191E",
+      "known": false,
+      "tested": 1,
+      "set": 0,
+      "cleared": 0,
+      "programs": 1,
+      "url": "https://leonidapedia.wiki/code/app?flag=0xACD0191E"
+    },
+    {
+      "name": "0xAD278EBF",
+      "key": "0xAD278EBF",
+      "known": false,
+      "tested": 1,
+      "set": 0,
+      "cleared": 0,
+      "programs": 1,
+      "url": "https://leonidapedia.wiki/code/app?flag=0xAD278EBF"
+    },
+    {
+      "name": "0xAD70FC7C",
+      "key": "0xAD70FC7C",
+      "known": false,
+      "tested": 1,
+      "set": 0,
+      "cleared": 0,
+      "programs": 1,
+      "url": "https://leonidapedia.wiki/code/app?flag=0xAD70FC7C"
+    },
+    {
+      "name": "0xAE1AE1B1",
+      "key": "0xAE1AE1B1",
+      "known": false,
+      "tested": 0,
+      "set": 0,
+      "cleared": 1,
+      "programs": 1,
+      "url": "https://leonidapedia.wiki/code/app?flag=0xAE1AE1B1"
+    },
+    {
+      "name": "0xAE40F11E",
+      "key": "0xAE40F11E",
+      "known": false,
+      "tested": 1,
+      "set": 0,
+      "cleared": 0,
+      "programs": 1,
+      "url": "https://leonidapedia.wiki/code/app?flag=0xAE40F11E"
+    },
+    {
+      "name": "0xAE8AAF08",
+      "key": "0xAE8AAF08",
+      "known": false,
+      "tested": 1,
+      "set": 0,
+      "cleared": 0,
+      "programs": 1,
+      "url": "https://leonidapedia.wiki/code/app?flag=0xAE8AAF08"
+    },
+    {
+      "name": "0xAF4B2198",
+      "key": "0xAF4B2198",
+      "known": false,
+      "tested": 1,
+      "set": 0,
+      "cleared": 0,
+      "programs": 1,
+      "url": "https://leonidapedia.wiki/code/app?flag=0xAF4B2198"
+    },
+    {
+      "name": "0xB1387369",
+      "key": "0xB1387369",
+      "known": false,
+      "tested": 1,
+      "set": 0,
+      "cleared": 0,
+      "programs": 1,
+      "url": "https://leonidapedia.wiki/code/app?flag=0xB1387369"
+    },
+    {
+      "name": "0xB18BB5B6",
+      "key": "0xB18BB5B6",
+      "known": false,
+      "tested": 1,
+      "set": 0,
+      "cleared": 0,
+      "programs": 1,
+      "url": "https://leonidapedia.wiki/code/app?flag=0xB18BB5B6"
+    },
+    {
+      "name": "0xB45E98E2",
+      "key": "0xB45E98E2",
+      "known": false,
+      "tested": 1,
+      "set": 0,
+      "cleared": 0,
+      "programs": 1,
+      "url": "https://leonidapedia.wiki/code/app?flag=0xB45E98E2"
+    },
+    {
+      "name": "0xB46E560B",
+      "key": "0xB46E560B",
+      "known": false,
+      "tested": 1,
+      "set": 0,
+      "cleared": 0,
+      "programs": 1,
+      "url": "https://leonidapedia.wiki/code/app?flag=0xB46E560B"
+    },
+    {
+      "name": "0xB501AC0B",
+      "key": "0xB501AC0B",
+      "known": false,
+      "tested": 0,
+      "set": 0,
+      "cleared": 1,
+      "programs": 1,
+      "url": "https://leonidapedia.wiki/code/app?flag=0xB501AC0B"
+    },
+    {
+      "name": "0xB667D8F4",
+      "key": "0xB667D8F4",
+      "known": false,
+      "tested": 1,
+      "set": 0,
+      "cleared": 0,
+      "programs": 1,
+      "url": "https://leonidapedia.wiki/code/app?flag=0xB667D8F4"
+    },
+    {
+      "name": "0xB8B50B2F",
+      "key": "0xB8B50B2F",
+      "known": false,
+      "tested": 1,
+      "set": 0,
+      "cleared": 0,
+      "programs": 1,
+      "url": "https://leonidapedia.wiki/code/app?flag=0xB8B50B2F"
+    },
+    {
+      "name": "0xB8B9D2B0",
+      "key": "0xB8B9D2B0",
+      "known": false,
+      "tested": 1,
+      "set": 0,
+      "cleared": 0,
+      "programs": 1,
+      "url": "https://leonidapedia.wiki/code/app?flag=0xB8B9D2B0"
+    },
+    {
+      "name": "0xB9864F97",
+      "key": "0xB9864F97",
+      "known": false,
+      "tested": 1,
+      "set": 0,
+      "cleared": 0,
+      "programs": 1,
+      "url": "https://leonidapedia.wiki/code/app?flag=0xB9864F97"
+    },
+    {
+      "name": "0xBAA0F66C",
+      "key": "0xBAA0F66C",
+      "known": false,
+      "tested": 1,
+      "set": 0,
+      "cleared": 0,
+      "programs": 1,
+      "url": "https://leonidapedia.wiki/code/app?flag=0xBAA0F66C"
+    },
+    {
+      "name": "0xBE89FFD1",
+      "key": "0xBE89FFD1",
+      "known": false,
+      "tested": 1,
+      "set": 0,
+      "cleared": 0,
+      "programs": 1,
+      "url": "https://leonidapedia.wiki/code/app?flag=0xBE89FFD1"
+    },
+    {
+      "name": "0xBFAD8DE2",
+      "key": "0xBFAD8DE2",
+      "known": false,
+      "tested": 1,
+      "set": 0,
+      "cleared": 0,
+      "programs": 1,
+      "url": "https://leonidapedia.wiki/code/app?flag=0xBFAD8DE2"
+    },
+    {
+      "name": "0xC152C79F",
+      "key": "0xC152C79F",
+      "known": false,
+      "tested": 1,
+      "set": 0,
+      "cleared": 0,
+      "programs": 1,
+      "url": "https://leonidapedia.wiki/code/app?flag=0xC152C79F"
+    },
+    {
+      "name": "0xC20B2C40",
+      "key": "0xC20B2C40",
+      "known": false,
+      "tested": 1,
+      "set": 0,
+      "cleared": 0,
+      "programs": 1,
+      "url": "https://leonidapedia.wiki/code/app?flag=0xC20B2C40"
+    },
+    {
+      "name": "0xC28E20B4",
+      "key": "0xC28E20B4",
+      "known": false,
+      "tested": 1,
+      "set": 0,
+      "cleared": 0,
+      "programs": 1,
+      "url": "https://leonidapedia.wiki/code/app?flag=0xC28E20B4"
+    },
+    {
+      "name": "0xC4C190E3",
+      "key": "0xC4C190E3",
+      "known": false,
+      "tested": 1,
+      "set": 0,
+      "cleared": 0,
+      "programs": 1,
+      "url": "https://leonidapedia.wiki/code/app?flag=0xC4C190E3"
+    },
+    {
+      "name": "0xC534C532",
+      "key": "0xC534C532",
+      "known": false,
+      "tested": 1,
+      "set": 0,
+      "cleared": 0,
+      "programs": 1,
+      "url": "https://leonidapedia.wiki/code/app?flag=0xC534C532"
+    },
+    {
+      "name": "0xC6E22F05",
+      "key": "0xC6E22F05",
+      "known": false,
+      "tested": 1,
+      "set": 0,
+      "cleared": 0,
+      "programs": 1,
+      "url": "https://leonidapedia.wiki/code/app?flag=0xC6E22F05"
+    },
+    {
+      "name": "0xC8DB8FC8",
+      "key": "0xC8DB8FC8",
+      "known": false,
+      "tested": 0,
+      "set": 0,
+      "cleared": 1,
+      "programs": 1,
+      "url": "https://leonidapedia.wiki/code/app?flag=0xC8DB8FC8"
+    },
+    {
+      "name": "0xCBF43C6F",
+      "key": "0xCBF43C6F",
+      "known": false,
+      "tested": 0,
+      "set": 0,
+      "cleared": 1,
+      "programs": 1,
+      "url": "https://leonidapedia.wiki/code/app?flag=0xCBF43C6F"
+    },
+    {
+      "name": "0xCC61B9AB",
+      "key": "0xCC61B9AB",
+      "known": false,
+      "tested": 1,
+      "set": 0,
+      "cleared": 0,
+      "programs": 1,
+      "url": "https://leonidapedia.wiki/code/app?flag=0xCC61B9AB"
+    },
+    {
+      "name": "0xCCBE7F95",
+      "key": "0xCCBE7F95",
+      "known": false,
+      "tested": 1,
+      "set": 0,
+      "cleared": 0,
+      "programs": 1,
+      "url": "https://leonidapedia.wiki/code/app?flag=0xCCBE7F95"
+    },
+    {
+      "name": "0xCD7F3303",
+      "key": "0xCD7F3303",
+      "known": false,
+      "tested": 1,
+      "set": 0,
+      "cleared": 0,
+      "programs": 1,
+      "url": "https://leonidapedia.wiki/code/app?flag=0xCD7F3303"
+    },
+    {
+      "name": "0xCE9ED9C9",
+      "key": "0xCE9ED9C9",
+      "known": false,
+      "tested": 1,
+      "set": 0,
+      "cleared": 0,
+      "programs": 1,
+      "url": "https://leonidapedia.wiki/code/app?flag=0xCE9ED9C9"
+    },
+    {
+      "name": "0xD135C12A",
+      "key": "0xD135C12A",
+      "known": false,
+      "tested": 1,
+      "set": 0,
+      "cleared": 0,
+      "programs": 1,
+      "url": "https://leonidapedia.wiki/code/app?flag=0xD135C12A"
+    },
+    {
+      "name": "0xD18B9F59",
+      "key": "0xD18B9F59",
+      "known": false,
+      "tested": 1,
+      "set": 0,
+      "cleared": 0,
+      "programs": 1,
+      "url": "https://leonidapedia.wiki/code/app?flag=0xD18B9F59"
+    },
+    {
+      "name": "0xD2FCCBED",
+      "key": "0xD2FCCBED",
+      "known": false,
+      "tested": 1,
+      "set": 0,
+      "cleared": 0,
+      "programs": 1,
+      "url": "https://leonidapedia.wiki/code/app?flag=0xD2FCCBED"
+    },
+    {
+      "name": "0xD3C1476A",
+      "key": "0xD3C1476A",
+      "known": false,
+      "tested": 1,
+      "set": 0,
+      "cleared": 0,
+      "programs": 1,
+      "url": "https://leonidapedia.wiki/code/app?flag=0xD3C1476A"
+    },
+    {
+      "name": "0xD578DFC4",
+      "key": "0xD578DFC4",
+      "known": false,
+      "tested": 1,
+      "set": 0,
+      "cleared": 0,
+      "programs": 1,
+      "url": "https://leonidapedia.wiki/code/app?flag=0xD578DFC4"
+    },
+    {
+      "name": "0xD7ACEA55",
+      "key": "0xD7ACEA55",
+      "known": false,
+      "tested": 1,
+      "set": 0,
+      "cleared": 0,
+      "programs": 1,
+      "url": "https://leonidapedia.wiki/code/app?flag=0xD7ACEA55"
+    },
+    {
+      "name": "0xD99BD41F",
+      "key": "0xD99BD41F",
+      "known": false,
+      "tested": 1,
+      "set": 0,
+      "cleared": 0,
+      "programs": 1,
+      "url": "https://leonidapedia.wiki/code/app?flag=0xD99BD41F"
+    },
+    {
+      "name": "0xD9F01863",
+      "key": "0xD9F01863",
+      "known": false,
+      "tested": 1,
+      "set": 0,
+      "cleared": 0,
+      "programs": 1,
+      "url": "https://leonidapedia.wiki/code/app?flag=0xD9F01863"
+    },
+    {
+      "name": "0xDC0A0F6D",
+      "key": "0xDC0A0F6D",
+      "known": false,
+      "tested": 1,
+      "set": 0,
+      "cleared": 0,
+      "programs": 1,
+      "url": "https://leonidapedia.wiki/code/app?flag=0xDC0A0F6D"
+    },
+    {
+      "name": "0xDC27EE38",
+      "key": "0xDC27EE38",
+      "known": false,
+      "tested": 1,
+      "set": 0,
+      "cleared": 0,
+      "programs": 1,
+      "url": "https://leonidapedia.wiki/code/app?flag=0xDC27EE38"
+    },
+    {
+      "name": "0xDCEF1C27",
+      "key": "0xDCEF1C27",
+      "known": false,
+      "tested": 1,
+      "set": 0,
+      "cleared": 0,
+      "programs": 1,
+      "url": "https://leonidapedia.wiki/code/app?flag=0xDCEF1C27"
+    },
+    {
+      "name": "0xDF5F8F57",
+      "key": "0xDF5F8F57",
+      "known": false,
+      "tested": 0,
+      "set": 0,
+      "cleared": 1,
+      "programs": 1,
+      "url": "https://leonidapedia.wiki/code/app?flag=0xDF5F8F57"
+    },
+    {
+      "name": "0xE1F8701E",
+      "key": "0xE1F8701E",
+      "known": false,
+      "tested": 1,
+      "set": 0,
+      "cleared": 0,
+      "programs": 1,
+      "url": "https://leonidapedia.wiki/code/app?flag=0xE1F8701E"
+    },
+    {
+      "name": "0xE30C82BD",
+      "key": "0xE30C82BD",
+      "known": false,
+      "tested": 0,
+      "set": 0,
+      "cleared": 1,
+      "programs": 1,
+      "url": "https://leonidapedia.wiki/code/app?flag=0xE30C82BD"
+    },
+    {
+      "name": "0xE4AAFE7D",
+      "key": "0xE4AAFE7D",
+      "known": false,
+      "tested": 1,
+      "set": 0,
+      "cleared": 0,
+      "programs": 1,
+      "url": "https://leonidapedia.wiki/code/app?flag=0xE4AAFE7D"
+    },
+    {
+      "name": "0xE52FE8CE",
+      "key": "0xE52FE8CE",
+      "known": false,
+      "tested": 1,
+      "set": 0,
+      "cleared": 0,
+      "programs": 1,
+      "url": "https://leonidapedia.wiki/code/app?flag=0xE52FE8CE"
+    },
+    {
+      "name": "0xE5F444F0",
+      "key": "0xE5F444F0",
+      "known": false,
+      "tested": 1,
+      "set": 0,
+      "cleared": 0,
+      "programs": 1,
+      "url": "https://leonidapedia.wiki/code/app?flag=0xE5F444F0"
+    },
+    {
+      "name": "0xE7C4F3AD",
+      "key": "0xE7C4F3AD",
+      "known": false,
+      "tested": 1,
+      "set": 0,
+      "cleared": 0,
+      "programs": 1,
+      "url": "https://leonidapedia.wiki/code/app?flag=0xE7C4F3AD"
+    },
+    {
+      "name": "0xE7FB178E",
+      "key": "0xE7FB178E",
+      "known": false,
+      "tested": 1,
+      "set": 0,
+      "cleared": 0,
+      "programs": 1,
+      "url": "https://leonidapedia.wiki/code/app?flag=0xE7FB178E"
+    },
+    {
+      "name": "0xE996F58B",
+      "key": "0xE996F58B",
+      "known": false,
+      "tested": 1,
+      "set": 0,
+      "cleared": 0,
+      "programs": 1,
+      "url": "https://leonidapedia.wiki/code/app?flag=0xE996F58B"
+    },
+    {
+      "name": "0xEAEA3F2B",
+      "key": "0xEAEA3F2B",
+      "known": false,
+      "tested": 0,
+      "set": 0,
+      "cleared": 1,
+      "programs": 1,
+      "url": "https://leonidapedia.wiki/code/app?flag=0xEAEA3F2B"
+    },
+    {
+      "name": "0xEB0401D6",
+      "key": "0xEB0401D6",
+      "known": false,
+      "tested": 1,
+      "set": 0,
+      "cleared": 0,
+      "programs": 1,
+      "url": "https://leonidapedia.wiki/code/app?flag=0xEB0401D6"
+    },
+    {
+      "name": "0xEB6E121B",
+      "key": "0xEB6E121B",
+      "known": false,
+      "tested": 1,
+      "set": 0,
+      "cleared": 0,
+      "programs": 1,
+      "url": "https://leonidapedia.wiki/code/app?flag=0xEB6E121B"
+    },
+    {
+      "name": "0xEE10468B",
+      "key": "0xEE10468B",
+      "known": false,
+      "tested": 1,
+      "set": 0,
+      "cleared": 0,
+      "programs": 1,
+      "url": "https://leonidapedia.wiki/code/app?flag=0xEE10468B"
+    },
+    {
+      "name": "0xEE2D41AC",
+      "key": "0xEE2D41AC",
+      "known": false,
+      "tested": 1,
+      "set": 0,
+      "cleared": 0,
+      "programs": 1,
+      "url": "https://leonidapedia.wiki/code/app?flag=0xEE2D41AC"
+    },
+    {
+      "name": "0xEE2E5E91",
+      "key": "0xEE2E5E91",
+      "known": false,
+      "tested": 1,
+      "set": 0,
+      "cleared": 0,
+      "programs": 1,
+      "url": "https://leonidapedia.wiki/code/app?flag=0xEE2E5E91"
+    },
+    {
+      "name": "0xF27A45CC",
+      "key": "0xF27A45CC",
+      "known": false,
+      "tested": 1,
+      "set": 0,
+      "cleared": 0,
+      "programs": 1,
+      "url": "https://leonidapedia.wiki/code/app?flag=0xF27A45CC"
+    },
+    {
+      "name": "0xF54CA394",
+      "key": "0xF54CA394",
+      "known": false,
+      "tested": 1,
+      "set": 0,
+      "cleared": 0,
+      "programs": 1,
+      "url": "https://leonidapedia.wiki/code/app?flag=0xF54CA394"
+    },
+    {
+      "name": "0xF7400FC8",
+      "key": "0xF7400FC8",
+      "known": false,
+      "tested": 1,
+      "set": 0,
+      "cleared": 0,
+      "programs": 1,
+      "url": "https://leonidapedia.wiki/code/app?flag=0xF7400FC8"
+    },
+    {
+      "name": "0xF85EBD67",
+      "key": "0xF85EBD67",
+      "known": false,
+      "tested": 1,
+      "set": 0,
+      "cleared": 0,
+      "programs": 1,
+      "url": "https://leonidapedia.wiki/code/app?flag=0xF85EBD67"
+    },
+    {
+      "name": "0xF93EFB59",
+      "key": "0xF93EFB59",
+      "known": false,
+      "tested": 1,
+      "set": 0,
+      "cleared": 0,
+      "programs": 1,
+      "url": "https://leonidapedia.wiki/code/app?flag=0xF93EFB59"
+    },
+    {
+      "name": "0xFAA137EE",
+      "key": "0xFAA137EE",
+      "known": false,
+      "tested": 1,
+      "set": 0,
+      "cleared": 0,
+      "programs": 1,
+      "url": "https://leonidapedia.wiki/code/app?flag=0xFAA137EE"
+    },
+    {
+      "name": "0xFD8CB441",
+      "key": "0xFD8CB441",
+      "known": false,
+      "tested": 1,
+      "set": 0,
+      "cleared": 0,
+      "programs": 1,
+      "url": "https://leonidapedia.wiki/code/app?flag=0xFD8CB441"
+    },
+    {
+      "name": "0xFF990907",
+      "key": "0xFF990907",
+      "known": false,
+      "tested": 1,
+      "set": 0,
+      "cleared": 0,
+      "programs": 1,
+      "url": "https://leonidapedia.wiki/code/app?flag=0xFF990907"
+    },
+    {
+      "name": "FlowIntroPlaneShepherdComplete",
+      "key": "FlowIntroPlaneShepherdComplete",
+      "known": false,
+      "tested": 1,
+      "set": 0,
+      "cleared": 0,
+      "programs": 1,
+      "url": "https://leonidapedia.wiki/code/app?flag=FlowIntroPlaneShepherdComplete"
+    },
+    {
+      "name": "FlowSkyMessageBeginAutomatedMessage",
+      "key": "FlowSkyMessageBeginAutomatedMessage",
+      "known": false,
+      "tested": 1,
+      "set": 0,
+      "cleared": 0,
+      "programs": 1,
+      "url": "https://leonidapedia.wiki/code/app?flag=FlowSkyMessageBeginAutomatedMessage"
+    },
+    {
+      "name": "FlowSkyMessageBeginAutomatedMessageLucia",
+      "key": "FlowSkyMessageBeginAutomatedMessageLucia",
+      "known": false,
+      "tested": 1,
+      "set": 0,
+      "cleared": 0,
+      "programs": 1,
+      "url": "https://leonidapedia.wiki/code/app?flag=FlowSkyMessageBeginAutomatedMessageLucia"
+    }
+  ]
+}
