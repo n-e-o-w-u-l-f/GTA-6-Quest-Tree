@@ -34,9 +34,9 @@ test("SixNG world bounds preserve portrait aspect ratio", () => {
 });
 test("RAGE metre coordinates round-trip to map coordinates", () => {
   assert.deepEqual(worldToMapPoint({x:-10240,y:10496},ready),[0,0]);
-  const p=worldToMapPoint({x:5376,y:-8704},ready);
+  const p=worldToMapPoint({x:5632,y:-8704},ready);
   assert.deepEqual(p,[-150,124]);
-  assert.deepEqual(mapToWorldPoint({lat:p[0],lng:p[1]},ready),{x:5376,y:-8704});
+  assert.deepEqual(mapToWorldPoint({lat:p[0],lng:p[1]},ready),{x:5632,y:-8704});
 });
 test("tile templates are local-only and layer-scoped", () => {
   assert.equal(MAP_TILE_SIZE,256);

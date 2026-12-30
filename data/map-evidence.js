@@ -4,7 +4,7 @@
 import { dialogueEvidence } from "./dialogue-index.js";
 
 export const MAP_EVIDENCE_LOCATIONS = Object.freeze({
-  // "evidence-id::condition-index": { x: 123, y: -456, label: "Verified location", source: "..." }
+  // "evidence-id::condition-index": { x: -1234, y: 5678, label: "Verified location", source: "..." } (RAGE world metres)
 });
 
 export const mapEvidence = Object.freeze(dialogueEvidence.flatMap((evidence) =>
