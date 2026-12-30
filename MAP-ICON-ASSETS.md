@@ -37,3 +37,20 @@ Do not generate fake icons or label generic symbols as original game sprites. Un
 - Candidate 158-icon artwork archive: identified, not downloaded.
 - Original sprite files in this repository: none verified yet.
 - Complete POI-to-icon mapping: pending source asset ingestion and POI data.
+
+
+## Exact category-to-blip identifier catalogue
+
+The GTA VI Explorer game-map audit was opened and checked directly. It identifies 1,608 blip entries (1,554 named `blip_*` image references and 52 categories) and lists exact blip identifiers for 24 common POI groups. The normalized, machine-readable subset is stored in [`data/map-icon-catalog.json`](./data/map-icon-catalog.json).
+
+Examples include:
+- Gas stations → `blip_ambient_store_gas_station`
+- ATMs → `blip_ambient_atm`
+- Banks → `blip_ambient_location_bank`
+- Food → `blip_ambient_store_food`
+- Clothing → `blip_ambient_store_clothes`
+- Police stations → `blip_location_police_station`
+- Landmarks → `blip_ambient_landmark`
+- Gyms → `blip_ambient_activity_gym`
+
+The icon identifiers are reported as exact game-file names. The category pairings are the Explorer authors' interpretation, so the manifest records them as `community-paired`, not as Rockstar-confirmed classification rules. The Explorer page is text-only and does not provide the sprite artwork. Therefore this catalogue improves the exact mapping layer but does not falsely mark any image file as imported.
