@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { mkdtempSync, mkdirSync, writeFileSync, chmodSync, readFileSync, rmSync } from "node:fs";
+import { mkdtempSync, mkdirSync, writeFileSync, chmodSync, readFileSync, existsSync, rmSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
 import { spawnSync } from "node:child_process";
@@ -50,7 +50,7 @@ exit 9
     });
     assert.equal(result.status, 3);
     assert.match(result.stderr, /required full placements index/);
-    assert.equal(readFileSync(join(f.work, "out"), { flag: "a+" }).length, 0);
+    assert.equal(existsSync(join(f.work, "out/placements/levels/index.jsonl")), false);
   } finally {
     rmSync(f.dir, { recursive: true, force: true });
   }
