@@ -27,11 +27,15 @@ const map = L.map("leonida-map", {
 let baseTiles = null;
 const rasterLayers = new Map();
 if (hasMapSource) {
-  const tileOptions = { tileSize: 256, minZoom: 0, maxNativeZoom, maxZoom: maxNativeZoom, noWrap: true, bounds, keepBuffer: 3, updateWhenZooming: false };
-  baseTiles = L.tileLayer(tileTemplate(MAP_TILE_MANIFEST.tileBaseUrl, "terrain"), tileOptions).addTo(map);
+  const terrainLayer = MAP_TILE_MANIFEST.layers.find((layer) => layer.name === "terrain");
+  const tileOptions = (layer) => ({
+    tileSize: 256, minZoom: layer.minZoom ?? 0, maxNativeZoom: layer.maxNativeZoom,
+    maxZoom: maxNativeZoom, noWrap: true, bounds, keepBuffer: 3, updateWhenZooming: false
+  });
+  baseTiles = L.tileLayer(tileTemplate(MAP_TILE_MANIFEST.tileBaseUrl, "terrain"), tileOptions(terrainLayer)).addTo(map);
   for (const layer of MAP_TILE_MANIFEST.layers) {
     if (layer.name === "terrain") continue;
-    rasterLayers.set(layer.name, L.tileLayer(tileTemplate(MAP_TILE_MANIFEST.tileBaseUrl, layer.name), { ...tileOptions, opacity: 0.82 }));
+    rasterLayers.set(layer.name, L.tileLayer(tileTemplate(MAP_TILE_MANIFEST.tileBaseUrl, layer.name), { ...tileOptions(layer), opacity: layer.name === "aerial" ? 0.98 : 0.82 }));
   }
   map.fitBounds(bounds, { animate: false, padding: [12, 12] });
   map.setMaxBounds(L.latLngBounds(
@@ -51,6 +55,7 @@ document.querySelectorAll("[data-raster-layer]").forEach((control) => {
   const layer = rasterLayers.get(control.dataset.rasterLayer);
   control.disabled = !layer;
   if (!layer) return;
+  if (control.checked) layer.addTo(map);
   control.addEventListener("change", () => {
     if (control.checked) layer.addTo(map);
     else map.removeLayer(layer);

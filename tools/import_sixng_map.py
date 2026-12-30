@@ -147,12 +147,13 @@ def import_sixng(source: Path, output: Path, tile_base_url: str) -> dict:
             "x0": float(meta["x0"]),
             "y1": float(meta["y1"]),
             "cellMeters": cell_m,
+            "sourceCellMeters": cell_m,
             "widthMeters": width * cell_m,
             "heightMeters": height * cell_m,
             "coordinateSystem": meta.get("coordinate_system", "RAGE world space, Z-up, metres; rows north to south"),
         },
         "layers": [
-            {"name": item["name"], "description": item.get("desc", "")}
+            {"name": item["name"], "description": item.get("desc", ""), "minZoom": 0, "maxNativeZoom": max_zoom}
             for item in layer_specs
         ],
         "levels": levels,

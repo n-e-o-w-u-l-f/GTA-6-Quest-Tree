@@ -1,62 +1,82 @@
-# Leonida world map: own-game extraction and local tile import
+# Leonida world map: own-game extraction, native zooms and aerial rendering
 
 ## Source of truth
 
 Use SixNG against the user's own GTA VI installation. SixNG is an external open-source extractor (GPL-3.0); this project does not vendor its code. Its map baker reads game-derived world exports and creates a native raster pyramid plus vector data. Do not download another website's map image or tile archive.
 
-SixNG reference:
-- Repository and usage: https://github.com/holdmysocks/SixNG
+References:
+- SixNG repository and setup/build notes: https://github.com/holdmysocks/SixNG
 - Map baker source: https://github.com/holdmysocks/SixNG/blob/master/crates/sixng-gui/src/mapbake.rs
-- SixNG states that extracted game data belongs under its local work directory and must not be committed to Git.
+- Map3D camera/projection source: https://github.com/holdmysocks/SixNG/blob/master/crates/sixng-gui/src/map3d.rs
+- Camera pitch and view source: https://github.com/holdmysocks/SixNG/blob/master/crates/sixng-gui/src/render3d.rs
+- SixNG states extracted game data belongs in its local work directory and must not be committed to Git.
 
-## Extraction on the machine with the user's own game files
+## Execution machine: Omarchy
 
-1. Build or install SixNG for the local Windows machine and point its setup wizard to the user's own GTA VI game folder and a separate work folder.
-2. Run the world-data export (the full export includes placements, batches, collision, navmesh, paths, lights, interiors and surfaces):
+Omarchy is the designated primary executor for this project. Do not route extraction to BMAX as a fallback. The SixNG README documents Windows and macOS builds but does not list Linux as a supported platform; its GUI dependencies do include WGPU, X11 and Wayland. Linux compatibility must therefore be verified by an actual build on Omarchy, not assumed.
 
-   sixng world all -o work/out
+Build the CLI and GUI from an existing SixNG source checkout:
 
-3. In the SixNG GUI, run Bake map (or run sixng-gui.exe --bake-map). It writes work/map/, including meta.json, tiles/, and vector outputs.
-4. Keep the entire SixNG work directory local. Never commit game-derived tile images, extracted models, textures, or vector exports to the public QuestTree repository.
+   SIXNG_SOURCE_DIR=$HOME/src/SixNG tools/build_sixng_omarchy.sh
 
-The SixNG map baker currently defines a rectangular world grid of 7,936 × 9,600 cells at 2 m per cell, i.e. 15,872 × 19,200 metres (portrait aspect ratio 0.8266667). Its pyramid has seven native levels, z0–z6; z6 is 2 m per pixel and each lower level halves the resolution. The metadata (meta.json) is authoritative; the importer does not hardcode these dimensions.
+The script uses Rust 1.85+ and builds without optional Opus playback/export. It deliberately does not clone code or access game files on its own.
 
-## Import into QuestTree's private work directory
+## Extract from the user's own game files
 
-Install Python 3 (no third-party Python packages required), then run from the QuestTree repository root:
+Set the environment variables on Omarchy:
 
-   python tools/import_sixng_map.py "C:/path/to/SixNG/work/map"
+   export SIXNG_SOURCE_DIR=$HOME/src/SixNG
+   export SIXNG_GAME=/path/to/the/users/own/GTA-VI-game-folder
+   export SIXNG_WORK=$PWD/work/sixng
 
-The importer validates meta.json, each layer's tile grid, every PNG signature and 256 × 256 tile dimensions, and the per-layer tile counts. It copies only local SixNG output into work/gta6-map/, writes work/gta6-map/manifest.json, hashes the source metadata and imported tile set, and copies vector data into work/gta6-map/vectors/.
+Then run:
 
-The browser app loads that local manifest and local PNG tiles. No map tiles are fetched from third-party websites. work/gta6-map/ is intentionally ignored by Git.
+   tools/run_sixng_map_bake.sh
 
-## Raster layers
+The script checks the game folder with SixNG, exports world data with sixng world all, invokes the SixNG map baker, and imports the local work/map output into QuestTree's private work/gta6-map directory.
 
-The SixNG bake provides:
-- terrain: hill-shaded top collision surface (the current base layer; not satellite photography);
-- surfaces: inferred collision surface categories;
-- buildings: building footprints from HD placements;
-- navmesh: road and other navigation polygons;
-- density: vegetation and prop instance density;
-- gaps: texture-gap quality heatmap;
-- lod: LOD/SLOD regions;
-- water: water and no-collision cells.
+SixNG output includes meta.json, tile layers and vector data. The importer validates dimensions, the tile grid, PNG signatures, 256 × 256 tile dimensions and per-layer tile counts. It hashes the metadata and imported tile set. It copies roads, junctions, lights, entities, strings, interiors and height-grid outputs when present.
 
-The map UI displays terrain as its base and exposes the remaining raster layers as independent, initially disabled overlays.
+## Native terrain pyramid
 
-## Satellite-style aerial imagery (still separate work)
+The current SixNG map baker defines a rectangular world grid of 7,936 × 9,600 cells at 2 m per cell, i.e. 15,872 × 19,200 metres (portrait aspect ratio 0.8266667). The pyramid has seven native levels, z0–z6; z6 is 2 m per pixel and each lower level halves the resolution. The importer reads the actual meta.json values; these documented dimensions are not hardcoded.
 
-The SixNG 2D terrain layer is game-derived terrain/hillshade, not a photorealistic satellite image. A genuine satellite-style presentation must be rendered from the user's own game geometry and material textures (for example with the SixNG Map 3D renderer) and then registered to the same RAGE world-space coordinates. Do not label the terrain layer as satellite imagery and do not substitute a community map image. The required local game installation and a connected machine are prerequisites for capturing and validating those high-resolution aerial crops.
+Layers: terrain (hill-shaded top collision surface), surfaces, buildings, navmesh, vegetation/prop density, texture gaps, LOD regions and water/no-collision cells. Terrain is a game-derived hillshade, not satellite photography.
+
+## Higher-resolution aerial stages
+
+The requested satellite-style map must be rendered from the user's own game geometry and material textures. It must not be replaced with a community map image. The current pipeline prepares two additional target resolutions beyond SixNG's z6 terrain source:
+- z7: 1.0 m per pixel;
+- z8: 0.5 m per pixel.
+
+Generate a capture plan:
+
+   python3 tools/plan_sixng_aerial.py
+
+The default plan uses 4,096 × 4,096 Map3D screenshots, 10% overlap, near-nadir pitch 88.8 degrees and the SixNG Map3D projection's 55-degree camera FOV multiplied by 1.3. It plans 129 crops across z7 and z8. These are estimated footprints, not verified georeferencing.
+
+IMPORTANT: The plan does not take screenshots. First capture and inspect one crop on Omarchy. Calibrate its actual world footprint, camera projection and terrain parallax. Then capture the batch and orthorectify/stitch it into a full-world mosaic whose bounds and pixel dimensions exactly match the SixNG world metadata.
+
+Only after that mosaic is verified, create the local aerial tile pyramid:
+
+   python3 tools/add_aerial_mosaic.py work/gta6-map/aerial/Leonida-orthorectified.png --mpp 0.5 --registration-verified
+
+The mosaic importer refuses to run without the explicit registration flag and exact full-world dimensions. It creates an independent aerial tile set for every zoom level z0–z8, extends the manifest, and keeps the original SixNG layers at their true maxNativeZoom z6. The map UI can then show aerial as a default-on overlay while terrain and other game-derived layers remain independently selectable.
+
+Do not set the registration flag until the mosaic has actually been calibrated and orthorectified. The screenshot plan is not itself a map.
+
+## Private data handling
+
+SixNG output contains copyrighted game-derived data. Keep the SixNG work folder and QuestTree work/gta6-map directory local and ignored by Git. Do not upload extracted map tiles, models, textures or vector data to the public repository. The public repository contains only the importer, tile schemas, app code, tests and documentation.
 
 ## Coordinates
 
 - Source coordinate system: RAGE world space, metres, Z-up.
 - x increases east; y increases north.
-- The top of the raster corresponds to y1; rows progress north to south.
-- Map pins and routes store world-space x/y metres, not normalized poster pixels.
-- The map adapter converts world coordinates using x0, y1, cellMeters, and maxZoom from the imported manifest.
+- The top raster row corresponds to y1; rows progress north to south.
+- Pins, routes and zones store x/y in world metres.
+- The browser adapter converts coordinates using x0, y1, cellMeters and maxZoom from the imported manifest.
 
 ## Current status
 
-The app and importer are prepared for SixNG's native tile pyramid. No SixNG work/map/meta.json or game-derived tile set is present in the connected environment or the available Library files. The manifest therefore remains awaiting_source; no authentic game map is being fabricated.
+The SixNG importer, local-only map viewer, Omarchy build/run scripts, aerial capture planner and verified-mosaic tile builder are committed. No connected Omarchy device, SixNG work/map/meta.json or local game-derived tile set is currently available to this session. Linux build support, real map extraction, screenshot calibration, orthorectification and actual z7/z8 imagery remain unverified. The manifest therefore remains awaiting_source.

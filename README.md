@@ -5,18 +5,18 @@ Interactive, bilingual (DE/EN) research interface for GTA VI's Leonida world map
 ## World map — default entry point
 
 The site opens at [Leonida World Map](./map.html). The map app consumes a private, local SixNG map bake from the user's own GTA VI installation:
-- Seven native raster levels (z0–z6) from SixNG's current map baker; z6 is 2 m per pixel.
+- Seven native terrain/raster levels (z0–z6), with z6 at 2 m per pixel.
 - Rectangular world geometry derived from SixNG metadata (current baker grid: 15,872 × 19,200 m), never forced into a square.
-- A terrain/hillshade base layer plus independent surfaces, buildings, navmesh, vegetation/prop density, LOD, texture-gap and water overlays.
+- Independent layers for terrain, surfaces, buildings, navmesh, vegetation/prop density, LOD, texture gaps and water.
 - RAGE world-space metre coordinates shared by the map, NPC routes, POIs and QuestTree evidence.
 - POI, NPC route, zone and evidence layers start disabled to prevent marker spam.
 - No third-party map tiles, satellite-image fallback, or external map service is used.
 
-### Own-game extraction and local import
+### Own-game extraction and aerial imagery
 
-See [MAP-RASTER-PIPELINE.md](./MAP-RASTER-PIPELINE.md). SixNG runs against the user's own game files and creates the local tile pyramid in its work folder. Run the QuestTree importer with the resulting SixNG work/map directory. All game-derived tiles and vectors remain under the ignored local work/ folder and are never committed to this public repository.
+See [MAP-RASTER-PIPELINE.md](./MAP-RASTER-PIPELINE.md). SixNG is built and run on the designated Omarchy executor against the user's own game files. All extracted map tiles and vectors remain in the ignored local work/ folder and are never committed to this public repository.
 
-Important distinction: SixNG's 2D terrain base is a game-derived hill-shaded collision surface, not photorealistic satellite imagery. A satellite-style aerial layer still needs to be rendered from the actual game geometry and material textures and georeferenced to the same RAGE world coordinates. The map must not label terrain hillshade as satellite imagery.
+SixNG's 2D terrain base is a game-derived hill-shaded collision surface, not satellite photography. The project also includes a Map3D aerial-crop planner for additional 1.0 m/px and 0.5 m/px stages (z7 and z8), plus a tile builder that accepts only a verified, orthorectified full-world mosaic. The actual screenshots and mosaic have not yet been captured or calibrated.
 
 ## World time, daylight and script database
 
