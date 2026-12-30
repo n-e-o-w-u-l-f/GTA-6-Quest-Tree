@@ -24,11 +24,25 @@ SIXNG_GUI="$SIXNG_BIN_DIR/sixng-gui"
 echo "Checking the user's local game archive folder..."
 "$SIXNG" info --game "$SIXNG_GAME"
 
-echo "Exporting world data..."
+echo "Exporting world data (placements, collision, navmesh, roads, lights and interiors)..."
 "$SIXNG" world all -o "$SIXNG_WORK/out"
+
+required_placements="$SIXNG_WORK/out/placements/levels/index.jsonl"
+if [ ! -s "$required_placements" ]; then
+  echo "BLOCKED: SixNG world export did not create the required full placements index: $required_placements" >&2
+  echo "The map baker cannot create a complete map without placements. Check the SixNG export log and game archives." >&2
+  exit 3
+fi
 
 echo "Baking the local native map pyramid..."
 "$SIXNG_GUI" --bake-map
+
+baked_meta="$SIXNG_WORK/map/meta.json"
+if [ ! -s "$baked_meta" ]; then
+  echo "BLOCKED: SixNG map bake finished without a non-empty meta.json: $baked_meta" >&2
+  echo "Inspect $SIXNG_WORK/map/bake.log for the map-bake error." >&2
+  exit 3
+fi
 
 echo "Importing only local SixNG output into the private QuestTree work directory..."
 cd "$REPO_ROOT"
