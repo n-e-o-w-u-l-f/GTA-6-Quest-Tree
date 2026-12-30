@@ -35,7 +35,7 @@ The SixNG terrain layer is a hill-shaded top collision surface, not a photoreali
 - No connected Omarchy executor or SixNG work/map/meta.json is available in this session; the manifest remains awaiting_source. Omarchy is the required primary executor; do not fall back to BMAX.
 - POI, NPC route and NPC zone arrays remain empty.
 - MAP_EVIDENCE_LOCATIONS remains empty until positions are verified against the game world.
-- The satellite-style aerial imagery layer is not yet rendered or registered. tools/plan_sixng_aerial.py plans 129 near-nadir Map3D crops for z7/z8; tools/add_aerial_mosaic.py accepts only a verified orthorectified full-world mosaic and builds a native tile pyramid.
+- The satellite-style aerial imagery layer is not yet rendered or registered. tools/plan_sixng_aerial.py plans 129 near-nadir Map3D crops for z7/z8 with noon lighting and clouds/placed lights disabled; tools/add_aerial_mosaic.py accepts only a verified orthorectified full-world mosaic and builds a native tile pyramid.
 - No mission, NPC spawn, route, secret or collectible position is fabricated.
 
 ## Dialogue unlock conditions and spatial evidence

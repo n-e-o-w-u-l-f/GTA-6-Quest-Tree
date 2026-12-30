@@ -45,7 +45,7 @@ Layers: terrain (hill-shaded top collision surface), surfaces, buildings, navmes
 
 ## Higher-resolution aerial stages
 
-The requested satellite-style map must be rendered from the user's own game geometry and material textures. It must not be replaced with a community map image. The current pipeline prepares two additional target resolutions beyond SixNG's z6 terrain source:
+The requested satellite-style map must be rendered from the user's own game geometry and material textures. It must not be replaced with a community map image. The pipeline prepares two additional target resolutions beyond SixNG's z6 terrain source:
 - z7: 1.0 m per pixel;
 - z8: 0.5 m per pixel.
 
@@ -53,11 +53,15 @@ Generate a capture plan:
 
    python3 tools/plan_sixng_aerial.py
 
-The default plan uses 4,096 × 4,096 Map3D screenshots, 10% overlap, near-nadir pitch 88.8 degrees and the SixNG Map3D projection's 55-degree camera FOV multiplied by 1.3. It plans 129 crops across z7 and z8. These are estimated footprints, not verified georeferencing.
+The default plan uses 4,096 × 4,096 Map3D screenshots, 10% overlap, near-nadir pitch 88.8 degrees, noon lighting, clouds disabled and placed lights disabled. It uses the Map3D projection's 55-degree camera FOV multiplied by 1.3 and plans 129 crops across z7 and z8. These are estimated footprints, not verified georeferencing.
 
 IMPORTANT: The plan does not take screenshots. First capture and inspect one crop on Omarchy. Calibrate its actual world footprint, camera projection and terrain parallax. Then capture the batch and orthorectify/stitch it into a full-world mosaic whose bounds and pixel dimensions exactly match the SixNG world metadata.
 
-Only after that mosaic is verified, create the local aerial tile pyramid:
+Install Pillow on Omarchy for the tile conversion step:
+
+   python3 -m pip install --user Pillow
+
+Only after the mosaic is verified, create the local aerial tile pyramid:
 
    python3 tools/add_aerial_mosaic.py work/gta6-map/aerial/Leonida-orthorectified.png --mpp 0.5 --registration-verified
 
@@ -79,4 +83,4 @@ SixNG output contains copyrighted game-derived data. Keep the SixNG work folder 
 
 ## Current status
 
-The SixNG importer, local-only map viewer, Omarchy build/run scripts, aerial capture planner and verified-mosaic tile builder are committed. No connected Omarchy device, SixNG work/map/meta.json or local game-derived tile set is currently available to this session. Linux build support, real map extraction, screenshot calibration, orthorectification and actual z7/z8 imagery remain unverified. The manifest therefore remains awaiting_source.
+The SixNG importer, local-only map viewer, Omarchy build/run scripts, aerial capture planner and verified-mosaic tile builder are committed. No connected Omarchy executor, SixNG work/map/meta.json or local game-derived tile set is currently available to this session. Linux build support, real map extraction, screenshot calibration, orthorectification and actual z7/z8 imagery remain unverified. The manifest therefore remains awaiting_source.
