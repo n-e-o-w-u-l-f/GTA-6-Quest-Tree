@@ -1,113 +1,87 @@
-import { MAP_TILE_BOUNDS, getZoomStage, formatTileUrl, isTileInBounds, resolvePoiSprite } from "./map-core.js";
+import { getZoomStage, nativeMapBounds, validateTileManifest, resolvePoiSprite } from "./map-core.js";
 import { MAP_FEATURES } from "./data/map-features.js";
 import { mapEvidence, MAP_EVIDENCE_LOCATIONS } from "./data/map-evidence.js";
 import { WORLD_TIME_EVIDENCE } from "./data/world-time-evidence.js";
 import { CELESTIAL_EVIDENCE } from "./data/celestial-evidence.js";
+import MAP_TILE_MANIFEST from "./data/map-tile-manifest.json" with { type: "json" };
 import iconCatalog from "./data/map-icon-catalog.json" with { type: "json" };
 
 const $ = (id) => document.getElementById(id);
-const bounds = L.latLngBounds(
-  [MAP_TILE_BOUNDS.south, MAP_TILE_BOUNDS.west],
-  [MAP_TILE_BOUNDS.north, MAP_TILE_BOUNDS.east]
-);
+const hasMapSource = validateTileManifest(MAP_TILE_MANIFEST) && MAP_TILE_MANIFEST.status === "ready";
+$("map-source-empty").hidden = hasMapSource;
+const maxNativeZoom = hasMapSource ? MAP_TILE_MANIFEST.maxZoom : 0;
+const coordinateScale = 2 ** maxNativeZoom;
+const boundsData = nativeMapBounds(MAP_TILE_MANIFEST);
+const bounds = boundsData ? L.latLngBounds([boundsData.south, boundsData.west], [boundsData.north, boundsData.east]) : null;
+const toMapPoint = (point) => [-point.y / coordinateScale, point.x / coordinateScale];
 
 const map = L.map("leonida-map", {
-  crs: L.CRS.Simple,
-  minZoom: 0,
-  maxZoom: 25,
-  // Fractional zoom keeps mouse-wheel and touch gestures continuous.
-  // Named detail stages remain integer levels; the map can move smoothly between them.
-  zoomSnap: 0.25,
-  zoomDelta: 0.5,
-  wheelPxPerZoomLevel: 80,
-  zoomControl: false,
-  attributionControl: false,
-  preferCanvas: true,
-  zoomAnimation: true,
-  zoomAnimationThreshold: 4
+  crs: L.CRS.Simple, minZoom: 0, maxZoom: maxNativeZoom,
+  zoomSnap: 1, zoomDelta: 1, wheelPxPerZoomLevel: 80,
+  zoomControl: false, attributionControl: false, preferCanvas: true,
+  zoomAnimation: true, zoomAnimationThreshold: 4
 });
 
-class GtadbDayLayer extends L.GridLayer {
-  createTile(coords, done) {
-    if (!isTileInBounds(coords.z, coords.x, coords.y)) {
-      const empty = document.createElement("div");
-      empty.className = "gtadb-tile-empty";
-      queueMicrotask(() => done(undefined, empty));
-      return empty;
-    }
-    const url = formatTileUrl(coords.z, coords.x, coords.y);
-    const img = document.createElement("img");
-    img.alt = "";
-    img.decoding = "async";
-    img.draggable = false;
-    img.onload = () => {
-      img.onload = null;
-      img.onerror = null;
-      done(undefined, img);
-    };
-    img.onerror = () => {
-      img.onload = null;
-      img.onerror = null;
-      img.style.visibility = "hidden";
-      done(new Error("Kartenkachel konnte nicht geladen werden: " + url), img);
-    };
-    img.src = url;
-    return img;
-  }
+let baseTiles = null;
+if (hasMapSource) {
+  baseTiles = L.tileLayer("./assets/maps/tiles/{z}/{x}_{y}.webp", {
+    tileSize: 256, minZoom: 0, maxNativeZoom, maxZoom: maxNativeZoom,
+    noWrap: true, bounds, keepBuffer: 3, updateWhenZooming: false
+  }).addTo(map);
+  map.fitBounds(bounds, { animate: false, padding: [12, 12] });
+  map.setMaxBounds(L.latLngBounds(
+    [boundsData.south - boundsData.east * 0.15, -boundsData.east * 0.15],
+    [boundsData.north + boundsData.east * 0.15, boundsData.east * 1.15]
+  ));
+} else {
+  map.setView([0, 0], 0);
+  $("tile-status").textContent = "KARTENQUELLE FEHLT · ORIGINALES LEONIDA-RASTER IMPORTIEREN";
+  $("tile-status").classList.add("is-warning");
+  $("zoom-range").disabled = true;
+  $("zoom-in").disabled = true;
+  $("zoom-out").disabled = true;
+  $("zoom-home").disabled = true;
 }
-
-const baseTiles = new GtadbDayLayer({
-  tileSize: 256,
-  minZoom: 0,
-  maxNativeZoom: 6,
-  maxZoom: 25,
-  noWrap: true,
-  bounds,
-  keepBuffer: 4,
-  updateWhenZooming: false,
-  updateWhenIdle: false
-}).addTo(map);
-
-map.fitBounds(bounds, { animate: false, padding: [12, 12] });
-map.setMaxBounds(L.latLngBounds([-1220, -220], [220, 1220]));
 
 function updateZoomUI() {
   const zoom = map.getZoom();
-  const stage = getZoomStage(zoom);
+  const stage = getZoomStage(zoom, MAP_TILE_MANIFEST);
   $("zoom-stage").textContent = stage.label;
   $("zoom-detail").textContent = stage.detail;
-  $("zoom-value").textContent = String(zoom);
+  $("zoom-value").textContent = hasMapSource ? String(zoom) : "—";
+  $("zoom-range").max = String(maxNativeZoom);
+  $("zoom-range").step = "1";
   $("zoom-range").value = String(zoom);
-  $("zoom-quality").textContent = zoom <= 6
-    ? "NATIVE TILE-DATEN"
-    : "UPSCALE · KEINE NEUEN PIXELDATEN";
-  $("zoom-quality").classList.toggle("is-upscaled", zoom > 6);
+  $("zoom-quality").textContent = hasMapSource ? "EIGENE LOKALE RASTER · NATIVER DETAILGRAD" : "KEINE KACHELN · KEIN UPSCALING";
+  $("zoom-quality").classList.toggle("is-upscaled", !hasMapSource);
   document.querySelectorAll("[data-zoom]").forEach((button) => {
-    const active = Number(button.dataset.zoom) === zoom;
-    button.setAttribute("aria-pressed", String(active));
+    const target = Number(button.dataset.zoom);
+    button.disabled = !hasMapSource || target > maxNativeZoom;
+    button.setAttribute("aria-pressed", String(target === zoom));
   });
 }
 map.on("zoomend", updateZoomUI);
 map.on("moveend", () => {
   const center = map.getCenter();
-  $("map-coords").textContent = `LOCAL GRID  ${Math.round(center.lng * 32)} / ${Math.round(center.lat * 32)}`;
+  $("map-coords").textContent = hasMapSource
+    ? `SOURCE PIXEL  ${Math.round(center.lng * coordinateScale)} / ${Math.round(-center.lat * coordinateScale)}`
+    : "SOURCE PIXEL · NICHT VERFÜGBAR";
 });
-baseTiles.on("tileerror", () => {
-  $("tile-status").textContent = "KARTENKACHEL FEHLER · Verbindung oder Quelldaten prüfen";
-  $("tile-status").classList.add("is-warning");
-});
-baseTiles.on("load", () => {
-  $("tile-status").textContent = "KARTENKACHELN GELADEN · GTADB COMMUNITY MAP";
-  $("tile-status").classList.remove("is-warning");
-});
-
-$("zoom-in").addEventListener("click", () => map.setZoom(Math.min(25, map.getZoom() + 1)));
-$("zoom-out").addEventListener("click", () => map.setZoom(Math.max(0, map.getZoom() - 1)));
-$("zoom-home").addEventListener("click", () => map.fitBounds(bounds, { animate: false, padding: [12, 12] }));
-$("zoom-range").addEventListener("input", (event) => map.setZoom(Number(event.target.value)));
-document.querySelectorAll("[data-zoom]").forEach((button) => {
-  button.addEventListener("click", () => map.setZoom(Number(button.dataset.zoom)));
-});
+if (baseTiles) {
+  baseTiles.on("tileerror", () => {
+    $("tile-status").textContent = "LOKALE KACHEL FEHLT · TILE-MANIFEST UND ASSETS PRÜFEN";
+    $("tile-status").classList.add("is-warning");
+  });
+  baseTiles.on("load", () => {
+    $("tile-status").textContent = `EIGENE KARTENDATEN · ${MAP_TILE_MANIFEST.width} × ${MAP_TILE_MANIFEST.height} PX · ${MAP_TILE_MANIFEST.levels.length} NATIVSTUFEN`;
+    $("tile-status").classList.remove("is-warning");
+  });
+}
+$("zoom-in").addEventListener("click", () => hasMapSource && map.setZoom(Math.min(maxNativeZoom, map.getZoom() + 1)));
+$("zoom-out").addEventListener("click", () => hasMapSource && map.setZoom(Math.max(0, map.getZoom() - 1)));
+$("zoom-home").addEventListener("click", () => hasMapSource && map.fitBounds(bounds, { animate: false, padding: [12, 12] }));
+$("zoom-range").addEventListener("input", (event) => hasMapSource && map.setZoom(Number(event.target.value)));
+document.querySelectorAll("[data-zoom]").forEach((button) => button.addEventListener("click", () => hasMapSource && map.setZoom(Number(button.dataset.zoom))));
 updateZoomUI();
 
 function popupNode(title, detail, source, status) {
@@ -122,10 +96,10 @@ function popupNode(title, detail, source, status) {
   return wrapper;
 }
 
-const poiLayer = L.layerGroup().addTo(map);
-const routeLayer = L.layerGroup().addTo(map);
-const zoneLayer = L.layerGroup().addTo(map);
-const evidenceLayer = L.layerGroup().addTo(map);
+const poiLayer = L.layerGroup();
+const routeLayer = L.layerGroup();
+const zoneLayer = L.layerGroup();
+const evidenceLayer = L.layerGroup();
 
 function createPoiIcon(poi) {
   const spriteUrl = resolvePoiSprite(poi, iconCatalog.entries);
@@ -152,7 +126,7 @@ for (const poi of MAP_FEATURES.pois) {
     unmappedPoiCount += 1;
     continue;
   }
-  L.marker([poi.y, poi.x], {
+  L.marker(toMapPoint(poi), {
     icon,
     keyboard: true,
     title: poi.name
@@ -160,7 +134,7 @@ for (const poi of MAP_FEATURES.pois) {
 }
 
 for (const route of MAP_FEATURES.npcRoutes) {
-  const coordinates = route.points.map((point) => [point.y, point.x]);
+  const coordinates = route.points.map(toMapPoint);
   L.polyline(coordinates, {
     color: route.status === "observed" ? "#5be3db" : "#9b7bff",
     weight: 4,
@@ -168,7 +142,7 @@ for (const route of MAP_FEATURES.npcRoutes) {
     dashArray: route.status === "hypothesis" ? "5 8" : null
   }).bindPopup(popupNode(route.name, `NPC: ${route.npc} · ${route.points.length} Wegpunkte`, route.source, route.status)).addTo(routeLayer);
   route.points.forEach((point, index) => {
-    L.circleMarker([point.y, point.x], {
+    L.circleMarker(toMapPoint(point), {
       radius: 4,
       color: "#090a1b",
       fillColor: "#5be3db",
@@ -179,7 +153,7 @@ for (const route of MAP_FEATURES.npcRoutes) {
 }
 
 for (const zone of MAP_FEATURES.npcZones) {
-  L.polygon(zone.polygon.map((point) => [point.y, point.x]), {
+  L.polygon(zone.polygon.map(toMapPoint), {
     color: zone.status === "observed" ? "#5be3db" : "#9b7bff",
     fillColor: zone.status === "observed" ? "#5be3db" : "#9b7bff",
     fillOpacity: 0.12,
@@ -198,7 +172,7 @@ $("feature-counts").textContent = `${featureCounts.pois - unmappedPoiCount} SPRI
 const evidenceLocations = mapEvidence.filter((item) => MAP_EVIDENCE_LOCATIONS[item.id]);
 for (const item of evidenceLocations) {
   const location = MAP_EVIDENCE_LOCATIONS[item.id];
-  L.circleMarker([location.y, location.x], {
+  L.circleMarker(toMapPoint(location), {
     radius: 8,
     color: "#eab96b",
     fillColor: "#eab96b",
@@ -242,7 +216,7 @@ function openEvidenceInspector(evidenceId) {
       jump.type = "button";
       jump.className = "evidence-jump";
       jump.textContent = "POSITION AUF KARTE ZENTRIEREN";
-      jump.addEventListener("click", () => map.setView([pin.y, pin.x], Math.min(6, map.getMaxZoom())));
+      jump.addEventListener("click", () => map.setView(toMapPoint(pin), Math.min(maxNativeZoom, map.getMaxZoom())));
       row.append(jump);
     }
     body.append(row);
@@ -281,62 +255,6 @@ document.querySelectorAll("[data-layer-toggle]").forEach((control) => {
     if (!layer) return;
     if (control.checked) layer.addTo(map);
     else map.removeLayer(layer);
-  });
-});
-
-let floridaMap;
-const referencePanel = $("reference-panel");
-const referenceButton = $("reference-toggle");
-const referenceLocations = {
-  everglades: { center: [25.32, -80.82], zoom: 10, label: "Everglades · Sumpf- und Feuchtgebiete" },
-  keys: { center: [24.78, -80.92], zoom: 9, label: "Florida Keys · Inselketten und Flachwasser" },
-  miami: { center: [25.77, -80.19], zoom: 11, label: "Miami · urbane Küstenstruktur" }
-};
-
-function openFloridaReference() {
-  referencePanel.hidden = false;
-  referenceButton.setAttribute("aria-expanded", "true");
-  if (!floridaMap) {
-    floridaMap = L.map("florida-map", {
-      zoomControl: true,
-      scrollWheelZoom: true
-    }).setView(referenceLocations.everglades.center, referenceLocations.everglades.zoom);
-    const imagery = L.tileLayer(
-      "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}",
-      {
-        maxZoom: 19,
-        attribution: "Imagery © Esri, Maxar, Earthstar Geographics, and the GIS User Community"
-      }
-    ).addTo(floridaMap);
-    imagery.on("tileerror", () => {
-      $("florida-status").textContent = "Satellitenreferenz derzeit nicht erreichbar.";
-    });
-    setTimeout(() => floridaMap.invalidateSize(), 80);
-  } else {
-    setTimeout(() => floridaMap.invalidateSize(), 80);
-  }
-}
-
-referenceButton.addEventListener("click", () => {
-  if (referencePanel.hidden) openFloridaReference();
-  else {
-    referencePanel.hidden = true;
-    referenceButton.setAttribute("aria-expanded", "false");
-  }
-});
-$("reference-close").addEventListener("click", () => {
-  referencePanel.hidden = true;
-  referenceButton.setAttribute("aria-expanded", "false");
-});
-document.querySelectorAll("[data-reference]").forEach((button) => {
-  button.addEventListener("click", () => {
-    const place = referenceLocations[button.dataset.reference];
-    if (!place || !floridaMap) return;
-    floridaMap.setView(place.center, place.zoom);
-    $("florida-caption").textContent = place.label;
-    document.querySelectorAll("[data-reference]").forEach((item) => {
-      item.setAttribute("aria-pressed", String(item === button));
-    });
   });
 });
 

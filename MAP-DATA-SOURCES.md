@@ -1,39 +1,34 @@
 # Leonida map data sources and attribution
 
-## Primary Leonida raster
+## Active map policy
 
-The map viewer loads the Z0–Z6 daytime raster tiles from the public GTADB repository:
+The active map viewer is local-raster-only. It does not load GTADB tiles, Esri imagery, external satellite layers, or other third-party map tiles. Older attribution and remote-tile references have been removed from the active UI and are not valid dependencies for the current branch.
 
-- Tile root: https://github.com/rolux/gtadb.org/tree/main/maps/tiles/6/day
-- Tile URL layout: `{z}/{z},{y},{x}.jpg`
-- Coordinate system and tile bounds: aligned to the documented GTADB / NoManPlay CRS.Simple grid.
-- Tile coverage is clamped to the published Z0–Z6 ranges in `map-core.js`; out-of-range tiles are not requested.
-- Native source resolution ends at Z6. Zoom beyond Z6 is an interpolation/upscale, not additional source detail.
+## Original raster and tile pyramid
 
-Preferred attribution required by the source:
-> GTA VI Map Tiles (CC BY 4.0) — https://map.gtadb.org
+The map requires an original, high-resolution Leonida raster reconstructed from game-derived material. No verified master raster is currently present in this repository. The manifest at `data/map-tile-manifest.json` therefore remains `awaiting_source`.
 
-This project displays the attribution in the map footer and links to the [Creative Commons Attribution 4.0 International license](https://creativecommons.org/licenses/by/4.0/).
+The local pipeline is documented in [MAP-RASTER-PIPELINE.md](./MAP-RASTER-PIPELINE.md) and implemented in `tools/build_map_tiles.py`. It:
+- accepts an explicitly supplied original raster;
+- preserves its exact portrait/landscape aspect ratio;
+- records source filename and SHA-256;
+- creates a separate local WebP tile set for every native zoom level;
+- refuses zoom levels that would upscale beyond the source resolution;
+- writes a manifest with dimensions, tile counts and source provenance.
 
-The raster tiles and landmark data are licensed by GTADB.ORG and contributors under CC BY 4.0 unless otherwise stated. The current viewer consumes the remote tiles and does not mirror them into this repository.
+No missing source imagery is replaced with generated fictional cartography or third-party map tiles. Until the original raster is available, the map reports the blocker and disables zoom controls.
 
-## Florida satellite imagery reference
+## Coordinate contract
 
-The optional Florida reference panel uses Esri World Imagery:
-
-- Service: https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer
-- Attribution displayed in the panel: Imagery © Esri, Maxar, Earthstar Geographics, and the GIS User Community.
-
-This is real-world Florida imagery and is deliberately kept in a separate map panel. It is not georeferenced to Leonida, is not overlaid on the fictional game world, and must not be presented as a true satellite image of Leonida. It is a visual reference for vegetation, wetlands, water, islands and coastal patterns only.
+Map features use native source pixels at the highest-resolution raster: x increases from left to right, y increases from top to bottom. Leaflet CRS.Simple coordinates are derived from the source dimensions and native maximum zoom. A replacement master raster requires explicit georeferencing before existing coordinates can be migrated.
 
 ## Data integrity and current limitations
 
-- The full Leonida overview opens at zoom 0.
-- Five additional user-facing zoom stops are provided at levels 1–5.
-- The source also contains native levels 6 and 7.5; level 7.5 is beyond native source resolution and is clearly labeled as upscale.
-- The existing quest graph has no verified map coordinates for its 232 nodes. The map therefore does not invent mission or POI markers. The quest network remains available from the navigation.
-- The repository's existing bathymetry pipeline remains blocked until the required local game archives are available. See [BATHYMETRY.md](./BATHYMETRY.md).
-
+- The map feature arrays currently contain no POIs, NPC routes or NPC zones.
+- Dialogue unlock conditions are indexed, but `MAP_EVIDENCE_LOCATIONS` remains empty until positions are verified against the original game-derived raster.
+- Layer toggles start disabled to avoid marker spam.
+- No mission, NPC spawn, route, secret or collectible position is fabricated.
+- The map is not ready for publication as a finished satellite map until original raster data, local tiles, verified feature coordinates and visual tests exist.
 
 ## Dialogue unlock conditions and spatial evidence
 

@@ -4,21 +4,18 @@ Interactive, bilingual (DE/EN) research interface for GTA VI's Leonida world map
 
 ## World map — default entry point
 
-The site opens at [Leonida World Map](./map.html), a full-world interactive map with:
-- Full Leonida overview as the initial view.
-- 26 zoom stops (0–25), including five ultra-close positions (21–25). GTADB source detail remains native only through Z6; levels above Z6 are explicitly marked as upscaling and do not reveal new building-level detail.
-- GTADB Z0–Z6 daytime game-map raster tiles, loaded on demand and clamped to the source's documented tile coverage. This first map build is not yet a satellite-textured Leonida rendering; the Florida imagery remains a separate visual reference.
-- A separate Florida satellite reference panel for real-world vegetation, wetlands, water and coastal texture. Florida imagery is not overlaid on Leonida and is not represented as a satellite capture of the fictional game world.
-- Retrowave interface styling, responsive map controls and navigation to the quest graph and glyph atlas.
-- Evidence layer indexes every currently catalogued dialogue / event unlock condition (mission flags, NPC states, inventory, location, time, celestial and player actions). The Quest Tree links each dialogue record to a map inspector; the inspector shows its condition logic and source, and centers the map when a verified coordinate exists. Missing coordinates remain explicitly unlocated rather than guessed.
-- Sourced POI, NPC patrol-route and NPC activity-zone layers are ready for verified coordinates and ordered waypoints. No NPC routes or POIs are fabricated.
-- **World Time / Celestial Research** panel tracks the in-game clock, weather and sunset UI, reported time scale, Rita's Tuesday-night cemetery line, Tenebrae Lux's puzzle calendar, year/month/day checks reported in one extracted script, four configured weather seasons, time-and-weather-gated encounters, hourglass-marked deadlines, NPC schedule index (4,861 entries), ghost-ship night/season gate, José's 23:00/rain cutoff, Vicki's same-day 15:00–18:00 performance window, chapter sunset changes and the Dalton Island Virgo room and the unverified March 12, 1982 / 03:34 Mars–Moon sky-alignment theory. Every entry is status-labelled (in-game UI, observation, inference, unknown) and linked to its source.
+The site opens at [Leonida World Map](./map.html). The map implementation is now local-raster-only:
+- No third-party map tile service or remote satellite layer is used by the Leonida map.
+- The map bounds and aspect ratio are derived from the imported original raster; portrait geometry is preserved without forcing a square.
+- The zoom slider exposes only zoom levels that have their own generated local raster tiles. The UI never advertises an upscale as new detail.
+- Each zoom level has a separate local tile pyramid and a recorded width/height in `data/map-tile-manifest.json`.
+- POI, NPC route, zone and evidence layers start disabled to prevent marker spam.
+- Quest/evidence records retain their deep links. Coordinates use native pixels of the highest-resolution source raster.
+- The Florida satellite comparison panel and its remote imagery dependency have been removed from the map app.
 
-### Map data and attribution
+### Original raster import and tile generation
 
-See [MAP-DATA-SOURCES.md](./MAP-DATA-SOURCES.md) for source URLs, tile addressing, attribution and the Florida reference scope. Timekeeping evidence is in [data/world-time-evidence.js](./data/world-time-evidence.js); constellation and astronomy research is in [data/celestial-evidence.js](./data/celestial-evidence.js). GTADB raster tiles are licensed under CC BY 4.0 and are attributed in the map footer. Native source resolution ends at Z6; zoom beyond that is an upscale, not new detail.
-
-The separate game-archive elevation/bathymetry extraction workflow is documented in [BATHYMETRY.md](./BATHYMETRY.md). Its status remains blocked until the required local game archives are available.
+See [MAP-RASTER-PIPELINE.md](./MAP-RASTER-PIPELINE.md). The generator at `tools/build_map_tiles.py` creates local WebP tile pyramids from an original high-resolution Leonida raster, records its SHA-256, preserves its aspect ratio, and refuses zoom levels that would require upscaling. The manifest currently reports `awaiting_source`: the original game-derived master raster has not been supplied or verified, so no authentic map tiles exist yet. The app deliberately shows a source-missing state rather than a green grid, a fake map, or third-party tiles.
 
 ## World time, daylight and script database
 

@@ -1,7 +1,7 @@
 import { validateMapFeatureCollection } from "../map-core.js";
 
 /**
- * Coordinates use the GTADB CRS.Simple tile grid:
+ * Coordinates use the native source pixel grid:
  * x = map longitude, y = map latitude (normally negative).
  * Every item must carry a traceable source and an evidence status.
  *

@@ -79,3 +79,8 @@
 /* Original GTA VI blip artwork: preserve its native silhouette and transparency. */
 .gta-poi-icon{background:transparent;border:0;display:grid;place-items:center}
 .gta-poi-icon img{display:block;width:28px;height:28px;object-fit:contain;filter:drop-shadow(0 1px 3px #000d);pointer-events:none}
+
+/* A missing source is explicit; never display the old green/grid fallback. */
+.map-source-empty{position:absolute;z-index:390;inset:0;display:grid;place-items:center;padding:24px;text-align:center;pointer-events:none;color:#f5f0f3;background:radial-gradient(ellipse at center,#171b35e8,#090a1bf2);font:700 clamp(13px,2vw,22px) var(--mono);letter-spacing:.14em}
+.map-source-empty[hidden]{display:none}
+#leonida-map{background:#090a1b}

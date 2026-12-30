@@ -1,0 +1,12 @@
+{
+  "schemaVersion": 1,
+  "status": "awaiting_source",
+  "source": null,
+  "width": null,
+  "height": null,
+  "aspectRatio": null,
+  "maxZoom": null,
+  "tileSize": 256,
+  "coordinateSystem": "native-source-pixels-at-max-zoom",
+  "levels": []
+}
