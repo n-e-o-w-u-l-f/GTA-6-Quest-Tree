@@ -201,7 +201,7 @@ test("installer writes the pinned checksum marker as one exact line", () => {
       "done",
       "exit 2"
     ].join("\n"));
-    executable(join(f.bin, "sha256sum"), "#!/usr/bin/env bash\\nexit 0\\n");
+    executable(join(f.bin, "sha256sum"), "#!/usr/bin/env bash\nexit 0\n");
     executable(join(f.bin, "tar"), [
       "#!/usr/bin/env bash",
       "set -euo pipefail",
@@ -230,7 +230,7 @@ test("installer writes the pinned checksum marker as one exact line", () => {
     assert.equal(readFileSync(join(f.bin, ".sixng-release-sha256"), "utf8"), sha + "\n");
 
     const curlMarker = join(f.dir, "curl-called");
-    executable(join(f.bin, "curl"), "#!/usr/bin/env bash\\n: > \"$CURL_MARKER\"\\nexit 77\\n");
+    executable(join(f.bin, "curl"), "#!/usr/bin/env bash\n: > \"$CURL_MARKER\"\nexit 77\n");
     const secondRun = spawnSync("bash", [installer], {
       encoding: "utf8",
       env: {
